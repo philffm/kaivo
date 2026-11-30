@@ -7,6 +7,17 @@ checklist, not legal advice.
 
 **The app is not ready to submit yet.** The open points are below.
 
+## State 2026-11-30
+
+* TestFlight: 2.2.58 (20258.2611302107), extension named "Kaivo Beta". China mainland stays left out of availability.
+* Fixed for review: the store build showed a donation request with a link while writing a summary into a page (3.1.1);
+  the iOS manifest asked for `file:///*` (4.4.2). Both need a new upload.
+* `App/PrivacyInfo.xcprivacy` now also declares file timestamps (a folder picked in Files).
+* Drafts to confirm: `store/review-notes.md`, `store/app-privacy.md`.
+* Screenshots: iPhone 6.9" re-shot in English and German (not uploaded). Missing: the other six languages and iPad 13".
+  Apple's page (read as a summary) requires iPad 13" and a large iPhone size; foldable sizes from April 2027.
+* Decisions open: test access for the reviewer; selling the pass in the app or not (see Money); app privacy answers.
+
 ## Blockers
 
 | # | Guideline | State 2026-11-26 | What is left |
@@ -33,7 +44,7 @@ Review notes (draft): "Account: open Safari, open the Kaivo extension, More → 
       data, page content sent to AI providers). Only the UserDefaults reason is declared so far.
 * [ ] Export compliance: `ITSAppUsesNonExemptEncryption` is `false` in `project.yml`. The extension encrypts sync data with
       the system's WebCrypto; confirm that this counts as exempt.
-* [ ] 4.4.2 Website access: the extension asks for `<all_urls>` and `file:///*`; drop `file:///*` on iOS, justify the rest.
+* [x] 4.4.2 Website access: `file:///*` removed on iOS (2026-11-30); `<all_urls>` is justified in `store/review-notes.md`.
 * [ ] 2.5.2 No downloaded code (none found outside the bundled libraries).
 * [x] Bundle id decided (`Config/Base.xcconfig`).
 * [ ] App Store Small Business Program enrolled **before** selling (15 % instead of 26 % in the EU).

@@ -17,6 +17,13 @@
             <key>NSPrivacyAccessedAPITypeReasons</key>
             <array><string>CA92.1</string></array>
         </dict>
+        <!-- a library folder the reader picked in Files: dates and sizes of its files (App/Sync/PlaceFolder.swift) -->
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array><string>3B52.1</string></array>
+        </dict>
     </array>
 </dict>
 </plist>
