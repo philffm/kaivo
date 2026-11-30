@@ -593,7 +593,8 @@ export function initArticleManager(uiManager) {
             const currentTop = Math.max(0, historyScreen.scrollTop);
             const delta = currentTop - lastHistoryScrollTop;
 
-            if (currentTop <= 8) {
+            const barHeight = Math.max(historyTopBar?.offsetHeight || 0, detailTopBar?.offsetHeight || 0);
+            if (currentTop <= Math.max(8, barHeight)) {   // hidden any sooner, the bar would leave a hole
                 setTopBarsHidden(false);
             } else if (delta > 6) {
                 setTopBarsHidden(true);

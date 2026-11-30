@@ -1202,7 +1202,8 @@ function initScrollHide() {
     sc.addEventListener('scroll', () => {
         if (Date.now() < hideSuppressUntil) { last = Math.max(0, sc.scrollTop); bar.classList.remove('scroll-hidden'); return; }
         const top = Math.max(0, sc.scrollTop), d = top - last;
-        if (top <= 8 || d < -4) bar.classList.remove('scroll-hidden');
+        // not before the list has moved by the bar's own height: hidden any sooner, it leaves a hole
+        if (top <= Math.max(8, bar.offsetHeight) || d < -4) bar.classList.remove('scroll-hidden');
         else if (d > 6) bar.classList.add('scroll-hidden');
         last = top;
     }, { passive: true });
@@ -1811,10 +1812,11 @@ function setScope(k) {
     if (ui.date !== 'any' && k !== 'feed') { ui.anchor = isDayRange(ui.date) ? ui.date.from : ui.anchor; }
     if (ui.date !== 'any') ui.date = 'any';
     ui.scope = k; persistUi(); render();
-    if (k === 'feed' && Number.isFinite(ui.anchor)) {
-        const h = els.list && els.list.querySelector(`.feed-day[data-day="${ui.anchor}"]`);
-        if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start', behavior: 'auto' });
-    }
+    // back in the Feed: to the day just looked at. The newest day is the top itself, and so is every other page
+    const h = k === 'feed' && Number.isFinite(ui.anchor) && els.list ? els.list.querySelector(`.feed-day[data-day="${ui.anchor}"]`) : null;
+    if (h && h !== els.list.querySelector('.feed-day[data-day]')) { if (h.scrollIntoView) h.scrollIntoView({ block: 'start', behavior: 'auto' }); return; }
+    if (els.screen) els.screen.scrollTop = 0;
+    if (els.controlsBar) els.controlsBar.classList.remove('scroll-hidden');
 }
 
 function renderScopeRow() {
