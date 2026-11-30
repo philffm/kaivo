@@ -56,4 +56,13 @@ const sent = calls.at(-1);
 assert.ok(sent.url.endsWith('/v1/auth/delete-account') && sent.init.headers.Authorization === 'Bearer ' + live && JSON.parse(sent.init.body).confirmation === 'DELETE');
 assert.ok(!store['account:token'] && !store['account:user'] && !store['account:licenseKey'], 'forgotten here');
 assert.ok(d.getElementById('deleteAccountBtn'), 'the button is in the account section');
+{   // the page shows no request for money either while it waits for the summary, and the iPhone asks for no local files
+  const fs = await import('node:fs');
+  const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+  const ui = read('../src/content/ui.js'), main = read('../src/content.js');
+  assert.ok(/\$\{storeBuild\(\) \? '' : ` <a href="https:\/\/link\.philwornath\.com/.test(ui) && ui.split('link.philwornath.com').length === 2, 'the support link only outside the store build');
+  assert.ok(/const donationMessage = storeBuild\(\) \? '' : getRandomDonationMessage\(\);/.test(main), 'and no donation line');
+  const m = JSON.parse(read('../platforms/ios/manifest.json'));
+  assert.ok(![...m.host_permissions, ...m.content_scripts.flatMap((c) => c.matches)].some((x) => x.startsWith('file:')), 'no file:// on iOS');
+}
 console.log('store build and account deletion ok');

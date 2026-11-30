@@ -631,7 +631,7 @@ import {
     // Start image compression immediately and let it run while AI is streaming.
     const imageCompressionPromise = prepareImages(contentHtml);
 
-    const donationMessage = getRandomDonationMessage();
+    const donationMessage = storeBuild() ? '' : getRandomDonationMessage();   // the App Store allows no request for money
     showPlaceholder(targetElement, donationMessage);
 
     return new Promise((resolve, reject) => {

@@ -7,6 +7,7 @@ import { newSidebarToken, SIDEBAR_HASH_KEY, SIDEBAR_TOKEN_FIELD } from '../modul
 import { stripHtmlTags } from './extractor.js';
 import { MK } from './markColors.js';
 import { escapeHtml } from '../escape.js';
+import { storeBuild } from '../modules/storeBuild.js';
 
 export function ensureHighlightUiStyles() {
   if (document.getElementById('aish-highlight-ui-styles')) return;
@@ -101,7 +102,7 @@ export function showPlaceholder(targetElement, donationMessage) {
     <div style="font-size: 24px; color: ${fg} !important;">Fetching summary... <span style="display: inline-block; animation: spin 2s linear infinite;">⏳</span></div>
     <div style="font-size: 16px; margin-top: 10px; font-weight: bold;">
     Questions, bugs or ideas? 💡, feel free to <a href="https://philwornath.com/?ref=aish#contact" target="_blank" style="color: ${fg} !important; font-weight: bold; text-decoration: underline;">contact me</a>
-      ${donationMessage} <a href="https://link.philwornath.com/?source=aish#donate" style="color: ${fg} !important; font-weight: bold; text-decoration: underline;" target="_blank">Support AI Summary Helper</a><br>
+      ${donationMessage}${storeBuild() ? '' : ` <a href="https://link.philwornath.com/?source=aish#donate" style="color: ${fg} !important; font-weight: bold; text-decoration: underline;" target="_blank">Support AI Summary Helper</a>`}<br>
     </div>
   `;
 
