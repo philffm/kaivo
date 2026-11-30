@@ -26,7 +26,8 @@ await tick(60);
 const cards = [...list.querySelectorAll('li.article-card')];
 assert.equal(cards.length, 3);
 assert(cards[0].classList.contains('phone-card') && cards[1].classList.contains('phone-card') && !cards[2].classList.contains('phone-card'));
-assert(/From phone/.test(cards[0].textContent));
+assert.equal(list.querySelectorAll('.phone-head').length, 1); assert.match(list.querySelector('.phone-head').textContent, /From phone · 2/, 'said once, above the list');
+assert(list.firstElementChild.classList.contains('phone-head') && !/From phone/.test(cards[0].textContent));
 assert(cards[0].querySelector('.feed-sum-btn') && cards[0].querySelector('.phone-inbox-save'));
 assert(!cards[0].querySelector('.phone-inbox-open'), 'the card itself opens the page; no extra Open button');
 

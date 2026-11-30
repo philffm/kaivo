@@ -675,6 +675,20 @@ Highlight a passage in the briefing of the home page: select text, press the but
 - Don't:
   - Highlight without a button press: selecting text must stay free for copying
 
+## Phone inbox list
+
+Status: beta · not in Figma yet
+
+History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.
+
+- CSS: `.phone-head`, `.phone-card`, `.phone-row`, `.phone-card-actions`, `.phone-act`, `.phone-pct`
+- Source: `plugin/src/modules/inboxView.js`
+- Variants: State (Waiting / Queued / Summarizing)
+- Tokens: `--accent`, `--accent-a12`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-md`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--radius-full`, `--radius-lg`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--tone-new-fg`
+- Accessibility:
+  - Each button is named by its words (visually hidden) and shows them as tooltip
+  - Progress is announced as a progressbar
+
 ## Article sections
 
 Status: beta · not in Figma yet

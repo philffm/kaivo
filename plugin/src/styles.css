@@ -5366,8 +5366,21 @@ a.phone-inbox-link:hover strong { text-decoration: underline; }
 .phone-inbox-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .7; font-size: 12px; }
 .phone-inbox-qr { width: 220px; max-width: 100%; margin: 12px auto; padding: 8px; background: var(--qr-bg); border-radius: 8px; }
 .phone-inbox-qr svg { display: block; width: 100%; height: auto; }
-.phone-card-desc { margin: 4px 0 0; font-size: 12px; opacity: .75; }
-.phone-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+/* links from the phone: one list under one heading, a row per link */
+.phone-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 0 4px; font-size: var(--fs-md); font-weight: 700; color: var(--tone-new-fg); }
+.article-card.phone-card { margin: 0; padding: 12px 8px 4px 16px; border-radius: 0; border-bottom-width: 0; }
+.article-card.phone-head + .phone-card, .phone-head + .article-card.phone-card { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.article-card.phone-card:not(:has(+ .phone-card)) { margin-bottom: var(--spacing-s-4); border-bottom-width: 1px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.phone-head + .article-card.phone-card:not(:has(+ .phone-card)) { border-radius: var(--radius-lg); }
+.phone-card .article-header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin: 0; padding-inline-end: 8px; }
+.phone-row { display: flex; align-items: center; gap: 4px; }
+.phone-row .article-date { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-size: var(--fs-sm); }
+.phone-card-actions { display: flex; flex: none; }
+.phone-act { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-secondary); cursor: pointer; }
+.phone-act:hover { background: var(--glass-input); color: var(--text-primary); }
+.phone-act.feed-sum-btn { background: var(--accent-a12); color: var(--accent); }
+.phone-act:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
+.phone-pct { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
 .phone-card .phone-inbox-error { margin: 8px 0 0; font-size: 12px; }
 .phone-inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .phone-inbox-error { color: var(--danger-text); }

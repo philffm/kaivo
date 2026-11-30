@@ -48,7 +48,7 @@ const ul = w.document.getElementById('articleList');
 view.mountPhoneCards(ul);
 assert.equal(ul.querySelector('.phone-card h4').textContent, 'The real headline');
 assert.equal(ul.querySelector('.phone-card .phone-card-desc').textContent, 'Plain description');
-assert(/From phone/.test(ul.querySelector('.phone-card .status-badge').textContent), 'the From phone chip stays when the title arrives');
+assert(/From phone/.test(ul.querySelector('.phone-head').textContent) && ul.querySelectorAll('.phone-head').length === 1, 'the heading stays when the title arrives');
 // 4. the toolbar badge counts the waiting phone links with the unread Feeds items
 assert.deepEqual(M.badgeFor(0, 0), { text: '', color: '', inbox: 0 }, 'nothing: no badge');
 assert.deepEqual(M.badgeFor(3, 0), { text: '3', color: '#2563eb', inbox: 0 }, 'feeds only: blue as before');
