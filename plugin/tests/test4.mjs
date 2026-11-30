@@ -45,7 +45,9 @@ const tinted = $$('.feed-item.has-mood'); assert.equal(tinted.length, 2, 'tint o
 { const card = $('.feed-item'); const acts = [...card.querySelectorAll('.feed-row > .feed-actions > button')];   // one row: source left, round buttons right
   assert.deepEqual(acts.map(b => b.className.match(/feed-open|feed-read|star-button|feed-play-btn|feed-sum-btn/)[0]).filter(c => c !== 'feed-play-btn'), ['feed-open', 'feed-read', 'star-button', 'feed-sum-btn']);
   assert.ok(acts.every(b => (b.title || b.getAttribute('aria-label')) && b.querySelector('svg')), 'each button has an icon and a name');
-  assert.ok(card.querySelector('.feed-row .article-date .feed-src') && !card.querySelector('.article-header .star-button')); }
+  assert.ok(card.querySelector('.feed-row .article-date .feed-src') && !card.querySelector('.article-header .star-button'));
+  const css = (await import('fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert.ok(/\.article-card\.feed-item:hover:not\(:focus-visible\), \.article-card\.phone-card:hover:not\(:focus-visible\) \{ outline: 1px solid var\(--accent\); outline-offset: -1px; \}/.test(css), 'the hover frame of a joined row goes all around'); }
 { const css = (await import('fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'); assert.ok(!/\.feed-item\.has-mood[^{]*\{[^}]*(inset [0-9]|border-(left|inline-start))/.test(css), 'no stripe down the side of a card'); }
 console.log('tint', tinted.map(t => t.style.getPropertyValue('--mood-tint')));
 // no double scoring: second run makes no AI call
