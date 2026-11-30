@@ -139,12 +139,12 @@ body { transition: padding-inline-end var(--duration-base) var(--easing-standard
 
 /* Ask about this article: a panel at the bottom right (modules/articleAsk.js draws the thread and the box) */
 @media print { .rp-ask { display: none; } .rp-fold-body[hidden] { display: block; } .rp-fold-head { min-height: 0; } .rp-fold-chevron { display: none; } }
-/* wide: the rows take 30 % on the left and stay while the text scrolls; the text keeps a readable line */
+/* wide: the text on the left keeps a readable line, the rows stand to its right (30 %) and stay while it scrolls */
 @container rppage (min-width: 1100px) {
-  .rp-page > article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); column-gap: 3rem; max-width: none; align-items: start; }
-  .rp-page > article > .rp-head { grid-column: 1 / -1; }
-  .rp-side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.5rem); max-height: calc(100vh - 6rem); overflow-y: auto; margin: 0; font-size: .9em; }
-  .rp-page > article > .rp-side[hidden] + .rp-content { grid-column: 1 / -1; justify-self: center; }
-  .rp-content { max-width: 48rem; min-width: 0; }
+  .rp-page > article { display: grid; grid-template-columns: minmax(0, 48rem) minmax(0, 30%); grid-template-rows: auto 1fr; justify-content: center; column-gap: 3rem; max-width: none; align-items: start; }
+  .rp-page > article > .rp-head { grid-column: 1; grid-row: 1; }
+  .rp-page > article > .rp-content { grid-column: 1; grid-row: 2; min-width: 0; }
+  .rp-side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.5rem); max-height: calc(100vh - 6rem); overflow-y: auto; margin: 0; font-size: .9em; }
+  .rp-page > article:has(> .rp-side[hidden]) { grid-template-columns: minmax(0, 48rem); }
   .rp-content > :first-child { margin-top: 0; }
 }

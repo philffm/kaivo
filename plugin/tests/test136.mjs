@@ -34,6 +34,10 @@ assert(sumHead.compareDocumentPosition(d.querySelector('.rp-content')) & w.Node.
 sumHead.click(); assert(!sumBody.hidden && sumHead.getAttribute('aria-expanded') === 'true');
 assert.deepEqual(JSON.parse(kept['aish.detailOpen']), ['summary'], 'remembered, in the memory the article view uses too');
 assert(/\.rp-fold-head \.icon \{[^}]*width:[^}]*height:/.test(fs.readFileSync(new URL('../src/readerPage.css', import.meta.url), 'utf8')), 'the row icons have a size (an unsized svg is 150 px high)');
+{   // where there is room, the rows stand to the right of the text (in the page's order they stay above it: narrow pages)
+  const css = fs.readFileSync(new URL('../src/readerPage.css', import.meta.url), 'utf8');
+  assert(/\.rp-side \{ grid-column: 2;/.test(css) && /> \.rp-content \{ grid-column: 1;/.test(css), 'text left, rows right');
+}
 const askHead = d.querySelector('.rp-ask .rp-fold-head'); assert(askHead && d.getElementById('rpAskBody').hidden);
 d.getElementById('rpAskItem').click(); await tick(200);
 assert(!d.getElementById('rpAskBody').hidden && d.getElementById('rpAskBody').children.length > 0, 'the menu opens the Ask row and builds the question box');
