@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "L’icona nella barra mostra quanti riassunti sono in corso o in attesa. A coda finita compare una notifica."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Nessun server da configurare. Cifrato prima di lasciare questo dispositivo."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Incluso nel Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Cifrato su questo dispositivo e conservato nello spazio di byPhil. Nessun server da configurare."
   }
 }

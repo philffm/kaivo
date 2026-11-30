@@ -8611,5 +8611,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Ikona na pasku pokazuje, ile streszczeń trwa lub czeka. Po zakończeniu kolejki pojawi się powiadomienie."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Bez konfigurowania serwera. Szyfrowane, zanim opuści to urządzenie."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "W ramach Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Szyfrowane na tym urządzeniu i przechowywane w magazynie byPhil. Bez konfigurowania serwera."
   }
 }

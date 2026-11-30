@@ -8410,5 +8410,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Das Symbol in der Leiste zeigt, wie viele Zusammenfassungen laufen oder warten. Ist die Warteschlange fertig, erscheint eine Benachrichtigung."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Kein Server nötig. Verschlüsselt, bevor es dieses Gerät verlässt."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Im Support Pass enthalten."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Auf diesem Gerät verschlüsselt und im Speicher von byPhil abgelegt. Kein Server nötig."
   }
 }

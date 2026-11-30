@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "يعرض رمز شريط الأدوات عدد الملخصات الجارية أو المنتظرة. يظهر إشعار عند انتهاء قائمة الانتظار."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "لا حاجة لإعداد خادم. يُشفَّر قبل مغادرة هذا الجهاز."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "ضمن Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "يُشفَّر على هذا الجهاز ويُحفظ في تخزين byPhil. لا حاجة لإعداد خادم."
   }
 }

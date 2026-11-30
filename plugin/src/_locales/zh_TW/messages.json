@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "工具列圖示顯示進行中與等待中的摘要數量。佇列完成後會顯示通知。"
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "不需設定伺服器。離開此裝置前即已加密。"
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "包含在 Support Pass 中。"
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "在此裝置上加密後存放於 byPhil 的儲存空間。不需設定伺服器。"
   }
 }

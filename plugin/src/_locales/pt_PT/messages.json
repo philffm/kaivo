@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "O ícone na barra mostra quantos resumos estão em curso ou em espera. Quando a fila termina, surge uma notificação."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Sem servidor para configurar. Cifrado antes de sair deste dispositivo."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Incluído no Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Cifrado neste dispositivo e guardado no armazenamento da byPhil. Sem servidor para configurar."
   }
 }

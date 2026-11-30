@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "ツールバーのアイコンに、実行中と待機中の要約の数が表示されます。すべて終わると通知します。"
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "サーバー設定は不要。端末を出る前に暗号化されます。"
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Support Passに含まれます。"
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "この端末で暗号化してbyPhilのストレージに保管します。サーバー設定は不要です。"
   }
 }

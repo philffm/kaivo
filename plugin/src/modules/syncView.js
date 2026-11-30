@@ -21,6 +21,8 @@ import { makeStore } from './syncStores.js';
 import { folderSupported, createFolderStore } from './syncFolder.js';
 import { suggest, strengthOf, inOnePiece } from './syncPassphrase.js';
 import { createHandleVault, queryFolderAccess } from './syncFolderHandles.js';
+import { cloudStatus, CLOUD_CONNECTION } from './syncCloud.js';
+import { storeBuild } from './storeBuild.js';
 
 const $ = (id) => document.getElementById(id);
 const getL = (keys) => new Promise((r) => chrome.storage.local.get(keys, r));
@@ -226,6 +228,8 @@ async function render() {
     const root = $('syncSettings');
     if (!root) return;
     const token = ++renderToken;
+    if (view === 'add' && cloudState === null) { cloudState = { available: false }; readCloudState().then((s) => { cloudState = s; if (view === 'add') render(); }).catch(() => { cloudState = null; }); }
+    if (view === 'list') cloudState = null;   // asked afresh the next time the places are offered
     const [places, status, connections, idx] = await Promise.all([svc.placesNow(), svc.statusNow(), svc.connectionsNow(), getL({ [SK.articlesIndex]: [] })]);
     const counts = {};
     for (const p of places) counts[p.id] = await ledgerCount(p.id);
@@ -313,7 +317,7 @@ function placeRow(p, s, c) {
     const b = el('button', 'settings-row'); b.type = 'button';
     const ic = el('span', 'settings-row-icon'); ic.append(iconEl(p.mode === 'encrypted' ? 'lock' : 'globe', 'icon--lg'));
     const text = el('span', 'settings-row-text');
-    text.append(el('span', 'settings-row-title', p.name), el('span', 'settings-row-sub', c ? c.name + ' / ' + p.root : p.root));
+    text.append(el('span', 'settings-row-title', p.name), el('span', 'settings-row-sub', c ? (c.service === 'cloud' ? c.name : c.name + ' / ' + p.root) : p.root));
     const line = statusLine(s); line.classList.add('sync-status--row'); text.append(line);
     if (s.run) {
         const bar = document.createElement('progress'); bar.className = 'sync-progress';
@@ -346,9 +350,36 @@ function emptyScreen() {
     return out;
 }
 
+/** A server of the reader's own: not a folder, not Kaivo Cloud. */
+const ownServer = (c) => c.service !== 'folder' && c.service !== 'cloud';
+
+/**
+ * Kaivo Cloud, offered to a signed-in account where the service has it: { available, pass }. Signed out, nothing is
+ * asked: until a place is added, nothing leaves this device.
+ */
+let cloudState = null;
+export async function readCloudState(opts = {}) {
+    const token = (await getL([SK.token]))[SK.token] || '';
+    if (!token) return { available: false, pass: false };
+    try {
+        const s = await cloudStatus({ getToken: async () => token, ...opts });
+        return { available: !!s.available, pass: !!(s.pass || s.files) };
+    } catch (_) { return { available: false, pass: false }; }
+}
+function cloudRow() {
+    if (!cloudState || !cloudState.available || (goal && goal.mode === 'readable')) return null;
+    const open = () => { openForm('', { service: 'cloud' }); };
+    const account = () => { import('./settingsNav.js').then((m) => m.openSettingsPanel('account')).catch(() => {}); };
+    if (cloudState.pass) return listRow('cloud', 'Kaivo Cloud', T('No server to set up. Encrypted before it leaves this device.'), open);
+    if (storeBuild()) return null;   // the phone's store build names nothing it does not sell in place
+    return listRow('cloud', 'Kaivo Cloud', T('Part of the Support Pass.'), account);
+}
+
 function addScreen() {
     const out = [head(T('Add a place'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
     if (goal) out.push(el('p', 'setting-note', goal.mode === 'readable' ? T('Where should the reading list live?') : goal.direction === 'push' ? T('Where should the backup live?') : T('Where should your library live?')));
+    const cloud = cloudRow();
+    if (cloud) out.push(cloud);
     out.push(listRow('server', T('Nextcloud / WebDAV'), T('Nextcloud, ownCloud, Synology, most NAS boxes'), () => openForm('')));
     out.push(listRow('cloud', T('S3-compatible'), T('AWS, Cloudflare R2, Backblaze, MinIO, Wasabi'), () => openForm('', { service: 's3' })));
     out.push(folderSupported()
@@ -412,7 +443,11 @@ function openForm(id, folder, { fix = '' } = {}) {
     openFolds.clear();
     Promise.all([getL({ [SK.syncPlaces]: [] }), svc.connectionsNow()]).then(([d, conns]) => {
         const p = id ? (d[SK.syncPlaces] || []).find((x) => x.id === id) : null;
-        draft = p ? JSON.parse(JSON.stringify(p)) : blankDraft(folder ? '' : (conns.filter((c) => c.service !== 'folder').pop() || {}).id || '');
+        // Kaivo Cloud has one entry; chosen again, the same one is used. Other new places start from the reader's last own server.
+        const cloud = !!(folder && folder.service === 'cloud');
+        const start = cloud ? (conns.some((c) => c.id === CLOUD_CONNECTION.id) ? CLOUD_CONNECTION.id : '') : folder ? '' : (conns.filter(ownServer).pop() || {}).id || '';
+        draft = p ? JSON.parse(JSON.stringify(p)) : blankDraft(start);
+        if (cloud) { draft.name = 'Kaivo Cloud'; draft.mode = 'encrypted'; }
         if (!p && goal) { draft.mode = goal.mode; draft.direction = goal.direction; if (goal.mode === 'readable') draft.root = 'public'; else if (goal.direction === 'push') draft.root = 'backup'; }
         if (folder && folder.folderId) { draft.folderId = folder.folderId; draft.root = 'aish-sync'; serverDraft = { name: folder.folderName, url: '', username: '', service: 'folder', ...(folder.flavor ? { flavor: folder.flavor } : {}) }; }
         const c = conns.find((x) => x.id === draft.connectionId);
@@ -601,7 +636,8 @@ function formScreen(place, st, count, connections = [], places = []) {
     const isFolder = !!draft.folderId || !!(connNow && connNow.service === 'folder');
     const encrypted = draft.mode === 'encrypted';
     const isS3 = (connNow ? connNow.service : serverDraft.service) === 's3';
-    const out = [head(editing ? draft.name : isFolder ? T('A folder on this computer') : isS3 ? T('S3-compatible') : T('Nextcloud / WebDAV'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
+    const isCloud = (connNow ? connNow.service : serverDraft.service) === 'cloud';
+    const out = [head(editing ? draft.name : isCloud ? 'Kaivo Cloud' : isFolder ? T('A folder on this computer') : isS3 ? T('S3-compatible') : T('Nextcloud / WebDAV'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
     if (editing) out.push(heroNode(place, st, count));
     // editing: the settings fold into sections (title + current value), so the place leads with its status and stays short
     const secs = [];
@@ -609,7 +645,8 @@ function formScreen(place, st, count, connections = [], places = []) {
     const hostOf = (u) => { try { return new URL(u).host; } catch (_) { return ''; } };
 
     // the server: pick one you already set up, or add a new one
-    sec('server', isFolder ? 'Folder' : 'Server', isFolder ? (connNow ? connNow.name : folderName || serverDraft.name) : connNow ? [connNow.name, hostOf(connNow.url)].filter(Boolean).join(' · ') : '');
+    if (isCloud) out.push(hint(T('Encrypted on this device and kept on byPhil’s storage. No server to set up.')));
+    else sec('server', isFolder ? 'Folder' : 'Server', isFolder ? (connNow ? connNow.name : folderName || serverDraft.name) : connNow ? [connNow.name, hostOf(connNow.url)].filter(Boolean).join(' · ') : '');
     const isNew = !draft.connectionId;
     if (isFolder) {
         out.push(hint(T('Folder: {name}', { name: connNow ? connNow.name : folderName || serverDraft.name })));
@@ -626,9 +663,9 @@ function formScreen(place, st, count, connections = [], places = []) {
             // a place restored from a backup has no folder yet: the browser keeps that itself, so it is chosen again here
             if (!h) { try { h = await globalThis.showDirectoryPicker({ mode: 'readwrite', id: 'aish-sync' }); await vault.save(connNow.id, h); } catch (_) { return; } }
             const ok = await vault.allow(h).catch(() => false); testMsg = { ok, text: ok ? T('Access is allowed.') : T('The browser did not allow access.') }; render(); }));
-    } else if (connections.some((c) => c.service !== 'folder')) {
+    } else if (!isCloud && connections.some(ownServer)) {
         const pick = el('div', 'mcp-apps'); pick.setAttribute('role', 'radiogroup'); pick.setAttribute('aria-label', T('Server'));
-        for (const c of connections.filter((x) => x.service !== 'folder')) {
+        for (const c of connections.filter(ownServer)) {
             const b = button(c.name, 'mcp-chip' + (c.id === draft.connectionId ? ' is-selected' : ''), () => { draft.connectionId = c.id; editServer = false; draftSecret = ''; serverDraft = serverOf(c); render().then(refreshPreview); });
             b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(c.id === draft.connectionId)); pick.append(b);
         }
@@ -637,8 +674,8 @@ function formScreen(place, st, count, connections = [], places = []) {
         out.push(pick);
     }
     const conn = connections.find((c) => c.id === draft.connectionId);
-    const showFields = !isFolder && (isNew || editServer);
-    if (!isFolder && conn && !editServer) {
+    const showFields = !isFolder && !isCloud && (isNew || editServer);
+    if (!isFolder && !isCloud && conn && !editServer) {
         const shared = places.filter((p) => p.connectionId === conn.id).length;
         out.push(hint((conn.url || '') + (conn.username ? ' · ' + conn.username : '')));
         out.push(hint(TN(shared, '{n} place uses this server.', '{n} places use this server.') + ' ' + T('The login is saved once for all of them.')));
@@ -666,17 +703,19 @@ function formScreen(place, st, count, connections = [], places = []) {
     }
 
     // the folder on that server: one folder per purpose, for example public/ and backup/
+    if (!isCloud) {   // our storage needs no name and no folder from the reader
     sec('folder', 'Name and folder', [draft.name, '/' + (draft.root || '')].filter(Boolean).join(' · '));
     out.push(field('syncName', T('Name'), draft.name, { placeholder: T('Website list'), onInput: (v) => { draft.name = v; } }));
     out.push(field('syncRoot', T('Folder on the server'), draft.root, { placeholder: 'public', onInput: (v) => { draft.root = v; }, help: T('Created for you. Use one folder for each purpose, for example public for a website list and backup for a full copy.') }));
+    }
 
     if (editing) sec('kind', 'What it is for', (encrypted ? T('Encrypted') : T('Readable')) + ' · ' + (encrypted ? (draft.direction === 'push' ? T('Backup only') : T('Sync my devices')) : T('Publish only')));
-    else out.push(caption(TU('Who can read it')));
+    else if (!isCloud) out.push(caption(TU('Who can read it')));
     const tiles = el('div', 'mcp-tiles');
     const pickMode = (mode) => { if (draft.mode === mode || editing) return; draft.mode = mode; draft.direction = mode === 'encrypted' ? 'twoway' : 'publish'; if (mode === 'readable' && draft.root === 'aish-sync') draft.root = 'public'; if (mode === 'encrypted' && draft.root === 'public') draft.root = 'aish-sync'; existingFlag = null; render().then(refreshPreview); };
     tiles.append(tile('lock', T('Encrypted'), T('For syncing and backup. Only you can read it, and so no website can. The provider sees scrambled files.'), encrypted ? 'on' : 'off', { onClick: () => pickMode('encrypted') }),
         tile('globe', T('Readable'), T('To publish on your own website: plain files that anyone with the link can read.'), encrypted ? 'off' : 'on', { onClick: () => pickMode('readable') }));
-    if (!editing) out.push(tiles);   // the kind is chosen once; editing shows it as the section above, not as choices that do nothing
+    if (!editing && !isCloud) out.push(tiles);   // the kind is chosen once; editing shows it as the section above, not as choices that do nothing
     if (editing) out.push(hint(T('The kind of a place cannot be changed. Add another place to use the other kind.')));
     if (encrypted) {
         if (!editing) {
@@ -704,7 +743,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 const row = el('div', 'mcp-actions');
                 row.append(button(T('Another suggestion'), 'button-secondary btn-sm', () => { draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; render(); }),
                     button(T('Copy'), 'button-secondary btn-sm', async () => { try { await navigator.clipboard.writeText(inOnePiece(draft.passphrase)); testMsg = { ok: true, text: T('Copied.') }; } catch (_) { testMsg = { ok: false, text: T('Copy did not work. Select the words and copy them by hand.') }; } render(); }),
-                    button(T('Use my own passphrase'), 'mcp-link-button', () => { draft.ownPass = true; draft.passphrase = ''; draft.passphrase2 = ''; render(); }));
+                    ...(isCloud ? [] : [button(T('Use my own passphrase'), 'mcp-link-button', () => { draft.ownPass = true; draft.passphrase = ''; draft.passphrase2 = ''; render(); })]));
                 out.push(row);
             } else {
                 const f1 = field('syncPassphrase', T('Choose a passphrase'), draft.passphrase, { type: 'password', onInput: (v) => { draft.passphrase = v; const h = $('syncStrength'); if (h) { const k = v ? strengthOf(v) : ''; h.textContent = k === 'strong' ? T('Strong.') : k === 'fine' ? T('Fine. The suggested words are stronger.') : v ? T('Weak: use at least 12 characters, or the suggested words.') : ''; h.dataset.level = k; } },
@@ -725,14 +764,14 @@ function formScreen(place, st, count, connections = [], places = []) {
             sec('keys', 'Passphrase, phone and restore', T('Show the words · code for the phone · restore'));
             const row = el('div', 'mcp-actions');
             row.append(button(T('Show passphrase'), 'button-secondary btn-sm', async () => { try { const words = await svc.passphrase(editId); testMsg = words ? { ok: true, text: T('Passphrase: {k}. Keep it somewhere safe.', { k: words }) } : { ok: false, text: T('This place uses your own passphrase. It is not kept on this device, so it cannot be shown.') }; } catch (e) { testMsg = { ok: false, text: e.message }; } render(); }),
-                button(T('Show code for the phone'), 'button-secondary btn-sm', async () => {
+                ...(isCloud ? [] : [button(T('Show code for the phone'), 'button-secondary btn-sm', async () => {
                     try {
                         const code = await svc.phoneCode(editId);
                         phoneCode = { code, withWords: /[?&]w=/.test(code) }; testMsg = null;
                         clearTimeout(phoneCodeTimer); phoneCodeTimer = setTimeout(() => { hidePhoneCode(); render(); }, 60000);
                     } catch (e) { hidePhoneCode(); testMsg = { ok: false, text: e.message }; }
                     render();
-                }),
+                })]),
                 button(T('Restore from here…'), 'button-secondary btn-sm', () => { ask = ask === 'restore' ? '' : 'restore'; openFolds.add('keys'); render(); }));
             out.push(row);
             if (ask === 'restore') {   // asked in the page, with what it does, instead of a browser dialog (WCAG 3.3.4)
@@ -850,7 +889,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 await svc.update(editId, draft); await sendToWorker({ action: 'syncNow', placeId: editId });
             } else {
                 const p = await svc.add(request()); await sendToWorker({ action: 'syncNow', placeId: p.id });
-                nextPlace = p.newLibrary && p.mode === 'encrypted' && p.direction === 'twoway' && !isFolder ? p.id : '';   // a new sync library on a server: the phone is the next useful thing
+                nextPlace = p.newLibrary && p.mode === 'encrypted' && p.direction === 'twoway' && !isFolder && !isCloud ? p.id : '';   // a new sync library on a server: the phone is the next useful thing
                 goal = null;
                 if (p.newLibrary && !draft.ownPass) { recovery = { name: p.name, words: draft.passphrase }; view = 'recovery'; } else view = nextPlace ? 'phone' : 'list';   // the suggested words are the one key to save; an own passphrase is already known to the person who typed it
             }

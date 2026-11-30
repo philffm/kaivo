@@ -8611,5 +8611,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Het pictogram in de werkbalk toont hoeveel samenvattingen lopen of wachten. Als de wachtrij klaar is, verschijnt een melding."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Geen server instellen. Versleuteld voordat het dit apparaat verlaat."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Onderdeel van de Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Versleuteld op dit apparaat en bewaard in de opslag van byPhil. Geen server instellen."
   }
 }

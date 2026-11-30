@@ -14,13 +14,14 @@ import { syncFeedList, joinFeedList } from './syncFeedList.js';
 import { pushPlace } from './syncPush.js';
 import { syncEncryptedPlace, loadOrCreateMeta } from './syncEngine.js';
 import { createDataAdapter } from './syncDataAdapter.js';
-import { canonicalPassphrase, passphraseProblem, isSuggestedWords } from './syncPassphrase.js';
+import { canonicalPassphrase, passphraseProblem, isSuggestedWords, SUGGESTED_WORDS } from './syncPassphrase.js';
 import { buildPhoneCode } from './syncPhoneCode.js';
 import { createMeta, openMeta, openWithMaster, toB64, fromB64 } from './syncCrypto.js';
 import { placeMatches, INCLUDE_DEFAULT } from './syncReadable.js';
 import { TargetError } from './targets/targetError.js';
+import { CLOUD_CONNECTION } from './syncCloud.js';
 
-export const SERVICES = ['webdav', 'folder', 's3'];
+export const SERVICES = ['webdav', 'folder', 's3', 'cloud'];
 const keyOfPlace = (id) => 'k:' + id;   // the place's key lives in sync:secrets next to the server logins (never backed up)
 export const SCOPES = ['tag', 'except', 'all'];
 const get = (storage, keys) => Promise.resolve(storage.get(keys));
@@ -31,6 +32,7 @@ const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 export function cleanConnection(input, { id } = {}) {
     const p = input || {};
     if (!SERVICES.includes(p.service || 'webdav')) throw new Error('This kind of place is not available yet.');
+    if (p.service === 'cloud') return { ...CLOUD_CONNECTION };   // Kaivo Cloud: nothing to enter, the account is the login
     if (p.service === 'folder') return { id: id || p.id || rid('cn_'), name: clip(p.name, 60) || 'Folder', service: 'folder', ...(p.flavor === 'syncthing' ? { flavor: 'syncthing' } : {}) };   // the folder itself is kept by the browser (syncFolderHandles.js)
     let url;
     try { url = new URL(clip(p.url, 2048)); } catch (_) { throw new Error('Enter the full address, starting with https://'); }
@@ -208,6 +210,12 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
             const place = cleanPlace({ ...input, connectionId: r.connection.id }, {});
             const t = await this.test({ connectionId: r.isNew ? '' : r.connection.id, connection: r.isNew ? r.connection : undefined, place, secret: r.secret });
             if (!t.ok) throw fail(t.error);
+            const cloud = r.connection.service === 'cloud';
+            if (cloud && place.mode !== 'encrypted') throw new Error('Kaivo Cloud keeps encrypted places only.');
+            // a new library on our storage gets the suggested words: a made-up passphrase could be guessed if the files ever got out
+            const words = canonicalPassphrase((input || {}).passphrase || '');
+            if (cloud && !t.existing && !(isSuggestedWords(words) && words.split(' ').length >= SUGGESTED_WORDS)) throw new Error('Kaivo Cloud uses the suggested six words.');
+            if (cloud) r.isNew = !st.connections.some((c) => c.id === r.connection.id);   // one entry, however often it is chosen
             const secrets = { ...st.secrets };
             if (r.isNew) secrets[r.connection.id] = { password: String(r.secret.password || '') };
             let created = false;

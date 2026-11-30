@@ -8611,5 +8611,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Ikonen i verktygsfältet visar hur många sammanfattningar som körs eller väntar. En avisering visas när kön är klar."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Ingen server att ställa in. Krypteras innan det lämnar enheten."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Ingår i Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Krypteras på den här enheten och sparas i byPhils lagring. Ingen server att ställa in."
   }
 }

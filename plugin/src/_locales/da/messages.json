@@ -8611,5 +8611,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Ikonet på værktøjslinjen viser, hvor mange oversigter der kører eller venter. Der kommer en besked, når køen er færdig."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Ingen server at opsætte. Krypteres, før det forlader enheden."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "En del af Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Krypteres på denne enhed og gemmes i byPhils lager. Ingen server at opsætte."
   }
 }

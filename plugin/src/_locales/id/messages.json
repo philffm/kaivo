@@ -8611,5 +8611,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "Ikon bilah alat menunjukkan jumlah ringkasan yang berjalan atau menunggu. Notifikasi muncul saat antrean selesai."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Tanpa menyiapkan server. Dienkripsi sebelum keluar dari perangkat ini."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Bagian dari Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Dienkripsi di perangkat ini dan disimpan di penyimpanan byPhil. Tanpa menyiapkan server."
   }
 }

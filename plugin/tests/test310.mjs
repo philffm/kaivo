@@ -1,0 +1,72 @@
+// Kaivo Cloud: the store speaks byPhil's routes, errors read plainly, and only encrypted places with the suggested words go there.
+import assert from 'assert';
+import path from 'path'; import { pathToFileURL } from 'url';
+import { createFakeCloud } from './fakeCloud.mjs';
+const imp = (m) => import(pathToFileURL(path.resolve(process.env.AISH_SRC, m)).href);
+const { createCloudStore, cloudStatus, CLOUD_CONNECTION } = await imp('modules/syncCloud.js');
+const { createSyncService, cleanConnection } = await imp('modules/syncService.js');
+const { createMeta } = await imp('modules/syncCrypto.js');
+const { suggest } = await imp('modules/syncPassphrase.js');
+const { makeStore } = await imp('modules/syncStores.js');
+const { SK } = await imp('modules/storageKeys.js');
+void createMeta;
+
+const server = createFakeCloud();
+const opts = { getToken: async () => 'session', fetchFn: server.fetchFn };
+const store = createCloudStore({ root: 'aish-sync' }, opts);
+assert.equal(await store.ping(), true);
+const rec = new Uint8Array(40); rec[0] = 1;
+const a = await store.put('r/one', rec, { ifNoneMatch: '*' });
+assert.ok(a.etag && !a.etag.includes('"'));
+assert.ok(server.files.has('aish-sync/r/one'), 'under the place’s folder');
+assert.deepEqual((await store.list('r')).map((f) => [f.path, f.etag]), [['r/one', a.etag]]);
+assert.deepEqual([...(await store.get('r/one')).bytes], [...rec]);
+assert.equal(await store.get('r/none'), null);
+await assert.rejects(store.put('r/one', rec, { ifNoneMatch: '*' }), (e) => e.status === 412);
+await assert.rejects(store.put('index.html', '<p>readable</p>'), (e) => e.status === 415 && e.kind === 'permanent');
+assert.equal(await store.remove('r/one'), true);
+assert.equal(await store.remove('r/one'), false);
+
+// plain words for what can go wrong
+const says = async (over, re, kind) => { const s = createFakeCloud(over); await assert.rejects(createCloudStore({ root: 'x' }, { getToken: async () => 'session', fetchFn: s.fetchFn }).put('r/a', rec), (e) => re.test(e.message) && e.kind === kind); };
+await says({ token: 'other' }, /Sign in/, 'auth');
+await says({ pass: false }, /Support Pass/, 'permanent');
+await says({ quota: 1 }, /storage is full/, 'permanent');
+await assert.rejects(createCloudStore({ root: 'x' }, { getToken: async () => '', fetchFn: server.fetchFn }).ping(), /Sign in/);
+await assert.rejects(createCloudStore({ root: 'x' }, { ...opts, fetchFn: async () => { throw new TypeError('offline'); } }).ping(), (e) => e.kind === 'retry');
+await assert.rejects(createCloudStore({ root: 'x' }, { ...opts, fetchFn: createFakeCloud({ available: false }).fetchFn }).ping(), /not available/);
+assert.deepEqual(await cloudStatus({ ...opts, fetchFn: createFakeCloud({ available: false }).fetchFn }), { available: false }, 'a server without the cloud: not offered');
+
+// the store the background builds takes the account's session from storage
+globalThis.chrome = { storage: { local: { get: (keys, cb) => cb({ [SK.token]: 'session' }) } } };
+assert.equal(await (await makeStore(CLOUD_CONNECTION, { root: 'aish-sync' }, {}, { fetchFn: server.fetchFn })).ping(), true);
+
+// the service: one fixed entry, encrypted places only, the suggested words for a new library
+assert.deepEqual(cleanConnection({ service: 'cloud', url: 'https://evil.test', name: 'x' }), CLOUD_CONNECTION);
+const data = new Map();
+const storage = { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (data.has(x)) out[x] = data.get(x); } else for (const [x, d] of Object.entries(k)) out[x] = data.has(x) ? data.get(x) : d; return out; }, async set(o) { for (const [k, v] of Object.entries(o)) data.set(k, v); }, async remove(k) { for (const x of [].concat(k)) data.delete(x); } };
+const fresh = createFakeCloud();
+const svc = createSyncService({ storage, makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: fresh.fetchFn }), stampStore: null });
+const add = (place) => svc.add({ connection: { service: 'cloud' }, place: { name: 'Kaivo Cloud', root: 'aish-sync', mode: 'encrypted', direction: 'twoway', ...place }, secret: {} });
+await assert.rejects(add({ mode: 'readable', direction: 'publish', scope: 'all' }), /encrypted places only/);
+await assert.rejects(add({ passphrase: 'my own long passphrase 42' }), /six words/);
+assert.equal(fresh.files.size, 0, 'nothing written by a refused place');
+const words = suggest();
+const made = await add({ passphrase: words });
+assert.ok(made.newLibrary && fresh.files.has('aish-sync/meta.json'));
+await svc.add({ connectionId: CLOUD_CONNECTION.id, place: { name: 'Backup', root: 'backup', mode: 'encrypted', direction: 'push', passphrase: suggest() }, secret: {} });
+await add({ passphrase: words, ackBackup: true, root: 'aish-sync' });   // chosen again: joins, and there is still one entry
+assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').length, 1);
+// the settings screen offers it to a signed-in account only, and asks nothing while signed out
+{
+  const { readCloudState } = await imp('modules/syncView.js');
+  const asked = createFakeCloud();
+  globalThis.chrome = { storage: { local: { get: (k, cb) => cb({}) } } };
+  assert.deepEqual(await readCloudState({ fetchFn: asked.fetchFn }), { available: false, pass: false });
+  assert.equal(asked.log.length, 0);
+  globalThis.chrome = { storage: { local: { get: (k, cb) => cb({ [SK.token]: 'session' }) } } };
+  assert.deepEqual(await readCloudState({ fetchFn: asked.fetchFn }), { available: true, pass: true });
+  assert.deepEqual(await readCloudState({ fetchFn: createFakeCloud({ available: false }).fetchFn }), { available: false, pass: false });
+}
+console.log('TEST 310 OK');
+process.exit(0);

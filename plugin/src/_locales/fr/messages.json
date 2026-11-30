@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "L’icône de la barre indique combien de résumés sont en cours ou en attente. Une notification apparaît quand la file est terminée."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Aucun serveur à configurer. Chiffré avant de quitter cet appareil."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Inclus dans le Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Chiffré sur cet appareil et conservé sur le stockage de byPhil. Aucun serveur à configurer."
   }
 }

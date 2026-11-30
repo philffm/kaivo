@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "टूलबार आइकन दिखाता है कि कितने सारांश चल रहे या कतार में हैं। कतार पूरी होने पर सूचना आती है।"
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "कोई सर्वर सेट करने की ज़रूरत नहीं। डिवाइस से निकलने से पहले एन्क्रिप्ट होता है।"
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Support Pass में शामिल।"
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "इस डिवाइस पर एन्क्रिप्ट होकर byPhil के स्टोरेज में रखा जाता है। कोई सर्वर सेट नहीं करना।"
   }
 }

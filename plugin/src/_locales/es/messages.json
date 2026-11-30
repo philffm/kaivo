@@ -8329,5 +8329,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "El icono de la barra muestra cuántos resúmenes están en curso o en espera. Al terminar la cola aparece una notificación."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "Sin servidor que configurar. Se cifra antes de salir de este dispositivo."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Incluido en el Support Pass."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "Se cifra en este dispositivo y se guarda en el almacenamiento de byPhil. Sin servidor que configurar."
   }
 }

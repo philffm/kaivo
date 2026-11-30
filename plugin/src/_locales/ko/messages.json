@@ -8311,5 +8311,14 @@
   },
   "f_the_toolbar_icon_shows_how_m_d734": {
     "message": "도구 모음 아이콘이 진행 중이거나 대기 중인 요약 수를 보여 줍니다. 대기열이 끝나면 알림이 나타납니다."
+  },
+  "f_no_server_to_set_up_encrypte_c3c7": {
+    "message": "서버 설정이 필요 없습니다. 기기를 떠나기 전에 암호화됩니다."
+  },
+  "f_part_of_the_support_pass_5af4": {
+    "message": "Support Pass에 포함됩니다."
+  },
+  "f_encrypted_on_this_device_and_c4f7": {
+    "message": "이 기기에서 암호화해 byPhil 저장소에 보관합니다. 서버 설정이 필요 없습니다."
   }
 }
