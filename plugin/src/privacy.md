@@ -4,11 +4,13 @@
 
 <!-- Generated from site-src/pages/privacy.html by scripts/privacy-md.mjs. Edit the HTML, not this file. -->
 
-_Last updated: October 2026_
+_Last updated: December 2026_
 
 This Privacy Policy explains what data AI Summary Helper handles, where it goes, and why. The short version: your API keys, your article history, and your highlights stay on your device. Page content is only ever sent to the AI provider you choose to connect — including, if you choose it, a fully local model where nothing leaves your machine at all. We do not run ads, do not sell data, and do not require an account for any core feature.
 
-If you disagree with any part of this policy, please do not install or use the extension.
+This policy covers the browser extension and the app for iPhone and iPad (including its Safari extension, widgets and share extension). What is said about the extension applies to the app as well, and the app has a section of its own. Two optional services keep data with us: an account and Kaivo Cloud.
+
+If you disagree with any part of this policy, please do not install or use the extension or the app.
 
 ## Who is responsible
 
@@ -18,7 +20,7 @@ The controller within the meaning of Art. 4(7) GDPR is Phil Wornath. The full na
 
 AI Summary Helper does not require you to create an account, sign in, or provide any personal information to summarize pages, highlight, follow feeds, or keep your archive. Your API key (if you use your own) and your entire article history live in your browser's local storage.
 
-An account is only needed for the hosted services: byphil Cloud (summaries without your own key) and Send to Kindle. Signing in works with your email address and a one-time code. We store that email address, your plan or license status and basic usage counters (for example the number of requests and Kindle sends) so we can apply plan limits.
+An account is only needed for the hosted services: byphil Cloud (summaries without your own key), Kaivo Cloud (encrypted storage for your library) and Send to Kindle. Signing in works with your email address and a one-time code, or in the app with Sign in with Apple. We store that email address, your plan or license status and basic usage counters (for example the number of requests and Kindle sends) so we can apply plan limits. Asking for a code creates an account entry for the address; one that is never confirmed may be removed.
 
 ## What Data We Handle, and Where It Goes
 
@@ -40,7 +42,7 @@ When you uninstall the extension, Chrome opens a short feedback page on this web
 
 ### Article history, highlights, and settings
 
-Everything you save is stored locally in your browser, using Chrome's built-in storage APIs — never on our servers:
+Everything you save is stored locally in your browser, using Chrome's built-in storage APIs. It reaches our servers only if you switch on Kaivo Cloud, and then only encrypted:
 
 | Data | Storage | Synced via Chrome? |
 | --- | --- | --- |
@@ -71,12 +73,36 @@ There are two different paths, and only one of them touches our server:
 
 ### Library sync, backup and publishing (optional)
 
-Off until you add a place in Settings → Backup & sync. A place is a folder on a server you choose (Nextcloud or another WebDAV server, or an S3-compatible bucket such as AWS S3, Cloudflare R2 or Backblaze B2) or a folder on your own computer. We do not run these servers, we are not involved, and we never see what you put there.
+Off until you add a place in Settings → Backup & sync. A place is a folder on a server you choose (Nextcloud or another WebDAV server, or an S3-compatible bucket such as AWS S3, Cloudflare R2 or Backblaze B2) or a folder on your own computer. We do not run these servers, we are not involved, and we never see what you put there. The one exception is Kaivo Cloud, described next, which we run.
 
 - **Encrypted places** keep your whole library in step between your devices or hold a backup: articles, summaries, full texts, highlights, notes, collections and tags. Everything is encrypted in your browser (AES-256-GCM, with a key derived from your passphrase) before it leaves the device, and file names are scrambled. The server or folder only sees encrypted files, their sizes and when they changed. The key derived from your passphrase stays in this browser's local storage, so syncing can run in the background. If you use the suggested random words, the words are kept there too, so you can look them up in the place's settings; a passphrase you chose yourself is not stored. None of this is ever synced or part of a backup. If you lose the passphrase, nobody can read the files, including us.
 - **Readable places** publish plain files (and, if you want, a small viewer page) for your own website or tools. Only the articles that match the tag filter you set go out. Notes, reminders and full article text are never published unless you switch them on yourself in the danger zone, and then anyone who can open that folder can read them.
 - **How it is sent.** Requests go from your browser straight to the address you entered, over HTTPS, using the login or access key you gave. That login is stored locally, never synced, and left out of backups unless you opt in. The operator of the server can see your IP address and when you sync.
 - **A folder on this computer** uses the browser's folder access. You choose the folder and the browser asks for your permission, which it may ask for again after a restart. We keep only the browser's handle to that folder. Whatever you use to carry that folder to other devices (Syncthing, iCloud Drive, Dropbox) has its own privacy terms.
+
+### Kaivo Cloud (optional, part of the Support Pass)
+
+Off until you add it as a place. Kaivo Cloud is an encrypted place that we keep for you, so that you need no server of your own. It holds the same library as any encrypted place: articles, summaries, full texts, highlights, notes, collections, tags and your feed list.
+
+- **We cannot read it.** Everything is encrypted on your device (AES-256-GCM, with a key derived from your six words) before it is uploaded, and file names are scrambled. The words and the key never reach us. If you lose the words, nobody can restore the library, including us.
+- **What we can see:** which account the files belong to, how many there are, their sizes, when they changed, and the technical data of the requests (for example the IP address).
+- **Where it is:** on object storage of IONOS SE in Germany. Our server passes the files through; the app and the extension get no access keys.
+- **How long:** as long as your pass runs. After it ends the stored library stays readable and can be deleted by you, but nothing new is written; 90 days after the end we may delete it.
+- **Deleting:** deleting your account deletes your cloud storage. Removing the place on a device only disconnects that device; to have the stored files deleted while keeping the account, write to us.
+
+## The app for iPhone and iPad
+
+Your library, notes, highlights, feeds and settings are stored on your device; the widgets and the share extension read and add to it there. Logins and keys are kept in the system keychain. The app contains no analytics, advertising or tracking code.
+
+- **Feeds and podcasts** are requested directly from their publishers. Downloaded episodes stay on the device.
+- **Summaries and questions** use the model you chose: the one set in Kaivo in Safari, a model server in your own network, the model on your device where the system offers one, or byphil Cloud with the Support Pass. Before the first text goes to a service on the internet, the app names the recipient and asks you.
+- **Reading aloud** uses the voices of your device, and the **wake alarm** is set on your device.
+- **Sync** reaches only the place you connect: your own server, S3-compatible storage, a folder in Files or iCloud Drive (read only), or Kaivo Cloud. If you let the app remember the six words of your cloud library, they are stored in your iCloud Keychain, which Apple encrypts end to end.
+
+### Signing in with Apple and buying in the app
+
+- **Sign in with Apple:** we receive an identifier for you from Apple and the email address you choose to share, which can be a relay address from “Hide My Email”. We ask for no name. When you delete an account that signs in this way, the app asks you to confirm with Apple, and we ask Apple to revoke the access.
+- **The Support Pass bought in the app:** Apple takes the payment; we never see your card or bank details. We receive Apple's signed record of the purchase and later notices about it (for example renewal, expiry or refund) and store the transaction number, the product, the end date, whether it renews or was refunded, and whether it was a test purchase. A number derived from your account identifies it to us. You manage and cancel the subscription in your Apple Account settings.
 
 ### AI apps on your computer (MCP)
 
@@ -86,7 +112,7 @@ Off by default. When you turn on Settings → AI apps (MCP), AI apps on your com
 
 **Short version:** this website sets **no cookies** and uses no advertising or cross-site trackers. We count anonymous visits with a self-hosted Matomo instance, and you can switch that off at any time.
 
-**The browser extension itself contains no analytics, telemetry or tracking code.** Its only network requests go to the AI provider you configured, the feeds you subscribed to, the pages you ask it to fetch, the servers you set up for library sync, backup or publishing, and (if you use them) the byphil backend for byphil Cloud, sign-in, license checks and Send to Kindle.
+**The browser extension itself contains no analytics, telemetry or tracking code.** Its only network requests go to the AI provider you configured, the feeds you subscribed to, the pages you ask it to fetch, the servers you set up for library sync, backup or publishing, and (if you use them) the byphil backend for byphil Cloud, Kaivo Cloud, sign-in, license checks and Send to Kindle. The feedback form, if you open it, is hosted by Formbricks.
 
 ### What we measure
 
@@ -116,6 +142,9 @@ Almost everything is processed on your device and never reaches us. Where we do 
 
 - **Account and sign-in** (email address, one-time code, license key, plan status) — to provide the account you asked for, Art. 6(1)(b) GDPR. Kept as long as the account exists; when you delete the account it is deleted.
 - **byphil Cloud** (relaying the text you summarize, usage counters, token usage, last request, last model) — to perform the service, Art. 6(1)(b). The text is only relayed and not stored. The usage metadata is kept as long as the account exists and deleted with it.
+- **Kaivo Cloud** (your encrypted files, their sizes and times) — to provide the storage you switch on, Art. 6(1)(b). Retention as described above.
+- **Subscription bought through Apple and Sign in with Apple** (the data listed above) — to perform the contract and to sign you in, Art. 6(1)(b), and to meet accounting duties, Art. 6(1)(c). Kept as long as the account exists; billing records as long as the law requires.
+- **Server logs** (sign-ins with the email address, technical data of requests) — our legitimate interest in running and securing the service, Art. 6(1)(f).
 - **Send to Kindle** (the article you send, your Kindle address) — to perform the sending you trigger, Art. 6(1)(b). Used only to create and send that email.
 - **Payments and license verification** — to perform the contract and meet accounting duties, Art. 6(1)(b) and (c). Billing records are kept as long as the law requires.
 - **Website analytics and uninstall feedback** — our legitimate interest in improving the site and the extension, Art. 6(1)(f). The data is anonymous (see Analytics & cookies).
@@ -157,9 +186,11 @@ The use of information received from Google APIs will adhere to the [Chrome Web 
 Depending on how you configure the extension, your page content may be sent to:
 
 - OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek, or OpenRouter (which forwards to the model you pick there) — only if you've entered your own API key for that provider, and only for the page you actively summarize.
-- Our byphil backend and its database, both hosted by IONOS SE in Germany — only if you sign in, use byphil Cloud or Send to Kindle.
+- Our byphil backend, its database and the Kaivo Cloud storage, hosted by IONOS SE in Germany — only if you sign in, use byphil Cloud, Kaivo Cloud or Send to Kindle.
+- Apple — for Sign in with Apple, for purchases in the app and, if you choose it, for keeping your six words in iCloud Keychain, under Apple's own privacy terms.
+- Formbricks — only if you open the feedback form.
 - OpenRouter, through which byphil Cloud connects to the models, and the model provider it routes to — the text you summarize is relayed to the model you use, for that request only.
-- Stripe — payments and subscription management, as Merchant of Record.
+- Stripe — payments and subscription management for purchases made on the web, as Merchant of Record.
 - Amazon — if you send an article to your Kindle, Amazon delivers it under its own privacy terms.
 - Your own local Ollama instance — not a third party; stays on your machine.
 
@@ -177,7 +208,7 @@ AI Summary Helper is not directed at children under 13 (or the relevant minimum 
 
 ## Your Rights (GDPR / CCPA and similar)
 
-Since almost all of your data is stored locally on your own device, you already have direct control over it — you can view, export, or delete it at any time via the extension's Settings, or by uninstalling the extension. For any data we do hold on our servers (byphil Cloud subscription/billing metadata), you can manage and export it, and delete your account, at [byphil.eu/#account](https://byphil.eu/#account), or contact us below.
+Since almost all of your data is stored locally on your own device, you already have direct control over it — you can view, export, or delete it at any time via the extension's Settings, or by uninstalling the extension. For any data we do hold on our servers (account and subscription data, usage counters and your encrypted Kaivo Cloud files), you can manage and export your account data, and delete your account (in the app under Settings, or at [byphil.eu/#account](https://byphil.eu/#account)), or contact us below.
 
 You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21), and to withdraw consent at any time. You also have the right to lodge a complaint with a supervisory authority (Art. 77), in particular in the member state of your residence. We do not use your data for automated decisions with legal effect or for profiling.
 

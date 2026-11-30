@@ -247064,6 +247064,516 @@
           "model": "claude-sonnet-5-5"
         }
       }
+    },
+    "f32a178c6e2cf089f16b76825c948f9d78a996e5afde8165b457958e7afaf3b3": {
+      "en": "Last updated: December 2026",
+      "translations": {
+        "de": {
+          "text": "Letzte Aktualisierung: Dezember 2026",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "709af0f0c106efea37854d2db5424c9e575f825e135822deb615dcdd62303894": {
+      "en": "This policy covers the browser extension and the app for iPhone and iPad (including its Safari extension, widgets and share extension). What is said about the extension applies to the app as well, and",
+      "translations": {
+        "de": {
+          "text": "Diese Erklärung gilt für die Browser-Erweiterung und die App für iPhone und iPad (einschließlich ihrer Safari-Erweiterung, Widgets und Teilen-Erweiterung). Was zur Erweiterung gesagt wird, gilt auch für die App, und",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "7f824b5260310f1ed8c931690efd59b5c2cd98bb6ab4a94c360c1d22ae107cd1": {
+      "en": ". Two optional services keep data with us: an",
+      "translations": {
+        "de": {
+          "text": ". Bei zwei optionalen Diensten liegen Daten bei uns: bei einem",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "e50cc516a77c6ebb998a3ad6508164138195361086332c3e97a2fae820924fe7": {
+      "en": "the app has a section of its own",
+      "translations": {
+        "de": {
+          "text": "die App hat einen eigenen Abschnitt",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "9af211329b2fc82e5efe906062c730082819b23fe8394bc435e0b1bf0458eb54": {
+      "en": "account",
+      "translations": {
+        "de": {
+          "text": "Konto",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "739f3705f44af92ece13de56a1f078e8a9533fa0d35513e4061c4f0535aa3a19": {
+      "en": "Kaivo Cloud",
+      "translations": {
+        "de": {
+          "text": "Kaivo Cloud",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "c304230cddf074b7e0268a4e116f51e2e5468e5999f57862bb81bcb8e3130e4f": {
+      "en": "If you disagree with any part of this policy, please do not install or use the extension or the app.",
+      "translations": {
+        "de": {
+          "text": "Wenn Sie einem Teil dieser Erklärung nicht zustimmen, installieren oder nutzen Sie die Erweiterung oder die App bitte nicht.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "94923384da349f64b0f484242e5bcdf966352fd2e597ba562d2fbe2552f9060a": {
+      "en": "An account is only needed for the hosted services: byphil Cloud (summaries without your own key), Kaivo Cloud (encrypted storage for your library) and Send to Kindle. Signing in works with your email address and a one-time code, or in the app with Sign in with Apple. We store that email address, your plan or license status and basic usage counters (for example the number of requests and Kindle sends) so we can apply plan limits. Asking for a code creates an account entry for the address; one that is never confirmed may be removed.",
+      "translations": {
+        "de": {
+          "text": "Ein Konto ist nur für die gehosteten Dienste nötig: byphil Cloud (Zusammenfassungen ohne eigenen Schlüssel), Kaivo Cloud (verschlüsselter Speicher für Ihre Bibliothek) und An Kindle senden. Die Anmeldung erfolgt mit Ihrer E-Mail-Adresse und einem Einmalcode oder in der App mit „Mit Apple anmelden“. Wir speichern diese E-Mail-Adresse, Ihren Tarif- oder Lizenzstatus und grundlegende Nutzungszähler (zum Beispiel die Zahl der Anfragen und Kindle-Sendungen), um Tarifgrenzen anwenden zu können. Wird ein Code angefordert, entsteht ein Kontoeintrag für die Adresse; ein nie bestätigter Eintrag kann entfernt werden.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "58fc07a288888401c705f37ce9eefbdfe73fcc991bce50b12b0083333ad78fb0": {
+      "en": "Everything you save is stored locally in your browser, using Chrome's built-in storage APIs. It reaches our servers only if you switch on",
+      "translations": {
+        "de": {
+          "text": "Alles, was Sie speichern, liegt lokal in Ihrem Browser, über die eingebauten Speicher-Schnittstellen von Chrome. Auf unsere Server gelangt es nur über die",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "a5f39c35cd0bf42153188451b9d76de7b13c490b23b6e118d22970e2ba3ac5c7": {
+      "en": ", and then only encrypted:",
+      "translations": {
+        "de": {
+          "text": ", falls Sie sie einschalten, und dann nur verschlüsselt:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "b521334307ef3488ef84d4e6817d7034ac2d5cbc65991f0524d498e9eb655a23": {
+      "en": "Off until you add a place in Settings → Backup & sync. A place is a folder on a server you choose (Nextcloud or another WebDAV server, or an S3-compatible bucket such as AWS S3, Cloudflare R2 or Backblaze B2) or a folder on your own computer. We do not run these servers, we are not involved, and we never see what you put there. The one exception is Kaivo Cloud, described next, which we run.",
+      "translations": {
+        "de": {
+          "text": "Aus, bis Sie unter Einstellungen → Sichern & Synchronisieren einen Ort hinzufügen. Ein Ort ist ein Ordner auf einem Server Ihrer Wahl (Nextcloud oder ein anderer WebDAV-Server oder ein S3-kompatibler Bucket wie AWS S3, Cloudflare R2 oder Backblaze B2) oder ein Ordner auf Ihrem eigenen Computer. Wir betreiben diese Server nicht, sind nicht beteiligt und sehen nie, was Sie dort ablegen. Die einzige Ausnahme ist die im Folgenden beschriebene Kaivo Cloud, die wir betreiben.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "7e10df634b8c35b9bb9f3df6fc09155828999fe3b0d9d1b6175f7b1dfd18faaa": {
+      "en": "Kaivo Cloud (optional, part of the Support Pass)",
+      "translations": {
+        "de": {
+          "text": "Kaivo Cloud (optional, Teil des Support Pass)",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "1584ef29ed35ce4c013c60fb86d940acd1f9511c64c741046610eb505ae09c01": {
+      "en": "Off until you add it as a place. Kaivo Cloud is an encrypted place that we keep for you, so that you need no server of your own. It holds the same library as any encrypted place: articles, summaries, full texts, highlights, notes, collections, tags and your feed list.",
+      "translations": {
+        "de": {
+          "text": "Aus, bis Sie sie als Ort hinzufügen. Die Kaivo Cloud ist ein verschlüsselter Ort, den wir für Sie vorhalten, sodass Sie keinen eigenen Server brauchen. Sie enthält dieselbe Bibliothek wie jeder verschlüsselte Ort: Artikel, Zusammenfassungen, Volltexte, Markierungen, Notizen, Sammlungen, Tags und Ihre Feedliste.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "2c683861220873f719e8960404730b54401560679d18d7a884ebecebb69b58a2": {
+      "en": "Everything is encrypted on your device (AES-256-GCM, with a key derived from your six words) before it is uploaded, and file names are scrambled. The words and the key never reach us. If you lose the words, nobody can restore the library, including us.",
+      "translations": {
+        "de": {
+          "text": "Alles wird auf Ihrem Gerät verschlüsselt (AES-256-GCM, mit einem aus Ihren sechs Wörtern abgeleiteten Schlüssel), bevor es hochgeladen wird, und Dateinamen werden unkenntlich gemacht. Die Wörter und der Schlüssel erreichen uns nie. Verlieren Sie die Wörter, kann niemand die Bibliothek wiederherstellen, auch wir nicht.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "c731418179ddf36b97b510ca37c27a84524c4f0b142041fc861813270153ed54": {
+      "en": "We cannot read it.",
+      "translations": {
+        "de": {
+          "text": "Wir können sie nicht lesen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "55228b8c15d3c943425b093416d08133f1f35a32d8a92405e21e600553f01b1b": {
+      "en": "which account the files belong to, how many there are, their sizes, when they changed, and the technical data of the requests (for example the IP address).",
+      "translations": {
+        "de": {
+          "text": "zu welchem Konto die Dateien gehören, wie viele es sind, ihre Größen, wann sie sich geändert haben und die technischen Daten der Anfragen (zum Beispiel die IP-Adresse).",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "7c0cf6fc6e426a374c1cdecd505674c520a326cb6babb0f3da7121e78769500b": {
+      "en": "What we can see:",
+      "translations": {
+        "de": {
+          "text": "Was wir sehen können:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "51205f8e141a78e37b3425f83a206faba8b346156c9ebb3ae67269ef0a38640a": {
+      "en": "on object storage of IONOS SE in Germany. Our server passes the files through; the app and the extension get no access keys.",
+      "translations": {
+        "de": {
+          "text": "auf einem Objektspeicher der IONOS SE in Deutschland. Unser Server reicht die Dateien durch; App und Erweiterung erhalten keine Zugriffsschlüssel.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "47516d0e40b8ed39903bd93bfa419b3a8b98131f4e1dc813321a83a10fabc83e": {
+      "en": "Where it is:",
+      "translations": {
+        "de": {
+          "text": "Wo sie liegt:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "ce0c50fbb7025cbe7886c413f7e57c3c990283217508f8d8cd96c485def6b718": {
+      "en": "as long as your pass runs. After it ends the stored library stays readable and can be deleted by you, but nothing new is written; 90 days after the end we may delete it.",
+      "translations": {
+        "de": {
+          "text": "solange Ihr Pass läuft. Nach seinem Ende bleibt die gespeicherte Bibliothek lesbar und kann von Ihnen gelöscht werden, es wird aber nichts Neues geschrieben; 90 Tage nach dem Ende dürfen wir sie löschen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "175ef6b423823e451a8b264be1061a25336fe098cb45dc9de00d7276088a47c6": {
+      "en": "How long:",
+      "translations": {
+        "de": {
+          "text": "Wie lange:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "894b4217bdd5e10544e419473e12b9762944361099ecd49ffbd3ba444c309609": {
+      "en": "deleting your account deletes your cloud storage. Removing the place on a device only disconnects that device; to have the stored files deleted while keeping the account, write to us.",
+      "translations": {
+        "de": {
+          "text": "Mit dem Löschen Ihres Kontos wird Ihr Cloud-Speicher gelöscht. Den Ort auf einem Gerät zu entfernen, trennt nur dieses Gerät; sollen die gespeicherten Dateien gelöscht werden und das Konto bestehen bleiben, schreiben Sie uns.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "66c6ed71652106c38cb142dd747ba1c7c771e45d2cc0606cb57736ea48a8263a": {
+      "en": "Deleting:",
+      "translations": {
+        "de": {
+          "text": "Löschen:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "4995f6d9083229f00034766c094fce6571e11ea846447fec5f853ab006b3d187": {
+      "en": "The app for iPhone and iPad",
+      "translations": {
+        "de": {
+          "text": "Die App für iPhone und iPad",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "78dfba87bb5bcdae6cd7f91a35c92b4780d10e59429b323a1d8df617bff1a9c3": {
+      "en": "Your library, notes, highlights, feeds and settings are stored on your device; the widgets and the share extension read and add to it there. Logins and keys are kept in the system keychain. The app contains no analytics, advertising or tracking code.",
+      "translations": {
+        "de": {
+          "text": "Ihre Bibliothek, Notizen, Markierungen, Feeds und Einstellungen liegen auf Ihrem Gerät; die Widgets und die Teilen-Erweiterung lesen sie dort und ergänzen sie. Anmeldedaten und Schlüssel liegen im Schlüsselbund des Systems. Die App enthält keinen Analyse-, Werbe- oder Tracking-Code.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "43239e54fec3bd7c63936a7c4ddb72245270f0422eb08ea42394b551540a08b9": {
+      "en": "are requested directly from their publishers. Downloaded episodes stay on the device.",
+      "translations": {
+        "de": {
+          "text": "werden direkt bei den Anbietern abgerufen. Heruntergeladene Folgen bleiben auf dem Gerät.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "9cf057b7ba75966c96a7d4fc0281e5f4204e024e1d127c6cb826dc038e73dfee": {
+      "en": "Feeds and podcasts",
+      "translations": {
+        "de": {
+          "text": "Feeds und Podcasts",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "0be014087674bf301601a4a952f1349f5ad763bc8f7f92771811614ae415a1cb": {
+      "en": "use the model you chose: the one set in Kaivo in Safari, a model server in your own network, the model on your device where the system offers one, or byphil Cloud with the Support Pass. Before the first text goes to a service on the internet, the app names the recipient and asks you.",
+      "translations": {
+        "de": {
+          "text": "nutzen das von Ihnen gewählte Modell: das in Kaivo in Safari eingestellte, einen Modellserver in Ihrem eigenen Netzwerk, das Modell auf Ihrem Gerät, wo das System eines anbietet, oder byphil Cloud mit dem Support Pass. Bevor der erste Text an einen Dienst im Internet geht, nennt die App den Empfänger und fragt Sie.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "c0dd30b7db1d51de75507a194fca5ba28820aab521049fcccf37a923ec05bf6f": {
+      "en": "Summaries and questions",
+      "translations": {
+        "de": {
+          "text": "Zusammenfassungen und Fragen",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "28bd45944df1d92c39bab4536ccd86311404788d59178340084b3214a4b9de34": {
+      "en": "uses the voices of your device, and the",
+      "translations": {
+        "de": {
+          "text": "nutzt die Stimmen Ihres Geräts, und der",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "b34d7978cd70039e69d32eff7465c10ec219fee79dc94a8843eb37eb6cd3dc7d": {
+      "en": "is set on your device.",
+      "translations": {
+        "de": {
+          "text": "wird auf Ihrem Gerät gestellt.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "044c9986f460906438416bddcafb81206cc3b5a051348957a38ede18f9d79362": {
+      "en": "Reading aloud",
+      "translations": {
+        "de": {
+          "text": "Das Vorlesen",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "778e921bdd9fd2b4dbe173c4fb860ebf1810786c8beccd800fd7228a49f6fda8": {
+      "en": "wake alarm",
+      "translations": {
+        "de": {
+          "text": "Weckalarm",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "e833fc483e8251c15cd66b64f2ea5915a2e444af2b1cb9bb00f4f6330067f0aa": {
+      "en": "reaches only the place you connect: your own server, S3-compatible storage, a folder in Files or iCloud Drive (read only), or Kaivo Cloud. If you let the app remember the six words of your cloud library, they are stored in your iCloud Keychain, which Apple encrypts end to end.",
+      "translations": {
+        "de": {
+          "text": "erreicht nur den Ort, den Sie verbinden: Ihren eigenen Server, S3-kompatiblen Speicher, einen Ordner in „Dateien“ oder iCloud Drive (nur lesend) oder die Kaivo Cloud. Lassen Sie die App die sechs Wörter Ihrer Cloud-Bibliothek merken, werden sie in Ihrem iCloud-Schlüsselbund gespeichert, den Apple Ende-zu-Ende verschlüsselt.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "724465513d28959a50a253692f11de5725f1f2920b19fc3d29bd2c15c4e9a6b2": {
+      "en": "Signing in with Apple and buying in the app",
+      "translations": {
+        "de": {
+          "text": "Anmelden mit Apple und Kaufen in der App",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "0a1977e1ad80aafd358fe04f82142e1afadf8e0dbac1b265b54acc753fc0bb99": {
+      "en": "we receive an identifier for you from Apple and the email address you choose to share, which can be a relay address from “Hide My Email”. We ask for no name. When you delete an account that signs in this way, the app asks you to confirm with Apple, and we ask Apple to revoke the access.",
+      "translations": {
+        "de": {
+          "text": "Wir erhalten von Apple eine Kennung für Sie und die E-Mail-Adresse, die Sie teilen möchten; das kann eine Weiterleitungsadresse aus „E-Mail verbergen“ sein. Einen Namen fragen wir nicht ab. Löschen Sie ein Konto, das sich so anmeldet, bittet die App Sie um eine Bestätigung bei Apple, und wir lassen den Zugriff bei Apple widerrufen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "b3194ace2ea4611acdf60179dd0d365ea13af274307dfa6455230046410671a2": {
+      "en": "Sign in with Apple:",
+      "translations": {
+        "de": {
+          "text": "Mit Apple anmelden:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "f999716a8c70e468f96ee0c62a0a5a3b6b6068ced44dc36f527b9cb54d82208c": {
+      "en": "Apple takes the payment; we never see your card or bank details. We receive Apple's signed record of the purchase and later notices about it (for example renewal, expiry or refund) and store the transaction number, the product, the end date, whether it renews or was refunded, and whether it was a test purchase. A number derived from your account identifies it to us. You manage and cancel the subscription in your Apple Account settings.",
+      "translations": {
+        "de": {
+          "text": "Die Zahlung wickelt Apple ab; Ihre Karten- oder Bankdaten sehen wir nie. Wir erhalten Apples signierten Kaufbeleg und spätere Mitteilungen dazu (zum Beispiel Verlängerung, Ablauf oder Erstattung) und speichern die Transaktionsnummer, das Produkt, das Enddatum, ob verlängert oder erstattet wird und ob es ein Testkauf war. Eine aus Ihrem Konto abgeleitete Nummer ordnet den Kauf zu. Verwalten und kündigen können Sie das Abonnement in den Einstellungen Ihres Apple Accounts.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "dc08523e72ccf5c54360ce0ab5ac0baaed952f719b6c13b2202e2bedcee37b09": {
+      "en": "The Support Pass bought in the app:",
+      "translations": {
+        "de": {
+          "text": "Der in der App gekaufte Support Pass:",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "6d5ad1b68952675fb39340de966b5ba07ecf89b5c274036814e83f47b967120b": {
+      "en": "Its only network requests go to the AI provider you configured, the feeds you subscribed to, the pages you ask it to fetch, the servers you set up for library sync, backup or publishing, and (if you use them) the byphil backend for byphil Cloud, Kaivo Cloud, sign-in, license checks and Send to Kindle. The feedback form, if you open it, is hosted by Formbricks.",
+      "translations": {
+        "de": {
+          "text": "Ihre einzigen Netzwerkanfragen gehen an den von Ihnen eingerichteten KI-Anbieter, die abonnierten Feeds, die Seiten, die Sie abrufen lassen, die Server, die Sie für Bibliotheks-Sync, Sicherung oder Veröffentlichung eingerichtet haben, und (falls genutzt) das byphil-Backend für byphil Cloud, Kaivo Cloud, Anmeldung, Lizenzprüfung und An Kindle senden. Das Feedback-Formular wird, wenn Sie es öffnen, von Formbricks bereitgestellt.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "243a2a08f4300bd31658fe6997d980a11f08e4178622e22eeb5a4d5e390534ff": {
+      "en": "(your encrypted files, their sizes and times) — to provide the storage you switch on, Art. 6(1)(b). Retention as described above.",
+      "translations": {
+        "de": {
+          "text": "(Ihre verschlüsselten Dateien, ihre Größen und Zeitpunkte) — um den Speicher bereitzustellen, den Sie einschalten, Art. 6 Abs. 1 lit. b DSGVO. Speicherdauer wie oben beschrieben.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "538052442cc850d61fedce48f66702c115004d9a2f626d837147d5747f082490": {
+      "en": "(the data listed above) — to perform the contract and to sign you in, Art. 6(1)(b), and to meet accounting duties, Art. 6(1)(c). Kept as long as the account exists; billing records as long as the law requires.",
+      "translations": {
+        "de": {
+          "text": "(die oben genannten Daten) — zur Vertragserfüllung und zur Anmeldung, Art. 6 Abs. 1 lit. b DSGVO, sowie zur Erfüllung von Buchführungspflichten, Art. 6 Abs. 1 lit. c DSGVO. Gespeichert, solange das Konto besteht; Abrechnungsunterlagen, solange das Gesetz es verlangt.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "09cca00ba2b61e7649e7ef9afd5c565c4de55b5ef7ba526b1df610c2d01e7123": {
+      "en": "Subscription bought through Apple and Sign in with Apple",
+      "translations": {
+        "de": {
+          "text": "Über Apple gekauftes Abonnement und Anmelden mit Apple",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "202305ca70333a4af31a7e1148bdf68fa7bfadf06bcc698afcb653ca65d64c28": {
+      "en": "(sign-ins with the email address, technical data of requests) — our legitimate interest in running and securing the service, Art. 6(1)(f).",
+      "translations": {
+        "de": {
+          "text": "(Anmeldungen mit der E-Mail-Adresse, technische Daten der Anfragen) — unser berechtigtes Interesse am Betrieb und an der Sicherheit des Dienstes, Art. 6 Abs. 1 lit. f DSGVO.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "aeebb52cbe354b3d48853dee5ddec302500cd346d8345465e9987ed8bb5b8562": {
+      "en": "Server logs",
+      "translations": {
+        "de": {
+          "text": "Server-Protokolle",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "8a5985796aeb6928fdfa2a9d131429df65675efd7e74302cb14fde14a5f6ca52": {
+      "en": "Our byphil backend, its database and the Kaivo Cloud storage, hosted by IONOS SE in Germany — only if you sign in, use byphil Cloud, Kaivo Cloud or Send to Kindle.",
+      "translations": {
+        "de": {
+          "text": "Unser byphil-Backend, seine Datenbank und der Speicher der Kaivo Cloud, gehostet von der IONOS SE in Deutschland — nur wenn Sie sich anmelden oder byphil Cloud, Kaivo Cloud oder An Kindle senden nutzen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "f0706518aa5f444c584b02d83de45e5bedb059e183016d00489025f613965ac4": {
+      "en": "Apple — for Sign in with Apple, for purchases in the app and, if you choose it, for keeping your six words in iCloud Keychain, under Apple's own privacy terms.",
+      "translations": {
+        "de": {
+          "text": "Apple — für „Mit Apple anmelden“, für Käufe in der App und, wenn Sie es wählen, zum Aufbewahren Ihrer sechs Wörter im iCloud-Schlüsselbund, nach Apples eigenen Datenschutzbestimmungen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "94464b416b59144f66644930a68611d3f9350f1b90eaf2c885fa75d2134c006d": {
+      "en": "Formbricks — only if you open the feedback form.",
+      "translations": {
+        "de": {
+          "text": "Formbricks — nur wenn Sie das Feedback-Formular öffnen.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "60a83bd652726484e63470c384d0b2fd5ce84b6ac0f66f562ff625253f888ab4": {
+      "en": "Stripe — payments and subscription management for purchases made on the web, as Merchant of Record.",
+      "translations": {
+        "de": {
+          "text": "Stripe — Zahlungen und Abonnementverwaltung für Käufe im Web, als Merchant of Record.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "88be29bc8ad1d84804fbbccbe6d86225d4d38a09e997006252ed1ce70ad6aa69": {
+      "en": "Since almost all of your data is stored locally on your own device, you already have direct control over it — you can view, export, or delete it at any time via the extension's Settings, or by uninstalling the extension. For any data we do hold on our servers (account and subscription data, usage counters and your encrypted Kaivo Cloud files), you can manage and export your account data, and delete your account (in the app under Settings, or at",
+      "translations": {
+        "de": {
+          "text": "Da fast alle Ihre Daten lokal auf Ihrem Gerät liegen, haben Sie unmittelbar die Kontrolle darüber — Sie können sie jederzeit über die Einstellungen der Erweiterung ansehen, exportieren oder löschen oder die Erweiterung deinstallieren. Die Daten, die auf unseren Servern liegen (Konto- und Abonnementdaten, Nutzungszähler und Ihre verschlüsselten Dateien in der Kaivo Cloud): Ihre Kontodaten können Sie verwalten und exportieren und Ihr Konto löschen (in der App unter Einstellungen oder unter",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "985b3c75bf6fc19f2ab199070b8f7844c9567181120c94738782d430627d3344": {
+      "en": "), or contact us below.",
+      "translations": {
+        "de": {
+          "text": "), oder Sie kontaktieren uns unten.",
+          "translatedAt": "2026-11-30T23:31:21.452Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
     }
   }
 }
