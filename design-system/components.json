@@ -1649,6 +1649,7 @@
       "dont": [
         "Highlight without a button press: selecting text must stay free for copying"
       ]
-    }
+    },
+    {"name": "Article sections", "status": "beta", "purpose": "Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.", "selectors": [".detail-sections", ".detail-sec", ".detail-head", ".detail-chevron", ".detail-panel", ".detail-tab-n"], "source": ["plugin/src/modules/history/detail.js"], "figmaPending": true, "variants": {"State": ["Folded", "Open"]}, "props": {}, "a11y": ["Each head is a button in a heading with aria-expanded", "The article's text is a labelled region, never folded"], "do": [], "dont": []}
   ]
 }

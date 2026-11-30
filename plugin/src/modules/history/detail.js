@@ -386,57 +386,56 @@ function renderPaperRow(article, row) {
 /** Open an article from outside History (summary bubble, feed, graph): switch to History and show it at once, without waiting for the list. */
 export function openArticleInHistory(article) {
     if (hist.ui && typeof hist.ui.showScreen === 'function') hist.ui.showScreen('history');
-    return showArticleDetail(article);
+    return showArticleDetail(article, { open: ['summary'] });   // opened for its summary (the bubble, the feed): it stands open
 }
 
-// ── Tabs: Summary · Links · Notes · Article ─────────────────────────────────
-// The last tab you picked stays picked for the next article (when that article has it); Links shows once links are found.
-const TAB_PREF = 'aish.detailTab';
-let detailTab = (() => { try { return localStorage.getItem(TAB_PREF) || 'summary'; } catch (_) { return 'summary'; } })();
-/** Wires the tab bar inside `root`. Returns { select(name, {remember}), count(name, n) }. */
-export function mountDetailTabs(root) {
-    const bar = root.querySelector('.detail-tabs');
-    const tabs = bar ? [...bar.querySelectorAll('[role="tab"]')] : [];
-    const tabOf = (name) => tabs.find(t => t.dataset.tab === name);
-    let current = '';
-    const select = (name, { remember = false, focus = false } = {}) => {
-        const t = tabOf(name);
-        if (!t || t.hidden) return select('summary', { focus });
-        current = name;
-        tabs.forEach((x) => {
-            const on = x === t;
-            x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; x.classList.toggle('on', on);
-            const panel = root.querySelector('#' + x.getAttribute('aria-controls'));
-            if (panel) panel.hidden = !on;
-        });
-        if (focus) t.focus();
-        if (remember) { detailTab = name; try { localStorage.setItem(TAB_PREF, name); } catch (_) { /* per-viewer convenience only */ } }
-        root.dispatchEvent(new CustomEvent('aish:detail-tab', { detail: { tab: name } }));
+// ── Sections: Summary · Ask · Links · Notes, folded rows above the article's text (as in the iOS reader) ──
+// Each row opens on its own; what is open stays open for the next article. Links shows once links are found.
+const OPEN_PREF = 'aish.detailOpen';
+const openRows = new Set((() => { try { const v = JSON.parse(localStorage.getItem(OPEN_PREF) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; } })());
+/** Wires the section rows inside `root`; `open` names rows to show open this time. Returns { show(name, on), count(name, n), isOpen(name) }. */
+export function mountDetailSections(root, { open = [] } = {}) {
+    const heads = [...root.querySelectorAll('.detail-head')];
+    const headOf = (name) => heads.find(h => h.dataset.tab === name);
+    const isOpen = (name) => headOf(name)?.getAttribute('aria-expanded') === 'true';
+    const paint = (h, on) => {
+        h.setAttribute('aria-expanded', String(on));
+        h.closest('.detail-sec').classList.toggle('is-open', on);
+        const panel = root.querySelector('#' + h.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
     };
-    tabs.forEach((t) => {
-        t.addEventListener('click', () => select(t.dataset.tab, { remember: true }));
-        t.addEventListener('keydown', (e) => {
-            const shown = tabs.filter(x => !x.hidden), i = shown.indexOf(t);
-            const to = e.key === 'ArrowRight' ? shown[(i + 1) % shown.length] : e.key === 'ArrowLeft' ? shown[(i - 1 + shown.length) % shown.length]
-                : e.key === 'Home' ? shown[0] : e.key === 'End' ? shown[shown.length - 1] : null;
-            if (to) { e.preventDefault(); select(to.dataset.tab, { remember: true, focus: true }); }
+    const show = (name, on = true) => {
+        const h = headOf(name);
+        if (!h) return;
+        paint(h, on);
+        if (on) root.dispatchEvent(new CustomEvent('aish:detail-tab', { detail: { tab: name } }));
+    };
+    for (const h of heads) {
+        const name = h.dataset.tab;
+        paint(h, openRows.has(name) || open.includes(name));
+        h.addEventListener('click', () => {   // what the reader opens or folds is what the next article shows
+            const on = !isOpen(name);
+            show(name, on);
+            if (on) openRows.add(name); else openRows.delete(name);
+            try { localStorage.setItem(OPEN_PREF, JSON.stringify([...openRows])); } catch (_) { /* per-viewer convenience only */ }
         });
-    });
+    }
     const count = (name, n) => {
-        const t = tabOf(name); if (!t) return;
-        const badge = t.querySelector('.detail-tab-n'); if (badge) badge.textContent = n ? String(n) : '';
-        if (name === 'links') {
-            t.hidden = !n;
-            if (n && detailTab === 'links' && current === 'summary') select('links');   // links arrive after the first paint
-            if (!n && current === 'links') select('summary');
-        }
+        const h = headOf(name); if (!h) return;
+        const badge = h.querySelector('.detail-tab-n'); if (badge) badge.textContent = n ? String(n) : '';
+        if (name === 'links') h.closest('.detail-sec').hidden = !n;
     };
-    select(detailTab);
-    return { select, count, get current() { return current; } };
+    return { show, count, isOpen };
 }
 
+/** One foldable row: its head (a button) and what it holds. `body` is our own markup around cleaned content. */
+const sectionRow = (name, id, glyph, label, body, hidden = false) => `
+          <div class="detail-sec detail-sec--${name}"${hidden ? ' hidden' : ''}>
+            <h4 class="detail-sec-title"><button type="button" class="detail-head" id="detailTab${id}" data-tab="${name}" aria-controls="detailPanel${id}" aria-expanded="false">${icon(glyph)}<span class="detail-head-label">${escapeHtml(label)}</span><span class="detail-tab-n"></span><span class="detail-chevron">${icon('chevron-down')}</span></button></h4>
+            <div class="detail-panel" role="region" id="detailPanel${id}" aria-labelledby="detailTab${id}" hidden>${body}</div>
+          </div>`;
 let linksView = null;   // the Links section of the open article (listeners to remove on the next one)
-export async function showArticleDetail(article) {
+export async function showArticleDetail(article, { open = [] } = {}) {
     hist.detailChosenAt = Date.now();
     const needsLoad = !!(article && article.id && article.content === undefined);
     if (needsLoad) showDetailSkeleton();
@@ -535,31 +534,24 @@ export async function showArticleDetail(article) {
           <button class="button-secondary kindle-button">${icon('book-open')} <span class="act-label">${lbl('Kindle 📚')}</span></button>
           <button class="button-secondary localsend-button">${icon('smartphone')} <span class="act-label">${lbl('LocalSend 📱')}</span></button>
         </div>
-        <div class="a11y-seg detail-tabs" role="tablist" aria-label="${escAttr(T('Article sections'))}">
-          <button type="button" role="tab" id="detailTabSummary" data-tab="summary" aria-controls="detailPanelSummary">${escapeHtml(T('Summary'))}</button>
-          <button type="button" role="tab" id="detailTabAsk" data-tab="ask" aria-controls="detailPanelAsk"${article.id && detailDoc.body.textContent.trim() ? '' : ' hidden'}>${escapeHtml(T('Ask'))}</button>
-          <button type="button" role="tab" id="detailTabLinks" data-tab="links" aria-controls="detailPanelLinks" hidden>${escapeHtml(T('Links'))}<span class="detail-tab-n"></span></button>
-          <button type="button" role="tab" id="detailTabNotes" data-tab="notes" aria-controls="detailPanelNotes"${article.id ? '' : ' hidden'}>${escapeHtml(T('Notes'))}<span class="detail-tab-n"></span></button>
-          <button type="button" role="tab" id="detailTabArticle" data-tab="article" aria-controls="detailPanelArticle"${detailDoc.body.textContent.trim() ? '' : ' hidden'}>${escapeHtml(T('Article'))}</button>
+        <div class="detail-sections">
+          ${sectionRow('summary', 'Summary', 'sparkles', T('Summary'), `
+            <div class="summary-box">
+              <div>${safeSummary}</div>
+              <div id="qaMount" class="detail-qa"></div>
+            </div>
+            <div id="sourceCheckMount" class="detail-source"></div>
+            <div id="localInsights" class="detail-insights"></div>`)}
+          ${sectionRow('ask', 'Ask', 'message-square', T('Ask'), '<div id="askMount" class="detail-ask"></div>', !(article.id && detailDoc.body.textContent.trim()))}
+          ${sectionRow('links', 'Links', 'link', T('Links'), '<div id="articleLinksMount" class="detail-links" hidden></div>', true)}
+          ${sectionRow('notes', 'Notes', 'sticky-note', T('Notes'), '<div id="articleNotesMount" class="detail-notes"></div>', !article.id)}
         </div>
-        <div class="detail-panel" role="tabpanel" id="detailPanelSummary" aria-labelledby="detailTabSummary">
-          <div class="summary-box">
-            <strong class="summary-box-title">${T('🧙 AI Summary')}</strong>
-            <div>${safeSummary}</div>
-            <div id="qaMount" class="detail-qa"></div>
-          </div>
-          <div id="sourceCheckMount" class="detail-source"></div>
-          <div id="localInsights" class="detail-insights"></div>
-        </div>
-        <section class="detail-panel" role="tabpanel" id="detailPanelAsk" aria-labelledby="detailTabAsk" hidden><div id="askMount" class="detail-ask"></div></section>
-        <section class="detail-panel" role="tabpanel" id="detailPanelLinks" aria-labelledby="detailTabLinks" hidden><div id="articleLinksMount" class="detail-links" hidden></div></section>
-        <section class="detail-panel" role="tabpanel" id="detailPanelNotes" aria-labelledby="detailTabNotes" hidden><div id="articleNotesMount" class="detail-notes"></div></section>
-        <div class="detail-panel detail-original" role="tabpanel" id="detailPanelArticle" aria-labelledby="detailTabArticle" hidden>
+        <div class="detail-original" role="region" aria-label="${escAttr(T('Article'))}" id="detailPanelArticle"${detailDoc.body.textContent.trim() ? '' : ' hidden'}>
           <div class="detail-original-body">${safeContent}</div>
         </div>
       </div>
     `;
-    const tabs = mountDetailTabs(articleDetailContent);
+    const tabs = mountDetailSections(articleDetailContent, { open });
 
     // On-device insights (reading level, sentiment, similar articles) load
     // asynchronously and progressively fill in — they never block the rest
@@ -570,7 +562,7 @@ export async function showArticleDetail(article) {
     mountTitleEdit(article, articleDetailContent.querySelector('.detail-title'));
     renderPaperRow(article, articleDetailContent.querySelector('.paper-row'));
     renderDetailQa(article, articleDetailContent.querySelector('#qaMount'));
-    { // the Ask tab: built the first time it is shown (nothing is loaded for readers who never ask)
+    { // the Ask section: built the first time it is opened (nothing is loaded for readers who never ask)
       let asked = null;
       const mountAsk = async () => {
         if (asked || !article.id) return;
@@ -581,7 +573,7 @@ export async function showArticleDetail(article) {
           save: (turns, p, q) => StorageManager.saveConversation(article.id, turns, p, q), onChange: () => renderDetailQa(article, articleDetailContent.querySelector('#qaMount')) });
       };
       articleDetailContent.addEventListener('aish:detail-tab', (e) => { if (e.detail && e.detail.tab === 'ask') mountAsk().then(() => asked && asked.focus()); });
-      if (tabs.current === 'ask') mountAsk();
+      if (tabs.isOpen('ask')) mountAsk();
     }
     mountSourceCheck(article, articleDetailContent.querySelector('#sourceCheckMount'));
     import('../notesView.js').then((m) => { const host = articleDetailContent.querySelector('#articleNotesMount'); if (host && article.id) m.mountArticleNotes(host, article, { onCount: (n) => tabs.count('notes', n) }); }).catch(() => { /* notes are optional here */ });

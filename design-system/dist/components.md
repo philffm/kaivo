@@ -674,3 +674,17 @@ Highlight a passage in the briefing of the home page: select text, press the but
   - Keep the button next to the passage it acts on
 - Don't:
   - Highlight without a button press: selecting text must stay free for copying
+
+## Article sections
+
+Status: beta · not in Figma yet
+
+Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.
+
+- CSS: `.detail-sections`, `.detail-sec`, `.detail-head`, `.detail-chevron`, `.detail-panel`, `.detail-tab-n`
+- Source: `plugin/src/modules/history/detail.js`
+- Variants: State (Folded / Open)
+- Tokens: `--accent`, `--accent-a05`, `--duration-fast`, `--easing-standard`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-base`, `--fs-xs`, `--outline`, `--radius-lg`, `--text-muted`, `--text-primary`
+- Accessibility:
+  - Each head is a button in a heading with aria-expanded
+  - The article's text is a labelled region, never folded
