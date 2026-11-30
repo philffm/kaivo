@@ -1,8 +1,8 @@
 // dockSheet.js — the home page's dock (test of "the dock grows into the interface"). The dock is a bar at the bottom edge;
 // a press grows a window out of it with the extension's own UI (popup.html?surface=float&host=sheet). The app brings no
 // header there: the window has one title bar (name, settings, attach/detach, full size, close). Dragged by that bar the window
-// leaves the dock and floats where it is put; dropped on the dock it goes back; dragged to the left or right edge it becomes
-// a column on that side, the page makes room, and the dock goes with it: the app's own dock then takes the page's place.
+// leaves the dock and floats where it is put (its edges and corners resize it); dropped on the dock it goes back; dragged to the
+// left or right edge it becomes a column on that side, the page makes room, and the dock goes with it: the app's own dock then takes the page's place.
 // createDockSheet({ host, titles(), getMode(), saveMode(mode), getPosition(), savePosition({ x, y }), onChange(isOpen, screen) })
 // → { toggle, open, close, isOpen }
 // host: the element that becomes the window; it holds the bar of tabs (.dsheet-nav with buttons carrying data-screen).
@@ -13,6 +13,8 @@ const PLAIN = ['feeds', 'history', 'notes'];   // screens the running app switch
 const EDGE = 8, STEP = 24, FLOAT_W = 440, FLOAT_H = 660, DOCK_ROOM = 100;   // DOCK_ROOM: what the dock takes at the foot
 const SIDE_PULL = 48;   // a drag released this close to the left or right edge docks the window there
 const SIDES = ['left', 'right'];
+const MIN_W = 340, MIN_H = 360;   // as small as a floating window gets
+const EDGES = ['n', 'e', 's', 'w', 'ne', 'nw', 'sw', 'se'];   // se last: the corner that also takes the keyboard
 
 export function createDockSheet({ host, startScreen = 'history', titles = () => ({}), getMode = () => 'sheet', saveMode = () => {}, getPosition = () => null, savePosition = () => {}, onChange = () => {}, doc = document }) {
   const win = doc.defaultView;
@@ -60,13 +62,20 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
   }
 
   // ── where the floating window is ──
-  const size = () => ({ w: Math.min(FLOAT_W, win.innerWidth - 2 * EDGE), h: Math.min(FLOAT_H, win.innerHeight - DOCK_ROOM - EDGE) });
+  const saved = () => position || getPosition() || {};
+  const between = (v, min, max) => Math.round(Math.max(Math.min(min, max), Math.min(v, max)));
+  /** The size shown: the one chosen by resizing (kept as chosen, cut to what this window has room for), else the usual one. */
+  const size = (p = saved()) => ({
+    w: p.w ? between(p.w, MIN_W, win.innerWidth - 2 * EDGE) : Math.min(FLOAT_W, win.innerWidth - 2 * EDGE),
+    h: p.h ? between(p.h, MIN_H, win.innerHeight - 2 * EDGE) : Math.min(FLOAT_H, win.innerHeight - DOCK_ROOM - EDGE),
+  });
   const clamp = (p) => {
-    const s = size();
-    return { x: Math.round(Math.max(EDGE, Math.min(p.x, win.innerWidth - s.w - EDGE))), y: Math.round(Math.max(EDGE, Math.min(p.y, win.innerHeight - s.h - EDGE))) };
+    const s = size(p);
+    return { ...p, x: Math.round(Math.max(EDGE, Math.min(p.x, win.innerWidth - s.w - EDGE))), y: Math.round(Math.max(EDGE, Math.min(p.y, win.innerHeight - s.h - EDGE))) };
   };
   const place = () => {
-    const s = size(), p = clamp(position || getPosition() || { x: win.innerWidth, y: win.innerHeight - s.h - DOCK_ROOM });   // first time: on the right
+    const from = saved(), p = clamp(from.x === undefined ? { ...from, x: win.innerWidth, y: win.innerHeight - size(from).h - DOCK_ROOM } : from);   // first time: on the right
+    const s = size(p);
     position = p;
     for (const [k, v] of [['--dsheet-x', p.x], ['--dsheet-y', p.y], ['--dsheet-float-w', s.w], ['--dsheet-float-h', s.h]]) host.style.setProperty(k, v + 'px');
   };
@@ -153,7 +162,7 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
         grab = current() === 'float' ? { x: from.x - rect.left, y: from.y - rect.top } : { x: size().w / 2, y: 18 };
         host.classList.add('dsheet-dragging');
       }
-      position = clamp({ x: ev.clientX - grab.x, y: ev.clientY - grab.y });
+      position = clamp({ ...saved(), x: ev.clientX - grab.x, y: ev.clientY - grab.y });
       if (current() !== 'float') choose('float'); else place();
       preview(target(ev.clientX, ev.clientY));
     };
@@ -176,11 +185,52 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     if (SIDES.includes(now) && (e.key === 'ArrowLeft') === (now === 'left') && d[0]) return;   // already at that edge
     const rect = now === 'float' ? position : { x: host.getBoundingClientRect().left, y: host.getBoundingClientRect().top };
     // pushed on against an edge it already touches: it becomes that side's column
-    if (now === 'float' && d[0] && clamp({ x: rect.x + d[0], y: rect.y }).x === rect.x) { choose(d[0] < 0 ? 'left' : 'right'); return; }
-    position = clamp({ x: rect.x + d[0], y: rect.y + d[1] });
+    if (now === 'float' && d[0] && clamp({ ...saved(), x: rect.x + d[0], y: rect.y }).x === rect.x) { choose(d[0] < 0 ? 'left' : 'right'); return; }
+    position = clamp({ ...saved(), x: rect.x + d[0], y: rect.y + d[1] });
     if (now !== 'float') choose('float'); else place();
     savePosition(position);
   });
+
+  // ── resizing the floating window: by any edge or corner, or with the arrow keys on the lower right corner ──
+  /** The place and size after the named edges moved by dx, dy; the opposite edges stay where they are. */
+  const resized = (r, edge, dx, dy) => {
+    const out = { ...r }, right = r.x + r.w, bottom = r.y + r.h;
+    if (edge.includes('e')) out.w = between(r.w + dx, MIN_W, win.innerWidth - EDGE - r.x);
+    if (edge.includes('w')) { out.w = between(r.w - dx, MIN_W, right - EDGE); out.x = right - out.w; }
+    if (edge.includes('s')) out.h = between(r.h + dy, MIN_H, win.innerHeight - EDGE - r.y);
+    if (edge.includes('n')) { out.h = between(r.h - dy, MIN_H, bottom - EDGE); out.y = bottom - out.h; }
+    return out;
+  };
+  const shape = () => ({ x: position.x, y: position.y, ...size() });
+  for (const edge of EDGES) {
+    const corner = edge === 'se', grip = doc.createElement(corner ? 'button' : 'div');
+    grip.className = 'dsheet-grip'; grip.dataset.edge = edge;
+    if (corner) { grip.type = 'button'; grip.title = T('Resize the window'); grip.setAttribute('aria-label', grip.title); } else grip.setAttribute('aria-hidden', 'true');
+    grip.addEventListener('pointerdown', (e) => {
+      if (current() !== 'float' || e.button !== 0) return;
+      e.preventDefault();
+      const from = { x: e.clientX, y: e.clientY }, start = shape();
+      host.classList.add('dsheet-dragging');   // no easing, and the frame does not swallow the drag
+      const move = (ev) => { position = resized(start, edge, ev.clientX - from.x, ev.clientY - from.y); place(); };
+      const up = () => {
+        grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up);
+        host.classList.remove('dsheet-dragging');
+        savePosition(position);
+      };
+      if (grip.setPointerCapture) grip.setPointerCapture(e.pointerId);
+      grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+    });
+    if (corner) grip.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-STEP, 0], ArrowRight: [STEP, 0], ArrowUp: [0, -STEP], ArrowDown: [0, STEP] }[e.key];
+      if (!d || current() !== 'float') return;
+      e.preventDefault();
+      // where the window's own edge stops this corner, growing goes the other way
+      const start = shape(), grown = resized(start, 'se', d[0], d[1]);
+      position = grown.w === start.w && grown.h === start.h && (d[0] > 0 || d[1] > 0) ? resized(start, 'nw', -d[0], -d[1]) : grown;
+      place(); savePosition(position);
+    });
+    host.append(grip);
+  }
 
   win.addEventListener('resize', () => { if (shown) render(); });
   win.addEventListener('message', (e) => {

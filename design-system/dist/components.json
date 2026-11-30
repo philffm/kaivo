@@ -2229,6 +2229,7 @@
         ".dsheet-handle",
         ".dsheet-ctl",
         ".dsheet-frame",
+        ".dsheet-grip",
         ".dsheet-scrim"
       ],
       "source": [
@@ -2249,7 +2250,7 @@
       "a11y": [
         "Tabs are buttons with the screen name; the open one is aria-pressed",
         "Escape and a click beside the window close it (not while detached)",
-        "The detached window moves with the arrow keys on its title",
+        "The detached window moves with the arrow keys on its title and resizes with them on its lower right corner",
         "Focus moves into the app when it opens and back to the opener when it closes"
       ],
       "do": [],

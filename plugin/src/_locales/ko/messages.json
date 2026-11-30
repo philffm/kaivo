@@ -8275,5 +8275,8 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "독에 붙이기"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "창 크기 조절"
   }
 }
