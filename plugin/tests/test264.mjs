@@ -1,5 +1,5 @@
-// Article detail tabs: Summary · Links · Notes · Article. One panel at a time, the last picked tab is kept for the next article (when it
-// has it), Links shows once links are found (with a count), arrow keys move between tabs, read-aloud/contents switch to the right tab.
+// Article sections: Summary · Ask · Links · Notes as folded rows above the article's text. Rows open on their own, what is open stays
+// open for the next article, Links shows once links are found (with a count), read-aloud/contents open the row they need.
 import { setup, imp, tick } from './harness.mjs'; import assert from 'assert';
 const { store, w } = setup({});
 const d = w.document;
@@ -12,50 +12,39 @@ store['articles:index'] = [withLinks, noLinks].map(({ content, ...x }) => x);
 const am = await imp('modules/articleManager.js');
 am.initArticleManager({ showToast() {}, showScreen() {} });
 
-const tab = (n) => d.querySelector(`.detail-tabs [data-tab="${n}"]`);
+const head = (n) => d.querySelector(`.detail-head[data-tab="${n}"]`);
+const row = (n) => head(n).closest('.detail-sec');
 const panel = (n) => d.getElementById('detailPanel' + n[0].toUpperCase() + n.slice(1));
-const shown = () => ['summary', 'links', 'notes', 'article'].filter(n => panel(n) && !panel(n).hidden);
+const shown = () => ['summary', 'ask', 'links', 'notes'].filter(n => !row(n).hidden && !panel(n).hidden);
 
 await am.showArticleDetail({ ...withLinks }); await tick(150);
-assert.equal(d.querySelector('.detail-tabs').getAttribute('role'), 'tablist');
-assert.deepEqual(shown(), ['summary'], 'opens on Summary');
-assert.equal(tab('summary').getAttribute('aria-selected'), 'true');
-assert(!tab('links').hidden, 'links found → Links tab');
-assert.equal(tab('links').querySelector('.detail-tab-n').textContent, '2', 'with the number of links');
-assert(!d.querySelector('details.detail-original'), 'the original is a tab now, not a collapsed section');
+assert.deepEqual(shown(), [], 'every section starts folded');
+assert(!panel('article').hidden && panel('article').textContent.includes('Body one.'), 'the article stands below them, never folded');
+assert(head('summary').compareDocumentPosition(panel('article')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'summary above the text');
+assert(!row('links').hidden && head('links').querySelector('.detail-tab-n').textContent === '2', 'links found: their row, with the number');
+head('summary').click();
+assert.deepEqual(shown(), ['summary']); assert.equal(head('summary').getAttribute('aria-expanded'), 'true');
+head('notes').click(); assert.deepEqual(shown(), ['summary', 'notes'], 'rows open on their own');
+head('summary').click(); assert.deepEqual(shown(), ['notes'], 'and fold again');
 
-tab('article').click();
-assert.deepEqual(shown(), ['article']);
-assert(panel('article').textContent.includes('Body one.'), 'the full article');
-// keyboard: → wraps to Summary, ← goes back
-tab('article').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-assert.deepEqual(shown(), ['summary']);
-tab('summary').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
-assert.deepEqual(shown(), ['article']);
-
-// the next article opens on the same tab
+// what is open stays open for the next article
+head('links').click();
 await am.showArticleDetail({ ...noLinks }); await tick(150);
-assert.deepEqual(shown(), ['article'], 'last tab kept');
-assert(tab('links').hidden, 'no links → no Links tab');
-
-// a remembered Links tab falls back to Summary when the article has none, and comes back when it does
+assert.deepEqual(shown(), ['notes'], 'notes still open');
+assert(row('links').hidden, 'no links → no Links row');
 await am.showArticleDetail({ ...withLinks }); await tick(150);
-tab('links').click(); assert.deepEqual(shown(), ['links']);
+assert.deepEqual(shown(), ['links', 'notes'], 'Links open again once they are found');
+
+// opened for its summary (the bubble after summarising, the feed): the summary stands open, without changing what is remembered
+await am.openArticleInHistory({ ...noLinks }); await tick(150);
+assert(shown().includes('summary'));
 await am.showArticleDetail({ ...noLinks }); await tick(150);
-assert.deepEqual(shown(), ['summary'], 'falls back to Summary');
+assert(!shown().includes('summary'), 'only that time');
+
+// contents / read-aloud open the row a heading lives in; the article's own headings are always there
 await am.showArticleDetail({ ...withLinks }); await tick(150);
-assert.deepEqual(shown(), ['links'], 'Links again once they are found');
-
-// notes tab: always there for a saved article
-tab('notes').click(); assert.deepEqual(shown(), ['notes']);
-
-// contents / read-aloud reveal the tab a heading lives in
-tab('summary').click();
 const rt = await imp('modules/readingTools.js');
 const heads = rt.collectHeadings(d.getElementById('articleDetailContent'));
 assert(heads.some(h => h.text === 'Part one'), 'headings of the article are in the contents');
-const h2 = heads.find(h => h.text === 'Part one').el;
-const p = h2.closest('[role="tabpanel"]');
-d.querySelector(`[role="tab"][aria-controls="${p.id}"]`).click();
-assert.deepEqual(shown(), ['article']);
+assert(!heads.some(h => /^(Summary|Notes|Links|Ask)\s*\d*$/.test(h.text)), 'the row heads are no contents entries: ' + heads.map(h => h.text).join());
 console.log('TEST 264 OK'); process.exit(0);

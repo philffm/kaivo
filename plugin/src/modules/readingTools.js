@@ -12,7 +12,7 @@ export function collectHeadings(root) {
   const card = root.querySelector('.article-detail-card') || root;
   const out = [];
   card.querySelectorAll('h1, h2, h3, h4').forEach(el => {
-    if (el.parentElement === card || el.closest('#qaMount, .paper-row, .sendsheet')) return;
+    if (el.parentElement === card || el.closest('#qaMount, .paper-row, .sendsheet, .detail-sec-title')) return;
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (text) out.push({ el, text: text.length > 70 ? text.slice(0, 69) + '…' : text, level: Number(el.tagName[1]) });
   });
@@ -47,10 +47,10 @@ export function mountReadingTools({ scroller, content, article = null, doc = doc
   const meta = (article && article.meta) || {};
   const summaryEl = () => content.querySelector('.summary-box > div:not(#qaMount)');
   const originalEl = () => content.querySelector('.detail-original-body') || content.querySelector('details > div');
-  // The detail view shows one tab at a time: before reading or jumping into a hidden one, switch to it.
+  // The detail view folds its sections: before reading or jumping into a folded one, open it.
   const reveal = (el) => {
-    const panel = el && el.closest('[role="tabpanel"]');
-    if (panel && panel.hidden) { const tab = content.querySelector('[role="tab"][aria-controls="' + panel.id + '"]'); if (tab) tab.click(); }
+    const panel = el && el.closest('.detail-panel');
+    if (panel && panel.hidden) { const head = content.querySelector('.detail-head[aria-controls="' + panel.id + '"]'); if (head) head.click(); }
     for (let d = el && el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
   };
   const langName = (c) => { try { return new Intl.DisplayNames([doc.documentElement.lang || 'en'], { type: 'language' }).of(langBase(c)) || c; } catch (_) { return c; } };
