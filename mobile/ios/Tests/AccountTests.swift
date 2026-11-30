@@ -224,6 +224,31 @@ final class AccountTests: XCTestCase {
         XCTAssertEqual(account.problem, .appleNoEmail)
     }
 
+    func testTheAccountOfSafariIsOfferedAndTakenOnlyWithATap() async {
+        var connection = ModelConnection(mode: "cloud", service: "cloud", name: "byPhil Cloud", format: "openai", url: "https://byphil.test/chat", model: "m",
+                                         key: FakeByPhil.token(ends: .now + 86_400))
+        let account = Account(api: ByPhilAPI(base: URL(string: "https://byphil.test")!, session: FakeByPhil.session), vault: vault, safari: { connection })
+        FakeByPhil.answer("/v1/auth/me", 200, #"{"success":true,"record":\#(user)}"#)
+        await account.lookAtSafari()
+        XCTAssertEqual(account.fromSafari?.user.email, "a@example.org")
+        XCTAssertFalse(account.signedIn, "offered, not taken")
+        await account.continueFromSafari()
+        XCTAssertEqual(account.session?.token, connection.key)
+        await account.signOut()
+        FakeByPhil.answer("/v1/auth/me", 401, "{}")
+        await account.lookAtSafari()
+        XCTAssertNil(account.fromSafari, "a session the service refuses is not offered")
+        for key in [FakeByPhil.token(ends: .now - 10), "aish_license_key", ""] {
+            connection.key = key
+            await account.lookAtSafari()
+            XCTAssertNil(account.fromSafari)
+        }
+        connection.mode = "own"
+        connection.key = FakeByPhil.token(ends: .now + 86_400)
+        await account.lookAtSafari()
+        XCTAssertNil(account.fromSafari, "a key of one's own is never sent to byPhil")
+    }
+
     func testWhatATransactionDoesAfterTheAnswer() {
         XCTAssertEqual(PassStore.settle(ByPhilAPI.Offline()).finish, false)
         XCTAssertEqual(PassStore.settle(ByPhilAPI.Refused(status: 500, code: "")).finish, false)

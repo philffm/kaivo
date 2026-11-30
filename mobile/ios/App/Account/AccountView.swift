@@ -96,6 +96,16 @@ struct SignInSections: View {
     var body: some View {
         @Bindable var account = account
         if account.otpId == nil {
+            if let offered = account.fromSafari {
+                Section {
+                    Button { Task { await account.continueFromSafari() } } label: {
+                        Label("Continue as \(offered.user.email)", systemImage: "safari")
+                    }
+                    .accessibilityIdentifier("sign-in-safari")
+                } footer: {
+                    Text("Kaivo in Safari is signed in to this account.")
+                }
+            }
             Section {
                 apple
                     .listRowInsets(EdgeInsets())
@@ -103,6 +113,7 @@ struct SignInSections: View {
             } footer: {
                 Text("If you bought a pass on the web, choose “Share My Email” with that address: “Hide My Email” makes a new account.")
             }
+            .task { await account.lookAtSafari() }
             Section {
                 TextField("E-mail address", text: $account.email)
                     .textContentType(.emailAddress)

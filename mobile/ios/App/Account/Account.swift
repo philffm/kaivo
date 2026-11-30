@@ -30,13 +30,18 @@ final class Account {
     /// sign-in that merely ran out keeps everything, so that signing in again carries on.
     @ObservationIgnored var leaving: (() async -> Void)?
 
+    /// The account Kaivo in Safari is signed in to, offered for one tap while the app is signed out.
+    private(set) var fromSafari: Session?
+
     let api: ByPhilAPI
+    @ObservationIgnored private let safari: () -> ModelConnection?
     @ObservationIgnored private let vault: SyncVault
     private static let key = "session"
 
-    init(api: ByPhilAPI = ByPhilAPI(), vault: SyncVault = Account.vault) {
+    init(api: ByPhilAPI = ByPhilAPI(), vault: SyncVault = Account.vault, safari: @escaping () -> ModelConnection? = { SafariModel.load() }) {
         self.api = api
         self.vault = vault
+        self.safari = safari
         session = Account.stored(in: vault)
     }
 
@@ -121,6 +126,25 @@ final class Account {
     }
 
     func appleStopped() { problem = .apple }
+
+    /// Safari hands the app the session it asks byPhil Cloud with (bg/nativeLibrary.js). Where that is a sign-in that
+    /// still holds, it is offered; nothing is taken over without the tap.
+    func lookAtSafari(now: Date = .now) async {
+        guard session == nil, let connection = safari(), connection.mode == "cloud",
+              let end = Account.end(of: connection.key), end > now, let user = try? await api.me(token: connection.key) else {
+            fromSafari = nil
+            return
+        }
+        fromSafari = Session(token: connection.key, user: user)
+    }
+
+    func continueFromSafari() async {
+        guard let offered = fromSafari, session == nil else { return }
+        problem = nil
+        await arrive(offered)
+        fromSafari = nil
+        otpId = nil
+    }
 
     func startOver() {
         otpId = nil
