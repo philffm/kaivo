@@ -75,13 +75,16 @@ export function createDockSheet({ host, startScreen = 'history', getMode = () =>
     shown = false; render();
     if (inside && opener && opener.isConnected) opener.focus();
   }
+  const escape = () => { if (shown && current() !== 'pin') close(); };   // a sheet kept in the corner stays
   const toggle = (s) => { if (shown && (!s || s === screen)) close(); else open(s); };
 
   win.addEventListener('resize', () => { if (shown) render(); });
   win.addEventListener('message', (e) => {
-    if (frame && e.source === frame.contentWindow && e.origin === win.location.origin && e.data && e.data.aishFloat === 'close') close();
+    if (!frame || e.source !== frame.contentWindow || e.origin !== win.location.origin || !e.data) return;
+    if (e.data.aishFloat === 'close') close();
+    else if (e.data.aishFloat === 'escape') escape();   // Esc pressed inside the app, which had no use for it
   });
-  doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && shown && current() !== 'pin') close(); });
+  doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) escape(); });
   host.dataset.state = 'closed';
   return { toggle, open, close, isOpen: () => shown };
 }
