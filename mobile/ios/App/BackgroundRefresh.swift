@@ -15,6 +15,13 @@ final class AppModels {
         return sync
     }()
     lazy var feeds = FeedsModel()
+    lazy var account: Account = {
+        let account = Account()
+        // the cloud library belongs to the account: it goes with it
+        account.leaving = { [sync] in await sync.leaveCloud() }
+        return account
+    }()
+    lazy var pass = PassStore(account: account)
 }
 
 /// Now and then the system lets the app work for a moment without being opened: feeds are fetched and the library is

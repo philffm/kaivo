@@ -7,6 +7,8 @@ import Observation
 final class SyncModel {
     enum Problem: Equatable {
         case notACode, wrongWords, noLibrary, login, needsHTTPS
+        /// Kaivo Cloud: not signed in, without the pass, or full.
+        case signIn, passNeeded, full
         /// A folder in iCloud Drive whose files are not all here yet.
         case onItsWay
         /// Whatever else, in the words it came in.
@@ -16,6 +18,9 @@ final class SyncModel {
 
         init(said: String) {
             if said.contains("still downloading") { self = .onItsWay }
+            else if said.contains("to use Kaivo Cloud") { self = .signIn }
+            else if said.contains("needs the Support Pass") { self = .passNeeded }
+            else if said.contains("storage is full") { self = .full }
             else if said.contains("not a Kaivo library code") { self = .notACode }
             else if said.contains("Wrong passphrase") { self = .wrongWords }
             else if said.contains("no Kaivo library") { self = .noLibrary }
@@ -222,6 +227,41 @@ final class SyncModel {
             guard !Task.isCancelled else { return }
             await self?.fetch()
         }
+    }
+
+    /// nil where the cloud did not answer; the reason is then in `problem`.
+    func cloudHasLibrary() async -> Bool? {
+        guard let sync else { return nil }
+        problem = nil
+        do { return try await sync.cloudHasLibrary() } catch {
+            problem = Problem(error)
+            return nil
+        }
+    }
+
+    func suggestWords() async -> String { (try? await sync?.suggestWords()) ?? "" }
+
+    /// Joins or makes the account's cloud library; true when it is connected.
+    func connectCloud(words: String, account: String, new: Bool) async -> Bool {
+        guard let sync, !fetching, !joining else { return false }
+        problem = nil
+        joining = true
+        defer { joining = false }
+        do {
+            await library.settled()
+            try await sync.connectCloud(words: words, account: account, new: new)
+        } catch {
+            problem = Problem(error)
+            return false
+        }
+        Task { await fetch() }
+        return true
+    }
+
+    /// The account goes from this device: its cloud library is disconnected. What was fetched stays.
+    func leaveCloud() async {
+        await refresh()
+        if state?.service == "cloud" { await leave() }
     }
 
     func leave() async {

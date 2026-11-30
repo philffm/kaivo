@@ -7,6 +7,8 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var library: Library
     @State private var sync: SyncModel
+    @State private var account: Account
+    @State private var pass: PassStore
     @State private var feeds: FeedsModel
     @State private var status = ExtensionStatus()
     @State private var speaker = Speaker()
@@ -24,6 +26,8 @@ struct RootView: View {
         let models = AppModels.shared
         _library = State(initialValue: models.library)
         _sync = State(initialValue: models.sync)
+        _account = State(initialValue: models.account)
+        _pass = State(initialValue: models.pass)
         _feeds = State(initialValue: models.feeds)
     }
 
@@ -39,12 +43,18 @@ struct RootView: View {
             .environment(summaries)
             .environment(questions)
             .environment(sync)
+            .environment(account)
+            .environment(pass)
+            // renewals and purchases that wait are heard from the start on
+            .task { pass.start() }
             // a scanned library code leads straight to the screen that asks before it connects
             .sheet(isPresented: $sync.shown) {
                 NavigationStack {
                     LibrarySyncView().toolbar { Button("Done") { sync.shown = false } }
                 }
                 .environment(sync)
+                .environment(account)
+                .environment(pass)
             }
             .fullScreenCover(item: Binding(get: { WakeCenter.shared.playing }, set: { WakeCenter.shared.playing = $0 })) { request in
                 WakePlayerView(request: request)
@@ -94,7 +104,12 @@ struct RootView: View {
                 if phase == .active {
                     status.refresh()
                     takeHandedOver()
-                    Task { await sync.fetch() }
+                    // the session is renewed and the pass looked at before the library is asked for
+                    Task {
+                        await account.refresh()
+                        await pass.finishOpen()
+                        await sync.fetch()
+                    }
                     Task { await feeds.refresh(ifOlderThan: 15 * 60) }
                     // what arrives while the app is in front shows at once
                     inbox.start([SafariInbox.directory, SharedLinks.directory]) { takeHandedOver() }
@@ -265,6 +280,8 @@ enum LaunchOptions {
     static var screenshots: Bool { debugValue("KaivoScreenshots") != nil }
     /// `-KaivoWriteBack YES`: runs of the library also write back. For trying it against a test place.
     static var writeBack: Bool { debugValue("KaivoWriteBack") != nil }
+    /// `-KaivoAPI http://localhost:3926`: byPhil's service stood in for by a test server.
+    static var api: URL? { debugValue("KaivoAPI").flatMap { URL(string: $0) } }
     /// Made-up feeds and articles instead of the real ones (never in a release build).
     static var samples: Bool { screenshots || debugValue("KaivoSamples") != nil }
 

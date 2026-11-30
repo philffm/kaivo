@@ -159,13 +159,18 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - Tests
+      - path: Tests
+        excludes: [Kaivo.storekit]
+      # the local test store of the Support Pass (Tests/PassTests.swift; also used when the app is run from Xcode)
+      - path: Tests/Kaivo.storekit
+        buildPhase: resources
       # what the extension computes, and every other platform has to compute the same
       - path: ../../plugin/tests/fixtures/sync-vector.json
         group: Tests
         buildPhase: resources
     dependencies:
       - target: Kaivo
+      - sdk: StoreKitTest.framework
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(KAIVO_BUNDLE_ID).tests
@@ -228,6 +233,7 @@ schemes:
       targets: [KaivoTests]
     run:
       config: Debug
+      storeKitConfiguration: Tests/Kaivo.storekit
     archive:
       config: Release
   # records the App Store preview: videos/scripts/ios-preview.mjs

@@ -31,7 +31,7 @@ struct ModelServer: Equatable {
 }
 
 enum SummaryError: LocalizedError {
-    case noServer, unreachable(String), refused(Int), signIn, empty
+    case noServer, unreachable(String), refused(Int), signIn, pass, empty
 
     var errorDescription: String? {
         switch self {
@@ -39,6 +39,7 @@ enum SummaryError: LocalizedError {
         case .unreachable(let why): String(localized: "The model server cannot be reached: \(why)")
         case .refused(let code): String(localized: "The model server answered with error \(code).")
         case .signIn: String(localized: "The key or sign-in from Safari was not accepted. Open Kaivo in Safari once, then try again.")
+        case .pass: String(localized: "Your sign-in or Support Pass was not accepted. Open Settings → Account.")
         case .empty: String(localized: "The model gave no usable summary.")
         }
     }
@@ -59,6 +60,8 @@ struct ModelEndpoint: Equatable {
     /// Said to a model on one's own server only: some hosted models refuse it, and the extension does not send it.
     var temperature: Double?
     var fromSafari = false
+    /// The account signed in in the app, with its Support Pass.
+    var fromAccount = false
     /// Who gets the text, as the reader knows it.
     var name: String
 
@@ -96,15 +99,23 @@ struct ModelEndpoint: Equatable {
         return ModelEndpoint(url: url, model: "apple-intelligence", format: .device, name: String(localized: "This device"))
     }
 
-    /// Safari's connection unless the reader chose the own server; whichever works when the other cannot. A server the
-    /// reader set up comes before the device's own model, which needs no setting up.
-    static func choose(safari: ModelEndpoint?, own: ModelEndpoint?, preferOwn: Bool, device: ModelEndpoint? = nil) -> ModelEndpoint? {
-        (preferOwn ? own ?? safari : safari ?? own) ?? device
+    /// byPhil Cloud for the Support Pass of the account signed in in the app, asked as the extension asks it.
+    static func account(_ session: Account.Session?, base: URL = ByPhilAPI.standard) -> ModelEndpoint? {
+        guard let session, session.user.hasPass else { return nil }
+        return ModelEndpoint(url: base.appending(path: "v1/projects/ai_summary_helper/chat"), model: "google/gemini-3.8-flash",
+                             headers: ["Authorization": "Bearer " + session.token, "X-AISH-Feature": "summary"],
+                             fromAccount: true, name: "byPhil Cloud")
+    }
+
+    /// Safari's connection unless the reader chose the own server; whichever works when the other cannot. Where the
+    /// reader set up neither, the pass of the signed-in account; the device's own model comes last.
+    static func choose(safari: ModelEndpoint?, own: ModelEndpoint?, preferOwn: Bool, account: ModelEndpoint? = nil, device: ModelEndpoint? = nil) -> ModelEndpoint? {
+        (preferOwn ? own ?? safari : safari ?? own) ?? account ?? device
     }
 
     static var current: ModelEndpoint? {
         choose(safari: SafariModel.load().flatMap { safari($0) }, own: own(.saved), preferOwn: UserDefaults.standard.bool(forKey: "summaryOwnServer"),
-               device: device(DeviceModel.state))
+               account: account(Account.stored()), device: device(DeviceModel.state))
     }
 
     /// This device or the reader's own network.
@@ -178,11 +189,12 @@ struct ModelEndpoint: Equatable {
 struct ModelClient {
     var session: URLSession = .shared
 
-    private func answer(_ request: URLRequest, fromSafari: Bool) async throws -> Data {
+    private func answer(_ request: URLRequest, fromSafari: Bool, fromAccount: Bool = false) async throws -> Data {
         do {
             let (data, response) = try await session.data(for: request)
             let code = (response as? HTTPURLResponse)?.statusCode ?? 200
             if fromSafari && (code == 401 || code == 403) { throw SummaryError.signIn }
+            if fromAccount && (code == 401 || code == 402 || code == 403) { throw SummaryError.pass }
             guard (200..<300).contains(code) else { throw SummaryError.refused(code) }
             return data
         } catch let error as URLError {
@@ -200,7 +212,7 @@ struct ModelClient {
 
     func ask(_ endpoint: ModelEndpoint, system: String, user: String) async throws -> String {
         if endpoint.format == .device { return try await DeviceModel.ask(system: system, user: user) }
-        return ModelEndpoint.text(of: try await answer(endpoint.request(system: system, user: user), fromSafari: endpoint.fromSafari))
+        return ModelEndpoint.text(of: try await answer(endpoint.request(system: system, user: user), fromSafari: endpoint.fromSafari, fromAccount: endpoint.fromAccount))
     }
 }
 

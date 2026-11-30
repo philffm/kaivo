@@ -2,11 +2,12 @@ import SwiftUI
 
 /// "Settings": the synced library first, then the model, then Kaivo in Safari. Shown as a sheet.
 struct SettingsView: View {
-    enum Page: Hashable { case sync, model, safari, storage }
+    enum Page: Hashable { case sync, model, safari, storage, account }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(ExtensionStatus.self) private var status
     @Environment(SyncModel.self) private var sync
+    @Environment(Account.self) private var account
     @State private var path: [Page]
     @State private var welcoming = false
 
@@ -63,9 +64,17 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings-welcome")
                 }
                 Section {
-                    Text("Delete your account in Kaivo in Safari: More → Settings → Account.").font(.footnote)
-                } header: {
-                    Text("Your account")
+                    NavigationLink(value: Page.account) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Account and Support Pass")
+                                if let user = account.user { Text(verbatim: user.email).font(.footnote).foregroundStyle(.secondary) }
+                            }
+                        } icon: {
+                            Image(systemName: "person.crop.circle")
+                        }
+                    }
+                    .accessibilityIdentifier("settings-account")
                 }
                 Section {
                     if let url = URL(string: "https://kaivo.byphil.eu/privacy.html") { Link("Privacy policy", destination: url) }
@@ -83,6 +92,7 @@ struct SettingsView: View {
                 case .model: ModelServerView()
                 case .safari: SafariSetupView()
                 case .storage: StorageView()
+                case .account: AccountView()
                 }
             }
             .task { await sync.refresh() }

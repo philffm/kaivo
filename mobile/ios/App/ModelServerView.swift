@@ -18,11 +18,14 @@ struct ModelServerView: View {
 
     private var fromSafari: ModelEndpoint? { safari.flatMap { ModelEndpoint.safari($0) } }
     private var active: ModelEndpoint? {
-        ModelEndpoint.choose(safari: fromSafari, own: .own(server), preferOwn: preferOwn, device: .device(device))
+        ModelEndpoint.choose(safari: fromSafari, own: .own(server), preferOwn: preferOwn, account: .account(Account.stored()), device: .device(device))
     }
 
     var body: some View {
         Form {
+            if active?.fromAccount == true {
+                Section { Label("With your Support Pass, summaries come from byPhil Cloud.", systemImage: "checkmark.circle.fill") }
+            }
             if device != .unsupported { onDevice }
             Section {
                 if let safari {

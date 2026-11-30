@@ -22,12 +22,17 @@ server in the user's own network. For the review you can use:
 Before the first request to a server on the internet, the extension and the app name the recipient and ask for
 permission. The permission can be withdrawn under Models & API (extension) and Model (app).
 
-**Purchases**
-The iOS app sells nothing and links to no purchase. A pass bought outside the App Store keeps working when the user
-signs in. [DECIDE: keep this sentence, or sell the pass as an in-app subscription first. See ../APPSTORE.md, Money.]
+**Support Pass (in-app subscription)**
+Settings (gear) > Account and Support Pass > sign in with the test account above > Support Pass. Two auto-renewable
+subscriptions, monthly and yearly; "Restore purchases" is on the same screen, with the terms of use and the privacy
+policy. The pass unlocks (a) AI summaries from byPhil Cloud and (b) Kaivo Cloud, encrypted storage that keeps the
+library on all devices: Settings > Sync > Kaivo Cloud. The account is needed because the pass and the stored library
+belong to it and work on the user's other devices; everything else works without an account. A pass bought on the web
+for the same account is honoured.
 
 **Account deletion**
-Safari > Kaivo extension > More > Settings > Account > Delete account.
+Settings > Account and Support Pass > Delete account. A subscription bought with Apple is cancelled by the user; the app
+says so and opens the subscription settings.
 
 **Website access**
 The extension asks for all websites because the reader may summarize, save or highlight any page, and may keep the
@@ -41,6 +46,9 @@ Audio: reading articles aloud and playing podcast episodes. Fetch: refreshing th
 
 Before sending:
 * This repository is public: type the test account into App Store Connect only, never into this file.
-* The test account must work without a code that only we receive. A fixed code for one review address, or an API key with
-  a small spending limit, avoids a rejection under 2.1.
+* The test account must work without a code that only we receive (open: a fixed code for one review address, set on the
+  server only).
+* That account must stand in `BILLING_TESTERS` on the server, or the reviewer's sandbox purchase unlocks nothing.
+* The Paid Apps agreement must be active, the server deployed with `APPLE_APP_ID` and the `CLOUD_S3_*` values, and the
+  notification address entered, before the app is submitted.
 * Check the menu names above on the build that is submitted.

@@ -4,6 +4,9 @@ import UIKit
 /// "Sync": the library the browser keeps in an encrypted place, joined with the code it shows for a phone.
 struct LibrarySyncView: View {
     @Environment(SyncModel.self) private var sync
+    @Environment(Account.self) private var account
+    /// What byPhil says about the cloud of the signed-in account; nil before it answered.
+    @State private var cloud: ByPhilAPI.Cloud?
     @State private var asking = false
     /// Before writing back is switched on, the backup is asked for.
     @State private var backup = false
@@ -24,6 +27,10 @@ struct LibrarySyncView: View {
         .navigationTitle("Sync")
         .navigationBarTitleDisplayMode(.inline)
         .task { await sync.refresh() }
+        .task(id: account.session?.token) {
+            guard let token = account.session?.token else { cloud = nil; return }
+            cloud = try? await account.api.cloud(token: token)
+        }
         .sheet(isPresented: $backup) { BackupFirst { Task { await sync.setWriteBack(true) } } }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { result in
             if case .success(let folder) = result { Task { await sync.read(folder: folder) } }
@@ -50,9 +57,22 @@ struct LibrarySyncView: View {
                 .listRowBackground(Color.clear)
             }
             Section {
+                if account.hasPass && cloud?.available == true {
+                    NavigationLink { CloudSetupView() } label: { cloudRow(Text("No server to set up. Encrypted on this device.")) }
+                        .accessibilityIdentifier("sync-cloud")
+                } else if !account.hasPass {
+                    NavigationLink { PassView() } label: { cloudRow(Text("Part of the Support Pass.")) }
+                        .accessibilityIdentifier("sync-cloud")
+                } else {
+                    cloudRow(Text("Not available yet.")).foregroundStyle(.secondary)
+                }
+            }
+            Section {
                 Label("On your computer, in Kaivo: Settings → Backup & sync → your place", systemImage: "1.circle")
                 Label("Show code for the phone", systemImage: "2.circle")
                 Label("Scan the QR code with the camera of this device", systemImage: "3.circle")
+            } header: {
+                Text("Your own place")
             } footer: {
                 problem
             }
@@ -68,7 +88,8 @@ struct LibrarySyncView: View {
             VStack(spacing: 8) {
                 primary("Paste code") { Task { await sync.read(UIPasteboard.general.string ?? "") } }
                     .disabled(!sync.available)
-                Text("No place yet? You set it up on your computer.").font(.footnote).foregroundStyle(.secondary)
+                // with the pass a library can also be started here, in the cloud
+                if !account.hasPass { Text("No place yet? You set it up on your computer.").font(.footnote).foregroundStyle(.secondary) }
             }
             .padding([.horizontal, .bottom], 16)
         }
@@ -183,7 +204,9 @@ struct LibrarySyncView: View {
             }
             Section {
                 LabeledContent("Articles") { Text(verbatim: state.articles.formatted()) }
-                if state.service == "folder" {
+                if state.service == "cloud" {
+                    LabeledContent("Server") { Text(verbatim: "Kaivo Cloud") }
+                } else if state.service == "folder" {
                     LabeledContent("Folder") { Text(verbatim: state.root == "." ? state.server ?? "" : (state.server ?? "") + "/" + state.root) }
                 } else {
                     LabeledContent("Server") { Text(verbatim: state.server ?? "") }
@@ -239,12 +262,26 @@ struct LibrarySyncView: View {
                 case .noLibrary: Text("There is no Kaivo library in that folder yet. Set up sync on your computer first.")
                 case .onItsWay: Text("iCloud is still downloading files. Sync again in a moment.")
                 case .login: Text("The server did not accept the login.")
+                case .signIn: Text("Sign in under Settings → Account to use Kaivo Cloud.")
+                case .passNeeded: Text("Kaivo Cloud needs the Support Pass.")
+                case .full: Text("Your cloud storage is full.")
                 case .needsHTTPS: Text("This address needs https.")
                 case .other(let said): Text(verbatim: said)
                 }
             }
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.red)
+        }
+    }
+
+    private func cloudRow(_ line: Text) -> some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: "Kaivo Cloud").font(.headline)
+                line.font(.subheadline).foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: "lock.icloud")
         }
     }
 

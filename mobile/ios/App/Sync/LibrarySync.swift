@@ -64,11 +64,13 @@ struct LibrarySync {
     let place: PlaceFolder
 
     /// The library in this folder, its secrets in the Keychain.
-    init(folder: URL, vault: SyncVault, writeBack: Bool = false, network: URLSessionConfiguration = .ephemeral) throws {
+    init(folder: URL, vault: SyncVault, writeBack: Bool = false, network: URLSessionConfiguration = .ephemeral,
+         session: @escaping @Sendable () -> String? = { Account.stored()?.token }, cloudAPI: URL? = LaunchOptions.api) throws {
         self.folder = folder
         storage = try SyncStorage(url: folder.appending(path: "library.sqlite"))
         place = PlaceFolder(bookmark: folder.appending(path: "place.bookmark"))
-        host = try SyncHost(storage: try GuardedStorage(storage, vault: vault), writeBack: writeBack, folder: place, network: network)
+        host = try SyncHost(storage: try GuardedStorage(storage, vault: vault), writeBack: writeBack, folder: place, network: network,
+                            session: session, cloudAPI: cloudAPI)
     }
 
     /// Joins the library in a folder of Files. `bookmark` remembers the folder, `root` says where in it the library lies.
@@ -83,6 +85,24 @@ struct LibrarySync {
             try? place.remember(before)
             throw error
         }
+    }
+
+    /// Whether the account's Kaivo Cloud already holds a library.
+    func cloudHasLibrary() async throws -> Bool {
+        struct Answer: Decodable { let exists: Bool }
+        return try JSONDecoder().decode(Answer.self, from: try await host.run("return sync.cloudLibrary();")).exists
+    }
+
+    /// Six words for a new library in the cloud.
+    func suggestWords() async throws -> String {
+        try JSONDecoder().decode(String.self, from: try await host.run("return sync.suggestWords();"))
+    }
+
+    /// Joins the library in the account's cloud, or (`new`) makes one there from this device.
+    func connectCloud(words: String, account: String, new: Bool) async throws {
+        let target = backupBeforeJoin, storage = storage
+        try await host.read { _ in try storage.backup(to: target) }
+        _ = try await host.run(new ? "return sync.createCloudLibrary(input);" : "return sync.joinCloud(input);", input: ["passphrase": words, "account": account])
     }
 
     /// nil when this is no code of a library.
