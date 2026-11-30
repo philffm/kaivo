@@ -1,5 +1,6 @@
 // history/detail.js — the article detail view: title edit, source card, Q&A, tags, citation, the action toolbar and its
 // editor. Loaded the first time an article is opened (articleManager.js re-exports showArticleDetail / openArticleInHistory).
+import { isKeptOpen, keepOpen } from '../foldState.js';
 import { mountReadingTools } from '../readingTools.js';
 import { modelIcon } from '../modelBadge.js';
 import { icon, iconEl, labelNodes, setLabel } from '../icons.js';
@@ -391,8 +392,6 @@ export function openArticleInHistory(article) {
 
 // ── Sections: Summary · Ask · Links · Notes, folded rows above the article's text (as in the iOS reader) ──
 // Each row opens on its own; what is open stays open for the next article. Links shows once links are found.
-const OPEN_PREF = 'aish.detailOpen';
-const openRows = new Set((() => { try { const v = JSON.parse(localStorage.getItem(OPEN_PREF) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; } })());
 /** Wires the section rows inside `root`; `open` names rows to show open this time. Returns { show(name, on), count(name, n), isOpen(name) }. */
 export function mountDetailSections(root, { open = [] } = {}) {
     const heads = [...root.querySelectorAll('.detail-head')];
@@ -412,12 +411,11 @@ export function mountDetailSections(root, { open = [] } = {}) {
     };
     for (const h of heads) {
         const name = h.dataset.tab;
-        paint(h, openRows.has(name) || open.includes(name));
+        paint(h, isKeptOpen(name) || open.includes(name));
         h.addEventListener('click', () => {   // what the reader opens or folds is what the next article shows
             const on = !isOpen(name);
             show(name, on);
-            if (on) openRows.add(name); else openRows.delete(name);
-            try { localStorage.setItem(OPEN_PREF, JSON.stringify([...openRows])); } catch (_) { /* per-viewer convenience only */ }
+            keepOpen(name, on);
         });
     }
     const count = (name, n) => {

@@ -1,6 +1,8 @@
 // Read mode page (readerPage.html/js): sanitized text, summary + highlights, reading prefs persisted, missing article.
 import { setup, imp, tick } from './harness.mjs'; import assert from 'assert'; import fs from 'fs';
 const { store, w } = setup({});
+const kept = {};   // the page's localStorage (the test page has none of its own)
+Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: (k) => { delete kept[k]; } } });
 const { SK, articleRecKey } = await imp('../src/modules/storageKeys.js');
 const page = fs.readFileSync(new URL('../src/readerPage.html', import.meta.url), 'utf8');
 assert(!/<script(?![^>]*\bsrc=)/i.test(page), 'no inline script (extension CSP)');
@@ -24,6 +26,15 @@ assert(d.querySelector('.rp-toc'), 'contents for 3+ headings');
 d.getElementById('rpLarger').click(); d.querySelector('[data-theme="dark"]').click();
 assert.equal(d.documentElement.dataset.rpTheme, 'dark');
 assert.equal(store['reader:prefs'].size, 3); assert.equal(store['reader:prefs'].theme, 'dark');
-d.querySelector('[data-view="summary"]').click();
-assert.equal(d.documentElement.dataset.rpView, 'summary');
+// the summary is a row that folds open above the text; Ask is the next one
+assert(!d.querySelector('[data-view]'), 'no view switch any more');
+const sumHead = d.querySelector('.rp-summary .rp-fold-head'), sumBody = d.getElementById('rpSumBody');
+assert(sumBody.hidden && sumHead.getAttribute('aria-expanded') === 'false' && /Short summary/.test(sumBody.textContent), 'folded at first');
+assert(sumHead.compareDocumentPosition(d.querySelector('.rp-content')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'above the text');
+sumHead.click(); assert(!sumBody.hidden && sumHead.getAttribute('aria-expanded') === 'true');
+assert.deepEqual(JSON.parse(kept['aish.detailOpen']), ['summary'], 'remembered, in the memory the article view uses too');
+assert(/\.rp-fold-head \.icon \{[^}]*width:[^}]*height:/.test(fs.readFileSync(new URL('../src/readerPage.css', import.meta.url), 'utf8')), 'the row icons have a size (an unsized svg is 150 px high)');
+const askHead = d.querySelector('.rp-ask .rp-fold-head'); assert(askHead && d.getElementById('rpAskBody').hidden);
+d.getElementById('rpAskItem').click(); await tick(200);
+assert(!d.getElementById('rpAskBody').hidden && d.getElementById('rpAskBody').children.length > 0, 'the menu opens the Ask row and builds the question box');
 console.log('TEST 136 OK');
