@@ -3547,11 +3547,11 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
 .feed-toolbar .btn-sm.active { outline: 2px solid var(--accent); }
 #feedRefreshBtn.spinning { opacity: 0.6; animation: feed-spin 1s linear infinite; }
 @keyframes feed-spin { to { transform: rotate(360deg); } }
-.feed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.feed-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 .feed-item h4 { margin: 0 0 2px; font-size: var(--fs-base); line-height: 1.3; }
 .feed-item.is-read h4, .feed-item.is-read .feed-snippet { opacity: 0.55; }
-.feed-snippet { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.feed-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: nowrap; align-items: center; }
+.feed-snippet { margin: 4px 8px 0 0; font-size: var(--fs-sm); color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.feed-actions { display: flex; flex: none; flex-wrap: nowrap; align-items: center; }
 
 .feed-sub-error { font-size: var(--fs-xs); color: var(--danger-text); }
 .feed-icon-btn { background: transparent; border: none; cursor: pointer; color: var(--text-muted); font-size: var(--fs-base); }
@@ -3593,8 +3593,27 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
 .action-btn .btn-label { display: none; font-size: var(--fs-md); font-weight: 600; }
 @media (min-width: 481px) { .action-btn .btn-label { display: inline; } }
 .feed-item { cursor: pointer; }
-.feed-badge { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: var(--radius-full); font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; background: color-mix(in srgb, var(--ok-bright) 15%, transparent); color: var(--ok-bright); }
-.feed-actions .button-primary.btn-sm { margin-left: auto; }
+/* A day's items are one list (as the phone inbox): a row each, with the source left and round buttons right */
+.feed-list > li:not(.feed-item, .feed-stack) { margin: 8px 0; }
+.feed-list > li:first-child { margin-top: 0; }
+.article-card.feed-item { margin: 0; padding: 12px 6px 2px 14px; border-radius: 0; border-bottom-width: 0; }
+.feed-list > li:not(.feed-item, .feed-stack) + .feed-item, .feed-list > .feed-item:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.article-card.feed-item:not(:has(+ .feed-item, + .feed-stack)), .feed-list > .feed-stack:not(:has(+ .feed-item, + .feed-stack)) { margin-bottom: 4px; border-bottom: 1px solid var(--outline); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.feed-list > li:not(.feed-item, .feed-stack) + .feed-item:not(:has(+ .feed-item, + .feed-stack)), .feed-list > .feed-item:first-child:not(:has(+ .feed-item, + .feed-stack)) { border-radius: var(--radius-lg); }
+.feed-row { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+.feed-row .article-date { display: flex; flex: 1 1 0; min-width: 0; align-items: center; margin: 0; overflow: hidden; white-space: nowrap; font-size: var(--fs-sm); }
+.feed-src { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
+.feed-about { flex: 0 0 auto; white-space: pre; }
+.feed-actions > .feed-act { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; min-width: 38px; height: 38px; min-height: 38px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-secondary); font-size: var(--fs-base); cursor: pointer; }
+.feed-actions > .feed-act:hover { background: var(--glass-input); color: var(--text-primary); }
+.feed-actions > .feed-sum-btn, .feed-actions > .feed-play-btn { background: var(--accent-a12); color: var(--accent); }
+.feed-actions > .feed-play-btn { margin-inline-end: 4px; }
+.feed-actions > .feed-play-btn.is-playing { background: var(--accent); color: var(--on-accent); }
+.feed-actions > .star-button[aria-pressed='true'] { color: var(--favorite); }
+.feed-actions > .feed-act:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
+.feed-item:not(.is-summarized) .feed-open { display: none; }   /* the card itself opens the page */
+html[data-compact] .feed-actions > .feed-act { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+.feed-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; margin-inline-start: 4px; border-radius: var(--radius-full); font-size: var(--fs-xs); font-weight: 700; background: color-mix(in srgb, var(--ok-bright) 15%, transparent); color: var(--ok-bright); }
 
 /* ── Feeds v2: control bar, chips, day groups, sheets, settings panel ─────── */
 .feed-controlbar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -3833,7 +3852,6 @@ body.has-player .feed-undo { bottom: calc(var(--bottom-nav-space) + 190px); }
 .feed-cal-recap { position: absolute; top: 1px; right: 3px; font-size: var(--fs-2xs); line-height: 1; }
 .feed-cal-cell.recap .feed-cal-num { text-decoration: none; }
 
-.feed-actions .feed-play-btn.button-primary.btn-sm { margin-left: 0; }
 
 /* ── Feeds: sticky top bar (hides on scroll down, returns on scroll up — like History) ── */
 .feed-toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; flex-wrap: wrap; }
@@ -5380,7 +5398,7 @@ a.phone-inbox-link:hover strong { text-decoration: underline; }
 .phone-act:hover { background: var(--glass-input); color: var(--text-primary); }
 .phone-act.feed-sum-btn { background: var(--accent-a12); color: var(--accent); }
 .phone-act:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
-.phone-pct { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.row-pct { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
 .phone-card .phone-inbox-error { margin: 8px 0 0; font-size: 12px; }
 .phone-inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .phone-inbox-error { color: var(--danger-text); }

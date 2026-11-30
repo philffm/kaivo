@@ -7,7 +7,7 @@ import { undoToast } from './confirmSheet.js';
 import { SK } from './storageKeys.js';
 import { createInboxManager } from './inboxManager.js';
 import { feedSyncAdapter } from './feedSyncStore.js';
-import { setLabel, setIconLabel, iconEl } from './icons.js';
+import { setRoundFace, iconEl } from './icons.js';
 import { normalizeUrl } from './textUtils.js';
 import { withArticleLock } from './articleLock.js';
 import { storeBuild } from './storeBuild.js';
@@ -156,14 +156,6 @@ function shortLink(url) {
 const sumBusy = new Map();   // entry.id -> { pct, key, queued, jobId, timer }
 const sumErrors = new Map(); // entry.id -> last error text (shown under the link until the next try)
 
-/** A round button of the list: it shows an icon (or a few characters, such as "42%"); the words are its name and tooltip. */
-function face(b, icon, words, shown = '') {
-    const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = words.replace(/^[^\p{L}\p{N}]+/u, '');
-    let look = iconEl(icon);
-    if (shown) { look = document.createElement('span'); look.className = 'phone-pct'; look.setAttribute('aria-hidden', 'true'); look.textContent = shown; }
-    b.replaceChildren(look, said); b.title = said.textContent;
-}
-
 function paintSum(id) {
     const st = sumBusy.get(id);
     const queued = !!(st && st.queued);
@@ -174,16 +166,16 @@ function paintSum(id) {
         b.setAttribute('aria-busy', st ? 'true' : 'false');
         if (queued) {
             b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role');
-            face(b, 'loader', T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
+            setRoundFace(b, 'loader', T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
             return;
         }
         if (st) {
             b.style.setProperty('--p', String(st.pct));
-            face(b, 'loader', T('⏳ {n}%', { n: Math.round(st.pct) }), Math.round(st.pct) + '%');
+            setRoundFace(b, 'loader', T('⏳ {n}%', { n: Math.round(st.pct) }), Math.round(st.pct) + '%');
             b.setAttribute('role', 'progressbar'); b.setAttribute('aria-valuenow', String(Math.round(st.pct)));
         } else {
             b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role');
-            face(b, 'sparkles', T('✨ Summarize'));
+            setRoundFace(b, 'sparkles', T('✨ Summarize'));
         }
     });
 }
@@ -246,7 +238,7 @@ function paintSaving(id) {
         if (b.dataset.id !== id) return;
         const on = saving.has(id);
         b.disabled = on; b.setAttribute('aria-busy', on ? 'true' : 'false');
-        face(b, on ? 'loader' : 'download', on ? T('Saving…') : T('Save only'));
+        setRoundFace(b, on ? 'loader' : 'download', on ? T('Saving…') : T('Save only'));
         if (!on) b.title = T('Keep it in History, no AI, nothing sent');
     });
     document.querySelectorAll('.phone-card .feed-sum-btn').forEach((b) => { if (b.dataset.id === id && !sumBusy.has(id)) b.disabled = saving.has(id); });
@@ -414,11 +406,11 @@ function phoneCard(entry) {
 
     const actions = document.createElement('div'); actions.className = 'phone-card-actions';
     const sum = button('', 'phone-act feed-sum-btn', (e) => { e.stopPropagation(); summarize(entry); });
-    sum.dataset.id = entry.id; face(sum, 'sparkles', T('✨ Summarize'));
+    sum.dataset.id = entry.id; setRoundFace(sum, 'sparkles', T('✨ Summarize'));
     const save = button('', 'phone-act phone-inbox-save', (e) => { e.stopPropagation(); saveOnly(entry); });
-    save.dataset.id = entry.id; face(save, 'download', T('Save only')); save.title = T('Keep it in History, no AI, nothing sent');
+    save.dataset.id = entry.id; setRoundFace(save, 'download', T('Save only')); save.title = T('Keep it in History, no AI, nothing sent');
     const x = button('', 'phone-act phone-card-x', (e) => { e.stopPropagation(); dismiss(entry); });
-    face(x, 'x', T('Dismiss'));
+    setRoundFace(x, 'x', T('Dismiss'));
     actions.append(sum, save, x);
     const row = document.createElement('div'); row.className = 'phone-row';
     row.append(meta, actions);
