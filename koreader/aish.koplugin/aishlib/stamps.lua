@@ -54,13 +54,11 @@ local function base36(n)
 end
 
 function M.hashValue(v)
-    local units = json.utf16(M.canonical(v))
     local h1, h2 = tobit(0xdeadbeef), tobit(0x41c6ce57)
-    for i = 1, #units do
-        local c = units[i]
+    json.units(M.canonical(v), function(c)
         h1 = imul(bxor(h1, c), 2654435761)
         h2 = imul(bxor(h2, c), 1597334677)
-    end
+    end)
     h1 = bxor(imul(bxor(h1, rshift(h1, 16)), 2246822507), imul(bxor(h2, rshift(h2, 13)), 3266489909))
     h2 = bxor(imul(bxor(h2, rshift(h2, 16)), 2246822507), imul(bxor(h1, rshift(h1, 13)), 3266489909))
     return base36(4294967296 * band(h2, 2097151) + u32(h1))
@@ -93,8 +91,24 @@ local function deepcopy(x)
 end
 M.copy = deepcopy
 
+--- Equal as their canonical JSON would be, without writing it: a record with its article is megabytes.
+local function equal(a, b)
+    if a == b then return true end
+    if type(a) ~= "table" or type(b) ~= "table" or a == json.null or b == json.null then return false end
+    local list = json.isArray(a)
+    if list ~= json.isArray(b) then return false end
+    if list then
+        if #a ~= #b then return false end
+        for i = 1, #a do if not equal(a[i], b[i]) then return false end end
+        return true
+    end
+    for k, v in pairs(a) do if type(k) == "string" and not equal(v, b[k]) then return false end end
+    for k in pairs(b) do if type(k) == "string" and a[k] == nil then return false end end
+    return true
+end
+M.equal = equal
 local function same(x, y)
-    return M.hashValue(json.array({ x.rev, x.f, x.values, x.deleted == true })) == M.hashValue(json.array({ y.rev, y.f, y.values, y.deleted == true }))
+    return equal(x.rev, y.rev) and equal(x.f, y.f) and equal(x.values, y.values) and (x.deleted == true) == (y.deleted == true)
 end
 
 --- → merged, changedLocal, changedRemote. `localRec` may be nil (unknown here).

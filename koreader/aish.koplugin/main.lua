@@ -23,6 +23,8 @@ local Dispatcher = require("dispatcher")
 local DocSettings = require("docsettings")
 local Event = require("ui/event")
 local InfoMessage = require("ui/widget/infomessage")
+local TextViewer = require("ui/widget/textviewer")
+local Trapper = require("ui/trapper")
 local InputDialog = require("ui/widget/inputdialog")
 local ConfirmBox = require("ui/widget/confirmbox")
 local LuaSettings = require("luasettings")
@@ -91,6 +93,23 @@ function AISH:onDispatcherRegisterActions()
     Dispatcher:registerAction("aish_sync", { category = "none", event = "AishSync", title = _("Kaivo: sync library"), general = true })
     Dispatcher:registerAction("aish_newest", { category = "none", event = "AishOpenNewest", title = _("Kaivo: open newest unread"), general = true })
     Dispatcher:registerAction("aish_inbox", { category = "none", event = "AishShowInbox", title = _("Kaivo: show Inbox"), general = true })
+end
+
+-- ── messages ──────────────────────────────────────────────────────────────
+-- how long one sync sends (the reader does not react meanwhile): from the menu, and in the background
+local SEND_SECONDS, SEND_SECONDS_QUIET = 120, 30
+-- a background sync cannot be stopped by a tap: it downloads for this long at most, the rest follows later
+local DOWNLOAD_SECONDS_QUIET = 30
+-- after a sync with problems, nothing starts by itself for this long: it would block the reader with the message still up
+local AUTO_PAUSE = 5 * 60
+local function notify(text, timeout)
+    UIManager:show(InfoMessage:new{ text = text, timeout = timeout })
+end
+
+--- A message that has to be read (every error, a sync with problems): a window that scrolls and has a Close button.
+--- A popup shows no way to close it, and one taller than the screen cannot be scrolled or may leave no place to tap.
+local function report(text)
+    UIManager:show(TextViewer:new{ title = _("Kaivo library"), text = text })
 end
 
 -- ── settings ────────────────────────────────────────────────────────────────
@@ -166,10 +185,6 @@ function AISH:saveConnection(conn, secrets)
         self.settings:delSetting("master")
     end
     self:save()
-end
-
-local function notify(text, timeout)
-    UIManager:show(InfoMessage:new{ text = text, timeout = timeout })
 end
 
 -- ── menu ────────────────────────────────────────────────────────────────────
@@ -281,20 +296,28 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
             {
                 text_func = function()
                     local n = tonumber(self.settings:readSetting("limit"))
-                    return T(_("Articles on this reader: %1"), n and tostring(n) or _("all"))
+                    local text = T(_("Articles on this reader: %1"), n and tostring(n) or _("all"))
+                    if n and self.settings:isTrue("include_favorites") then text = text .. " + " .. _("favourites") end
+                    return text
                 end,
-                help_text = _("Only the newest articles (by the date saved in Kaivo) are put on the reader. Older ones are removed from it after their highlights and notes went out; they stay in Kaivo and come back when you raise the limit."),
+                help_text = _("Only the newest articles (by the date saved in Kaivo) are put on the reader. Older ones are removed from it after their highlights and notes went out; they stay in Kaivo and come back when you raise the limit. The download still covers the whole library (it is encrypted: the reader cannot tell beforehand which files are the newest)."),
                 sub_item_table_func = function()
                     local items = {}
-                    for __, n in ipairs({ 25, 50, 100, 0 }) do
+                    for __, n in ipairs({ 20, 50, 100, 250, 0 }) do
                         items[#items + 1] = {
-                            text = n == 0 and _("Unlimited") or tostring(n),
+                            text = n == 0 and _("All (can take very long)") or T(_("The newest %1"), n),
                             radio = true,
                             checked_func = function() return (tonumber(self.settings:readSetting("limit")) or 0) == n end,
                             callback = function() self:setLimit(n, "limit") end,
                         }
                     end
                     items[#items].separator = true
+                    items[#items + 1] = {
+                        text = _("Also all favourites"),
+                        help_text = _("Your favourites are put on the reader too, however old they are and also from the archive."),
+                        checked_func = function() return self.settings:isTrue("include_favorites") end,
+                        callback = function() self.settings:saveSetting("include_favorites", not self.settings:isTrue("include_favorites")); self:setLimit() end,
+                    }
                     items[#items + 1] = {
                         text = _("Include archive"),
                         help_text = _("Off: articles archived in Kaivo are not put on the reader (and are removed from it)."),
@@ -329,6 +352,16 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                 text = _("Collections for the 10 most used tags"),
                 checked_func = function() return self.settings:nilOrTrue("tag_collections") end,
                 callback = function() self.settings:flipNilOrTrue("tag_collections"); self:save() end,
+            },
+            {
+                text = _("Highlights from other books"),
+                help_text = _([[Sends the highlights and notes of the other books in KOReader's history to your Kaivo library, at each sync. They show there with the book's title.
+
+Your books are only read, never changed. A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
+                enabled_func = function() return self:isConnected() end,
+                checked_func = function() return self.settings:isTrue("book_highlights") end,
+                keep_menu_open = true,
+                callback = function(touchmenu) self:toggleBookHighlights(touchmenu) end,
             },
             {
                 text = _("Send changes when closing an article"),
@@ -440,7 +473,7 @@ function AISH:disconnect(touchmenu)
             if c and c.flow and pw and NetworkMgr:isOnline() then   -- the reader's own login: given back to Nextcloud
                 pcall(function() require("aishlib.nc").new().revoke(c.server or require("aishlib.nc").serverOf(c.url), c.username, pw) end)
             end
-            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed" }) do self.settings:delSetting(k) end
+            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed", "book_highlights" }) do self.settings:delSetting(k) end
             shared.secrets, shared.vault_key = nil, nil
             self:save()
             ffiUtil.purgeDir(self.data_dir)
@@ -624,7 +657,7 @@ function AISH:wipeAll()
         for __, name in ipairs(gone) do RC:removeCollection(name) end
     end)
     ffiUtil.purgeDir(self.data_dir)
-    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder" }) do self.settings:delSetting(k) end
+    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder", "book_highlights" }) do self.settings:delSetting(k) end
     shared.secrets, shared.vault_key = nil, nil
     self:save()
 end
@@ -677,6 +710,7 @@ end
 function AISH:autoSync()
     if not self:isConnected() or not self.settings:nilOrTrue("auto_sync") or shared.syncing or self:isLocked() then return end
     if self.ui and self.ui.document then return end
+    if shared.failed and os.time() - shared.failed < AUTO_PAUSE then return end
     local last = self.settings:readSetting("last_sync")
     local waiting = (tonumber(self.settings:readSetting("pending")) or 0) > 0   -- changes from the reader go out at once
     if not waiting and last and os.time() - (last.time or 0) < (tonumber(self.settings:readSetting("auto_sync_minutes")) or 30) * 60 then return end
@@ -697,28 +731,52 @@ function AISH:syncNow(words)
     NetworkMgr:runWhenOnline(function() self:sync(words) end)
 end
 
+--- Shows the step. Inside a sync a tap on the message asks whether to stop (KOReader's Trapper, which also lets the
+--- reader react for a moment): → false when the user chose to stop, and self.stop_requested stays set.
 function AISH:progress(text)
-    if self.quiet then return end
-    if self.progress_msg then UIManager:close(self.progress_msg) end
+    self.step = text   -- for the log: where a sync failed
+    if self.quiet then return true end
+    if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
+    if Trapper:isWrapped() then
+        if self.stop_requested then return false end
+        Trapper:setPausedText(_("Stop the sync? What is already here is kept; the next sync goes on from there."), _("Stop"), _("Continue"))
+        if Trapper:info(text .. "\n\n" .. _("Tap to stop.")) then return true end
+        self.stop_requested = true
+        return false
+    end
     self.progress_msg = InfoMessage:new{ text = text, dismissable = false }
     UIManager:show(self.progress_msg)
     UIManager:forceRePaint()
+    return true
 end
 function AISH:endProgress()
     if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
+    if Trapper:isWrapped() then Trapper:reset() end
     shared.syncing = false
+end
+--- The user stopped the sync: nothing is lost, and nothing starts again by itself right away.
+function AISH:stopped(text)
+    self.fresh, self.stop_requested = nil, nil
+    shared.failed = os.time()
+    self:endProgress()
+    logger.info("Kaivo: sync stopped at", tostring(self.step))
+    if self.quiet then self.quiet = false; return end
+    report(text)
 end
 function AISH:fail(text)
     self.fresh = nil   -- a "download everything again" that did not get through is not done later by surprise
     self:endProgress()
-    if self.quiet then logger.warn("Kaivo: quiet sync failed:", text); self.quiet = false; return end
-    UIManager:show(InfoMessage:new{ text = text, icon = "notice-warning" })
+    shared.failed = os.time()
+    logger.warn(self.quiet and "Kaivo: quiet sync failed:" or "Kaivo: sync failed:", text)   -- crash.log keeps what was shown
+    if self.quiet then self.quiet = false; return end
+    report(text)
 end
 
 function AISH:library(store)
     return require("aishlib.library").new({
         store = store, fs = fs, dataDir = self.data_dir, outDir = self:outDir(), format = self.settings:readSetting("format") or "epub", images = self.settings:nilOrTrue("images"),
         limit = self.settings:readSetting("limit"), archive = self.settings:nilOrTrue("include_archive"),
+        favorites = self.settings:isTrue("include_favorites"),
         cover = function(info) return self:makeCover(info) end,
         sidecarCover = function(file, bytes) self:setSidecarCover(file, bytes) end,
         labels = { summary = _("Summary"), notes = _("Notes"), noText = _("The full text of this article was not saved in Kaivo.") },
@@ -784,8 +842,9 @@ end
 
 function AISH:sync(words)
     shared.syncing = true
+    self.stop_requested = nil
     self:progress(_("Connecting to the Kaivo library…"))
-    UIManager:nextTick(function()
+    UIManager:nextTick(function() Trapper:wrap(function()
         local ok, err = pcall(function()
             local json = require("aishlib.json")
             local store = self:makeStore()
@@ -800,13 +859,16 @@ function AISH:sync(words)
             self:withKeys(meta, words, function(keys) self:pullAndWrite(store, meta, keys) end)
         end)
         if not ok then logger.err("Kaivo: sync failed", err); self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
-    end)
+    end) end)
 end
 
 --- The limit (25, 50, 100, 0 = unlimited) or the archive switch changed: what is on the reader follows at the next sync.
 function AISH:setLimit(n)
     if n then self.settings:saveSetting("limit", n > 0 and n or nil) end
     self:save()
+    if n == 0 then
+        return report(_("All articles: applied at the next sync. Writing a large library to the reader can take very long. You can stop a sync with a tap; the next one goes on from there."))
+    end
     notify(_("Applied at the next sync. Nothing is downloaded again."), 3)
 end
 
@@ -823,6 +885,8 @@ function AISH:setFormat(fmt)
 end
 
 function AISH:pullAndWrite(store, meta, keys)
+    -- after the passphrase dialog this runs outside the sync's wrapper: without it a tap could not stop it
+    if not Trapper:isWrapped() then return Trapper:wrap(function() self:pullAndWrite(store, meta, keys) end) end
     local ok, err = pcall(function()
         local clock = os.time()
         local times = {}
@@ -832,31 +896,52 @@ function AISH:pullAndWrite(store, meta, keys)
         lib.resetIfNewPlace(meta.salt)
         self:progress(_("Looking for changes…"))
         local shown = 0
+        -- a message costs a moment each time (it waits for a tap): at most every two seconds
+        local function every(text) if os.time() - shown < 2 then return true end; shown = os.time(); return self:progress(text) end
         local res, perr = lib.pull(keys, function(done, todo)
-            if todo > 0 and (done - shown >= 20 or done == todo) then
-                shown = done
-                self:progress(T(_("Downloading %1 of %2…"), done, todo))
-            end
-        end)
+            if todo > 0 then return every(T(_("Downloading %1 of %2…"), done, todo)) end
+        end, {
+            seconds = self.quiet and DOWNLOAD_SECONDS_QUIET or nil,
+            plan = function(todo, new, total) logger.info("Kaivo: to download", todo, "of", total, "files: new", new, "changed", todo - new) end,
+        })
         if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
+        if res.back then   -- records the server holds an older form of: they are sent again; the log says what differs
+            local list = {}
+            for k, count in pairs(res.why) do list[#list + 1] = k .. "=" .. count end
+            table.sort(list)
+            logger.info("Kaivo: to send back", res.back, "downloaded records:", table.concat(list, " "))
+        end
+        if res.stopped then
+            return self:stopped(T(_("Stopped. %1 files are still to be downloaded; the next sync goes on from there."), res.waiting))
+        end
         lap("download")
         local m = { articles = 0, written = {}, removed = {} }
         if not self.fresh then   -- before "download everything again" deletes them, the files need no rewriting
             self:progress(_("Writing articles…"))
+            shown = 0
             m = lib.materialize(function(path) self:removeArticle(path) end, function(done, total)
-                self:progress(T(_("Writing articles: %1 of %2…"), done, total))
+                return every(T(_("Writing articles: %1 of %2…"), done, total))
             end)
+            if m.stopped or self.stop_requested then return self:stopped(_("Stopped. The remaining articles are written at the next sync.")) end
             lap("write (" .. #m.written .. " files, " .. self.covers_drawn .. " covers drawn in " .. math.floor(self.cover_time) .. " s)")
         end
         -- highlights and notes of every article in KOReader ↔ Kaivo, then what changed here goes out
         self:progress(_("Highlights and notes…"))
         local hl = self:reconcileAll(lib)
+        local fromBooks = self.settings:isTrue("book_highlights") and self:syncBooks(lib) or nil
         lib.flush()
         lap("highlights")
+        if self.stop_requested then return self:stopped(_("Stopped. Changes made on this reader are sent at the next sync.")) end
         local sent = { pushed = 0, failed = {} }
         if lib.pendingCount() > 0 then
             self:progress(_("Sending changes…"))
-            sent = lib.push(keys)
+            -- "Download everything again" sends everything: nothing is deleted while a change waits
+            local seconds = not self.fresh and (self.quiet and SEND_SECONDS_QUIET or SEND_SECONDS) or nil
+            shown = 0
+            sent = lib.push(keys, function(done, todo)
+                if done > 0 then return every(T(_("Sending changes: %1 of %2…"), done, todo)) end
+            end, { seconds = seconds })
+            if sent.stopped or self.stop_requested then return self:stopped(T(_("Stopped. %1 changes made on this reader are sent at the next sync."), lib.pendingCount())) end
         end
         if self.fresh then   -- "Download everything again": what the reader changed is in Kaivo now; then start over
             self.fresh = nil
@@ -874,6 +959,7 @@ function AISH:pullAndWrite(store, meta, keys)
         local openFile = self.ui and self.ui.document and normPath(self.ui.document.file) or nil
         local m2 = lib.materialize(function(path) self:removeArticle(path) end, nil, { prune = lib.pendingCount() == 0, keep = openFile })
         for __, f in ipairs(m2.removed) do m.removed[#m.removed + 1] = f end
+        for __, f in ipairs(m2.written) do m.written[#m.written + 1] = f end   -- written at the second try
         self:updateCollections(m2, lib.files())
         lap("collections")
         if #m.written > 0 then self:pruneCovers() end
@@ -883,6 +969,9 @@ function AISH:pullAndWrite(store, meta, keys)
         self:endProgress()
         local FileManager = require("apps/filemanager/filemanager")
         if FileManager.instance then FileManager.instance:onRefresh() end
+        for __, f in ipairs(res.failed) do logger.warn("Kaivo: skipped", f.name, f.reason) end
+        for __, f in ipairs(m2.failed) do logger.warn("Kaivo: not written", f.id, f.reason) end
+        shared.failed = #res.failed + #sent.failed + #m2.failed > 0 and os.time() or nil
         if self.quiet then
             self.quiet = false
             if #sent.failed > 0 then logger.warn("Kaivo: not sent", #sent.failed) end
@@ -893,17 +982,27 @@ function AISH:pullAndWrite(store, meta, keys)
         if sent.pushed > 0 or hl.added > 0 then
             text = text .. "\n" .. T(_("Highlights and notes: %1 sent, %2 placed in articles."), sent.pushed, hl.added)
         end
+        if fromBooks and fromBooks.new + fromBooks.changed + fromBooks.removed > 0 then
+            text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
+        end
+        if fromBooks and fromBooks.waiting > 0 then
+            text = text .. "\n" .. T(_("%1 more highlights from your books follow at the next sync."), fromBooks.waiting)
+        end
         if #res.failed > 0 then
             text = text .. "\n\n" .. T(_("%1 files could not be read and were skipped (they are tried again next time)."), #res.failed)
-            for __, f in ipairs(res.failed) do logger.warn("Kaivo: skipped", f.name, f.reason) end
+        end
+        if #m2.failed > 0 then
+            text = text .. "\n\n" .. T(_("%1 articles could not be written (they are tried again next time): %2"), #m2.failed, m2.failed[1].reason)
         end
         if #sent.failed > 0 then
-            text = text .. "\n\n" .. T(_("%1 changes could not be sent yet. They are sent at the next sync."), #sent.failed)
+            text = text .. "\n\n" .. T(_("%1 changes could not be sent yet. They are sent at the next sync."), #sent.failed + (sent.waiting or 0))
             for __, f in ipairs(sent.failed) do logger.warn("Kaivo: not sent", f.key, f.reason) end
+        elseif (sent.waiting or 0) > 0 then
+            text = text .. "\n" .. T(_("%1 more changes are sent at the next sync."), sent.waiting)
         end
-        notify(text, (#res.failed + #sent.failed) > 0 and nil or 4)
+        if #res.failed + #sent.failed + #m2.failed > 0 then report(text) else notify(text, 4) end
     end)
-    if not ok then logger.err("Kaivo: sync failed", err); self.quiet = false; self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
+    if not ok then logger.err("Kaivo: sync failed at", tostring(self.step), err); self.quiet = false; self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
 end
 
 -- ── covers ──────────────────────────────────────────────────────────────────
@@ -1221,6 +1320,117 @@ function AISH:reconcileAll(lib)
     self.reconciling = false
     if self.seen then self.settings:saveSetting("reconciled", self.seen); self:save(); self.seen = nil end
     return total
+end
+
+-- ── highlights of other books (aishlib/books.lua) ───────────────────────────
+--- The files of the books in KOReader's history (and the open one) that are not Kaivo's.
+function AISH:otherBooks(lib)
+    local history = require("readhistory")
+    pcall(function() history:reload() end)
+    local ours = normPath(self:outDir()) .. "/"
+    local out, seen = {}, {}
+    local function add(path)
+        local file = normPath(path)
+        if not file or seen[file] then return end
+        seen[file] = true
+        if file:sub(1, #ours) ~= ours and not lib.articleOfFile(file) then out[#out + 1] = file end
+    end
+    add(self.ui and self.ui.document and self.ui.document.file)
+    for __, entry in ipairs(history.hist or {}) do
+        if not entry.dim then add(entry.file) end
+    end
+    return out
+end
+
+function AISH:isOpenBook(file)
+    return self.ui and self.ui.document and normPath(self.ui.document.file) == file or false
+end
+
+--- A book's highlights and what it says about itself: the open one from the reader, another from its sidecar, which is
+--- only read. nil when there is no list to go by (then nothing counts as removed).
+function AISH:readBook(file)
+    local items, settings
+    if self:isOpenBook(file) and self.ui.annotation then
+        items, settings = self.ui.annotation.annotations, self.ui.doc_settings
+    elseif DocSettings:hasSidecarFile(file) then
+        settings = DocSettings:open(file)
+        items = settings:readSetting("annotations")
+    end
+    if type(items) ~= "table" or not settings then return nil end
+    local fingerprint = settings:readSetting("partial_md5_checksum")
+    if not fingerprint and lfs.attributes(file, "mode") == "file" then fingerprint = util.partialMD5(file) end
+    if not fingerprint then return nil end
+    local book = require("aishlib.books").info(file, settings:readSetting("doc_props"))
+    book.id = tostring(fingerprint)
+    return book, items
+end
+
+--- → how many highlights of other books can be sent, and in how many books.
+function AISH:countBookHighlights(lib)
+    local Books = require("aishlib.books")
+    local highlights, books = 0, {}
+    for __, file in ipairs(self:otherBooks(lib)) do
+        local ok, book, items = pcall(self.readBook, self, file)
+        if ok and book then
+            local n = Books.count(items)
+            if n > 0 then highlights = highlights + n; books[book.id] = true end
+        end
+    end
+    local total = 0
+    for __ in pairs(books) do total = total + 1 end
+    return highlights, total
+end
+
+--- The highlights of other books → the library (sent with the other changes of this sync).
+function AISH:syncBooks(lib)
+    local Books, crypto = require("aishlib.books"), require("aishlib.crypto")
+    local total = { new = 0, changed = 0, removed = 0, waiting = 0 }
+    local budget = { left = Books.MAX_NEW }
+    self:progress(_("Highlights from your books…"))
+    for __, file in ipairs(self:otherBooks(lib)) do
+        local ok, err = pcall(function()
+            local open = self:isOpenBook(file)
+            local sidecar = not open and DocSettings:findSidecarFile(file)
+            local mtime = sidecar and lfs.attributes(sidecar, "modification")
+            if mtime and lib.books.files[file] == mtime then return end   -- unchanged since it was read
+            local book, items = self:readBook(file)
+            if not book then return end
+            local act = Books.reconcile({
+                book = book, file = file, items = items, links = lib.books.links, budget = budget,
+                exists = function(path) return lfs.attributes(path, "mode") == "file" end,
+                state = lib.stateOf, edit = lib.edit, delete = lib.delete, now = lib.isoNow,
+                hash = function(text) return crypto.toHex(crypto.hmac("aish-book", text)) end,
+            })
+            for k, n in pairs(act) do total[k] = total[k] + n end
+            lib.books.files[file] = act.waiting == 0 and mtime or nil
+            lib.touch()
+        end)
+        if not ok then logger.warn("Kaivo: highlights of the book", file, err) end
+    end
+    return total
+end
+
+--- On: first says how much would be sent. Off: nothing more is sent; what is in Kaivo stays.
+function AISH:toggleBookHighlights(touchmenu)
+    local function set(on)
+        self.settings:saveSetting("book_highlights", on or nil); self:save()
+        if touchmenu then touchmenu:updateItems() end
+    end
+    if self.settings:isTrue("book_highlights") then return set(false) end
+    if shared.syncing then return end
+    self:progress(_("Looking through your books…"))
+    UIManager:nextTick(function()
+        local ok, highlights, books = pcall(function() return self:countBookHighlights(self:library()) end)
+        if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
+        if not ok then logger.warn("Kaivo: counting the highlights of the books", highlights); notify(_("Your books could not be looked through.")); return end
+        UIManager:show(ConfirmBox:new{
+            text = highlights > 0
+                and T(_("Highlights found: %1, in %2 books.\n\nThey are sent to your Kaivo library now, and new ones at each sync. Your books are not changed."), highlights, books)
+                or _("There are no highlights in your other books yet. New ones are sent to your Kaivo library at each sync."),
+            ok_text = highlights > 0 and _("Send") or _("Turn on"),
+            ok_callback = function() set(true); if highlights > 0 then self:syncNow() end end,
+        })
+    end)
 end
 
 --- Opening a Kaivo article: its highlights in step, and it counts as read in Kaivo.

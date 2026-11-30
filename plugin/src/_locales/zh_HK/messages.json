@@ -7377,6 +7377,9 @@
     "message": "不包括「{title}」"
   },
   "f_questions_22a2": {
+    "message": "問題"
+  },
+  "f_number_of_questions_d25c": {
     "message": "題目數"
   },
   "f_mix_5c01": {
@@ -8242,6 +8245,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "顯示在你的筆記中"
+  },
+  "f_books_36b1": {
+    "message": "書籍"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "為本書加入筆記"
+  },
+  "f_arrange_2187": {
+    "message": "排列"
+  },
+  "f_book_2158": {
+    "message": "書籍"
+  },
+  "f_by_date_c398": {
+    "message": "按日期"
+  },
+  "f_by_source_ab69": {
+    "message": "按來源"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "書中內容"
+  },
+  "f_show_more_6a5d": {
+    "message": "再顯示 {n} 項"
+  },
+  "f_without_a_source_334d": {
+    "message": "無來源"
+  },
+  "f_your_note_df9a": {
+    "message": "我的筆記"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "閱讀器上的筆記"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "關於本書的筆記"
   },
   "f_full_size_ebed": {
     "message": "完整大小"

@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Vragen"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Vragen"
+  },
   "f_mix_5c01": {
     "message": "Mix"
   },
@@ -8524,6 +8527,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Staat in je notities"
+  },
+  "f_books_36b1": {
+    "message": "Boeken"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Notitie bij dit boek"
+  },
+  "f_arrange_2187": {
+    "message": "Rangschikken"
+  },
+  "f_book_2158": {
+    "message": "Boek"
+  },
+  "f_by_date_c398": {
+    "message": "Op datum"
+  },
+  "f_by_source_ab69": {
+    "message": "Op bron"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Uit het boek"
+  },
+  "f_show_more_6a5d": {
+    "message": "Nog {n} tonen"
+  },
+  "f_without_a_source_334d": {
+    "message": "Zonder bron"
+  },
+  "f_your_note_df9a": {
+    "message": "Je notitie"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Je notitie van de e-reader"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Je notitie bij het boek"
   },
   "f_full_size_ebed": {
     "message": "Volledig formaat"

@@ -7379,6 +7379,9 @@
   "f_questions_22a2": {
     "message": "Preguntas"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Preguntas"
+  },
   "f_mix_5c01": {
     "message": "Mezcla"
   },
@@ -8242,6 +8245,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Aparece en tus notas"
+  },
+  "f_books_36b1": {
+    "message": "Libros"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Añadir una nota sobre el libro"
+  },
+  "f_arrange_2187": {
+    "message": "Ordenar"
+  },
+  "f_book_2158": {
+    "message": "Libro"
+  },
+  "f_by_date_c398": {
+    "message": "Por fecha"
+  },
+  "f_by_source_ab69": {
+    "message": "Por fuente"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Del libro"
+  },
+  "f_show_more_6a5d": {
+    "message": "Mostrar {n} más"
+  },
+  "f_without_a_source_334d": {
+    "message": "Sin fuente"
+  },
+  "f_your_note_df9a": {
+    "message": "Tu nota"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Tu nota del lector"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Tu nota sobre el libro"
   },
   "f_full_size_ebed": {
     "message": "Tamaño completo"

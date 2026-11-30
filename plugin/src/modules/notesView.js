@@ -13,16 +13,18 @@ import { createHighlightStore } from './highlightStore.js';
 import { iconEl } from './icons.js';
 import { isMac } from './shortcuts.js';
 import { createNotesStore } from './notesStore.js';
-import { pageKeyForUrl } from './pageKey.js';
+import { pageKeyForUrl, isBookPage, BOOK_HOST } from './pageKey.js';
 import { splitTags } from './noteText.js';
+import { syncTabbar } from './tabbar.js';
 
 const store = createNotesStore();
 const WIDE = 720;
 export const FREE = '__free';   // the "no article" group in the By article pane
+const BOOK = 'book:';           // the source id of a book on an e-reader: no article, no page to open
 const getL = (keys) => new Promise((r) => chrome.storage.local.get(keys, r));
 const $ = (id) => document.getElementById(id);
 
-const state = { view: null, uiRef: null };            // the List/Grid choice is shared by every pane
+const state = { view: null, arrange: null, uiRef: null };   // the List/Grid and By date/By source choices are shared by every pane
 const shared = { tag: '', article: '' };               // filters that every pane follows (a tag or an article picked in any pane)
 const instances = new Set();                           // every mounted pane: the Notes screen itself, and Notes shown inside a split view
 const lsGet = (k) => { try { return window.localStorage.getItem(k); } catch (_) { return null; } };
@@ -41,22 +43,33 @@ export function buildStream({ notes, comments, highlights, articles, questions }
     for (const a of articles || []) { if (!a || !a.url) continue; const s = { id: a.id, title: a.title || a.url, site: (() => { try { return new URL(a.url).host.replace(/^www\./, ''); } catch (_) { return ''; } })() }; byKey.set(pageKeyForUrl(a.url), s); byKey.set(stripQuery(a.url), s); }
     const source = (url) => (url ? (byKey.get(url) || byKey.get(pageKeyForUrl(url)) || byKey.get(stripQuery(url)) || null) : null);
     const out = [];
-    for (const n of notes || []) out.push({ kind: 'note', id: n.id, text: n.text, tags: n.tags || [], when: n.created, url: n.url || '', quote: n.quote || '', source: source(n.url) });
+    // a highlight from a book on an e-reader (koreader/…/books.lua) says which book: that is its source, there is no page
+    const fromBook = (b) => (b && b.id && b.title ? { id: BOOK + b.id, title: b.title, site: b.authors || '', book: true } : null);
+    const books = new Map();
+    for (const h of highlights || []) { const s = h && !h.dismissed ? fromBook(h.book) : null; if (s) books.set(h.url, s); }
+    // a note about a book carries its title, so it stays with the book also when none of its highlights is left
+    const ofBook = (n) => (isBookPage(n.url) ? books.get(n.url) || fromBook({ id: n.url.slice(BOOK_HOST.length), title: n.title || n.url }) : null);
+    for (const n of notes || []) out.push({ kind: 'note', id: n.id, text: n.text, tags: n.tags || [], when: n.created, url: n.url || '', quote: n.quote || '', source: ofBook(n) || source(n.url) });
     for (const h of highlights || []) {
         if (!h || !h.id || !h.text || h.dismissed) continue;
         const c = comments && comments[h.id];
-        out.push({ kind: h.type === 'ghost' ? 'ghost' : 'user', id: h.id, text: h.text, tags: (c && c.tags) || [], when: h.timestamp, url: h.url || '', comment: c ? c.text : '', source: source(h.url) });
+        const typed = !!(c && c.readerText && String(c.readerText).trim() === String(c.text).trim());   // still the words typed on the e-reader
+        out.push({ kind: h.type === 'ghost' ? 'ghost' : 'user', id: h.id, text: h.text, tags: (c && c.tags) || [], when: h.timestamp, url: h.url || '', comment: c ? c.text : '', source: fromBook(h.book) || source(h.url), ...(h.book ? { book: h.book } : {}), ...(h.chapter ? { chapter: h.chapter } : {}), ...(typed ? { fromReader: true } : {}) });
     }
     for (const t of questions || []) out.push({ kind: 'qa', id: t.id, articleId: t.articleId, text: t.q, answer: t.a, tags: [], when: t.ts, url: t.url || '', source: source(t.url) });
     return out.sort((a, b) => String(b.when).localeCompare(String(a.when)));
 }
 
+const isBook = (i) => !!(i.source && i.source.book);   // a marked passage of a book, or a note about one
+
 export function filterStream(items, { filter = 'all', q = '', tag = '', article = '' } = {}) {
     const words = String(q).toLowerCase().split(/\s+/).filter(Boolean);
     return items.filter((i) => {
-        if (filter === 'mine' && i.kind !== 'user') return false;
+        if (filter === 'mine' && (i.kind !== 'user' || isBook(i))) return false;   // passages of books have a view of their own
+        if (filter === 'books' && !isBook(i)) return false;
         if (filter === 'ai' && i.kind !== 'ghost') return false;
-        if (filter === 'notes' && i.kind !== 'note' && i.kind !== 'qa') return false;
+        if (filter === 'notes' && i.kind !== 'note') return false;
+        if (filter === 'questions' && i.kind !== 'qa') return false;
         if (tag && !(i.tags || []).some((t) => t.toLowerCase() === tag.toLowerCase())) return false;
         if (article && (article === FREE ? !!i.source : !(i.source && i.source.id === article))) return false;
         if (!words.length) return true;
@@ -75,22 +88,39 @@ function dayLabel(iso) {
 }
 const timeLabel = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : (dayKey(d) === dayKey(new Date()) ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })); };
 
-const KIND = () => ({ user: { icon: 'pencil', label: T('Highlight') }, ghost: { icon: 'sparkles', label: T('AI highlight') }, note: { icon: 'sticky-note', label: T('Note') }, qa: { icon: 'message-square', label: T('Question') } });
+const KIND = () => ({ user: { icon: 'pencil', label: T('Highlight') }, ghost: { icon: 'sparkles', label: T('AI highlight') }, note: { icon: 'sticky-note', label: T('Your note') }, qa: { icon: 'message-square', label: T('Question') } });
+/** What an entry is called: it says where it is from, a book or your own words. */
+function kindOf(item) {
+    if (item.kind === 'user' && isBook(item)) return { icon: 'book-open', label: T('From the book') };
+    if (item.kind === 'note' && isBook(item)) return { icon: 'sticky-note', label: T('Your note on the book') };
+    return KIND()[item.kind];
+}
 
 // ── one sticky ──
-function sticky(item, inst) {
-    const k = KIND()[item.kind];
+function sticky(item, inst, { grouped = false } = {}) {
+    const k = kindOf(item);
     const card = el('article', 'st st-' + item.kind);
-    const head = el('header'); const kind = el('span', 'st-kind'); kind.append(iconEl(k.icon), document.createTextNode(' ' + k.label)); head.append(kind, el('span', 'st-when', timeLabel(item.when)));
+    const head = el('header'); const kind = el('span', 'st-kind'); kind.append(iconEl(k.icon), document.createTextNode(' ' + k.label));
+    head.append(kind, el('span', 'st-when', [grouped ? item.chapter : '', timeLabel(item.when)].filter(Boolean).join(' · ')));
     card.append(head);
     card.append(el('p', item.kind === 'note' ? 'st-note-text' : item.kind === 'qa' ? 'st-ask' : 'st-q', item.text));
     if (item.kind === 'qa') { const answer = el('div', 'st-answer'); renderAnswer(answer, cleanAnswer(item.answer)); card.append(answer); }
     if (item.kind === 'note' && item.quote) card.append(el('p', 'st-quote', '“' + item.quote + '”'));
     const editing = inst.editing === item.id;
-    if (item.comment && !editing) { const c = el('p', 'st-c'); c.append(iconEl('message-square'), document.createTextNode(' ' + item.comment)); card.append(c); }
+    if (item.comment && !editing) {
+        const c = el('p', 'st-c' + (item.fromReader ? ' st-reader' : ''));
+        if (item.fromReader) c.append(el('strong', 'st-from', T('Your note from the reader')));
+        c.append(iconEl('message-square'), document.createTextNode(' ' + item.comment)); card.append(c);
+    }
     if (editing) card.append(editor(item, inst));
     const foot = el('footer');
-    if (item.source && !inst.article) { const a = button(item.source.title, 'st-src', () => { if (item.url && chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url: item.url }); }); a.title = T('Open the page'); foot.append(a); }
+    if (grouped) { /* the group names the source */ }
+    else if (item.source && item.source.book && !inst.article) {   // a tap shows this book only; what is written then is a note about it
+        const on = shared.article === item.source.id;
+        const b = button('', 'st-src st-book', () => { shared.article = on ? '' : item.source.id; renderAll(); });
+        b.append(iconEl('book-open'), document.createTextNode(' ' + item.source.title)); b.setAttribute('aria-pressed', String(on)); if (item.source.site) b.title = item.source.site; foot.append(b);
+    }
+    else if (item.source && !inst.article) { const a = button(item.source.title, 'st-src', () => { if (item.url && chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url: item.url }); }); a.title = T('Open the page'); foot.append(a); }
     for (const t of item.tags || []) foot.append(button('#' + t, 'st-tag', () => { shared.tag = shared.tag === t ? '' : t; renderAll(); }));
     const actions = el('span', 'st-actions');
     if (!editing) {
@@ -164,6 +194,7 @@ function editor(item, inst) {
 
 // ── the panes ──
 function viewMode() { return state.view || lsGet('aish.notesView') || ((window.innerWidth || 0) >= WIDE ? 'grid' : 'list'); }
+function arrangement() { return (state.arrange || lsGet('aish.notesArrange')) === 'source' ? 'source' : 'date'; }
 
 /**
  * The questions saved to the notes. Only articles that were asked something are read (qaCount), a few at a time: their records
@@ -190,6 +221,65 @@ async function load({ questions = true } = {}) {
     return { notes, comments, highlights, articles, questions: questions ? await savedQuestions(articles, getL, typeof questions === 'string' ? questions : '') : [] };
 }
 
+/**
+ * The same items by what they belong to, for "By source": a book, an article, a page that is not saved, or nothing. The source
+ * with the newest item comes first and what belongs to nothing comes last. A book reads front to back: the notes about it,
+ * then its passages, oldest first. Everything else stays newest first, as it came.
+ */
+export function groupBySource(list) {
+    const groups = new Map();
+    for (const i of list) {
+        const page = !i.source && i.url ? pageKeyForUrl(i.url) : '';
+        const key = i.source ? i.source.id : page ? 'page:' + page : FREE;
+        let g = groups.get(key);
+        if (!g) groups.set(key, g = { key, source: i.source || null, url: i.url || '', items: [], newest: '' });
+        g.items.push(i);
+        if (String(i.when) > g.newest) g.newest = String(i.when);
+    }
+    const rank = (i) => (i.kind === 'note' ? 0 : 1), when = (a, b) => String(a.when).localeCompare(String(b.when));
+    for (const g of groups.values()) {
+        if (g.source && g.source.book) g.items.sort((a, b) => rank(a) - rank(b) || (rank(a) ? when(a, b) : when(b, a)));
+    }
+    return [...groups.values()].sort((a, b) => (a.key === FREE) - (b.key === FREE) || b.newest.localeCompare(a.newest));
+}
+
+const SHOWN = 5;   // of an open source, until "Show more"
+
+/** "By source": every source is a heading that opens and closes, with its entries one by one below it. */
+function sourceGroups(list, inst, grid) {
+    const narrowed = !!(inst.q || shared.tag || shared.article);   // what was searched or picked is shown open and whole
+    return groupBySource(list).map((g, n) => {
+        const section = el('section', 'notes-src');
+        const openKey = (narrowed ? [inst.q, shared.tag, shared.article].join('\n') + '\n' : '') + g.key;
+        const open = inst.open.has(openKey) ? inst.open.get(openKey) : narrowed || n === 0;
+        let page = '';
+        try { const u = new URL(g.url); page = u.host.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname); } catch (_) { page = g.url; }
+        const book = !!(g.source && g.source.book);
+        const title = g.key === FREE ? T('Without a source') : g.source ? g.source.title : page;
+        const sub = g.source ? [g.source.site, book ? T('Book') : T('Article')].filter(Boolean).join(' · ') : '';
+        const head = button('', 'notes-src-head', () => { inst.open.set(openKey, !open); render(inst, g.key); });
+        head.dataset.source = g.key; head.setAttribute('aria-expanded', String(open));
+        const words = el('span', 'notes-src-title'); words.append(el('strong', null, title)); if (sub) words.append(el('span', 'notes-src-sub', sub));
+        head.append(iconEl(book ? 'book-open' : g.key === FREE ? 'sticky-note' : 'file-text'), words, el('span', 'notes-src-n', String(g.items.length)), iconEl(open ? 'chevron-down' : 'chevron-right'));
+        section.append(head);
+        if (!open) return section;
+        const whole = narrowed || inst.whole.has(g.key), part = whole ? g.items : g.items.slice(0, SHOWN);
+        const cards = el('div', grid ? 'notes-grid' : 'notes-src-list'); for (const i of part) cards.append(sticky(i, inst, { grouped: true })); section.append(cards);
+        const more = el('div', 'notes-src-actions');
+        if (part.length < g.items.length) more.append(button(T('Show {n} more', { n: g.items.length - part.length }), 'mcp-link-button', () => { inst.whole.add(g.key); render(inst, g.key); }));
+        if (book && inst.composer && shared.article !== g.key) {
+            // the same as a tap on the book's name in the date view: this book alone, and the field below writes about it
+            more.append(button(T('Add a note on this book'), 'mcp-link-button', () => {
+                shared.article = g.key; renderAll();
+                const plus = $('notesPlus');   // on the iPhone the field waits behind it
+                if (plus) plus.click(); else inst.composer.querySelector('textarea').focus();
+            }));
+        } else if (g.source && !book && g.url) more.append(button(T('Open the page'), 'mcp-link-button', () => { if (chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url: g.url }); }));
+        if (more.childElementCount) section.append(more);
+        return section;
+    });
+}
+
 /** Which articles carry items, and how many of each kind: the By article pane. */
 export function groupByArticle(all) {
     const g = new Map();
@@ -207,15 +297,22 @@ export function tagCounts(all) {
     return Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).map((t) => ({ tag: t, n: counts[t] }));
 }
 
-async function render(inst) {
+/** `focus`: the source whose heading was pressed; it keeps the keyboard's place across the new list. */
+async function render(inst, focus = '') {
     if (!inst || !inst.body) return;
     const token = ++inst.token;
     const data = await load({ questions: inst.mode === 'article' ? inst.article.id : true });
     if (token !== inst.token) return;
-    const all = buildStream(data).filter((i) => !hiddenItems.has(i.id));
+    const stream = buildStream(data), all = stream.filter((i) => !hiddenItems.has(i.id));
     if (inst.mode === 'article') return renderOfArticle(inst, all);
     if (inst.mode === 'articles') return renderArticles(inst, all);
     if (inst.mode === 'tags') return renderTags(inst, all);
+    if (inst.booksTab) {   // "Books" only where there are any; a removal that can still be undone does not take it away
+        const some = stream.some(isBook);
+        inst.booksTab.hidden = inst.booksTab.disabled = !some;   // disabled as well: the arrow keys of the bar pass over it
+        inst.show(!some && inst.filter === 'books' ? 'all' : inst.filter);
+    }
+    if (inst.composer) { const of = shared.article.startsWith(BOOK) ? all.find((i) => i.source && i.source.id === shared.article) : null; inst.composer.setBook(of ? { url: of.url, title: of.source.title } : null); }
     const list = filterStream(all, { filter: inst.filter, q: inst.q, tag: shared.tag, article: shared.article });
     const mode = viewMode();
     const frag = document.createDocumentFragment();
@@ -228,6 +325,7 @@ async function render(inst) {
         const empty = el('div', 'notes-empty'); empty.append(el('p', null, T('No notes yet.')), el('p', 'mcp-row-hint', T('Write one below, or highlight text on any page. Your highlights and the AI’s show up here too.')));
         frag.append(empty);
     } else if (!list.length) frag.append(el('div', 'notes-empty', T('Nothing matches.')));
+    else if (arrangement() === 'source') frag.append(...sourceGroups(list, inst, mode === 'grid'));
     else if (mode === 'grid') {
         const grid = el('div', 'notes-grid'); for (const i of list) grid.append(sticky(i, inst)); frag.append(grid);
     } else {
@@ -239,7 +337,9 @@ async function render(inst) {
         }
     }
     inst.body.replaceChildren(frag);
-    if (inst.toggle) inst.toggle.querySelectorAll('button').forEach((b) => { const on = b.dataset.view === mode; b.setAttribute('aria-checked', String(on)); b.classList.toggle('on', on); });
+    if (focus) { const head = [...inst.body.querySelectorAll('.notes-src-head')].find((b) => b.dataset.source === focus); if (head) head.focus({ preventScroll: true }); }
+    const mark = (group, key, on) => { if (group) group.querySelectorAll('button').forEach((b) => { const is = b.dataset[key] === on; b.setAttribute('aria-checked', String(is)); b.classList.toggle('on', is); }); };
+    mark(inst.toggle, 'view', mode); mark(inst.arrange, 'arrange', arrangement());
     if (inst.count) inst.count.textContent = list.length === all.length ? TN(all.length, '{n} item', '{n} items') : T('{a} of {b}', { a: list.length, b: all.length });
 }
 
@@ -252,7 +352,7 @@ function renderArticles(inst, all) {
         b.setAttribute('aria-pressed', String(shared.article === r.key));
         b.append(el('span', 'notes-row-title', r.key === FREE ? T('Notes without an article') : r.title), el('span', 'mcp-row-hint', [r.site, [r.mine && '✏️ ' + r.mine, r.ai && '✨ ' + r.ai, r.notes && '📝 ' + r.notes].filter(Boolean).join('  ')].filter(Boolean).join(' · ')));
         wrap.append(b);
-        if (r.key !== FREE) wrap.append(button(T('Open'), 'notes-open', () => openArticle(r.key)));   // the article itself, in History
+        if (r.key !== FREE && !r.key.startsWith(BOOK)) wrap.append(button(T('Open'), 'notes-open', () => openArticle(r.key)));   // the article itself, in History
         frag.append(wrap);
     }
     inst.body.replaceChildren(frag);
@@ -322,7 +422,7 @@ function renderAll() { for (const i of instances) render(i); }
 
 /** Builds one pane in `root`. mode: 'stream' (the notes, with search and filters), 'articles' or 'tags'. `primary` panes carry the ids and the composer. */
 export function createNotesPane(root, { mode = 'stream', primary = false, composer: withComposer = primary, article = null, onCount = null } = {}) {
-    const inst = { root, mode, primary, article, onCount, filter: 'all', q: '', editing: '', token: 0, body: null, toggle: null, count: null, title: null };
+    const inst = { root, mode, primary, article, onCount, filter: 'all', q: '', editing: '', token: 0, body: null, toggle: null, arrange: null, count: null, title: null, open: new Map(), whole: new Set() };
     const id = (name) => (primary ? name : '');
     const withId = (e, name) => { if (primary && name) e.id = name; return e; };
     const head = el('div', 'notes-head');
@@ -330,26 +430,36 @@ export function createNotesPane(root, { mode = 'stream', primary = false, compos
     else head.append(el('h2', null, mode === 'articles' ? T('By article') : mode === 'tags' ? T('Tags') : T('Notes')));
     const parts = [head];
     if (mode === 'stream') {
+        const arrange = withId(el('div', 'a11y-seg notes-arrange'), id('notesArrange')); arrange.setAttribute('role', 'radiogroup'); arrange.setAttribute('aria-label', T('Arrange'));
+        for (const [v, label] of [['date', T('By date')], ['source', T('By source')]]) {
+            const b = button(label, '', () => { state.arrange = v; lsSet('aish.notesArrange', v); renderAll(); }); b.dataset.arrange = v; b.setAttribute('role', 'radio'); arrange.append(b);
+        }
+        head.append(arrange); inst.arrange = arrange;
         const toggle = withId(el('div', 'a11y-seg notes-toggle'), id('notesViewToggle')); toggle.setAttribute('role', 'radiogroup'); toggle.setAttribute('aria-label', T('View'));
-        for (const [v, label] of [['list', '☰ ' + T('List')], ['grid', '▦ ' + T('Grid')]]) {
-            const b = button(label, '', () => { state.view = v; lsSet('aish.notesView', v); renderAll(); }); b.dataset.view = v; b.setAttribute('role', 'radio'); toggle.append(b);
+        for (const [v, sign, label] of [['list', '☰', T('List')], ['grid', '▦', T('Grid')]]) {
+            const b = button(sign, '', () => { state.view = v; lsSet('aish.notesView', v); renderAll(); }); b.dataset.view = v; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', label); b.title = label; toggle.append(b);
         }
         head.append(toggle); inst.toggle = toggle;
         const bar = el('div', 'notes-bar');
         const search = withId(document.createElement('input'), id('notesSearch')); search.type = 'search'; search.className = 'notes-search'; search.placeholder = T('Search highlights, comments, notes…'); search.autocomplete = 'off'; search.setAttribute('aria-label', T('Search'));
         let t = 0; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { inst.q = search.value; render(inst); }, 120); });
         bar.append(search);
-        const filters = el('div', 'notes-filters'); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', T('Show'));
-        for (const [fid, label] of [['all', T('Everything')], ['mine', T('Mine')], ['ai', T('AI')], ['notes', T('Notes')]]) {
-            const b = button(label, 'mcp-chip' + (fid === 'all' ? ' is-selected' : ''), () => { inst.filter = fid; filters.querySelectorAll('button').forEach((x) => { x.classList.toggle('is-selected', x === b); x.setAttribute('aria-pressed', String(x === b)); }); render(inst); });
-            b.setAttribute('aria-pressed', String(fid === 'all')); filters.append(b);
+        // the tab bar of History and Feeds
+        const filters = el('div', 'tabbar notes-filters'); filters.dataset.tabbar = primary ? 'notes' : 'notes-pane'; filters.setAttribute('aria-label', T('Show'));
+        const tabs = new Map();
+        inst.show = (fid) => { inst.filter = fid; for (const [of, x] of tabs) x.classList.toggle('on', of === fid); syncTabbar(filters); };
+        for (const [fid, label] of [['all', T('Everything')], ['mine', T('Mine')], ['ai', T('AI')], ['notes', T('Notes')], ['questions', T('Questions')], ['books', T('Books')]]) {
+            const b = button(label, 'tabbar-btn' + (fid === 'all' ? ' on' : ''), () => { inst.show(fid); render(inst); });
+            tabs.set(fid, b); filters.append(b);
         }
-        const count = withId(el('span', 'mcp-row-hint notes-count'), id('notesCount')); filters.append(count); inst.count = count;
-        parts.push(bar, filters);
+        inst.booksTab = tabs.get('books'); inst.booksTab.hidden = inst.booksTab.disabled = true;
+        syncTabbar(filters);
+        const count = withId(el('p', 'mcp-row-hint notes-count'), id('notesCount')); inst.count = count;
+        parts.push(bar, filters, count);
     }
     inst.body = withId(el('div', 'notes-body'), id('notesBody'));
     parts.push(inst.body);
-    if (withComposer) parts.push(composerEl(primary));
+    if (withComposer) { inst.composer = composerEl(primary); parts.push(inst.composer); }
     if (mode === 'article') parts.push(articleComposer(inst));
     root.replaceChildren(...parts);
     instances.add(inst);
@@ -366,6 +476,8 @@ function composerEl(primary) {
     const card = el('div', 'input-card');
     const label = el('label', 'input-card-label', T('New note'));
     const hintRow = el('div', 'chip-row'); hintRow.append(el('span', 'notes-hint', T('End with #tags · ⌘/Ctrl+Enter to add')));
+    const target = el('span', 'notes-target'); target.hidden = true; hintRow.prepend(target);   // the book the note will be about
+    let about = null;
     const pill = el('div', 'composer-pill');
     const ta = document.createElement('textarea'); ta.rows = 1; ta.className = 'input-card-textarea'; ta.placeholder = T('Write a note, or a thought worth keeping…'); ta.setAttribute('aria-label', T('New note'));
     if (primary) { ta.id = 'notesInput'; label.htmlFor = 'notesInput'; }
@@ -377,13 +489,18 @@ function composerEl(primary) {
     async function submit() {
         const { text, tags } = splitTags(ta.value); if (!text) { ta.focus(); return; }
         add.disabled = true;
-        try { await store.add({ text, tags }); ta.value = ''; grow(); renderAll(); } finally { add.disabled = false; }
+        try { await store.add({ text, tags, ...(about || {}) }); ta.value = ''; grow(); renderAll(); } finally { add.disabled = false; }
     }
     ta.addEventListener('input', grow);
     ta.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); submit(); } else if (e.key === 'Escape') { ta.value = ''; grow(); ta.blur(); } });
     pill.append(ta, add);
     card.append(label, hintRow, pill);
     dock.append(card);
+    dock.setBook = (book) => {
+        about = book; target.hidden = !book;
+        target.replaceChildren(...(book ? [iconEl('book-open'), document.createTextNode(' ' + book.title)] : []));
+        ta.setAttribute('aria-label', book ? T('New note') + ': ' + book.title : T('New note'));
+    };
     return dock;
 }
 

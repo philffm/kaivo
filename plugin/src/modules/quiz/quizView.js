@@ -89,7 +89,7 @@ function viewSetup(ctx) {
     };
     paintTags();
     body.append(tags);
-    body.append(seg(T('Questions'), QUIZ_SIZES.map(n => [n, String(n)]), settings.total, (v) => { settings.total = v; paintPlan(); }));
+    body.append(seg(T('Number of questions'), QUIZ_SIZES.map(n => [n, String(n)]), settings.total, (v) => { settings.total = v; paintPlan(); }));
     body.append(seg(T('Mix'), [['article', T('Per article')], ['across', T('Across articles')], ['both', T('Both')]], settings.mix, (v) => { settings.mix = v; paintPlan(); }));
     const plan = el('p', 'quiz-hint');
     const paintPlan = () => {

@@ -247,7 +247,7 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
                     when (Tab.entries[tab]) {
                         Tab.Feeds -> FeedsScreen(model, feedSource, { feedSource = it }, feedSel, { feedSel = it }, onOpenWeb = { webUrl = it }, onOpenSettings = { settingsPanel = it; tab = Tab.Settings.ordinal })
                         Tab.Reading -> ReadingScreen(model, articleSel, { articleSel = it }, onOpenWeb = { webUrl = it })
-                        Tab.Notes -> NotesScreen(model)
+                        Tab.Notes -> NotesScreen(model, onOpenArticle = { id -> articleSel = id; tab = Tab.Reading.ordinal })
                         Tab.Settings -> SettingsScreen(model, onScan, startPanel = settingsPanel)
                     }
                 }

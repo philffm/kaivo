@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Запитання"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Запитання"
+  },
   "f_mix_5c01": {
     "message": "Суміш"
   },
@@ -8524,6 +8527,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Показується у ваших нотатках"
+  },
+  "f_books_36b1": {
+    "message": "Книги"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Додати нотатку про книжку"
+  },
+  "f_arrange_2187": {
+    "message": "Порядок"
+  },
+  "f_book_2158": {
+    "message": "Книжка"
+  },
+  "f_by_date_c398": {
+    "message": "За датою"
+  },
+  "f_by_source_ab69": {
+    "message": "За джерелом"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Із книжки"
+  },
+  "f_show_more_6a5d": {
+    "message": "Показати ще {n}"
+  },
+  "f_without_a_source_334d": {
+    "message": "Без джерела"
+  },
+  "f_your_note_df9a": {
+    "message": "Ваша нотатка"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Ваша нотатка з рідера"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Ваша нотатка про книжку"
   },
   "f_full_size_ebed": {
     "message": "Повний розмір"

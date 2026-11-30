@@ -7379,6 +7379,9 @@
   "f_questions_22a2": {
     "message": "Вопросы"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Вопросы"
+  },
   "f_mix_5c01": {
     "message": "Смесь"
   },
@@ -8242,6 +8245,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Показывается в ваших заметках"
+  },
+  "f_books_36b1": {
+    "message": "Книги"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Добавить заметку о книге"
+  },
+  "f_arrange_2187": {
+    "message": "Порядок"
+  },
+  "f_book_2158": {
+    "message": "Книга"
+  },
+  "f_by_date_c398": {
+    "message": "По дате"
+  },
+  "f_by_source_ab69": {
+    "message": "По источнику"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Из книги"
+  },
+  "f_show_more_6a5d": {
+    "message": "Показать ещё {n}"
+  },
+  "f_without_a_source_334d": {
+    "message": "Без источника"
+  },
+  "f_your_note_df9a": {
+    "message": "Ваша заметка"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Ваша заметка с ридера"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Ваша заметка о книге"
   },
   "f_full_size_ebed": {
     "message": "Полный размер"

@@ -19,7 +19,7 @@ import { SK, articleRecKey, noteRecKey, syncLedgerKey } from '../../../plugin/sr
 import { createNotesStore } from '../../../plugin/src/modules/notesStore.js';
 import { splitTags } from '../../../plugin/src/modules/noteText.js';
 import { signV4 } from '../../../plugin/src/modules/syncS3.js';
-import { pageKeyForUrl } from '../../../plugin/src/modules/pageKey.js';
+import { pageKeyForUrl, isBookPage } from '../../../plugin/src/modules/pageKey.js';
 import { articleKey } from '../../../plugin/src/modules/syncIdentity.js';
 import { withLock } from '../../../plugin/src/modules/articleLock.js';
 
@@ -779,13 +779,15 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
             const here = connected && area === own;
             for (const r of await area.noteRecords()) {
                 if (r.kind !== 'note') continue;
-                out.push({ kind: 'note', id: r.id, text: r.text, tags: r.tags || [], when: r.created, url: r.url || '', quote: r.quote || '', here, ...from(r.url) });
+                out.push({ kind: 'note', id: r.id, text: r.text, tags: r.tags || [], when: r.created, url: r.url || '', quote: r.quote || '', here, ...from(r.url), ...(isBookPage(r.url) && r.title ? { title: r.title, book: true } : {}) });
             }
             for (const h of await area.highlights.all()) {
                 if (!h.id || !h.text) continue;
                 const c = comments.get(h.id);
+                const typed = !!(c && c.readerText && String(c.readerText).trim() === String(c.text).trim());   // still the words typed on the e-reader
                 out.push({ kind: h.type === 'ghost' ? 'ghost' : 'user', id: h.id, text: h.text, tags: (c && c.tags) || [], when: h.timestamp || '', url: h.url || '',
-                    comment: c ? c.text : '', here, ...from(h.url) });
+                    comment: c ? c.text : '', here, ...from(h.url), ...(h.book && h.book.title ? { title: h.book.title, book: true, author: h.book.authors || '' } : {}),
+                    ...(h.chapter ? { chapter: h.chapter } : {}), ...(typed ? { fromReader: true } : {}) });
             }
         }
         return out.sort((a, b) => String(b.when).localeCompare(String(a.when)));

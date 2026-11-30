@@ -29,11 +29,22 @@ Highlights and notes go **both ways**: what you mark on the reader appears in th
   extension saves them); its note becomes the comment. Editing a note edits the comment, removing a highlight deletes it
   (an AI highlight is dismissed). Opening an article marks it read; marking it **finished** in KOReader archives it in
   Kaivo. These go out when you close the article (when Wi-Fi is on) or at the next sync;
+- **highlights from your other books** (off until you turn on *Highlights from other books*; it first says how many there
+  are): the highlights and notes of the books in KOReader's history go to Kaivo at each sync, under the book's title. One
+  way only: your books are read, never changed. Removing a highlight on the reader removes it in Kaivo; deleting it in
+  Kaivo keeps it in the book. At most 500 new ones per sync. Page bookmarks and highlights without text (a picture area
+  in a PDF) are left out;
+- **which articles are on the reader**: the newest 20, 50, 100 or 250, or all of them, plus all favourites if you like.
+  The download itself covers the whole library (encrypted files); writing a large one can take very long;
+- **stopping a sync**: tap the progress message. What is already there is kept and the next sync goes on from there. A
+  sync in the background downloads for half a minute at most;
 - **gestures** (Settings → Taps and gestures): *Kaivo: sync library*, *Kaivo: open newest unread*, *Kaivo: show Inbox*;
-- **automatic sync** when Wi-Fi comes on or the reader wakes up, at most every 30 minutes (not while an article is open);
+- **automatic sync** when Wi-Fi comes on or the reader wakes up, at most every 30 minutes (not while an article is open,
+  and not for five minutes after a sync with problems);
+- an **error** stays in a window with a Close button until you close it;
 - an article deleted in Kaivo is removed from the reader at the next sync (with its KOReader sidecar and images);
   renaming an article keeps its file, so your reading position stays;
-- each sync downloads only the files that changed (ETags); a file that cannot be read is skipped and tried again later.
+- each sync downloads only the files that changed (ETags); a file that cannot be read (or is too large for the reader's memory) is skipped and tried again later, and a sync that loses the connection stops. One sync sends changes for at most two minutes (half a minute in the background); the rest follows at the next one.
 
 *Download everything again* removes the Kaivo articles from the reader and loads the library anew (highlights and notes
 made on the reader are sent first and come back; reading positions start over).

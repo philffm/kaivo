@@ -72,7 +72,7 @@ export function initCompact(doc = document) {
         if (screen === 'history') return [toggle('graphToggleBtn', T('Graph')), toggle('reportToggleBtn', T('Analytics'))];
         if (screen === 'feeds') return [toggle('feedGraphBtn', T('Graph')), toggle('feedInsightsBtn', T('Analytics')),
             { label: T('Refresh'), run: press('feedRefreshBtn') }, { label: T('Add feed'), run: press('feedAddBtn') }];
-        if (screen === 'notes') return [...doc.querySelectorAll('#notesViewToggle button')].map((b) => ({ label: b.textContent.trim(), checked: b.getAttribute('aria-checked') === 'true', run: () => b.click() }));
+        if (screen === 'notes') return [...doc.querySelectorAll('#notesArrange button, #notesViewToggle button')].map((b) => ({ label: b.title || b.textContent.trim(), checked: b.getAttribute('aria-checked') === 'true', run: () => b.click() }));
         return [];
     };
     more.addEventListener('click', () => {
@@ -142,7 +142,7 @@ export function initCompact(doc = document) {
         if (!bar || !filters || notes.querySelector('.compact-row')) return;
         const row = make('div', 'compact-row');
         const chips = () => [...filters.querySelectorAll('button')];
-        const pick = picker(chips, (x) => x.classList.contains('is-selected'));
+        const pick = picker(chips, (x) => x.classList.contains('on'));
         pick.element.id = 'notesPick';
         row.append(pick.element);
         notes.prepend(row);

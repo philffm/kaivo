@@ -5718,13 +5718,22 @@ html[data-motion="reduce"] .detail-split-more .icon { transition: none; }
 /* Notes tab (notesView.js): notes, highlights and comments as stickies, in a list or a grid, with a composer docked at the bottom */
 /* Theme "System": no data-theme attribute, the browser's dark setting decides (the same colours as above) */
 .notes-root { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
-.notes-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.notes-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .notes-head h2 { margin: 0; font-size: var(--fs-xl); }
-.notes-toggle { width: auto; min-width: 150px; }
+.notes-toggle { width: auto; }
+.notes-toggle > button { flex: 0 0 40px; }
+.notes-arrange { width: auto; min-width: 170px; margin-left: auto; }
+.notes-src, .notes-src-list { display: flex; flex-direction: column; gap: 8px; }
+.notes-src-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 2px; border: 0; border-bottom: 1px solid var(--outline); border-radius: 0; box-shadow: none; background: transparent; color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+.notes-src-head:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.notes-src-head > svg { flex: none; }
+.notes-src-title { display: flex; flex-direction: column; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.notes-src-title strong { font-size: var(--fs-md); font-weight: 600; }
+.notes-src-sub, .notes-src-n { color: var(--text-muted); font-size: var(--fs-xs); }
+.notes-src-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 4px; }
 .notes-search { width: 100%; margin: 0; }
-.notes-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.notes-filters .mcp-chip { cursor: pointer; }
-.notes-count { margin-left: auto; }
+.notes-filters { flex: none; }
+.notes-count { margin: 0; text-align: right; }
 .notes-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .notes-tags .mcp-chip { cursor: pointer; }
 .notes-body { display: flex; flex-direction: column; gap: 8px; flex: 1 0 auto; }   /* auto basis: with a definite pane height, flex:1 gave the multi-column grid a fixed height and it spilled into extra columns sideways */
@@ -5748,6 +5757,8 @@ html[data-motion="reduce"] .detail-split-more .icon { transition: none; }
 .st-note-text { white-space: pre-wrap; }
 .st-quote { font-style: italic; opacity: .8; }
 .st-c { border-top: 1px dotted color-mix(in srgb, currentColor 30%, transparent); padding-top: 7px; white-space: pre-wrap; }
+.st-c.st-reader { border-top: 0; border-left: 2px solid currentColor; padding: 0 0 0 8px; }
+.st-from { display: block; font-size: var(--fs-xs); }
 .st footer { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: var(--fs-xs); }
 .st-src, .st-tag, .st-act { font: inherit; font-size: var(--fs-xs); color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .st-src { opacity: .85; text-decoration: underline; text-underline-offset: 2px; text-align: left; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5796,6 +5807,7 @@ html[data-motion="reduce"] .detail-split-more .icon { transition: none; }
 .notes-dock .composer-pill .notes-add { flex: none; width: auto; margin: 0; white-space: nowrap; min-width: var(--composer-btn-h); min-height: var(--composer-btn-h); height: var(--composer-btn-h); border-radius: calc(var(--composer-btn-h) / 2); padding: 0 14px; font-size: 14px; }   /* as round as Summarize's #fetchSummary */
 .notes-dock .composer-pill .notes-add:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .notes-dock .notes-hint { color: var(--text-muted); font-size: var(--fs-xs); }
+.notes-dock .notes-target { color: var(--text-primary); font-size: var(--fs-xs); font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* the book a new note will be about */
 
 /* hosted models: EU servers, or (with "Prefer EU servers" on) a model that does not run there */
 .model-region { font-size: .72em; font-weight: 700; letter-spacing: .02em; padding: 1px 6px; border-radius: 999px; vertical-align: middle; }
@@ -6318,7 +6330,7 @@ html[data-compact] #historyScreen .history-tabs, html[data-compact] :is(#graphTo
 html[data-compact] #historyTopRow { flex-wrap: wrap; }
 html[data-compact] #historyTopBar:not(.compact-open) #searchInputWrap { display: none; }
 html[data-compact] #historyTopBar #searchInputWrap { order: 3; flex-basis: 100%; }
-html[data-compact] #notesRoot :is(.notes-head, .notes-filters), html[data-compact] #notesRoot:not(.compact-open) .notes-bar { display: none; }
+html[data-compact] #notesRoot :is(.notes-head, .notes-filters, .notes-count), html[data-compact] #notesRoot:not(.compact-open) .notes-bar { display: none; }
 .compact-row { position: sticky; top: 0; z-index: var(--z-bar); display: flex; gap: 8px; align-items: center; padding: 10px 0; background: var(--glass-base);
   backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); transition: transform var(--duration-base) var(--easing-standard), opacity var(--duration-base) var(--easing-standard); }
 .compact-row.scroll-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }

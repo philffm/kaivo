@@ -10,6 +10,7 @@ import { bgMessage } from './modules/bgMessage.js';
 import { normalizeHighlights } from './modules/highlightRecords.js';
 import { createHighlightStore } from './modules/highlightStore.js';
 import { createBriefingHighlighter, isBriefingPage } from './modules/homeHighlights.js';
+import { isBookPage } from './modules/pageKey.js';
 import { renderInline, renderAnswer } from './modules/qaView.js';
 import { chipCites, citedSources } from './modules/recapCites.js';
 import { lazyList } from './modules/lazyList.js';
@@ -163,10 +164,12 @@ const builders = {
       const q = el('blockquote', 'hm-quote', withQuote ? d.quote.quote : d.quote.text);
       const own = isBriefingPage(d.quote.url) && !d.quote.cites;   // marked in a briefing, next to no source: the briefing is the place to go
       const target = d.quote.cites || d.quote.url;
-      const label = note ? (d.quote.title || hostOf(d.quote.url)) : isBriefingPage(d.quote.url) ? [T('Briefing'), d.quote.cites && hostOf(d.quote.cites)].filter(Boolean).join(' \u00B7 ') : hostOf(d.quote.url) || d.quote.url;
-      const a = d.quote.url ? el('a', 'hm-link-sub hm-quote-src', label || d.quote.url) : el('span', 'hm-link-sub hm-quote-src', label);
+      // from a book on an e-reader (a highlight, or a note about it): its title, and no page to go to
+      const book = d.quote.book || (isBookPage(d.quote.url) ? { title: d.quote.title } : null);
+      const label = note ? (d.quote.title || hostOf(d.quote.url)) : book ? book.title : isBriefingPage(d.quote.url) ? [T('Briefing'), d.quote.cites && hostOf(d.quote.cites)].filter(Boolean).join(' \u00B7 ') : hostOf(d.quote.url) || d.quote.url;
+      const a = d.quote.url && !book ? el('a', 'hm-link-sub hm-quote-src', label || d.quote.url) : el('span', 'hm-link-sub hm-quote-src', label);
       if (own) { a.href = '#'; a.addEventListener('click', (e) => { e.preventDefault(); if (dock) dock.open('feeds/recap/' + d.quote.briefingDay); }); }
-      else if (target) { a.href = target; a.target = '_blank'; a.rel = 'noopener'; }
+      else if (target && !book) { a.href = target; a.target = '_blank'; a.rel = 'noopener'; }
       if (d.quoteFresh) { q.classList.add('hm-pop'); d.quoteFresh = false; }
       const more = el('button', 'button-secondary btn-sm', T('Another')); more.type = 'button'; more.addEventListener('click', () => { data.quoteFresh = true; loadQuote(); });
       body.append(q); if (withQuote) body.append(el('p', 'hm-quote-note', d.quote.text)); body.append(a, el('div', 'hm-quote-more')); body.lastChild.append(more);
@@ -474,7 +477,7 @@ function dayNote() {
 async function loadDayOwn() {
   try {
     const now = new Date(), snip = await pickSnippet(await snippetSources(), seeded(now.getFullYear() * 400 + dayOfYear(now)));
-    dayOwn = snip && snip.text ? { text: String(snip.text).replace(/\s+/g, ' ').trim(), by: snip.kind === 'note' ? (snip.title || hostOf(snip.url)) : isBriefingPage(snip.url) ? T('Briefing') : hostOf(snip.url) } : null;
+    dayOwn = snip && snip.text ? { text: String(snip.text).replace(/\s+/g, ' ').trim(), by: snip.kind === 'note' ? (snip.title || hostOf(snip.url)) : snip.book ? snip.book.title : isBriefingPage(snip.url) ? T('Briefing') : hostOf(snip.url) } : null;
   } catch (_) { dayOwn = null; }
   paintDayLine();
 }

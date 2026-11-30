@@ -34,7 +34,8 @@ const stream = V.buildStream({ notes: [{ id: 'n1', text: 'A note', tags: [], cre
     { id: 'h1', url: 'https://sleep.example/memory', text: 'marked', type: 'user', timestamp: '2026-11-02T08:00:00Z' }], articles, questions });
 assert.deepEqual(stream.map((i) => [i.kind, i.id]), [['note', 'n1'], ['qa', 'q1'], ['user', 'h1']]);
 assert.equal(stream[1].source.title, 'How sleep consolidates memory');
-assert.deepEqual(V.filterStream(stream, { filter: 'notes' }).map((i) => i.id), ['n1', 'q1'], 'questions stand with the notes');
+assert.deepEqual(V.filterStream(stream, { filter: 'notes' }).map((i) => i.id), ['n1']);
+assert.deepEqual(V.filterStream(stream, { filter: 'questions' }).map((i) => i.id), ['q1'], 'questions have their own filter');
 assert.deepEqual(V.filterStream(stream, { filter: 'mine' }).map((i) => i.id), ['h1']);
 assert.deepEqual(V.filterStream(stream, { q: 'replays' }).map((i) => i.id), ['q1'], 'the answer is searched too');
 assert.equal(V.groupByArticle(stream).find((r) => r.key === 'a1').notes, 1);

@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Sorular"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Sorular"
+  },
   "f_mix_5c01": {
     "message": "Karışım"
   },
@@ -8524,6 +8527,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Notlarında görünüyor"
+  },
+  "f_books_36b1": {
+    "message": "Kitaplar"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Bu kitaba not ekle"
+  },
+  "f_arrange_2187": {
+    "message": "Düzen"
+  },
+  "f_book_2158": {
+    "message": "Kitap"
+  },
+  "f_by_date_c398": {
+    "message": "Tarihe göre"
+  },
+  "f_by_source_ab69": {
+    "message": "Kaynağa göre"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Kitaptan"
+  },
+  "f_show_more_6a5d": {
+    "message": "{n} tane daha göster"
+  },
+  "f_without_a_source_334d": {
+    "message": "Kaynaksız"
+  },
+  "f_your_note_df9a": {
+    "message": "Notunuz"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Okuyucudaki notunuz"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Kitap hakkındaki notunuz"
   },
   "f_full_size_ebed": {
     "message": "Tam boyut"

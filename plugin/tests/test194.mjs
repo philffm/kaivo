@@ -40,6 +40,7 @@ const wait = (ms = 60) => new Promise((r) => setTimeout(r, ms));
 const root = () => document.getElementById('notesRoot');
 const click = (el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
 const btn = (t, scope = root()) => [...scope.querySelectorAll('button')].find((b) => b.textContent.trim() === t);
+const seg = (t) => root().querySelector(`.notes-toggle button[aria-label="${t}"]`);   // signs only: named for who cannot see them
 V.onNotesScreenShown(); await wait();
 
 assert.equal(root().querySelectorAll('.st').length, 2, 'the two highlights are shown');
@@ -60,12 +61,12 @@ assert.equal(root().querySelectorAll('.st').length, 3); assert.ok(root().querySe
 
 // a wide window starts as a grid (jsdom is 1024px wide); list groups by day, grid does not; the choice is remembered
 assert.ok(root().querySelector('.notes-grid'), 'wide window: grid by default');
-click(btn('☰ List')); await wait();
+click(seg('List')); await wait();
 assert.ok(root().querySelectorAll('.settings-caption').length >= 1, 'list: day headings');
-click(btn('▦ Grid')); await wait();
+click(seg('Grid')); await wait();
 assert.ok(root().querySelector('.notes-grid') && root().querySelectorAll('.settings-caption').length === 0, 'grid: one flat board');
 assert.equal(w.localStorage.getItem('aish.notesView'), 'grid');
-click(btn('☰ List')); await wait(); assert.ok(!root().querySelector('.notes-grid')); assert.equal(w.localStorage.getItem('aish.notesView'), 'list');
+click(seg('List')); await wait(); assert.ok(!root().querySelector('.notes-grid')); assert.equal(w.localStorage.getItem('aish.notesView'), 'list');
 
 // filters and search
 click(btn('Mine')); await wait(); assert.equal(root().querySelectorAll('.st').length, 1); assert.ok(root().querySelector('.st-user'));

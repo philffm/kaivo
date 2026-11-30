@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Spørsmål"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Spørsmål"
+  },
   "f_mix_5c01": {
     "message": "Blanding"
   },
@@ -8524,6 +8527,42 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Vises i notatene dine"
+  },
+  "f_books_36b1": {
+    "message": "Bøker"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Legg til et notat om boken"
+  },
+  "f_arrange_2187": {
+    "message": "Sortering"
+  },
+  "f_book_2158": {
+    "message": "Bok"
+  },
+  "f_by_date_c398": {
+    "message": "Etter dato"
+  },
+  "f_by_source_ab69": {
+    "message": "Etter kilde"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Fra boken"
+  },
+  "f_show_more_6a5d": {
+    "message": "Vis {n} til"
+  },
+  "f_without_a_source_334d": {
+    "message": "Uten kilde"
+  },
+  "f_your_note_df9a": {
+    "message": "Ditt notat"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Ditt notat fra lesebrettet"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Ditt notat om boken"
   },
   "f_full_size_ebed": {
     "message": "Full størrelse"

@@ -65,7 +65,7 @@ assert.ok(d.querySelector('#mainScreen .compact-options'), 'the page\'s options 
 import fs from 'fs'; import path from 'path';
 const source = (f) => fs.readFileSync(path.join(process.env.AISH_SRC, f), 'utf8');
 for (const [file, names] of [['modules/articleManager.js', ["'history-tab tabbar-btn'", 'tabbar-n', "'aria-selected'"]],
-    ['modules/notesView.js', ["'notes-bar'", "'notes-filters'", "'notesViewToggle'", "'notesInput'", "'notesComposer'", 'notes-add', 'is-selected']]]) {
+    ['modules/notesView.js', ["'notes-bar'", "notes-filters'", "'notesViewToggle'", "'notesInput'", "'notesComposer'", 'notes-add', 'tabbar-btn']]]) {
     for (const name of names) assert.ok(source(file).includes(name), `${file} no longer has ${name}: see modules/compactNav.js`);
 }
 const popup = source('popup.html');

@@ -7,6 +7,10 @@ import { unwrapArchiveUrl } from './archiveUrl.js';
 // same path while the content changes: LinkedIn jobs, YouTube watch, …).
 const KEEP_PARAMS = ['currentJobId', 'v', 'id', 'item', 'story_fbid', 'pid', 'postId', 'article'];
 
+/** A book on an e-reader has no web page: its highlights and the notes about it carry this made-up address (koreader/…/books.lua). */
+export const BOOK_HOST = 'https://books.invalid/';
+export const isBookPage = (href) => String(href || '').startsWith(BOOK_HOST);
+
 /** origin + pathname (+ content-identifying query params). Fragment and tracking params are dropped. */
 export function pageKeyForUrl(href) {
   try {

@@ -893,6 +893,68 @@ final class LibraryStoreTests: XCTestCase {
 
     /// Comments follow their highlight when it is folded into the library's or dropped as a double, and nothing of one
     /// library's notes goes into the next.
+    func testQuestionsHaveTheirOwnView() {
+        let kinds: [NoteItem.Kind] = [.note, .user, .ghost, .question]
+        let items = kinds.map { NoteItem(kind: $0, id: $0.rawValue, text: "x", when: "") }
+        func shown(_ filter: NoteItem.Filter) -> [NoteItem.Kind] { items.filter { filter.holds($0) }.map(\.kind) }
+        XCTAssertEqual(NoteItem.Filter.allCases, [.all, .mine, .ai, .notes, .questions, .books])
+        XCTAssertEqual(NoteItem.Filter.offered(items), [.all, .mine, .ai, .notes, .questions], "no book, no view for books")
+        XCTAssertEqual(shown(.all), kinds)
+        XCTAssertEqual(shown(.mine), [.user])
+        XCTAssertEqual(shown(.ai), [.ghost])
+        XCTAssertEqual(shown(.notes), [.note])
+        XCTAssertEqual(shown(.questions), [.question])
+        let passage = NoteItem(kind: .user, id: "p", text: "x", when: "", book: true)
+        let about = NoteItem(kind: .note, id: "n", text: "x", when: "", book: true)
+        XCTAssertEqual(NoteItem.Filter.offered(items + [passage]), NoteItem.Filter.allCases)
+        XCTAssertEqual((items + [passage, about]).filter { NoteItem.Filter.books.holds($0) }.map(\.id), ["p", "n"])
+        XCTAssertFalse(NoteItem.Filter.mine.holds(passage), "passages of books are not under Mine")
+        XCTAssertTrue(NoteItem.Filter.notes.holds(about), "a note about a book is a note of yours")
+    }
+
+    func testNotesBySource() {
+        func item(_ id: String, _ day: String, kind: NoteItem.Kind = .user, url: String? = nil, article: String? = nil, title: String? = nil, book: Bool? = nil) -> NoteItem {
+            NoteItem(kind: kind, id: id, text: id, when: "2026-11-\(day)T10:00:00Z", url: url, article: article, title: title, book: book)
+        }
+        let trial = "https://books.invalid/f1"
+        let sources = NoteItem.sources([
+            item("late", "08", url: trial, title: "The Trial", book: true), item("early", "02", url: trial, title: "The Trial", book: true),
+            item("about", "05", kind: .note, url: trial, title: "The Trial", book: true), item("other", "03", url: "https://books.invalid/f2", title: "The Trial", book: true),
+            item("saved", "20", kind: .ghost, url: "https://example.org/a", article: "a1", title: "Saved"), item("asked", "21", kind: .question, article: "a1", title: "Saved"),
+            item("loose", "01", url: "https://www.loose.example/read#x"), item("free", "25", kind: .note),
+        ])
+        XCTAssertEqual(sources.map(\.kind), [.article, .book, .book, .page, .none], "newest first, no source last; two books may share a title")
+        XCTAssertEqual(sources[0].items.map(\.id), ["asked", "saved"])
+        XCTAssertEqual(sources[0].detail, "example.org")
+        XCTAssertEqual(sources[1].items.map(\.id), ["about", "early", "late"], "the note about it, then the book front to back")
+        XCTAssertEqual(sources[3].title, "loose.example/read")
+        XCTAssertNil(sources[4].title)
+    }
+
+    func testAHighlightFromABookNamesTheBook() async throws {
+        let store = try store()
+        let result = try await store.sync.host.run("""
+            await sync.highlights.apply([{ op: 'upsert', hl: { id: 'kb_1', url: 'https://books.invalid/f1', text: 'from the book', type: 'user',
+                timestamp: '2026-11-02T10:00:00.000Z', chapter: 'One', book: { id: 'f1', title: 'The Trial', authors: 'Franz Kafka' } } }]);
+            await storage.set({ 'notes:rec:c_kb_1': { id: 'c_kb_1', kind: 'comment', highlightId: 'kb_1', text: 'typed there', readerText: 'typed there', tags: [], created: '2026-11-02T10:00:00.000Z' },
+                'notes:index': [{ id: 'c_kb_1', kind: 'comment', hl: 'kb_1', created: '2026-11-02T10:00:00.000Z' }] });
+            await sync.library.note({ text: 'about the book', url: 'https://books.invalid/f1', title: 'The Trial' });
+            return await sync.library.stream();
+            """)
+        let items = try JSONDecoder().decode([NoteItem].self, from: result)
+        let note = try XCTUnwrap(items.first { $0.kind == .note })
+        XCTAssertEqual(note.title, "The Trial")
+        XCTAssertEqual(note.book, true)
+        let item = try XCTUnwrap(items.first { $0.kind == .user })
+        XCTAssertEqual(item.title, "The Trial")
+        XCTAssertEqual(item.book, true)
+        XCTAssertEqual(item.author, "Franz Kafka")
+        XCTAssertEqual(item.chapter, "One")
+        XCTAssertEqual(item.comment, "typed there")
+        XCTAssertEqual(item.fromReader, true)
+        XCTAssertNil(item.article)
+    }
+
     func testNotesFollowWhatTheyBelongTo() async throws {
         let store = try store()
         let result = try await store.sync.host.run("""
