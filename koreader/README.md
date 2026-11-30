@@ -4,7 +4,8 @@
 
 `aish.koplugin` keeps your **encrypted Kaivo library** on an e-reader running [KOReader](https://koreader.rocks):
 the AI summaries, the full articles, your highlights and notes. It reads the same encrypted sync place the Kaivo browser
-extension writes to your own Nextcloud/WebDAV folder, and decrypts it on the reader. Nothing goes anywhere else.
+extension writes to your own Nextcloud/WebDAV folder or to Kaivo Cloud, and decrypts it on the reader. Nothing goes
+anywhere else.
 
 Highlights and notes go **both ways**: what you mark on the reader appears in the extension, and the other way round.
 
@@ -67,6 +68,17 @@ Feed stubs (feed items not summarized yet) are left out.
 2. Restart KOReader. The menu is **Tools (🛠) → Kaivo library**.
 
 ## Connect
+
+**With Kaivo Cloud** (accounts with the Support Pass, no server of your own): switch it on in the extension first
+(**Settings → Sync & backup → Add a place → Kaivo Cloud**) and keep the six words. On the reader: **Tools → Kaivo
+library → Connect with Kaivo Cloud**, enter your e-mail address, then the code from the mail, then the six words. An
+e-reader has no camera, so nothing is scanned: to save typing the words, use **Save code as file (KOReader)** in the
+extension and copy `kaivo-library.txt` to the reader's home folder (the file holds your words, not your sign-in).
+The sign-in renews itself when the reader syncs; after a long time without a sync it ends, and you sign in again (the
+library and its key stay). The reader's sign-in is a login to your account: turn on the PIN protection for a reader
+that leaves the house. *Disconnect* forgets it.
+
+**With your own server:**
 
 **With Nextcloud (recommended): Tools → Kaivo library → Connect with Nextcloud (QR code).** Enter the address of your
 Nextcloud and the folder of the Kaivo place. The reader shows a QR code: scan it with your phone, log in there and allow
