@@ -5742,6 +5742,10 @@ html[data-motion="reduce"] .detail-split-more .icon { transition: none; }
 .notes-src-title strong { font-size: var(--fs-md); font-weight: 600; }
 .notes-src-sub, .notes-src-n { color: var(--text-muted); font-size: var(--fs-xs); }
 .notes-src-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 4px; }
+.notes-src-back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; width: auto; min-height: 36px; margin: 0; padding: 0 8px 0 0; border: 0; box-shadow: none; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.notes-src-back:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.notes-src-name { margin: 0; font-size: var(--fs-lg); line-height: 1.35; overflow-wrap: anywhere; }
+.notes-src-page > .notes-src-sub { margin: 0; }
 .notes-search { width: 100%; margin: 0; }
 .notes-filters { flex: none; }
 .notes-count { margin: 0; text-align: right; }

@@ -51,28 +51,37 @@ assert.equal(root().querySelectorAll('.st-reader').length, 1); assert.match(root
 button('By source').click(); await wait();
 assert.equal(mem['aish.notesArrange'], 'source', 'remembered');
 assert.deepEqual(heads().map((h) => h.querySelector('strong').textContent), ['Saved article', 'The Trial', 'loose.example/read', 'Without a source']);
-assert.deepEqual(heads().map((h) => h.getAttribute('aria-expanded')), ['true', 'false', 'false', 'false']);
-assert.equal(root().querySelectorAll('.st').length, 1); assert.ok(button('Open the page'));
-assert.equal(root().querySelector('.st .st-src'), null, 'the heading names the source');
-heads()[1].click(); await wait();
-assert.equal(root().querySelectorAll('.st').length, 6, 'one of the first source, five of the book');
-assert.equal(document.activeElement, heads()[1], 'the keyboard stays on the heading');
-assert.match(root().querySelectorAll('.st-when')[2].textContent, /^One · /, 'chapter and date');
-button('Show 3 more').click(); await wait();
-assert.equal(root().querySelectorAll('.st').length, 9);
+// the list: nothing is open, a press goes into the source
+assert.equal(root().querySelectorAll('.st').length, 0, 'no source starts open');
+assert.deepEqual(heads().map((h) => h.hasAttribute('aria-expanded')), [false, false, false, false], 'rows that lead somewhere, not folds');
+const back = () => root().querySelector('.notes-src-back');
 heads()[0].click(); await wait();
-assert.equal(root().querySelectorAll('.st').length, 8);
-// a search opens what it finds
+assert.equal(heads().length, 0); assert.equal(root().querySelector('.notes-src-name').textContent, 'Saved article');
+assert.equal(root().querySelectorAll('.st').length, 1); assert.ok(button('Open the page'));
+assert.equal(root().querySelector('.st .st-src'), null, 'the page names the source');
+assert.equal(document.activeElement, back(), 'the way back has the keyboard');
+back().click(); await wait();
+assert.equal(heads().length, 4); assert.equal(document.activeElement, heads()[0], 'back on the row it came from');
+heads()[1].click(); await wait();
+assert.equal(root().querySelectorAll('.st').length, 8, 'the book, whole');
+assert.match(root().querySelectorAll('.st-when')[1].textContent, /^One · /, 'chapter and date: the note about the book, then its first passage');
+assert.match(root().querySelector('.notes-target').textContent, /The Trial/, 'what is written below is about this book');
+assert.ok(button('Add a note on this book'));
+// the filters narrow the page; the page stays
+button('Notes', root().querySelector('.notes-filters')).click(); await wait();
+assert.equal(root().querySelector('.notes-src-name').textContent, 'The Trial'); assert.equal(root().querySelectorAll('.st').length, 1, 'the note about the book alone');
+button('Everything', root().querySelector('.notes-filters')).click(); await wait();
+back().click(); await wait();
+// a search narrows the list
 const search = document.getElementById('notesSearch');
 const type = async (v) => { search.value = v; search.dispatchEvent(new w.Event('input')); await new Promise((r) => setTimeout(r, 260)); };
 await type('not saved');
-assert.equal(heads().length, 1); assert.equal(heads()[0].getAttribute('aria-expanded'), 'true'); assert.equal(root().querySelectorAll('.st').length, 1);
+assert.equal(heads().length, 1); assert.equal(root().querySelectorAll('.st').length, 0);
 await type('');
-// writing about the book from its group
-button('Add a note on this book').click(); await wait();
-assert.equal(heads().length, 1); assert.match(root().querySelector('.notes-target').textContent, /The Trial/);
-assert.equal(root().querySelectorAll('.st').length, 8, 'the book alone, whole'); assert.ok(!button('Add a note on this book'));
+heads()[1].click(); await wait();
 button('By date').click(); await wait();
-assert.equal(heads().length, 0);
+assert.equal(heads().length, 0); assert.equal(back(), null);
+button('By source').click(); await wait();
+assert.equal(heads().length, 4, 'back in the list');
 console.log('ok: notes by source');
 process.exit(0);
