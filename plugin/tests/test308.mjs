@@ -27,4 +27,8 @@ $('historyTopBar').style.display = 'flex'; await tick(30); assert(!d.body.classL
 const css = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
 assert(/body\[data-dock-history\] #historyTopBar \.history-tabs \{ margin-top: 0; \}/.test(css), 'no room kept for the search row above the tabs');
 assert(!/\.feed-stack-rows \{[^}]*border-left/.test(css), 'similar items carry no side stripe');
+// the four fields at the bottom sit alike: 10px above the navigation, ending 6px (the scrollbar) further in on the right
+assert(/\.search-dock \{[^}]*bottom: calc\(var\(--bottom-nav-height\) \+ var\(--bottom-nav-gap\)\);[^}]*padding: 18px calc\(var\(--spacing-s-4\) \+ 6px\) 10px var\(--spacing-s-4\)/.test(css));
+assert(/#mainScreen \.controls-bar:not\(\.notes-dock\) \{ bottom: calc\(var\(--bottom-nav-space\) \+ 10px\); padding-right: calc\(var\(--spacing-s-4\) \+ 6px\); \}/.test(css));
+assert($('mainScreen').querySelector('.controls-bar'), 'the Summarize composer is the bar that rule means');
 console.log('TEST 308 OK'); process.exit(0);

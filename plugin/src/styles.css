@@ -6522,6 +6522,8 @@ body[data-screen='feeds'][data-dock-feeds], body[data-screen='history'][data-doc
 .search-dock > .action-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 46px; margin: 0; padding: 0; border-radius: var(--radius-full); }
 .search-dock > .action-btn:not(.active, [aria-pressed='true']) { background: var(--surface-sheet); }
 .search-dock > .action-btn .btn-label { display: none; }
+/* Summarize's field too: as high above the navigation, and ending where the cards end (beside the scrollbar) */
+html:not([data-compact]) #mainScreen .controls-bar:not(.notes-dock) { bottom: calc(var(--bottom-nav-space) + 10px); padding-right: calc(var(--spacing-s-4) + 6px); }
 /* without the search row above them, the tabs need no room for it */
 body[data-dock-history] #historyTopBar .history-tabs { margin-top: 0; }
 body[data-host='sheet']:is([data-screen='feeds'], [data-screen='history']) { --header-h: 0px; }   /* the home window: the bar starts under the window's title */
