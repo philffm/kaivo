@@ -31,4 +31,5 @@ assert(!/\.feed-stack-rows \{[^}]*border-left/.test(css), 'similar items carry n
 assert(/\.search-dock \{[^}]*bottom: calc\(var\(--bottom-nav-height\) \+ var\(--bottom-nav-gap\)\);[^}]*padding: 18px calc\(var\(--spacing-s-4\) \+ 6px\) 10px var\(--spacing-s-4\)/.test(css));
 assert(/#mainScreen \.controls-bar:not\(\.notes-dock\) \{ bottom: calc\(var\(--bottom-nav-space\) \+ 10px\); padding-right: calc\(var\(--spacing-s-4\) \+ 6px\); \}/.test(css));
 assert($('mainScreen').querySelector('.controls-bar'), 'the Summarize composer is the bar that rule means');
+assert(/body\[data-host='sheet'\]:not\(:has\(\.header \.ws-seg:not\(\[hidden\]\)\)\) \.header \{ display: none; \}/.test(css), 'in the home window no empty header lies over the content');
 console.log('TEST 308 OK'); process.exit(0);

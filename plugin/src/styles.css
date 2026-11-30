@@ -6493,6 +6493,8 @@ body.home { box-sizing: border-box; transition: padding var(--duration-slower) v
 
 /* inside the window (popup.html?host=sheet): its title bar replaces the app's header; only the pane switcher stays */
 body[data-host='sheet'] { --header-h: 12px; }
+/* nothing to show in it (no pane switcher): the header goes, or its dark ground lies over the top of the content */
+body[data-host='sheet']:not(:has(.header .ws-seg:not([hidden]))) .header { display: none; }
 body[data-host='sheet'] .header::before { display: none; }
 body[data-host='sheet'] .header { justify-content: flex-end; pointer-events: none; }
 body[data-host='sheet'] .header .ws-seg { pointer-events: auto; }
