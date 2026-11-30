@@ -8563,5 +8563,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Catatan Anda tentang buku"
+  },
+  "f_full_size_ebed": {
+    "message": "Ukuran penuh"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Pindahkan jendela"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Lepas dari dok"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Pasang ke dok"
   }
 }

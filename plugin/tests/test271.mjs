@@ -128,13 +128,13 @@ const quizCard = d.querySelector('[data-card="quiz"]'), gapCard = d.querySelecto
 assert(quizCard && /Heat pumps/.test(quizCard.textContent) && /2 questions to repeat/.test(quizCard.textContent), 'the due quiz, with what was missed: ' + (quizCard && quizCard.textContent));
 assert(gapCard && /Solo topic/.test(gapCard.textContent) && /never opened/.test(gapCard.textContent), 'a topic that was started and never opened');
 quizCard.querySelector('a.hm-link').click(); await tick(40);
-assert(/#quiz=q1$/.test(d.querySelector('iframe.app-dock').src), 'the quiz opens in the app beside the page');
+assert(/#quiz=q1$/.test(d.querySelector('iframe.dsheet-frame').src), 'the quiz opens in the app beside the page');
 // the topics strip: bubbles for the biggest topics; a click opens the graph in the app beside the page
 const topics = d.querySelector('[data-card="graph"]');
 assert(topics && topics.querySelectorAll('circle').length >= 2 && /Energy/.test(topics.textContent), 'bubbles for the topics with at least two articles');
 // a bubble opens History beside the page, searched for that topic
 const bubble = topics.querySelector('.hm-bubble'); bubble.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await tick(60);
-assert(/#history\/tag\/(Energy|AI)$/.test(d.querySelector('iframe.app-dock').src), 'a click on a topic filters History by that topic: ' + d.querySelector('iframe.app-dock').src);
+assert(/#history\/tag\/(Energy|AI)$/.test(d.querySelector('iframe.dsheet-frame').src), 'a click on a topic filters History by that topic: ' + d.querySelector('iframe.dsheet-frame').src);
 assert.equal(bubble.getAttribute('role'), 'button'); assert.equal(bubble.getAttribute('tabindex'), '0');
 const tt2 = hw.topTopics([{ tags: ['Tech', 'x'] }, { tags: ['Tech'] }], { tagId: (t) => t.toLowerCase(), tagLabel: (t) => 'Technik' });
 assert.equal(tt2[0].raw, 'Tech', 'the tag as saved is kept for the search');
@@ -143,11 +143,11 @@ const links = [...d.querySelectorAll('.hm-card-link')];
 assert(links.length >= 4, 'each card has a link to its section: ' + links.length);
 const feedsLink = [...d.querySelectorAll('.hm-card')].find((c) => /Today at a glance/.test(c.textContent)).querySelector('.hm-card-link');
 assert(/Feeds/.test(feedsLink.textContent)); feedsLink.click(); await tick(60);
-assert(/popup\.html\?surface=float.*#feeds$/.test(d.querySelector('iframe.app-dock').src), 'it opens the app on Feeds from the side');
+assert(/popup\.html\?surface=float.*#feeds$/.test(d.querySelector('iframe.dsheet-frame').src), 'it opens the app on Feeds from the side');
 // the library numbers lead to the stats (analytics report), not just to History
 const lib = [...d.querySelectorAll('.hm-card')].find((c) => /Your library/.test(c.textContent)).querySelector('.hm-card-link');
 assert(/Stats/.test(lib.textContent)); lib.click(); await tick(60);
-assert(/#history\/stats$/.test(d.querySelector('iframe.app-dock').src), 'the app switches to History with the report: ' + d.querySelector('iframe.app-dock').src);
+assert(/#history\/stats$/.test(d.querySelector('iframe.dsheet-frame').src), 'the app switches to History with the report: ' + d.querySelector('iframe.dsheet-frame').src);
 // Appearance on the home page: theme, colour scheme and text size, saved to the same settings as Settings › Appearance
 d.getElementById('hmLook').click(); await tick(20);
 const menu = d.getElementById('hmLookMenu');
@@ -182,17 +182,53 @@ assert.equal(ul2.children.length, 30, 'all of it in the end, never more'); asser
 const refresh = d.querySelector('.hm-refresh');
 assert(refresh && refresh.getAttribute('aria-label') === 'Update briefing', 'the briefing is 3 hours old: an update button sits next to the time');
 refresh.click(); await tick(60);
-assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.app-dock').src), 'it opens the app on Feeds with that day\'s briefing: ' + d.querySelector('iframe.app-dock').src);
-// the rail (Feeds, History, Notes) on the edge pops the app open on that screen; the same one again closes it; Settings is in the header
+assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.dsheet-frame').src), 'it opens the app on Feeds with that day\'s briefing: ' + d.querySelector('iframe.dsheet-frame').src);
+// the dock bar (Feeds, History, Notes) at the bottom grows into a window with its own title bar; it can leave the dock
 {
-  const rail = [...d.querySelectorAll('.hm-rail .hm-rail-btn')]; assert.deepEqual(rail.map((b) => b.dataset.screen), ['feeds', 'history', 'notes']);
-  assert(d.querySelector('.hm-appbar [data-screen="settings"]') && !d.querySelector('.hm-appbar [data-screen="feeds"]'), 'Settings sits in the header; the three screens in the rail');
-  const feedsBtn = rail[0]; feedsBtn.click(); await tick(60);
-  assert(/#feeds$/.test(d.querySelector('iframe.app-dock').src) && feedsBtn.getAttribute('aria-pressed') === 'true', 'a rail button opens its screen and shows as pressed');
-  rail[2].click(); await tick(60);
-  assert(/#notes$/.test(d.querySelector('iframe.app-dock').src) && rail[2].getAttribute('aria-pressed') === 'true' && feedsBtn.getAttribute('aria-pressed') === 'false', 'another one switches the screen');
-  rail[2].click(); await tick(600);
-  assert(!d.querySelector('iframe.app-dock') && rail.every((b) => b.getAttribute('aria-pressed') === 'false'), 'the same one again closes the app');
+  const host = d.getElementById('hmDock'), dockBar = d.querySelector('.dsheet-dock'), tabs = [...dockBar.querySelectorAll('.dsheet-tab')]; assert.deepEqual(tabs.map((b) => b.dataset.screen), ['feeds', 'history', 'notes']);
+  assert(d.querySelector('.hm-appbar [data-screen="settings"]') && !d.querySelector('.hm-appbar [data-screen="feeds"]'), 'Settings sits in the header; the three screens in the dock');
+  const esc = () => d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  esc(); await tick(20);
+  assert.equal(host.dataset.state, 'closed', 'Esc closes the window'); assert(d.querySelector('.dsheet-scrim').hidden && !dockBar.hidden);
+  const [feedsBtn, , notesBtn] = tabs; feedsBtn.click(); await tick(60);
+  assert(host.dataset.state === 'sheet' && /host=sheet.*#feeds$/.test(host.querySelector('iframe.dsheet-frame').src) && feedsBtn.getAttribute('aria-pressed') === 'true', 'a tab opens the window on its screen');
+  assert(!dockBar.hidden && !host.querySelector('.dsheet-bar').hidden && !d.querySelector('.dsheet-scrim').hidden, 'the dock stays, the window grows above it, the page steps back');
+  assert.equal(host.querySelector('.dsheet-handle').textContent, 'Feeds', 'the title bar names the screen');
+  assert.deepEqual([...host.querySelectorAll('.dsheet-bar button')].map((b) => b.getAttribute('aria-label') || 'handle'), ['handle', 'Settings', 'Detach from the dock', 'Full size', 'Close']);
+  const attach = host.querySelector('.dsheet-attach'); attach.click(); await tick(20);
+  assert(host.dataset.state === 'float' && d.querySelector('.dsheet-scrim').hidden && !dockBar.hidden && attach.getAttribute('aria-label') === 'Attach to the dock', 'detached: the page stays usable and the dock is back');
+  esc(); await tick(20); assert.equal(host.dataset.state, 'float', 'Esc leaves a detached window where it is');
+  const left = () => parseInt(host.style.getPropertyValue('--dsheet-x'), 10), before = left();
+  host.querySelector('.dsheet-handle').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })); await tick(20);
+  assert.equal(left(), before - 24, 'the arrow keys on the title move it');
+  notesBtn.click(); await tick(60); assert(host.dataset.state === 'float' && /#notes$/.test(host.querySelector('iframe').src), 'the dock switches the screen of the detached window');
+  attach.click(); await tick(20); assert.equal(host.dataset.state, 'sheet', 'attached again');
+  const bar = host.querySelector('.dsheet-bar'), at = (type, x, y) => { const e = new w.MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y }); bar.dispatchEvent(e); };
+  at('pointerdown', 400, 40); at('pointermove', 600, 200); at('pointerup', 600, 200); await tick(20);
+  assert(host.dataset.state === 'float' && !host.classList.contains('dsheet-dragging'), 'dragging the title bar detaches it');
+  // to a side: a column there, the page makes room, and the page's dock gives way to the app's own
+  const snap = d.querySelector('.dsheet-snap'), root = d.documentElement;
+  at('pointerdown', 400, 40); at('pointermove', 10, 300); assert(!snap.hidden && snap.dataset.where === 'left', 'the drag shows where it would dock');
+  at('pointerup', 10, 300); await tick(20);
+  assert(host.dataset.state === 'left' && root.classList.contains('dsheet-left') && dockBar.hidden && snap.hidden && d.querySelector('.dsheet-scrim').hidden, 'docked on the left');
+  esc(); await tick(20); assert.equal(host.dataset.state, 'left', 'Esc leaves a side window where it is');
+  at('pointerdown', 100, 20); at('pointermove', w.innerWidth - 5, 300); at('pointerup', w.innerWidth - 5, 300); await tick(20);
+  assert(host.dataset.state === 'right' && root.classList.contains('dsheet-right') && !root.classList.contains('dsheet-left'), 'dragged across to the right');
+  host.querySelector('.dsheet-close').click(); await tick(20); assert(!dockBar.hidden && !root.classList.contains('dsheet-right'), 'closed: the page and its dock are back');
+  notesBtn.click(); await tick(60); assert.equal(host.dataset.state, 'right', 'it opens where it was left');
+  host.querySelector('.dsheet-attach').click(); await tick(20); assert(host.dataset.state === 'sheet' && !dockBar.hidden, 'back on the dock');
+  const key = (k) => host.querySelector('.dsheet-handle').dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  host.querySelector('.dsheet-attach').click(); await tick(20); for (let i = 0; i < 80 && host.dataset.state === 'float'; i++) key('ArrowLeft');
+  assert.equal(host.dataset.state, 'left', 'pushed against the edge with the arrow keys');
+  host.querySelector('.dsheet-attach').click(); await tick(20);
+  host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'full');
+  host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'sheet');
+  d.querySelector('.dsheet-scrim').click(); await tick(20);
+  assert(host.dataset.state === 'closed' && tabs.every((b) => b.getAttribute('aria-pressed') === 'false'), 'a click beside it closes');
+  assert(host.querySelector('iframe.dsheet-frame'), 'the app stays loaded');
+  notesBtn.click(); await tick(60);
+  assert(/#notes$/.test(host.querySelector('iframe.dsheet-frame').src) && notesBtn.getAttribute('aria-pressed') === 'true' && host.querySelectorAll('iframe').length === 1, 'the next opening reuses it, on the chosen screen');
+  host.querySelector('.dsheet-close').click(); await tick(20); assert.equal(host.dataset.state, 'closed', 'Close sits in the title bar');
 }
 // the library numbers sit above their labels (labels wrap differently, the numbers stay in one line)
 {

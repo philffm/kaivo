@@ -8563,5 +8563,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Oma muistiinpano kirjasta"
+  },
+  "f_full_size_ebed": {
+    "message": "Täysi koko"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Siirrä ikkunaa"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Irrota telakasta"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Kiinnitä telakkaan"
   }
 }

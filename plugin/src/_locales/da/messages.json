@@ -8563,5 +8563,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Din note om bogen"
+  },
+  "f_full_size_ebed": {
+    "message": "Fuld størrelse"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Flyt vinduet"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Løsn fra docken"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Fastgør til docken"
   }
 }

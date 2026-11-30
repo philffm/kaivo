@@ -8281,5 +8281,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "關於本書的筆記"
+  },
+  "f_full_size_ebed": {
+    "message": "完整大小"
+  },
+  "f_move_the_window_0a25": {
+    "message": "移動視窗"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "從 Dock 分離"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "固定到 Dock"
   }
 }

@@ -8281,5 +8281,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Votre note sur le livre"
+  },
+  "f_full_size_ebed": {
+    "message": "Pleine taille"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Déplacer la fenêtre"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Détacher du dock"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Rattacher au dock"
   }
 }

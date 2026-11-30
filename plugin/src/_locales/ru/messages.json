@@ -8281,5 +8281,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Ваша заметка о книге"
+  },
+  "f_full_size_ebed": {
+    "message": "Полный размер"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Переместить окно"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Открепить от панели"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Прикрепить к панели"
   }
 }

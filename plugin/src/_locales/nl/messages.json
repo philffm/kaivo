@@ -8563,5 +8563,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "Je notitie bij het boek"
+  },
+  "f_full_size_ebed": {
+    "message": "Volledig formaat"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Venster verplaatsen"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Loskoppelen van het dock"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Vastzetten aan het dock"
   }
 }

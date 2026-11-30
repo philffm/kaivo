@@ -8281,5 +8281,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "किताब पर आपका नोट"
+  },
+  "f_full_size_ebed": {
+    "message": "पूरा आकार"
+  },
+  "f_move_the_window_0a25": {
+    "message": "विंडो खिसकाएँ"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "डॉक से अलग करें"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "डॉक से जोड़ें"
   }
 }

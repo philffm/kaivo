@@ -8263,5 +8263,17 @@
   },
   "f_your_note_on_the_book_d519": {
     "message": "책에 대한 내 메모"
+  },
+  "f_full_size_ebed": {
+    "message": "전체 크기"
+  },
+  "f_move_the_window_0a25": {
+    "message": "창 이동"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "독에서 분리"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "독에 붙이기"
   }
 }

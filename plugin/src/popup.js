@@ -210,11 +210,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (surface === 'tab') {
             popoutBtn.hidden = true;   // already a full page: closing is the browser tab's job
         } else if (surface === 'float') {
+            if (new URLSearchParams(location.search).get('host') === 'sheet') document.body.dataset.host = 'sheet';   // the dock sheet brings the title bar
             // Floating panel in the reader: the button closes it (the hosting page removes the iframe).
             setIcon(popoutBtn, 'x', 'icon--lg');
             popoutBtn.title = T('Close'); popoutBtn.setAttribute('aria-label', T('Close'));
             popoutBtn.removeAttribute('data-i18n-title');
             popoutBtn.parentElement.append(popoutBtn);   // Close is the last button, after Settings (the corner that closes things)
+            // Esc that nothing in here used (no field, no open dialog): the hosting page may close the app (the home page's dock sheet)
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape' || e.defaultPrevented || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+                if ([...document.querySelectorAll('[role="dialog"], dialog[open]')].some((d) => d.getClientRects().length)) return;
+                try { window.parent.postMessage({ aishFloat: 'escape' }, location.origin); } catch (_) { /* host gone */ }
+            });
         } else if (surface === 'inpage') {
             // The in-page sidebar: the button closes it (the click below toggles it off through the content script).
             setIcon(popoutBtn, 'x', 'icon--lg');
