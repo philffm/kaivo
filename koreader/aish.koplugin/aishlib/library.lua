@@ -292,6 +292,17 @@ function M.new(o)
         return true
     end
     function self.setLinks(articleId, base) self.links[articleId] = base; unsaved = true end
+    --- The comment on a highlight: its text, false when it was removed, nil when the library has none.
+    function self.commentOf(id)
+        local key = "note:c_" .. id
+        local e = self.index[key]
+        if not e then return nil end
+        if e.deleted then return false end
+        local rec = self.record(key)
+        local text = rec and rec.values and json.val(rec.values.text)
+        if type(text) == "string" then return text end
+        return nil
+    end
     --- nil (unknown to this library), "live" or "deleted"
     function self.stateOf(key)
         local e = self.index[key]

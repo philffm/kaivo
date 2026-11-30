@@ -1,5 +1,6 @@
 --[[--
-Highlights of the reader's other books → Kaivo. One way: a book is only read, never written.
+Highlights of the reader's other books → Kaivo, and their comments back. The book files are never changed; the one
+thing written here is the note of a highlight, in KOReader's own list, when its comment was written or changed in Kaivo.
 
 A book highlight is an ordinary Kaivo highlight (hl:kb_…, its note as the comment on it) that belongs to no web page. Its
 address is made up from the book file's fingerprint (books.invalid is reserved: it never resolves), so the same book has the
@@ -12,11 +13,13 @@ same address on every reader. What marks it as one from a book, for a view of it
 What happens to a highlight:
   new on the reader          sent (at most MAX_NEW per sync, the rest follows)
   text or note changed       sent
+  comment changed in Kaivo   becomes the highlight's note (also removed there); changed on both sides, the reader's wins
   removed on the reader      deleted in Kaivo (only when the book it came from was read and no longer lists it)
   deleted in Kaivo           stays deleted; it stays in the book
   book gone from the reader  nothing: what was sent stays
 
-`links` remembers per book what was sent: id → { dt, pos, text, note, file }. KOReader never changes a highlight's creation
+`links` remembers per book what was sent: id → { dt, pos, text, note, there, file } (`there`: the comment as Kaivo had
+it when both sides were last in step; false: removed there). KOReader never changes a highlight's creation
 time (`datetime`), also when its ends are moved, so that is what tells which one it is.
 
 @module aishlib.books
@@ -79,6 +82,37 @@ function M.count(items)
     return n
 end
 
+-- what the reader's note would be for a comment as the library has it (false: removed in Kaivo)
+local function wanted(there) if there then return noteOf(there) end return nil end
+
+--[[--
+Files with a comment that changed in Kaivo and is not on the reader yet: their sidecars did not change, so a sync would
+not look at them otherwise. comment(id) → the text, false when removed in Kaivo, nil when the library has none.
+]]
+function M.pending(links, comment)
+    local files = {}
+    for _, book in pairs(links) do
+        for id, l in pairs(book) do
+            local there = comment(id)
+            if there ~= nil and there ~= l.there and wanted(there) ~= l.note and l.file then files[l.file] = true end
+        end
+    end
+    return files
+end
+
+--- Puts `change` = { dt, pos, note } on that highlight in KOReader's list (note nil: removes it). → whether it was found.
+function M.setNote(items, change, stamp)
+    for _, it in ipairs(items or {}) do
+        if type(it) == "table" and it.drawer and not it.aish_id and it.datetime == change.dt
+                and place(it.pos0) .. "|" .. place(it.pos1) == change.pos then
+            it.note = change.note
+            it.datetime_updated = stamp
+            return true
+        end
+    end
+    return false
+end
+
 --[[--
 One book file in step.
 
@@ -89,17 +123,19 @@ o = {
   links   book id → { hl id → link } (changed in place),
   exists  function(file) → whether it is still there,
   state   function(record key) → nil (unknown to the library) | "live" | "deleted",
+  comment function(hl id) → the comment's text, false when removed in Kaivo, nil when there is none (optional),
+  write   function({ dt, pos, note }) → true once that note is saved with the book (optional: without it nothing goes back),
   edit    function(record key, values),   delete  function(record key),
   hash    function(text) → hex,
   now     function() → ISO time,
   budget  { left = how many new highlights may still be sent in this sync } (counted down),
 }
-→ { new = n, changed = n, removed = n, waiting = n }
+→ { new = n, changed = n, removed = n, waiting = n, received = comments put on the reader }
 ]]
 function M.reconcile(o)
     local book, url = o.book, M.url(o.book.id)
     local mine = o.links[book.id] or {}
-    local act = { new = 0, changed = 0, removed = 0, waiting = 0 }
+    local act = { new = 0, changed = 0, removed = 0, waiting = 0, received = 0 }
     local list = M.highlights(o.items)
     local ids = {}
     for id in pairs(mine) do ids[#ids + 1] = id end
@@ -141,15 +177,30 @@ function M.reconcile(o)
         if h.id then
             local l = mine[h.id]
             if l.file ~= o.file and not o.exists(l.file) then l.file = o.file end   -- the book was moved or renamed
+            -- notes are kept in step with one file: a second copy's older note would otherwise undo the newer one
+            local own, note = l.file == o.file, h.note
             if h.text ~= "" then
                 -- a highlight deleted in Kaivo stays deleted: nothing of it is sent again
                 if o.state("hl:" .. h.id) == "live" then
                     local changed = false
                     if h.text ~= l.text then o.edit("hl:" .. h.id, { text = h.text, chapter = h.chapter or json.null }); changed = true end
-                    if h.note ~= l.note then comment(h.id, h.note); changed = true end
+                    local there
+                    if own and o.comment then there = o.comment(h.id) end
+                    if own and h.note ~= l.note then
+                        comment(h.id, h.note); changed = true
+                        l.there = h.note or false
+                    elseif there ~= nil and there ~= l.there then
+                        local want = wanted(there)
+                        if want == h.note then l.there = there
+                        elseif o.write and o.write({ dt = h.dt, pos = h.pos, note = want }) then
+                            note, l.there = want, there
+                            act.received = act.received + 1
+                        end
+                    end
                     if changed then act.changed = act.changed + 1 end
                 end
-                l.dt, l.pos, l.text, l.note = h.dt, h.pos, h.text, h.note
+                l.dt, l.pos, l.text = h.dt, h.pos, h.text
+                if own then l.note = note end
             end
         elseif h.text ~= "" then
             local id = "kb_" .. o.hash(book.id .. "\0" .. h.dt):sub(1, 20)
@@ -168,7 +219,10 @@ function M.reconcile(o)
                     if h.note then comment(id, h.note) end
                     act.new = act.new + 1
                 end
-                mine[id] = { dt = h.dt, pos = h.pos, text = h.text, note = h.note, file = o.file }
+                -- linked to what the library has: a note the reader already has is not replaced until Kaivo's changes
+                local there
+                if state and h.note and o.comment then there = o.comment(id) end
+                mine[id] = { dt = h.dt, pos = h.pos, text = h.text, note = h.note, there = there, file = o.file }
             else act.waiting = act.waiting + 1 end
         end
     end

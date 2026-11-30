@@ -357,7 +357,7 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                 text = _("Highlights from other books"),
                 help_text = _([[Sends the highlights and notes of the other books in KOReader's history to your Kaivo library, at each sync. They show there with the book's title.
 
-Your books are only read, never changed. A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
+The book files are never changed. A comment you write or change in Kaivo becomes the note of that highlight here (if both changed, this reader's wins). A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("book_highlights") end,
                 keep_menu_open = true,
@@ -985,6 +985,9 @@ function AISH:pullAndWrite(store, meta, keys)
         if fromBooks and fromBooks.new + fromBooks.changed + fromBooks.removed > 0 then
             text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
         end
+        if fromBooks and fromBooks.received > 0 then
+            text = text .. "\n" .. T(_("%1 comments from Kaivo are now notes in your books."), fromBooks.received)
+        end
         if fromBooks and fromBooks.waiting > 0 then
             text = text .. "\n" .. T(_("%1 more highlights from your books follow at the next sync."), fromBooks.waiting)
         end
@@ -1384,24 +1387,40 @@ end
 --- The highlights of other books → the library (sent with the other changes of this sync).
 function AISH:syncBooks(lib)
     local Books, crypto = require("aishlib.books"), require("aishlib.crypto")
-    local total = { new = 0, changed = 0, removed = 0, waiting = 0 }
+    local total = { new = 0, changed = 0, removed = 0, waiting = 0, received = 0 }
     local budget = { left = Books.MAX_NEW }
     self:progress(_("Highlights from your books…"))
+    local pending = Books.pending(lib.books.links, lib.commentOf)   -- comments written in Kaivo since the last look
     for __, file in ipairs(self:otherBooks(lib)) do
         local ok, err = pcall(function()
             local open = self:isOpenBook(file)
             local sidecar = not open and DocSettings:findSidecarFile(file)
             local mtime = sidecar and lfs.attributes(sidecar, "modification")
-            if mtime and lib.books.files[file] == mtime then return end   -- unchanged since it was read
+            if mtime and lib.books.files[file] == mtime and not pending[file] then return end   -- nothing new on either side
             local book, items = self:readBook(file)
             if not book then return end
+            -- a comment from Kaivo goes into the book's sidecar; not into the open book, which KOReader saves over it on closing
+            local settings, list
+            local function write(change)
+                settings = settings or DocSettings:open(file)
+                list = list or settings:readSetting("annotations")
+                if not Books.setNote(list, change, os.date("%Y-%m-%d %H:%M:%S")) then return false end
+                settings:saveSetting("annotations", list)
+                settings:flush()
+                return true
+            end
             local act = Books.reconcile({
                 book = book, file = file, items = items, links = lib.books.links, budget = budget,
                 exists = function(path) return lfs.attributes(path, "mode") == "file" end,
                 state = lib.stateOf, edit = lib.edit, delete = lib.delete, now = lib.isoNow,
+                comment = lib.commentOf, write = not open and write or nil,
                 hash = function(text) return crypto.toHex(crypto.hmac("aish-book", text)) end,
             })
             for k, n in pairs(act) do total[k] = total[k] + n end
+            if act.received > 0 then   -- the sidecar changed here: not to be read again as the reader's change
+                sidecar = DocSettings:findSidecarFile(file)
+                mtime = sidecar and lfs.attributes(sidecar, "modification")
+            end
             lib.books.files[file] = act.waiting == 0 and mtime or nil
             lib.touch()
         end)

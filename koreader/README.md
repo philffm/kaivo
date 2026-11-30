@@ -30,9 +30,10 @@ Highlights and notes go **both ways**: what you mark on the reader appears in th
   (an AI highlight is dismissed). Opening an article marks it read; marking it **finished** in KOReader archives it in
   Kaivo. These go out when you close the article (when Wi-Fi is on) or at the next sync;
 - **highlights from your other books** (off until you turn on *Highlights from other books*; it first says how many there
-  are): the highlights and notes of the books in KOReader's history go to Kaivo at each sync, under the book's title. One
-  way only: your books are read, never changed. Removing a highlight on the reader removes it in Kaivo; deleting it in
-  Kaivo keeps it in the book. At most 500 new ones per sync. Page bookmarks and highlights without text (a picture area
+  are): the highlights and notes of the books in KOReader's history go to Kaivo at each sync, under the book's title.
+  Comments come back: one written or changed (or removed) in Kaivo becomes the note of that highlight on the reader, at
+  the next sync with the book closed; changed on both sides, the reader's wins. The book files are never changed.
+  Removing a highlight on the reader removes it in Kaivo; deleting it in Kaivo keeps it in the book. At most 500 new ones per sync. Page bookmarks and highlights without text (a picture area
   in a PDF) are left out;
 - **which articles are on the reader**: the newest 20, 50, 100 or 250, or all of them, plus all favourites if you like.
   The download itself covers the whole library (encrypted files); writing a large one can take very long;
