@@ -5,6 +5,8 @@
 import { createStampStore } from '../../../plugin/src/modules/syncStampStore.js';
 import { createSyncService, cleanPlace, cleanConnection } from '../../../plugin/src/modules/syncService.js';
 import { makeStore } from '../../../plugin/src/modules/syncStores.js';
+import { createCloudStore, CLOUD_CONNECTION } from '../../../plugin/src/modules/syncCloud.js';
+import { suggest } from '../../../plugin/src/modules/syncPassphrase.js';
 import { createPlaceFolderStore } from './placeFolder.js';
 import { createHighlightStore } from '../../../plugin/src/modules/highlightStore.js';
 import { countWords } from '../../../plugin/src/modules/textUtils.js';
@@ -31,12 +33,16 @@ const dataHooks = { count: countWords, compose: (base, turns) => withQuestions(b
  * here, as the extension's background does. Runs only fetch, unless writing back is switched on: kept with the library
  * (`setWriteBack`), or forced by `writeBack` for tests. `engine`: further options for the runs.
  */
-function createSync({ storage, log = () => {}, writeBack = false, engine = {}, folder = null }) {
+function createSync({ storage, log = () => {}, writeBack = false, engine = {}, folder = null, session = async () => '', cloudApi = undefined }) {
     const stampStore = createStampStore({ storage });
     storage.onChanged.addListener((changes) => stampStore.onChanged(changes));
-    // a place in a folder of Files is read by Swift; servers are reached as in the browser
-    const stores = (connection, place, secret) => (connection && connection.service === 'folder'
-        ? createPlaceFolderStore(folder, place ? place.root : '') : makeStore(connection, place, secret));
+    // a place in a folder of Files is read by Swift; Kaivo Cloud is reached with the account signed in in the app;
+    // other servers are reached as in the browser
+    const stores = (connection, place, secret) => {
+        if (connection && connection.service === 'folder') return createPlaceFolderStore(folder, place ? place.root : '');
+        if (connection && connection.service === 'cloud') return createCloudStore({ root: place ? place.root : '' }, { getToken: session, ...(cloudApi ? { apiBase: cloudApi } : {}) });
+        return makeStore(connection, place, secret);
+    };
     const serviceWith = (options) => createSyncService({ storage, makeStore: async (...a) => stores(...a), stampStore, dataHooks, log, engine: { ...engine, ...options } });
     const service = serviceWith({ pullOnly: true });
     const writing = serviceWith({});
@@ -92,6 +98,42 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         for (const old of before) await service.remove(old.id);
         await setWriteBack({ on: false });
         await library.enter(['folder', name, place.root].join('|'));
+        return { id: place.id, root: place.root };
+    }
+
+    const CLOUD_ROOT = 'aish-sync';
+    const cloudStore = () => stores(CLOUD_CONNECTION, { root: CLOUD_ROOT });
+    /** Whether the account's cloud already holds a library. */
+    async function cloudLibrary() {
+        return { exists: !!(await cloudStore().get('meta.json')) };
+    }
+    async function connectCloud(passphrase, account) {
+        const before = await service.placesNow();
+        const place = await service.add({ connection: { service: 'cloud' }, secret: {}, place: { name: CLOUD_CONNECTION.name, mode: 'encrypted', direction: 'twoway', root: CLOUD_ROOT, passphrase, ackBackup: true } });
+        for (const old of before) await service.remove(old.id);
+        return place;
+    }
+    /** Joins the library in the account's Kaivo Cloud with its words. Like any joined library it is only fetched from at first. */
+    async function joinCloud({ passphrase, account }) {
+        if (!passphrase) throw new Error('Enter the passphrase of the library.');
+        if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
+        if (!(await cloudLibrary()).exists) throw new Error('There is no Kaivo library in your cloud yet.');
+        const place = await connectCloud(passphrase, account);
+        await setWriteBack({ on: false });
+        await library.enter(['cloud', account, place.root].join('|'));
+        return { id: place.id, root: place.root };
+    }
+    /**
+     * The one library the app makes itself: a new one in the account's own, still empty Kaivo Cloud, for readers without
+     * a computer. It starts with writing back on: nothing is there that could be changed, and what is saved here is what
+     * it is for. `passphrase`: the suggested six words (syncService refuses others for the cloud).
+     */
+    async function createCloudLibrary({ passphrase, account }) {
+        if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
+        if ((await cloudLibrary()).exists) throw new Error('Your cloud already holds a library. Join it with its words.');
+        const place = await connectCloud(passphrase, account);
+        await library.enter(['cloud', account, place.root].join('|'));
+        await setWriteBack({ on: true });
         return { id: place.id, root: place.root };
     }
 
@@ -183,7 +225,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return place ? library.waiting() : { articles: 0, summaries: 0 };
     }
 
-    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, run, stop, state, leave, look, setWriteBack, waiting, library };
+    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, joinCloud, createCloudLibrary, cloudLibrary, suggestWords: () => suggest(), run, stop, state, leave, look, setWriteBack, waiting, library };
 }
 
 /** The extension's storage under names of its own, which none of its modules reads. */

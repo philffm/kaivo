@@ -4,6 +4,7 @@
 // the account's session: no server to set up, no keys. Only encrypted places go there (syncService.js; the server
 // refuses anything else), so what is stored cannot be read by anyone without the passphrase.
 import { TargetError } from './targets/targetError.js';
+import { createSafeFetch } from './targets/safeFetch.js';
 
 export const CLOUD_API = 'https://api.byphil.eu';
 export const CLOUD_CONNECTION = { id: 'cn_kaivocloud', name: 'Kaivo Cloud', service: 'cloud' };
@@ -12,29 +13,38 @@ const segs = (p) => String(p || '').split('/').filter(Boolean);
 const bare = (e) => String(e || '').replace(/^W\//, '').replace(/"/g, '');
 export const SIGN_IN = 'Sign in under Settings › Account to use Kaivo Cloud.';
 
-/** What the server says → the error every sync screen understands (targets/targetError.js). */
-function failure(status, body, retryAfter) {
-    const code = body && body.code;
-    const message = status === 401 ? SIGN_IN
+/** What the server's answer means, as the error every sync screen understands (targets/targetError.js). */
+function failure(error) {
+    const status = (error && error.status) || 0;
+    const plain = status === 401 ? SIGN_IN
         : status === 402 ? 'Kaivo Cloud needs the Support Pass.'
+        : status === 412 ? 'The file changed since it was read.'
+        : status === 413 ? 'This file is too large for Kaivo Cloud.'
+        : status === 415 ? 'Kaivo Cloud takes encrypted places only.'
+        : status === 429 ? 'Too many requests. Please wait a bit.'
+        : status === 503 || status === 404 ? 'Kaivo Cloud is not available yet.'
         : status === 507 ? 'Your cloud storage is full.'
-        : status === 503 || code === 'not_set_up' ? 'Kaivo Cloud is not available yet.'
-        : (body && body.error) || `The server answered ${status}.`;
-    const kind = status === 401 ? 'auth' : status === 408 || status === 429 || (status >= 500 && status !== 507) ? 'retry' : 'permanent';
-    return new TargetError({ kind, status, message, retryAfterMs: Number(retryAfter) > 0 ? Number(retryAfter) * 1000 : 0 });
+        : status === 0 ? 'Kaivo Cloud did not answer. Check your connection.'
+        : `The server answered ${status}.`;
+    const kind = status === 401 ? 'auth' : status === 507 ? 'permanent' : (error && error.kind) === 'auth' ? 'permanent' : (error && error.kind) || 'retry';
+    return new TargetError({ kind, status, message: plain, retryAfterMs: (error && error.retryAfterMs) || 0 });
 }
+const MAX_BYTES = 17 * 1024 * 1024;   // the server takes files up to 16 MB
 
-export function createCloudClient({ getToken, apiBase = CLOUD_API, fetchFn = (...a) => globalThis.fetch(...a), timeoutMs = 60000 }) {
+export function createCloudClient({ getToken, apiBase = CLOUD_API, fetchFn, timeoutMs = 60000 }) {
+    // only byPhil's own address, no cookies, no redirects, bounded in time and size (plain http only for a local test server)
+    const safe = createSafeFetch({ baseUrl: apiBase + '/', allowInsecureLan: /^http:/i.test(apiBase) }, { fetchFn, timeoutMs, maxBytes: MAX_BYTES });
     return async function call(method, path, { body, headers = {}, bytes = false, missing = false } = {}) {
         const token = await getToken();
-        if (!token) throw failure(401);
+        if (!token) throw failure({ status: 401 });
         let res;
         try {
-            res = await fetchFn(apiBase + path, { method, headers: { ...headers, authorization: 'Bearer ' + token }, ...(body == null ? {} : { body }), cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
-        } catch (e) { throw new TargetError({ kind: 'retry', message: 'Kaivo Cloud did not answer. Check your connection.' }); }
-        if (missing && res.status === 404) return null;
-        if (!res.ok) throw failure(res.status, await res.json().catch(() => null), res.headers.get('retry-after'));
-        if (bytes) return { bytes: new Uint8Array(await res.arrayBuffer()), etag: bare(res.headers.get('etag')) };
+            res = await safe(apiBase + path, { method, headers: { ...headers, authorization: 'Bearer ' + token }, ...(body == null ? {} : { body }) });
+        } catch (e) {
+            if (missing && e && e.status === 404) return null;
+            throw failure(e);
+        }
+        if (bytes) return { bytes: res.bytes, etag: bare(res.headers && res.headers.get && res.headers.get('etag')) };
         return res.json();
     };
 }
@@ -53,8 +63,8 @@ export function createCloudStore(cfg, opts = {}) {
     return {
         async ping() {
             const s = await call('GET', '/v1/cloud', { missing: true });
-            if (!s || !s.available) throw failure(503);
-            if (!s.pass && !s.files) throw failure(402);
+            if (!s || !s.available) throw failure({ status: 503 });
+            if (!s.pass && !s.files) throw failure({ status: 402 });
             return true;
         },
         async put(path, body, { contentType = 'application/octet-stream', ifMatch, ifNoneMatch } = {}) {

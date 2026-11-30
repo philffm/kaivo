@@ -272,6 +272,9 @@
         });
     });
 
+    // ── the account signed in in the app: its session, from the Keychain (App/Account) ──
+    g.__session = () => Promise.resolve(host.session());
+
     // ── the folder of a library in Files (App/Sync/PlaceFolder.swift) ─────
     g.__placeFolder = () => ({
         read: (path) => new Promise((resolve, reject) => host.folderRead(path, (error, modified, bytes) => {

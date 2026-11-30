@@ -11,6 +11,8 @@ final class SyncHost: @unchecked Sendable {
     }
 
     private let storage: SyncStoring
+    /// The session of the account signed in in the app, asked for each request to Kaivo Cloud.
+    private let account: @Sendable () -> String?
     /// The chosen folder of a library in Files; nil where none can be.
     private let folder: PlaceFolder?
     /// Reading waits for the file system and iCloud: not on the sync's own queue.
@@ -25,9 +27,11 @@ final class SyncHost: @unchecked Sendable {
     private static let maxAnswer = 25 * 1024 * 1024
 
     /// Without `writeBack` runs only fetch; nothing on the server changes.
-    init(storage: SyncStoring, writeBack: Bool = false, folder: PlaceFolder? = nil, bundle: Bundle = .main, network: URLSessionConfiguration = .ephemeral) throws {
+    init(storage: SyncStoring, writeBack: Bool = false, folder: PlaceFolder? = nil, bundle: Bundle = .main, network: URLSessionConfiguration = .ephemeral,
+         session account: @escaping @Sendable () -> String? = { nil }, cloudAPI: URL? = nil) throws {
         self.storage = storage
         self.folder = folder
+        self.account = account
         guard let context = JSContext() else { throw Failure(description: "JavaScript is not available.") }
         self.context = context
         // nothing of the system comes along with a request: no cookies, no cache, no saved logins
@@ -49,7 +53,9 @@ final class SyncHost: @unchecked Sendable {
             }
             context.setObject(makeHost(), forKeyedSubscript: "__host" as NSString)
             for (source, url) in sources { context.evaluateScript(source, withSourceURL: url) }
-            context.evaluateScript("var storage = __createStorage(); var sync = AISH_APP.createSync({ storage: storage, log: console.log, writeBack: \(writeBack), folder: __placeFolder() });")
+            // a test server in a debug build; otherwise byPhil's own address, as the extension knows it
+            let api = cloudAPI.map { ", cloudApi: " + String(decoding: (try? JSONEncoder().encode($0.absoluteString)) ?? Data("null".utf8), as: UTF8.self) } ?? ""
+            context.evaluateScript("var storage = __createStorage(); var sync = AISH_APP.createSync({ storage: storage, log: console.log, writeBack: \(writeBack), folder: __placeFolder(), session: __session\(api) });")
             if let thrown { throw Failure(description: thrown) }
         }
     }
@@ -161,6 +167,8 @@ final class SyncHost: @unchecked Sendable {
         offer("random", random)
         let uuid: @convention(block) () -> String = { UUID().uuidString.lowercased() }
         offer("uuid", uuid)
+        let session: @convention(block) () -> String = { [unowned self] in account() ?? "" }
+        offer("session", session)
 
         let utf8: @convention(block) (JSValue) -> String = { String(decoding: Self.data($0) ?? Data(), as: UTF8.self) }
         offer("utf8", utf8)
