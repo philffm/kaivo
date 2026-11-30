@@ -1,8 +1,8 @@
-// dockSheet.js — the home page's dock (test of "the dock grows into the interface"). The dock, a bar at the bottom edge, is
-// always there; a press grows a window out of it with the extension's own UI (popup.html?surface=float&host=sheet). The app
-// brings neither header nor dock there: the window has one title bar (name, settings, attach/detach, full size, close) and
-// the page's dock switches its screens. Dragged by the title bar the window leaves the dock and floats where it is put;
-// dropped on the dock it goes back.
+// dockSheet.js — the home page's dock (test of "the dock grows into the interface"). The dock is a bar at the bottom edge;
+// a press grows a window out of it with the extension's own UI (popup.html?surface=float&host=sheet). The app brings no
+// header there: the window has one title bar (name, settings, attach/detach, full size, close). Dragged by that bar the window
+// leaves the dock and floats where it is put; dropped on the dock it goes back; dragged to the left or right edge it becomes
+// a column on that side, the page makes room, and the dock goes with it: the app's own dock then takes the page's place.
 // createDockSheet({ host, titles(), getMode(), saveMode(mode), getPosition(), savePosition({ x, y }), onChange(isOpen, screen) })
 // → { toggle, open, close, isOpen }
 // host: the element that becomes the window; it holds the bar of tabs (.dsheet-nav with buttons carrying data-screen).
@@ -11,6 +11,8 @@ import { bp } from './breakpoints.js';
 
 const PLAIN = ['feeds', 'history', 'notes'];   // screens the running app switches to by itself, without loading again
 const EDGE = 8, STEP = 24, FLOAT_W = 440, FLOAT_H = 660, DOCK_ROOM = 100;   // DOCK_ROOM: what the dock takes at the foot
+const SIDE_PULL = 48;   // a drag released this close to the left or right edge docks the window there
+const SIDES = ['left', 'right'];
 
 export function createDockSheet({ host, startScreen = 'history', titles = () => ({}), getMode = () => 'sheet', saveMode = () => {}, getPosition = () => null, savePosition = () => {}, onChange = () => {}, doc = document }) {
   const win = doc.defaultView;
@@ -18,7 +20,8 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
   let frame = null, watch = null, shown = false, screen = '', mode = '', position = null, opener = null;
 
   const wide = () => win.innerWidth >= bp('split');
-  const wanted = () => { const m = mode || getMode(); return m === 'float' || m === 'full' ? m : 'sheet'; };
+  const wanted = () => { const m = mode || getMode(); return m === 'float' || m === 'full' || SIDES.includes(m) ? m : 'sheet'; };
+  const loose = () => current() === 'float' || SIDES.includes(current());   // the page stays usable beside it
   const current = () => (wide() ? wanted() : 'sheet');   // a narrow window has one form: the sheet over the dock
   const base = () => screen.split('/')[0].split('=')[0];
 
@@ -39,7 +42,7 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
   const handle = doc.createElement('button');
   handle.type = 'button'; handle.className = 'dsheet-handle'; handle.title = T('Move the window');
   const settings = control('dsheet-settings', 'settings', T('Settings'), () => { if (!inside('#settingsButton')) open('settings'); });
-  const attach = control('dsheet-attach', 'arrow-up-right', T('Detach from the dock'), () => choose(current() === 'float' ? 'sheet' : 'float'));
+  const attach = control('dsheet-attach', 'arrow-up-right', T('Detach from the dock'), () => choose(loose() ? 'sheet' : 'float'));
   const full = control('dsheet-full', 'maximize', T('Full size'), () => choose(current() === 'full' ? 'sheet' : 'full'));
   const shut = control('dsheet-close', 'x', T('Close'), () => close());
   const bar = doc.createElement('div'); bar.className = 'dsheet-bar'; bar.append(handle, settings, attach, full, shut);
@@ -47,7 +50,8 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
   const scrim = doc.createElement('button');
   scrim.type = 'button'; scrim.className = 'dsheet-scrim'; scrim.hidden = true; scrim.tabIndex = -1; scrim.setAttribute('aria-label', T('Close'));
   scrim.addEventListener('click', () => close());
-  host.before(scrim); host.after(dock);   // the dock lies above the scrim and above a floating window
+  const snap = doc.createElement('div'); snap.className = 'dsheet-snap'; snap.hidden = true; snap.setAttribute('aria-hidden', 'true');   // where a drag would put the window
+  host.before(scrim); host.after(dock, snap);   // the dock lies above the scrim and above a floating window
 
   const urlFor = (s) => chrome.runtime.getURL('popup.html') + '?surface=float&host=sheet' + (s ? '&t=' + Date.now() + '#' + s : '');
   /** Presses a control of the app in the frame (same origin); false while it is not there yet. */
@@ -67,9 +71,13 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     for (const [k, v] of [['--dsheet-x', p.x], ['--dsheet-y', p.y], ['--dsheet-float-w', s.w], ['--dsheet-float-h', s.h]]) host.style.setProperty(k, v + 'px');
   };
 
-  /** The window's name and the pressed tab follow the screen the app shows. */
+  /** The window's name and the pressed tab follow the screen the app shows; beside the page the app shows its own dock. */
   function follow() {
-    try { const s = frame.contentDocument.body.dataset.screen; if (s && s !== base()) screen = s; } catch (_) { /* no frame yet */ }
+    try {
+      const body = frame.contentDocument.body, own = String(shown && SIDES.includes(current())), s = body.dataset.screen;
+      if (body.dataset.ownDock !== own) body.dataset.ownDock = own;
+      if (s && s !== base()) screen = s;
+    } catch (_) { /* no frame yet */ }
     handle.textContent = titles()[base()] || 'Kaivo';
     onChange(shown, shown ? base() : '');
   }
@@ -86,9 +94,12 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     const state = shown ? current() : 'closed';
     if (state === 'float') place();
     host.dataset.state = state;
-    scrim.hidden = !shown || state === 'float';
+    const away = shown && loose();
+    scrim.hidden = !shown || away;
     bar.hidden = !shown;
-    relabel(attach, state === 'float' ? T('Attach to the dock') : T('Detach from the dock'), state === 'float' ? 'arrow-down-left' : 'arrow-up-right');
+    dock.hidden = SIDES.includes(state);
+    for (const s of SIDES) doc.documentElement.classList.toggle('dsheet-' + s, state === s);   // the page makes room
+    relabel(attach, away ? T('Attach to the dock') : T('Detach from the dock'), away ? 'arrow-down-left' : 'arrow-up-right');
     full.setAttribute('aria-pressed', String(state === 'full'));
     if (frame) frame.inert = !shown;
     if (shown) follow(); else onChange(false, '');
@@ -119,10 +130,17 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     shown = false; render();
     if (within && opener && opener.isConnected) opener.focus();
   }
-  const escape = () => { if (shown && current() !== 'float') close(); };   // a detached window stays where it was put
+  const escape = () => { if (shown && !loose()) close(); };   // a detached or side window stays where it was put
   const toggle = (s) => { if (shown && (!s || s === base())) close(); else open(s); };
 
   // ── moving it: by the title bar (not by its buttons), or with the arrow keys on the title ──
+  /** Where a drag released at this point puts the window: a side, back on the dock, or floating there. */
+  const target = (x, y) => {
+    if (x <= SIDE_PULL) return 'left';
+    if (x >= win.innerWidth - SIDE_PULL) return 'right';
+    return y > win.innerHeight - DOCK_ROOM && Math.abs(x - win.innerWidth / 2) < 200 ? 'sheet' : 'float';
+  };
+  const preview = (where) => { snap.hidden = !where || where === 'float'; snap.dataset.where = where || ''; };
   bar.addEventListener('pointerdown', (e) => {
     const button = e.target.closest && e.target.closest('button');
     if (!wide() || e.button !== 0 || (button && button !== handle)) return;
@@ -137,13 +155,15 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
       }
       position = clamp({ x: ev.clientX - grab.x, y: ev.clientY - grab.y });
       if (current() !== 'float') choose('float'); else place();
+      preview(target(ev.clientX, ev.clientY));
     };
     const up = (ev) => {
       bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
       host.classList.remove('dsheet-dragging');
+      preview('');
       if (!grab) return;
-      const onDock = ev.type === 'pointerup' && ev.clientY > win.innerHeight - DOCK_ROOM && Math.abs(ev.clientX - win.innerWidth / 2) < 200;
-      if (onDock) choose('sheet'); else savePosition(position);
+      const where = ev.type === 'pointerup' ? target(ev.clientX, ev.clientY) : 'float';
+      if (where === 'float') savePosition(position); else choose(where);
     };
     if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId);   // the frame must not swallow the drag
     bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
@@ -152,9 +172,13 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     const d = { ArrowLeft: [-STEP, 0], ArrowRight: [STEP, 0], ArrowUp: [0, -STEP], ArrowDown: [0, STEP] }[e.key];
     if (!d || !wide()) return;
     e.preventDefault();
-    const rect = current() === 'float' ? position : { x: host.getBoundingClientRect().left, y: host.getBoundingClientRect().top };
+    const now = current();
+    if (SIDES.includes(now) && (e.key === 'ArrowLeft') === (now === 'left') && d[0]) return;   // already at that edge
+    const rect = now === 'float' ? position : { x: host.getBoundingClientRect().left, y: host.getBoundingClientRect().top };
+    // pushed on against an edge it already touches: it becomes that side's column
+    if (now === 'float' && d[0] && clamp({ x: rect.x + d[0], y: rect.y }).x === rect.x) { choose(d[0] < 0 ? 'left' : 'right'); return; }
     position = clamp({ x: rect.x + d[0], y: rect.y + d[1] });
-    if (current() !== 'float') choose('float'); else place();
+    if (now !== 'float') choose('float'); else place();
     savePosition(position);
   });
 

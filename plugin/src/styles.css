@@ -6367,12 +6367,26 @@ html[data-compact] .legend-open .graph-controls-bottom-right .graph-legend { jus
 html[data-compact] .legend-open .graph-controls-bottom-center { top: calc(var(--graph-topbar-h, 46px) + 64px) !important; bottom: auto !important; }
 
 /* ── Dock sheet ── the home page's dock that grows into the app (modules/dockSheet.js). The dock stays; the window above it
-   is .dsheet[data-state]: closed (gone into the dock), sheet (grown out of it), float (detached, where it was put), full. */
+   is .dsheet[data-state]: closed (gone into the dock), sheet (grown out of it), float (detached, where it was put), full,
+   left / right (a column on that side; the page makes room and the app brings its own dock). */
 .dsheet { --dsheet-x: 8px; --dsheet-y: 8px; --dsheet-float-w: 440px; --dsheet-float-h: 660px; --dsheet-w: min(300px, calc(100% - 24px)); --dsheet-h: 76px; position: fixed; inset-block-end: 16px; inset-inline-start: calc((100% - var(--dsheet-w)) / 2); width: var(--dsheet-w); height: var(--dsheet-h); z-index: var(--z-sheet); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; background: var(--surface-sheet); border: 1px solid var(--outline); border-radius: var(--radius-sheet); box-shadow: var(--elevation-sheet); transition: inset-inline-start var(--duration-slower) var(--easing-decelerate), inset-block-end var(--duration-slower) var(--easing-decelerate), width var(--duration-slower) var(--easing-decelerate), height var(--duration-slower) var(--easing-decelerate), opacity var(--duration-fast) var(--easing-standard); }
 .dsheet[data-state='closed'] { opacity: 0; visibility: hidden; pointer-events: none; }
 .dsheet[data-state='sheet'] { --dsheet-w: min(560px, calc(100% - 24px)); --dsheet-h: calc(100dvh - 112px); inset-block-end: 100px; }
 .dsheet[data-state='float'] { --dsheet-w: var(--dsheet-float-w); --dsheet-h: var(--dsheet-float-h); inset-inline-start: var(--dsheet-x); inset-block-end: calc(100% - var(--dsheet-y) - var(--dsheet-float-h)); }
 .dsheet[data-state='full'] { --dsheet-w: calc(100% - 24px); --dsheet-h: calc(100dvh - 112px); inset-block-end: 100px; }
+.dsheet[data-state='left'], .dsheet[data-state='right'] { --dsheet-w: var(--dsheet-side-w); --dsheet-h: 100dvh; inset-block-end: 0; border-radius: 0; box-shadow: none; }
+.dsheet[data-state='left'] { inset-inline-start: 0; }
+.dsheet[data-state='right'] { inset-inline-start: calc(100% - var(--dsheet-side-w)); }
+:root { --dsheet-side-w: min(420px, 45vw); }
+body.home { box-sizing: border-box; transition: padding var(--duration-slower) var(--easing-decelerate); }
+:root.dsheet-left body.home { padding-inline-start: var(--dsheet-side-w); }
+:root.dsheet-right body.home { padding-inline-end: var(--dsheet-side-w); }
+.dsheet-snap { position: fixed; z-index: calc(var(--z-sheet) + 1); box-sizing: border-box; border: 2px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); pointer-events: none; }
+.dsheet-snap[data-where='left'], .dsheet-snap[data-where='right'] { inset-block: 8px; width: var(--dsheet-side-w); }
+.dsheet-snap[data-where='left'] { inset-inline-start: 8px; }
+.dsheet-snap[data-where='right'] { inset-inline-end: 8px; }
+.dsheet-snap[data-where='sheet'] { inset-block-end: 16px; inset-inline-start: calc((100% - min(300px, calc(100% - 24px))) / 2); width: min(300px, calc(100% - 24px)); height: 76px; }
+.dsheet-snap[hidden] { display: none; }
 .dsheet.dsheet-dragging { transition: none; user-select: none; }
 .dsheet-dragging .dsheet-frame { pointer-events: none; }
 
@@ -6404,8 +6418,8 @@ body[data-host='sheet'] .header { justify-content: flex-end; pointer-events: non
 body[data-host='sheet'] .header .ws-seg { pointer-events: auto; }
 body[data-host='sheet'] .header .logoheader, body[data-host='sheet'] .header-buttons > button { display: none; }
 body[data-host='sheet']:is([data-screen='feeds'], [data-screen='history'], [data-screen='notes']):has(.header .ws-seg:not([hidden])) { --header-h: 52px; }
-body[data-host='sheet'] { --nav-clearance: 12px; }   /* the page's dock does the switching */
-body[data-host='sheet'] #bottomNav { display: none; }
+body[data-host='sheet']:not([data-own-dock='true']) { --nav-clearance: 12px; }   /* the page's dock does the switching */
+body[data-host='sheet']:not([data-own-dock='true']) #bottomNav { display: none; }
 
 @media (max-width: 719px) {
   .dsheet[data-state='sheet'] { --dsheet-w: calc(100% - 16px); --dsheet-h: calc(100dvh - 108px); }

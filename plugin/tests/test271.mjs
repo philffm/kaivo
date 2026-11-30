@@ -206,6 +206,21 @@ assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.dsheet-frame').src), 'it
   const bar = host.querySelector('.dsheet-bar'), at = (type, x, y) => { const e = new w.MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y }); bar.dispatchEvent(e); };
   at('pointerdown', 400, 40); at('pointermove', 600, 200); at('pointerup', 600, 200); await tick(20);
   assert(host.dataset.state === 'float' && !host.classList.contains('dsheet-dragging'), 'dragging the title bar detaches it');
+  // to a side: a column there, the page makes room, and the page's dock gives way to the app's own
+  const snap = d.querySelector('.dsheet-snap'), root = d.documentElement;
+  at('pointerdown', 400, 40); at('pointermove', 10, 300); assert(!snap.hidden && snap.dataset.where === 'left', 'the drag shows where it would dock');
+  at('pointerup', 10, 300); await tick(20);
+  assert(host.dataset.state === 'left' && root.classList.contains('dsheet-left') && dockBar.hidden && snap.hidden && d.querySelector('.dsheet-scrim').hidden, 'docked on the left');
+  esc(); await tick(20); assert.equal(host.dataset.state, 'left', 'Esc leaves a side window where it is');
+  at('pointerdown', 100, 20); at('pointermove', w.innerWidth - 5, 300); at('pointerup', w.innerWidth - 5, 300); await tick(20);
+  assert(host.dataset.state === 'right' && root.classList.contains('dsheet-right') && !root.classList.contains('dsheet-left'), 'dragged across to the right');
+  host.querySelector('.dsheet-close').click(); await tick(20); assert(!dockBar.hidden && !root.classList.contains('dsheet-right'), 'closed: the page and its dock are back');
+  notesBtn.click(); await tick(60); assert.equal(host.dataset.state, 'right', 'it opens where it was left');
+  host.querySelector('.dsheet-attach').click(); await tick(20); assert(host.dataset.state === 'sheet' && !dockBar.hidden, 'back on the dock');
+  const key = (k) => host.querySelector('.dsheet-handle').dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  host.querySelector('.dsheet-attach').click(); await tick(20); for (let i = 0; i < 80 && host.dataset.state === 'float'; i++) key('ArrowLeft');
+  assert.equal(host.dataset.state, 'left', 'pushed against the edge with the arrow keys');
+  host.querySelector('.dsheet-attach').click(); await tick(20);
   host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'full');
   host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'sheet');
   d.querySelector('.dsheet-scrim').click(); await tick(20);
