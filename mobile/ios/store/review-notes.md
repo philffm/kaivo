@@ -40,6 +40,7 @@ Audio: reading articles aloud and playing podcast episodes. Fetch: refreshing th
 ---
 
 Before sending:
+* This repository is public: type the test account into App Store Connect only, never into this file.
 * The test account must work without a code that only we receive. A fixed code for one review address, or an API key with
   a small spending limit, avoids a rejection under 2.1.
 * Check the menu names above on the build that is submitted.
