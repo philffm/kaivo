@@ -5368,12 +5368,12 @@ a.phone-inbox-link:hover strong { text-decoration: underline; }
 .phone-inbox-qr { width: 220px; max-width: 100%; margin: 12px auto; padding: 8px; background: var(--qr-bg); border-radius: 8px; }
 .phone-inbox-qr svg { display: block; width: 100%; height: auto; }
 .phone-card { position: relative; }
-.phone-card .article-header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding-inline-end: 36px; }
+.phone-card .article-header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; padding-inline-end: 40px; }
 .phone-card .article-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 0; font-size: var(--fs-sm); }
 .phone-card-desc { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-muted); }
 .phone-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.phone-card-actions > button { width: auto; margin: 0; }
-.phone-card-x { position: absolute; top: 8px; inset-inline-end: 8px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-muted); cursor: pointer; }
+.phone-card-actions > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; margin: 0; }   /* the gap: icon and word never touch */
+.phone-card-x { position: absolute; top: 8px; inset-inline-end: 8px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-muted); cursor: pointer; }
 .phone-card-x:hover { background: var(--glass-input); color: var(--text-primary); }
 .phone-card-x:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .phone-card .phone-inbox-error { margin: 8px 0 0; font-size: 12px; }
