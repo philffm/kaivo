@@ -6429,7 +6429,8 @@ body[data-host='sheet'] .header { justify-content: flex-end; pointer-events: non
 body[data-host='sheet'] .header .ws-seg { pointer-events: auto; }
 body[data-host='sheet'] .header .logoheader, body[data-host='sheet'] .header-buttons > button { display: none; }
 body[data-host='sheet']:is([data-screen='feeds'], [data-screen='history'], [data-screen='notes']):has(.header .ws-seg:not([hidden])) { --header-h: 52px; }
-body[data-host='sheet']:not([data-own-dock='true']) { --nav-clearance: 12px; }   /* the page's dock does the switching */
+/* the page's dock does the switching: nothing keeps room for the app's own dock (the sums are taken at :root, so each is set again) */
+body[data-host='sheet']:not([data-own-dock='true']) { --bottom-nav-height: 0px; --bottom-nav-space: 0px; --nav-clearance: calc(var(--controls-bottom-gap) + var(--spacing-s-4)); --floating-stack-height: calc(var(--controls-bottom-gap) + var(--controls-overlay-height)); }
 body[data-host='sheet']:not([data-own-dock='true']) #bottomNav { display: none; }
 
 @media (max-width: 719px) {
