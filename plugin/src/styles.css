@@ -3600,6 +3600,8 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
 .feed-list > li:not(.feed-item, .feed-stack) + .feed-item, .feed-list > .feed-item:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .article-card.feed-item:not(:has(+ .feed-item, + .feed-stack)), .feed-list > .feed-stack:not(:has(+ .feed-item, + .feed-stack)) { margin-bottom: 4px; border-bottom: 1px solid var(--outline); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .feed-list > li:not(.feed-item, .feed-stack) + .feed-item:not(:has(+ .feed-item, + .feed-stack)), .feed-list > .feed-item:first-child:not(:has(+ .feed-item, + .feed-stack)) { border-radius: var(--radius-lg); }
+/* joined rows have no lower border of their own: the hover frame is an inset outline, so it goes all around */
+.article-card.feed-item:hover:not(:focus-visible), .article-card.phone-card:hover:not(:focus-visible) { outline: 1px solid var(--accent); outline-offset: -1px; }
 .feed-row { display: flex; align-items: center; gap: 4px; min-height: 44px; }
 .feed-row .article-date { display: flex; flex: 1 1 0; min-width: 0; align-items: center; margin: 0; overflow: hidden; white-space: nowrap; font-size: var(--fs-sm); }
 .feed-src { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
