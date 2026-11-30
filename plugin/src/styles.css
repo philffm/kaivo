@@ -6399,6 +6399,21 @@ body.home { box-sizing: border-box; transition: padding var(--duration-slower) v
 .dsheet-snap[data-where='sheet'] { inset-block-end: 16px; inset-inline-start: calc((100% - min(300px, calc(100% - 24px))) / 2); width: min(300px, calc(100% - 24px)); height: 76px; }
 .dsheet-snap[hidden] { display: none; }
 .dsheet.dsheet-dragging { transition: none; user-select: none; }
+/* the floating window's edges and corners resize it */
+.dsheet-grip { position: absolute; z-index: 1; box-sizing: border-box; width: auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; touch-action: none; }
+.dsheet:not([data-state='float']) > .dsheet-grip { display: none; }
+.dsheet-grip:active { transform: none; }
+.dsheet-grip:hover { background: transparent; }
+.dsheet-grip[data-edge='n'], .dsheet-grip[data-edge='s'] { inset-inline: 14px; height: 5px; cursor: ns-resize; }
+.dsheet-grip[data-edge='e'], .dsheet-grip[data-edge='w'] { inset-block: 14px; width: 5px; cursor: ew-resize; }
+.dsheet-grip[data-edge='n'], .dsheet-grip[data-edge='ne'], .dsheet-grip[data-edge='nw'] { inset-block-start: 0; }
+.dsheet-grip[data-edge='s'], .dsheet-grip[data-edge='se'], .dsheet-grip[data-edge='sw'] { inset-block-end: 0; }
+.dsheet-grip[data-edge='w'], .dsheet-grip[data-edge='nw'], .dsheet-grip[data-edge='sw'] { inset-inline-start: 0; }
+.dsheet-grip[data-edge='e'], .dsheet-grip[data-edge='ne'], .dsheet-grip[data-edge='se'] { inset-inline-end: 0; }
+.dsheet-grip[data-edge='ne'], .dsheet-grip[data-edge='sw'] { width: 14px; height: 14px; cursor: nesw-resize; }
+.dsheet-grip[data-edge='nw'], .dsheet-grip[data-edge='se'] { width: 14px; height: 14px; cursor: nwse-resize; }
+.dsheet-grip[data-edge='se']::after { content: ''; position: absolute; inset: 3px 4px 4px 3px; background: linear-gradient(135deg, transparent 50%, var(--text-muted) 50% 60%, transparent 60% 75%, var(--text-muted) 75% 85%, transparent 85%); }
+.dsheet-grip[data-edge='se']:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
 .dsheet-dragging .dsheet-frame { pointer-events: none; }
 
 .dsheet-dock { position: fixed; inset-block-end: 16px; inset-inline-start: calc((100% - min(300px, calc(100% - 24px))) / 2); width: min(300px, calc(100% - 24px)); height: 76px; z-index: var(--z-sheet); display: flex; box-sizing: border-box; background: var(--surface-sheet); border: 1px solid var(--outline); border-radius: var(--radius-sheet); box-shadow: var(--elevation-sheet); }
