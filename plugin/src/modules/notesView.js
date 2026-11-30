@@ -243,41 +243,57 @@ export function groupBySource(list) {
     return [...groups.values()].sort((a, b) => (a.key === FREE) - (b.key === FREE) || b.newest.localeCompare(a.newest));
 }
 
-const SHOWN = 5;   // of an open source, until "Show more"
+const SHOWN = 50;   // of a source's page, until "Show more"
 
-/** "By source": every source is a heading that opens and closes, with its entries one by one below it. */
-function sourceGroups(list, inst, grid) {
-    const narrowed = !!(inst.q || shared.tag || shared.article);   // what was searched or picked is shown open and whole
-    return groupBySource(list).map((g, n) => {
-        const section = el('section', 'notes-src');
-        const openKey = (narrowed ? [inst.q, shared.tag, shared.article].join('\n') + '\n' : '') + g.key;
-        const open = inst.open.has(openKey) ? inst.open.get(openKey) : narrowed || n === 0;
-        let page = '';
-        try { const u = new URL(g.url); page = u.host.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname); } catch (_) { page = g.url; }
-        const book = !!(g.source && g.source.book);
-        const title = g.key === FREE ? T('Without a source') : g.source ? g.source.title : page;
-        const sub = g.source ? [g.source.site, book ? T('Book') : T('Article')].filter(Boolean).join(' · ') : '';
-        const head = button('', 'notes-src-head', () => { inst.open.set(openKey, !open); render(inst, g.key); });
-        head.dataset.source = g.key; head.setAttribute('aria-expanded', String(open));
-        const words = el('span', 'notes-src-title'); words.append(el('strong', null, title)); if (sub) words.append(el('span', 'notes-src-sub', sub));
-        head.append(iconEl(book ? 'book-open' : g.key === FREE ? 'sticky-note' : 'file-text'), words, el('span', 'notes-src-n', String(g.items.length)), iconEl(open ? 'chevron-down' : 'chevron-right'));
-        section.append(head);
-        if (!open) return section;
-        const whole = narrowed || inst.whole.has(g.key), part = whole ? g.items : g.items.slice(0, SHOWN);
-        const cards = el('div', grid ? 'notes-grid' : 'notes-src-list'); for (const i of part) cards.append(sticky(i, inst, { grouped: true })); section.append(cards);
-        const more = el('div', 'notes-src-actions');
-        if (part.length < g.items.length) more.append(button(T('Show {n} more', { n: g.items.length - part.length }), 'mcp-link-button', () => { inst.whole.add(g.key); render(inst, g.key); }));
-        if (book && inst.composer && shared.article !== g.key) {
-            // the same as a tap on the book's name in the date view: this book alone, and the field below writes about it
-            more.append(button(T('Add a note on this book'), 'mcp-link-button', () => {
-                shared.article = g.key; renderAll();
-                const plus = $('notesPlus');   // on the iPhone the field waits behind it
-                if (plus) plus.click(); else inst.composer.querySelector('textarea').focus();
-            }));
-        } else if (g.source && !book && g.url) more.append(button(T('Open the page'), 'mcp-link-button', () => { if (chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url: g.url }); }));
-        if (more.childElementCount) section.append(more);
+/** What "By source" calls a source, and the line under the name. */
+function sourceWords(g) {
+    let page = '';
+    try { const u = new URL(g.url); page = u.host.replace(/^www\./, '') + (u.pathname === '/' ? '' : u.pathname); } catch (_) { page = g.url; }
+    const book = !!(g.source && g.source.book);
+    return { book, title: g.key === FREE ? T('Without a source') : g.source ? g.source.title : page,
+        sub: g.source ? [g.source.site, book ? T('Book') : T('Article')].filter(Boolean).join(' · ') : '',
+        icon: book ? 'book-open' : g.key === FREE ? 'sticky-note' : 'file-text' };
+}
+/** The source whose page is open in this pane ('' = the list). A book picked in the date view counts too. */
+const openSource = (inst) => inst.source || shared.article;
+function leaveSource(inst) {
+    const was = openSource(inst);
+    inst.source = ''; inst.whole.clear();
+    if (shared.article) { shared.article = ''; renderAll(); }
+    render(inst, was);
+}
+
+/** "By source": the sources as a list; a press goes into that source. */
+function sourceList(list, inst) {
+    return groupBySource(list).map((g) => {
+        const w = sourceWords(g);
+        const head = button('', 'notes-src-head', () => { inst.source = g.key; render(inst, '', true); });
+        head.dataset.source = g.key;
+        const words = el('span', 'notes-src-title'); words.append(el('strong', null, w.title)); if (w.sub) words.append(el('span', 'notes-src-sub', w.sub));
+        head.append(iconEl(w.icon), words, el('span', 'notes-src-n', String(g.items.length)), iconEl('chevron-right'));
+        const section = el('section', 'notes-src'); section.append(head);
         return section;
     });
+}
+
+/** One source's page: back to the list, its name, what can be done with it, its entries one by one. */
+function sourcePage(g, inst, grid) {
+    const w = sourceWords(g), section = el('section', 'notes-src notes-src-page');
+    const back = button('', 'notes-src-back', () => leaveSource(inst)); back.append(iconEl('arrow-left'), document.createTextNode(' ' + T('All sources')));
+    section.append(back, el('h3', 'notes-src-name', w.title));
+    if (w.sub) section.append(el('p', 'notes-src-sub', w.sub));
+    const actions = el('div', 'notes-src-actions');
+    if (w.book && inst.composer) {
+        actions.append(button(T('Add a note on this book'), 'mcp-link-button', () => {
+            const plus = $('notesPlus');   // on the iPhone the field waits behind it
+            if (plus) plus.click(); else inst.composer.querySelector('textarea').focus();
+        }));
+    } else if (g.source && !w.book && g.url) actions.append(button(T('Open the page'), 'mcp-link-button', () => { if (chrome.tabs && chrome.tabs.create) chrome.tabs.create({ url: g.url }); }));
+    if (actions.childElementCount) section.append(actions);
+    const whole = !!(inst.q || shared.tag) || inst.whole.has(g.key), part = whole ? g.items : g.items.slice(0, SHOWN);
+    const cards = el('div', grid ? 'notes-grid' : 'notes-src-list'); for (const i of part) cards.append(sticky(i, inst, { grouped: true })); section.append(cards);
+    if (part.length < g.items.length) section.append(button(T('Show {n} more', { n: g.items.length - part.length }), 'mcp-link-button', () => { inst.whole.add(g.key); render(inst); }));
+    return section;
 }
 
 /** Which articles carry items, and how many of each kind: the By article pane. */
@@ -297,8 +313,8 @@ export function tagCounts(all) {
     return Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).map((t) => ({ tag: t, n: counts[t] }));
 }
 
-/** `focus`: the source whose heading was pressed; it keeps the keyboard's place across the new list. */
-async function render(inst, focus = '') {
+/** `focus`: the source to put the keyboard on in the list; `entered`: a source was just opened (its way back gets it). */
+async function render(inst, focus = '', entered = false) {
     if (!inst || !inst.body) return;
     const token = ++inst.token;
     const data = await load({ questions: inst.mode === 'article' ? inst.article.id : true });
@@ -312,20 +328,29 @@ async function render(inst, focus = '') {
         inst.booksTab.hidden = inst.booksTab.disabled = !some;   // disabled as well: the arrow keys of the bar pass over it
         inst.show(!some && inst.filter === 'books' ? 'all' : inst.filter);
     }
-    if (inst.composer) { const of = shared.article.startsWith(BOOK) ? all.find((i) => i.source && i.source.id === shared.article) : null; inst.composer.setBook(of ? { url: of.url, title: of.source.title } : null); }
-    const list = filterStream(all, { filter: inst.filter, q: inst.q, tag: shared.tag, article: shared.article });
+    const bySource = inst.mode === 'stream' && arrangement() === 'source';
+    const about = bySource ? openSource(inst) : shared.article;   // on a book's page, what is written below is about that book
+    if (inst.composer) { const of = about.startsWith(BOOK) ? all.find((i) => i.source && i.source.id === about) : null; inst.composer.setBook(of ? { url: of.url, title: of.source.title } : null); }
+    const list = filterStream(all, { filter: inst.filter, q: inst.q, tag: shared.tag, article: bySource ? '' : shared.article });
     const mode = viewMode();
     const frag = document.createDocumentFragment();
 
+    // a source's page, as long as the source is there; filters and search narrow what it shows
+    const inside = bySource && about ? groupBySource(all).find((g) => g.key === about) : null;
+    if (bySource && about && !inside) inst.source = '';
     const top = tagCounts(all).slice(0, 8);
     if (top.length) { const row = el('div', 'notes-tags'); for (const t of top) { const b = button('#' + t.tag, 'mcp-chip' + (shared.tag === t.tag ? ' is-selected' : ''), () => { shared.tag = shared.tag === t.tag ? '' : t.tag; renderAll(); }); b.setAttribute('aria-pressed', String(shared.tag === t.tag)); row.append(b); } frag.append(row); }
-    if (shared.article) { const a = all.find((i) => (i.source ? i.source.id : FREE) === shared.article); const row = el('div', 'notes-tags'); const b = button('✕ ' + (shared.article === FREE ? T('Notes without an article') : (a && a.source ? a.source.title : T('Article'))), 'mcp-chip is-selected', () => { shared.article = ''; renderAll(); }); row.append(b); frag.append(row); }
+    if (shared.article && !bySource) { const a = all.find((i) => (i.source ? i.source.id : FREE) === shared.article); const row = el('div', 'notes-tags'); const b = button('✕ ' + (shared.article === FREE ? T('Notes without an article') : (a && a.source ? a.source.title : T('Article'))), 'mcp-chip is-selected', () => { shared.article = ''; renderAll(); }); row.append(b); frag.append(row); }
 
     if (!all.length) {
         const empty = el('div', 'notes-empty'); empty.append(el('p', null, T('No notes yet.')), el('p', 'mcp-row-hint', T('Write one below, or highlight text on any page. Your highlights and the AI’s show up here too.')));
         frag.append(empty);
+    } else if (inside) {
+        const shown = groupBySource(list).find((g) => g.key === inside.key) || { ...inside, items: [] };
+        frag.append(sourcePage(shown, inst, mode === 'grid'));
+        if (!shown.items.length) frag.append(el('div', 'notes-empty', T('Nothing matches.')));
     } else if (!list.length) frag.append(el('div', 'notes-empty', T('Nothing matches.')));
-    else if (arrangement() === 'source') frag.append(...sourceGroups(list, inst, mode === 'grid'));
+    else if (bySource) frag.append(...sourceList(list, inst));
     else if (mode === 'grid') {
         const grid = el('div', 'notes-grid'); for (const i of list) grid.append(sticky(i, inst)); frag.append(grid);
     } else {
@@ -337,9 +362,11 @@ async function render(inst, focus = '') {
         }
     }
     inst.body.replaceChildren(frag);
-    if (focus) { const head = [...inst.body.querySelectorAll('.notes-src-head')].find((b) => b.dataset.source === focus); if (head) head.focus({ preventScroll: true }); }
+    if (entered) { const back = inst.body.querySelector('.notes-src-back'); if (back) { back.focus({ preventScroll: true }); if (typeof back.scrollIntoView === 'function') back.scrollIntoView({ block: 'nearest' }); } }
+    if (focus) { const head = [...inst.body.querySelectorAll('.notes-src-head')].find((b) => b.dataset.source === focus); if (head) { head.focus({ preventScroll: true }); if (typeof head.scrollIntoView === 'function') head.scrollIntoView({ block: 'nearest' }); } }
     const mark = (group, key, on) => { if (group) group.querySelectorAll('button').forEach((b) => { const is = b.dataset[key] === on; b.setAttribute('aria-checked', String(is)); b.classList.toggle('on', is); }); };
     mark(inst.toggle, 'view', mode); mark(inst.arrange, 'arrange', arrangement());
+    if (inst.count) inst.count.hidden = !!inside;
     if (inst.count) inst.count.textContent = list.length === all.length ? TN(all.length, '{n} item', '{n} items') : T('{a} of {b}', { a: list.length, b: all.length });
 }
 
@@ -422,7 +449,7 @@ function renderAll() { for (const i of instances) render(i); }
 
 /** Builds one pane in `root`. mode: 'stream' (the notes, with search and filters), 'articles' or 'tags'. `primary` panes carry the ids and the composer. */
 export function createNotesPane(root, { mode = 'stream', primary = false, composer: withComposer = primary, article = null, onCount = null } = {}) {
-    const inst = { root, mode, primary, article, onCount, filter: 'all', q: '', editing: '', token: 0, body: null, toggle: null, arrange: null, count: null, title: null, open: new Map(), whole: new Set() };
+    const inst = { root, mode, primary, article, onCount, filter: 'all', q: '', editing: '', token: 0, body: null, toggle: null, arrange: null, count: null, title: null, source: '', whole: new Set() };
     const id = (name) => (primary ? name : '');
     const withId = (e, name) => { if (primary && name) e.id = name; return e; };
     const head = el('div', 'notes-head');
@@ -432,7 +459,7 @@ export function createNotesPane(root, { mode = 'stream', primary = false, compos
     if (mode === 'stream') {
         const arrange = withId(el('div', 'a11y-seg notes-arrange'), id('notesArrange')); arrange.setAttribute('role', 'radiogroup'); arrange.setAttribute('aria-label', T('Arrange'));
         for (const [v, label] of [['date', T('By date')], ['source', T('By source')]]) {
-            const b = button(label, '', () => { state.arrange = v; lsSet('aish.notesArrange', v); renderAll(); }); b.dataset.arrange = v; b.setAttribute('role', 'radio'); arrange.append(b);
+            const b = button(label, '', () => { state.arrange = v; lsSet('aish.notesArrange', v); for (const i of instances) i.source = ''; renderAll(); }); b.dataset.arrange = v; b.setAttribute('role', 'radio'); arrange.append(b);
         }
         head.append(arrange); inst.arrange = arrange;
         const toggle = withId(el('div', 'a11y-seg notes-toggle'), id('notesViewToggle')); toggle.setAttribute('role', 'radiogroup'); toggle.setAttribute('aria-label', T('View'));
