@@ -61,11 +61,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     chrome.storage.sync.get('connectionMode').then(({ connectionMode }) => (connectionMode || 'cloud') === 'cloud' && import('./modules/sessionToken.js').then((m) => m.refreshSession({ apiBase: StorageManager.getApiBase() }))).catch(() => {});
 
     // ── Apply UI language setting ───────────────────────────────────────
-    import('./modules/i18n.js').then(({ applyTranslations }) => {
-        chrome.storage.sync.get('uiLanguage', (data) => {
-            applyTranslations(data.uiLanguage || 'en');
-        });
-    });
+    // The words come first: what the modules below build once (a placeholder, a tooltip) must be in the user's language.
+    // The marked-up texts are painted afterwards, together with what the modules have added by then.
+    try {
+        const { loadDictionary, applyTranslations } = await import('./modules/i18n.js');
+        const { uiLanguage } = await chrome.storage.sync.get('uiLanguage');
+        await loadDictionary(uiLanguage || 'en');
+        applyTranslations(uiLanguage || 'en');
+    } catch (e) { warn('translations', e); }
 
     // initModelManager(ui); // Not exported from modelManager.js
     initLanguageManager(ui);

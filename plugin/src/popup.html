@@ -109,7 +109,7 @@
         <h2>AI Summary Helper</h2>
       </div>
       <div class="header-buttons">
-        <button id="openTabButton" class="button-icon" title="Open in new tab" aria-label="Open in new tab"><span class="ic"><svg class="icon icon-external-link icon--lg" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg><span class="ic-e" aria-hidden="true">↗</span></span></button>
+        <button id="openTabButton" class="button-icon" title="Open in new tab" aria-label="Open in new tab" data-i18n-title="f_open_in_new_tab_d191"><span class="ic"><svg class="icon icon-external-link icon--lg" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg><span class="ic-e" aria-hidden="true">↗</span></span></button>
         <button id="popoutButton" class="button-icon" title="Open in sidebar" aria-label="Open in sidebar" data-i18n-title="f_open_in_sidebar_648c"><span class="ic"><svg class="icon icon-arrow-up-right icon--lg" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><span class="ic-e" aria-hidden="true">↗️</span></span></button>
         <button id="settingsButton" class="button-icon" title="Settings" aria-label="Settings" data-i18n-title="navSettings"><span class="ic"><svg class="icon icon-settings icon--lg" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="ic-e" aria-hidden="true">⚙️</span></span></button>
       </div>
@@ -137,8 +137,8 @@
                   </div>
 
                   <div id="onboardingOtpStep" style="display:none">
-                    <p class="input-caption">4 digits, sent to your email.</p>
-                    <div class="otp-boxes"><input type="text" id="onboardingOtpCode" class="otp-input" placeholder="Enter code" maxlength="4" inputmode="numeric" aria-label="Enter code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" data-i18n-placeholder="f_enter_code_6556"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
+                    <p class="input-caption" data-i18n="f_4_digits_sent_to_your_email_9e31">4 digits, sent to your email.</p>
+                    <div class="otp-boxes"><input type="text" id="onboardingOtpCode" class="otp-input" placeholder="Enter code" maxlength="4" inputmode="numeric" aria-label="Enter code" data-i18n-aria="f_enter_code_6556" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" data-i18n-placeholder="f_enter_code_6556"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
                     <button type="button" id="onboardingVerifyBtn" class="button-primary" data-i18n="f_verify_log_in_6f6f">Verify & Log In</button>
                     <button type="button" class="btn-link auth-back" id="onboardingBackBtn" data-i18n="f_wrong_email_go_back_ba6a">Wrong email? Go back</button>
                   </div>
@@ -156,7 +156,7 @@
             </div>
 
             <p id="onboardingTip" class="onboarding-tip"></p>
-            <button type="button" id="onboardingSkipBtn" class="button-primary onboarding-skip" disabled>Continue</button>
+            <button type="button" id="onboardingSkipBtn" class="button-primary onboarding-skip" data-i18n="f_continue_d664" disabled>Continue</button>
           </div>
           <!-- 2 · How summaries should read (shown after the provider is set up) -->
           <div id="onboardingStep2" class="onboarding-step" hidden></div>
@@ -192,7 +192,7 @@
               <div id="panelLanguage" class="chip-panel popup-panel" style="display:none">
                 <label class="chip-panel-label" data-i18n="f_summary_language_a8df">Summary Language</label>
                 <div id="languageTagGrid" class="tag-grid"></div>
-                <input type="search" id="languageSearch" class="chip-panel-search" placeholder="Search languages…" aria-label="Search languages" autocomplete="off" / data-i18n-placeholder="f_search_languages_1344">
+                <input type="search" id="languageSearch" class="chip-panel-search" placeholder="Search languages…" aria-label="Search languages" autocomplete="off" data-i18n-placeholder="f_search_languages_1344" data-i18n-aria="f_search_languages_1344" />
                 <select id="languageSelect" style="display:none"></select>
               </div>
               <div id="panelLength" class="chip-panel popup-panel" style="display:none">
@@ -284,7 +284,7 @@
               <span class="ic"><svg class="icon icon-sparkles" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="ic-e" aria-hidden="true">✨</span></span> <span data-i18n="navSummarize">Summarize</span>
               <span id="spinner" class="spinner" style="display:none"></span>
             </button>
-            <button id="saveMenuBtn" type="button" class="button-primary save-split" aria-haspopup="menu" aria-expanded="false" title="More ways to save" aria-label="More ways to save">
+            <button id="saveMenuBtn" type="button" class="button-primary save-split" aria-haspopup="menu" aria-expanded="false" title="More ways to save" aria-label="More ways to save" data-i18n-title="f_more_ways_to_save_2c8a">
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             </div>
@@ -306,7 +306,7 @@
                    toggles whether the search box filters the graph's node set down
                    to matches ("View: Filtered") or keeps every node and just
                    highlights matches ("View: Highlighted"). -->
-              <button class="graph-scope-toggle" id="graphScopeInlineToggle" type="button" title="Filtering graph to matches only" aria-label="Switch graph search to highlight mode" style="display:none">View: Filtered</button>
+              <button class="graph-scope-toggle" id="graphScopeInlineToggle" type="button" title="Filtering graph to matches only" aria-label="Switch graph search to highlight mode" data-i18n-title="f_filtering_graph_to_matches_o_08fb" data-i18n-aria="f_switch_graph_search_to_highl_0b23" style="display:none">View: Filtered</button>
             </div>
           </div>
           <button id="graphToggleBtn" class="button-secondary action-btn" type="button" title="View graph" aria-label="View graph" data-i18n-title="viewGraph"><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-network" aria-hidden="true" focusable="false"><use href="#i-network"/></svg><span class="ic-e" aria-hidden="true">🕸️</span></span></span><span class="btn-label" data-i18n="historyGraph">Graph</span></button>
@@ -316,7 +316,7 @@
         <div id="detailTopBar" class="topbar topbar--row" style="display:none">
           <button id="detailBackButton" class="button-secondary detail-back" data-i18n="f_back_to_history_9fd8" data-icon="arrow-left"><span class="ic"><svg class="icon icon-arrow-left" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span class="ic-e" aria-hidden="true">⬅</span></span> Back to History</button>
           <button id="detailStarBtn" class="button-secondary action-btn detail-star" type="button" title="Favorite" aria-label="Favorite" aria-pressed="false"><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span class="ic-e ic-e-pair" aria-hidden="true"><span class="e-off">☆</span><span class="e-on">★</span></span></span></span></button>
-          <button id="detailListenBtn" class="button-secondary action-btn" type="button" title="Read aloud" aria-label="Read aloud" hidden><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-volume-2" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg><span class="ic-e" aria-hidden="true">🔊</span></span></span></button>
+          <button id="detailListenBtn" class="button-secondary action-btn" type="button" title="Read aloud" aria-label="Read aloud" data-i18n-title="f_read_aloud_a106" hidden><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-volume-2" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg><span class="ic-e" aria-hidden="true">🔊</span></span></span></button>
           <button id="detailMoreBtn" class="button-secondary action-btn" type="button" title="More" aria-label="More" aria-haspopup="menu" aria-expanded="false" data-i18n-title="f_more_d900"><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-ellipsis" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg><span class="ic-e" aria-hidden="true">⋯</span></span></span></button>
           <div id="detailMoreMenu" class="more-menu" role="menu" hidden>
             <button id="detailGraphToggleBtn" class="button-secondary" type="button" role="menuitem" title="View graph" aria-label="View graph" data-i18n-title="viewGraph"><span class="btn-icon" aria-hidden="true"><span class="ic"><svg class="icon icon-network" aria-hidden="true" focusable="false"><use href="#i-network"/></svg><span class="ic-e" aria-hidden="true">🕸️</span></span></span><span class="btn-label" data-i18n="historyGraph">Graph</span></button>
@@ -412,7 +412,7 @@
 </button>
 <button type="button" class="settings-row" data-panel="sync">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-cloud icon--lg" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span class="ic-e" aria-hidden="true">☁️</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_backup_sync_f954">Backup &amp; sync</span><span class="settings-row-sub" data-sub="sync">Off</span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_backup_sync_f954">Backup &amp; sync</span><span class="settings-row-sub" data-sub="sync" data-i18n="f_off_b4aa">Off</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
 <button type="button" class="settings-row" data-panel="library">
@@ -448,8 +448,8 @@
                         </div>
 
                         <div id="otpCodeStage" style="display:none">
-                          <p class="input-caption">4 digits, sent to your email.</p>
-                          <div class="otp-boxes"><input type="text" id="otpCode" class="otp-input" placeholder="Enter code" maxlength="4" inputmode="numeric" aria-label="Enter code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" data-i18n-placeholder="f_enter_code_6556"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
+                          <p class="input-caption" data-i18n="f_4_digits_sent_to_your_email_9e31">4 digits, sent to your email.</p>
+                          <div class="otp-boxes"><input type="text" id="otpCode" class="otp-input" placeholder="Enter code" maxlength="4" inputmode="numeric" aria-label="Enter code" data-i18n-aria="f_enter_code_6556" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" data-i18n-placeholder="f_enter_code_6556"><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span><span class="otp-box"></span></div>
                             <button type="button" id="otpVerifyBtn" class="button-primary" data-i18n="f_verify_log_in_6f6f">Verify & Log In</button>
                             <button type="button" class="btn-link auth-back" id="otpBackBtn" data-i18n="f_wrong_email_go_back_ba6a">Wrong email? Go back</button>
                         </div>
@@ -491,12 +491,12 @@
                 <div class="setting-group mb-4" id="aiConsentGroup" hidden></div>
                 <div class="setting-group mb-4">
                     <label class="type-badge" data-i18n="f_connection_path_790c">Connection Path</label>
-                    <div class="a11y-seg" role="radiogroup" aria-label="Connection Path">
+                    <div class="a11y-seg" role="radiogroup" aria-label="Connection Path" data-i18n-aria="f_connection_path_790c">
                         <input type="radio" id="modeCloud" name="connectionMode" value="cloud">
                         <label for="modeCloud"><span class="ic"><svg class="icon icon-cloud" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span class="ic-e" aria-hidden="true">☁️</span></span> byphil Cloud</label>
                         
                         <input type="radio" id="modeLocal" name="connectionMode" value="local">
-                        <label for="modeLocal"><span class="ic"><svg class="icon icon-laptop" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg><span class="ic-e" aria-hidden="true">💻</span></span> Own key</label>
+                        <label for="modeLocal"><span class="ic"><svg class="icon icon-laptop" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg><span class="ic-e" aria-hidden="true">💻</span></span> <span data-i18n="f_own_key_7e24">Own key</span></label>
 
                         <input type="radio" id="modeOllama" name="connectionMode" value="ollama">
                         <label for="modeOllama"><span class="ic"><svg class="icon icon-server" aria-hidden="true" focusable="false"><use href="#i-server"/></svg><span class="ic-e" aria-hidden="true">🖥️</span></span> <span data-i18n="f_local_23a8">Local</span></label>
@@ -510,9 +510,9 @@
                         </select>
                     </div>
                     <div class="setting-group" id="cloudRegionGroup" hidden>
-                        <div class="send-default-row"><span id="cloudRegionLabel">Prefer EU servers</span><label class="switch"><input type="checkbox" id="cloudRegionPref" aria-labelledby="cloudRegionLabel" aria-describedby="cloudRegionNote" /><span class="slider-toggle"></span></label></div>
+                        <div class="send-default-row"><span id="cloudRegionLabel" data-i18n="f_prefer_eu_servers_a4cb">Prefer EU servers</span><label class="switch"><input type="checkbox" id="cloudRegionPref" aria-labelledby="cloudRegionLabel" aria-describedby="cloudRegionNote" /><span class="slider-toggle"></span></label></div>
                         <p class="setting-note" id="cloudRegionNote"></p>
-                        <div class="setting-note cloud-region-suggest" id="cloudRegionSuggest" hidden><span></span> <button type="button" class="button-secondary btn-sm">Use the EU model</button></div>
+                        <div class="setting-note cloud-region-suggest" id="cloudRegionSuggest" hidden><span></span> <button type="button" class="button-secondary btn-sm" data-i18n="f_use_the_eu_model_2f7a">Use the EU model</button></div>
                         <p class="setting-note" id="cloudRouteLast" role="status" hidden></p>
                     </div>
                 </div>
@@ -624,7 +624,7 @@
                   <p class="setting-note" data-i18n="f_the_note_is_copied_and_opened_in_obsidian">The note is copied to the clipboard and opened in Obsidian as a new note. Leave both fields empty to use the vault Obsidian opened last.</p>
                   <div class="setting-group">
                     <label for="obsidianVault" data-i18n="f_vault_name_optional_obs1">Vault name (optional)</label>
-                    <input type="text" id="obsidianVault" autocomplete="off" spellcheck="false" placeholder="My vault">
+                    <input type="text" id="obsidianVault" autocomplete="off" spellcheck="false" placeholder="My vault" data-i18n-placeholder="f_my_vault_d50b">
                   </div>
                   <div class="setting-group">
                     <label for="obsidianFolder" data-i18n="f_folder_in_the_vault_optional_obs2">Folder in the vault (optional)</label>
@@ -739,13 +739,13 @@
                 </div>
                 <div class="a11y-block">
                   <div class="setting-group flex justify-between align-center">
-                    <label class="setting-label-inline" for="notifyWhenDoneToggle">Notify when background summaries finish</label>
+                    <label class="setting-label-inline" for="notifyWhenDoneToggle" data-i18n="f_notify_when_background_summa_e6fb">Notify when background summaries finish</label>
                     <label class="switch">
                       <input type="checkbox" id="notifyWhenDoneToggle" />
                       <span class="slider-toggle"></span>
                     </label>
                   </div>
-                  <p class="a11y-hint">The toolbar icon shows how many summaries are running or waiting. A notification appears when the queue is done.</p>
+                  <p class="a11y-hint" data-i18n="f_the_toolbar_icon_shows_how_m_d734">The toolbar icon shows how many summaries are running or waiting. A notification appears when the queue is done.</p>
                 </div>
                 <div class="a11y-block">
                   <div class="setting-group flex justify-between align-center">
@@ -999,7 +999,7 @@
           </div>
           <div class="feed-controlbar">
             <button type="button" id="feedSourcePill" class="feed-source-pill" aria-haspopup="dialog" title="Choose a source" data-i18n-title="f_choose_a_source_99d4">
-              <span id="feedSourceLabel" class="feed-source-label"><span class="ic"><svg class="icon icon-newspaper" aria-hidden="true" focusable="false"><use href="#i-newspaper"/></svg><span class="ic-e" aria-hidden="true">📰</span></span> All sources</span>
+              <span id="feedSourceLabel" class="feed-source-label"><span class="ic"><svg class="icon icon-newspaper" aria-hidden="true" focusable="false"><use href="#i-newspaper"/></svg><span class="ic-e" aria-hidden="true">📰</span></span> <span data-i18n="f_all_sources_0e1e">All sources</span></span>
               <span id="feedSourceCount" class="feed-source-count"></span>
               <span class="feed-source-caret"><span class="ic"><svg class="icon icon-chevron-down icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg><span class="ic-e" aria-hidden="true">▾</span></span></span>
             </button>
@@ -1013,9 +1013,9 @@
             <button type="button" class="pill" data-status="fav" title="Favorites" aria-label="Favorites" data-i18n-title="f_favorites_53ba"><span class="ic"><svg class="icon icon-star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span class="ic-e ic-e-pair" aria-hidden="true"><span class="e-off">☆</span><span class="e-on">★</span></span></span></button>
             <button type="button" class="pill" data-status="sum" title="Summarized" aria-label="Summarized" data-i18n-title="f_summarized_415a"><span class="ic"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="ic-e" aria-hidden="true">✓</span></span></button>
             <button type="button" class="pill" data-status="audio" title="Podcasts" aria-label="Podcasts" data-i18n-title="f_podcasts_7c90"><span class="ic"><svg class="icon icon-headphones" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg><span class="ic-e" aria-hidden="true">🎧</span></span></button>
-            <button type="button" class="pill" id="feedMoodChip" aria-pressed="false" title="Good mood only" aria-label="Good mood only"><span class="ic"><svg class="icon icon-smile" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg><span class="ic-e" aria-hidden="true">😊</span></span></button>
+            <button type="button" class="pill" id="feedMoodChip" aria-pressed="false" title="Good mood only" aria-label="Good mood only" data-i18n-title="f_good_mood_only_5aab"><span class="ic"><svg class="icon icon-smile" aria-hidden="true" focusable="false"><use href="#i-smile"/></svg><span class="ic-e" aria-hidden="true">😊</span></span></button>
           </div>
-            <button type="button" id="feedFilterChip" class="pill" aria-haspopup="dialog">Any time ▾</button>
+            <button type="button" id="feedFilterChip" class="pill" aria-haspopup="dialog"><span data-i18n="f_any_time_95a6">Any time</span> ▾</button>
           </div>
           <div id="feedScopeRow" class="feed-scope tabbar" data-tabbar="feed-scope" role="tablist" aria-label="Recap scope" data-i18n-aria="f_recap_scope_40ec"></div>
         </div>

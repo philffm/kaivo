@@ -8587,5 +8587,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "Про це ще нічого · ⌘/Ctrl+Enter збереже"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "4 цифри, надіслані на вашу пошту."
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "Інші способи зберегти"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "Граф показує лише збіги"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "Надавати перевагу серверам у ЄС"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "Використати модель у ЄС"
+  },
+  "f_my_vault_d50b": {
+    "message": "Моє сховище"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "Сповіщати, коли фонові підсумки готові"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "Значок на панелі показує, скільки підсумків виконується або чекає. Коли чергу завершено, з’явиться сповіщення."
   }
 }

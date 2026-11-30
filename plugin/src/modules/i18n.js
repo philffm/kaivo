@@ -39,7 +39,8 @@ export function resolveLocale(code, browserLang) {
     return SUPPORTED_LOCALES.find(l => l.toLowerCase() === base) || 'en';
 }
 
-export async function applyTranslations(langCode) {
+/** The words of a language, without painting the page: await it before building anything that calls t(). */
+export async function loadDictionary(langCode) {
     const code = resolveLocale(langCode);
     try {
         const response = await fetch(`_locales/${code}/messages.json`);
@@ -49,6 +50,14 @@ export async function applyTranslations(langCode) {
         console.warn(`Failed to load translations for ${code}, falling back to English.`, error);
         currentDictionary = {};
     }
+    // dates, numbers and tag names follow the page's language: it is set with the words
+    document.documentElement.lang = code.replace('_', '-');
+    document.documentElement.dir = RTL.has(code.split('_')[0]) ? 'rtl' : 'ltr';
+    return code;
+}
+
+export async function applyTranslations(langCode) {
+    const code = await loadDictionary(langCode);
 
     // 1. Handle regular text translations
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -79,8 +88,6 @@ export async function applyTranslations(langCode) {
         if (msg) el.setAttribute('aria-label', msg);
     });
 
-    document.documentElement.lang = code.replace('_', '-');
-    document.documentElement.dir = RTL.has(code.split('_')[0]) ? 'rtl' : 'ltr';
     // Screens that build text in JS (Feeds) re-render with the new dictionary.
     try { document.dispatchEvent(new CustomEvent('aish:translationsApplied', { detail: { code } })); } catch (e) { /* event dispatch is cosmetic */ }
 }

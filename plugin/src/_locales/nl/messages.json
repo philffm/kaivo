@@ -8587,5 +8587,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "Hier is nog niets over · ⌘/Ctrl+Enter bewaart het"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "4 cijfers, naar je e-mail gestuurd."
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "Meer manieren om op te slaan"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "Grafiek toont alleen treffers"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "Voorkeur voor EU-servers"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "EU-model gebruiken"
+  },
+  "f_my_vault_d50b": {
+    "message": "Mijn kluis"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "Melden wanneer samenvattingen op de achtergrond klaar zijn"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "Het pictogram in de werkbalk toont hoeveel samenvattingen lopen of wachten. Als de wachtrij klaar is, verschijnt een melding."
   }
 }

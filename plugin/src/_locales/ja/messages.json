@@ -4728,484 +4728,484 @@
     "message": "🏠 ブリーフィングには常にローカルモデルを使う"
   },
   "f_a_collection_bundles_saved_a_8449": {
-    "message": "A collection bundles saved articles under one question."
+    "message": "コレクションは、一つの問いに沿って保存記事をまとめます。"
   },
   "f_add_to_collection_512f": {
-    "message": "Add to collection"
+    "message": "コレクションに追加"
   },
   "f_added_to_bd62": {
-    "message": "Added to “{name}”"
+    "message": "「{name}」に追加しました"
   },
   "f_already_in_43ae": {
-    "message": "Already in “{name}”"
+    "message": "すでに「{name}」にあります"
   },
   "f_author_c776": {
-    "message": "Author"
+    "message": "著者"
   },
   "f_authority_agency_6682": {
-    "message": "Authority / agency"
+    "message": "行政機関・団体"
   },
   "f_check_8de7": {
-    "message": "Check"
+    "message": "確認"
   },
   "f_collection_a8b1": {
-    "message": "Collection"
+    "message": "コレクション"
   },
   "f_collections_a966": {
     "message": "コレクション"
   },
   "f_could_not_open_collections_0d10": {
-    "message": "Could not open collections"
+    "message": "コレクションを開けませんでした"
   },
   "f_create_e47d": {
-    "message": "Create"
+    "message": "作成"
   },
   "f_delete_collection_71b6": {
-    "message": "Delete collection"
+    "message": "コレクションを削除"
   },
   "f_delete_the_collection_the_ar_f797": {
-    "message": "Delete the collection “{name}”? The articles stay in your history."
+    "message": "コレクション「{name}」を削除しますか？記事は履歴に残ります。"
   },
   "f_export_markdown_8a28": {
-    "message": "Export Markdown"
+    "message": "Markdownで書き出す"
   },
   "f_export_as_pdf_f6e3": {
-    "message": "Export as PDF"
+    "message": "PDFで書き出す"
   },
   "f_export_as_word_docx_9060": {
-    "message": "Export as Word (DOCX)"
+    "message": "Word（DOCX）で書き出す"
   },
   "f_export_as_document_odt_a99e": {
-    "message": "Export as document (ODT)"
+    "message": "文書（ODT）で書き出す"
   },
   "f_find_other_sources_about_thi_21b5": {
-    "message": "Find other sources about this"
+    "message": "この話題の他の情報源を探す"
   },
   "f_hints_not_ratings_you_decide_cd48": {
-    "message": "Hints, not ratings: you decide how far to trust this source."
+    "message": "評価ではなく手がかりです。この情報源をどこまで信頼するかはあなたが決めます。"
   },
   "f_in_c8be": {
-    "message": "In"
+    "message": "追加先"
   },
   "f_name_of_the_collection_83f4": {
-    "message": "Name of the collection"
+    "message": "コレクション名"
   },
   "f_new_collection_ab5b": {
-    "message": "New collection"
+    "message": "新しいコレクション"
   },
   "f_no_author_found_d6ed": {
-    "message": "No author found"
+    "message": "著者が見つかりません"
   },
   "f_no_date_found_370a": {
-    "message": "No date found"
+    "message": "日付が見つかりません"
   },
   "f_no_source_details_yet_8e2f": {
-    "message": "No source details yet"
+    "message": "情報源の詳細はまだありません"
   },
   "f_no_sources_yet_use_add_to_co_dd26": {
-    "message": "No sources yet. Use “Add to collection” in an article’s ⋯ menu."
+    "message": "情報源はまだありません。記事の⋯メニューで「コレクションに追加」を選びます。"
   },
   "f_not_in_a_collection_yet_8554": {
-    "message": "Not in a collection yet"
+    "message": "どのコレクションにも入っていません"
   },
   "f_older_than_5_years_e219": {
-    "message": "Older than 5 years"
+    "message": "5年以上前"
   },
   "f_open_an_article_s_menu_and_c_0caa": {
-    "message": "Open an article’s ⋯ menu and choose “Add to collection”, or start one here."
+    "message": "記事の⋯メニューで「コレクションに追加」を選ぶか、ここで作成します。"
   },
   "f_open_in_new_tab_d191": {
-    "message": "Open in new tab"
+    "message": "新しいタブで開く"
   },
   "f_opinion_blog_1ad4": {
-    "message": "Opinion / blog"
+    "message": "意見・ブログ"
   },
   "f_peer_reviewed_46f1": {
-    "message": "Peer-reviewed"
+    "message": "査読済み"
   },
   "f_pre_selected_the_collection__f2bf": {
-    "message": "Pre-selected: the collection you used last. You can change it."
+    "message": "前回使ったコレクションを選んであります。変更できます。"
   },
   "f_preprint_1c21": {
     "message": "Preprint"
   },
   "f_preprint_not_peer_reviewed_2153": {
-    "message": "Preprint, not peer reviewed"
+    "message": "プレプリント（査読前）"
   },
   "f_primary_source_50de": {
-    "message": "Primary source"
+    "message": "一次情報"
   },
   "f_publisher_ed1f": {
-    "message": "Publisher"
+    "message": "発行元"
   },
   "f_remove_from_collection_ed35": {
-    "message": "Remove from collection"
+    "message": "コレクションから外す"
   },
   "f_secondary_source_87f6": {
-    "message": "Secondary source"
+    "message": "二次情報"
   },
   "f_send_to_obsidian_a6e9": {
-    "message": "Send to Obsidian"
+    "message": "Obsidianに送る"
   },
   "f_source_check_4cb0": {
-    "message": "Source check"
+    "message": "情報源の確認"
   },
   "f_that_collection_no_longer_ex_264a": {
-    "message": "That collection no longer exists."
+    "message": "そのコレクションはもうありません。"
   },
   "f_this_collection_is_full_sour_a6b7": {
-    "message": "This collection is full ({n} sources)."
+    "message": "このコレクションは上限です（情報源 {n} 件）。"
   },
   "f_type_d06d": {
-    "message": "Type"
+    "message": "種類"
   },
   "f_what_do_other_sources_say_ab_34c8": {
-    "message": "What do other sources say about it?"
+    "message": "他の情報源は何と言っていますか？"
   },
   "f_what_is_missing_186e": {
-    "message": "What is missing?"
+    "message": "何が抜けていますか？"
   },
   "f_where_does_the_claim_come_fr_de33": {
-    "message": "Where does the claim come from?"
+    "message": "この主張の出どころは？"
   },
   "f_who_is_behind_this_f59e": {
-    "message": "Who is behind this?"
+    "message": "発信しているのは誰ですか？"
   },
   "f_your_question_761e": {
-    "message": "Your question"
+    "message": "あなたの問い"
   },
   "f_your_question_optional_cc1d": {
-    "message": "Your question (optional)"
+    "message": "あなたの問い（任意）"
   },
   "f_last_used_743a": {
-    "message": "last used"
+    "message": "前回使用"
   },
   "f_sources_9831": {
-    "message": "sources"
+    "message": "情報源"
   },
   "f_updated_4716": {
-    "message": "updated {d}"
+    "message": "{d} に更新"
   },
   "f_added_to_2a85": {
-    "message": "{a} added to “{name}”"
+    "message": "{a}を「{name}」に追加しました"
   },
   "f_added_to_the_collection_is_f_3393": {
-    "message": "{a} added to “{name}”; the collection is full ({n} sources)."
+    "message": "{a}を「{name}」に追加しました。コレクションは上限です（情報源 {n} 件）。"
   },
   "f_of_answered_a944": {
-    "message": "{a} of {n} answered"
+    "message": "{n} 件中 {a} 件に回答"
   },
   "f_of_checked_9b44": {
-    "message": "{a} of {n} checked"
+    "message": "{n} 件中 {a} 件を確認"
   },
   "f_checked_6b66": {
-    "message": "{a}/{n} checked"
+    "message": "{a}/{n} 件確認済み"
   },
   "f_of_sources_570e": {
-    "message": "{n} of {max} sources"
+    "message": "情報源 {n} / {max} 件"
   },
   "f_sources_1825": {
-    "message": "{n} sources"
+    "message": "情報源 {n} 件"
   },
   "f_add_sources_ca4e": {
-    "message": "Add sources"
+    "message": "情報源を追加"
   },
   "f_all_sources_checked_export_t_a6d2": {
-    "message": "All sources checked. Export the collection as Markdown to write it up or share it."
+    "message": "すべて確認しました。Markdownで書き出して、まとめたり共有したりできます。"
   },
   "f_next_check_your_sources_stil_a5d2": {
-    "message": "Next: check your sources ({n} still open), then export the collection."
+    "message": "次は情報源の確認（残り {n} 件）。その後コレクションを書き出します。"
   },
   "f_agree_2be3": {
-    "message": "Agree"
+    "message": "一致"
   },
   "f_compare_what_your_sources_sa_ce64": {
-    "message": "Compare what your sources say: where they agree, disagree and what is missing."
+    "message": "情報源の内容を比べます。一致する点、食い違う点、抜けている点。"
   },
   "f_create_overview_8cc0": {
-    "message": "Create overview"
+    "message": "概要を作成"
   },
   "f_created_sources_56b9": {
-    "message": "Created {d}, {n} sources."
+    "message": "{d} 作成、情報源 {n} 件。"
   },
   "f_disagree_94b9": {
-    "message": "Disagree"
+    "message": "相違"
   },
   "f_from_summaries_1ec5": {
-    "message": "From summaries"
+    "message": "要約から"
   },
   "f_from_summaries_not_checked_a_3af2": {
-    "message": "From summaries, not checked against the full texts."
+    "message": "要約に基づくもので、全文とは照合していません。"
   },
   "f_missing_d6a7": {
-    "message": "Missing"
+    "message": "不足"
   },
   "f_needs_at_least_2_sources_wit_8f99": {
-    "message": "Needs at least 2 sources with a summary."
+    "message": "要約のある情報源が2件以上必要です。"
   },
   "f_not_checked_against_the_full_abd6": {
-    "message": "Not checked against the full texts."
+    "message": "全文とは照合していません。"
   },
   "f_overview_4fba": {
-    "message": "Overview"
+    "message": "概要"
   },
   "f_sends_your_question_and_summ_e6d1": {
-    "message": "Sends your question and {n} summaries to your AI model. Full texts stay on your device."
+    "message": "問いと要約 {n} 件をAIモデルに送ります。全文は端末内に残ります。"
   },
   "f_the_sources_changed_since_re_a027": {
-    "message": "The sources changed since — refresh."
+    "message": "その後、情報源が変わりました。更新してください。"
   },
   "f_other_saved_articles_e035": {
-    "message": "Other saved articles"
+    "message": "その他の保存記事"
   },
   "f_suggested_fits_your_sources_efa7": {
-    "message": "Suggested: fits your sources"
+    "message": "おすすめ：情報源に合っています"
   },
   "f_check_each_source_before_you_2659": {
-    "message": "Check each source before you trust it. Do not stay on the page: search for who is behind it and what others say."
+    "message": "信頼する前に情報源を一つずつ確認しましょう。ページ内にとどまらず、誰が発信し、他では何と言われているかを調べます。"
   },
   "f_copy_references_6116": {
-    "message": "Copy references"
+    "message": "参考文献をコピー"
   },
   "f_save_as_collection_36e4": {
-    "message": "Save as collection"
+    "message": "コレクションとして保存"
   },
   "f_saved_as_collection_sources_8421": {
-    "message": "Saved as collection ({n} sources)"
+    "message": "コレクションとして保存しました（情報源 {n} 件）"
   },
   "f_start_a_collection_from_the__5c47": {
-    "message": "Start a collection from the newest articles of this topic (up to 15). Nothing is sent anywhere."
+    "message": "この話題の新しい記事（最大15件）でコレクションを始めます。何も送信されません。"
   },
   "f_task_3d8c": {
-    "message": "Task"
+    "message": "課題"
   },
   "f_worksheet_4fe3": {
-    "message": "Worksheet"
+    "message": "ワークシート"
   },
   "f_references_copied_a61d": {
-    "message": "{n} references copied"
+    "message": "参考文献を {n} 件コピーしました"
   },
   "f_references_copied_without_do_7bc4": {
-    "message": "{n} references copied, {m} without DOI skipped"
+    "message": "参考文献を {n} 件コピー、DOIのない {m} 件は除外"
   },
   "f_doi_e927": {
     "message": "DOI"
   },
   "f_enter_a_valid_doi_first_93c8": {
-    "message": "Enter a valid DOI first."
+    "message": "先に正しいDOIを入力してください。"
   },
   "f_fill_from_doi_7cb8": {
-    "message": "Fill from DOI"
+    "message": "DOIから入力"
   },
   "f_filled_from_doi_org_check_an_a9ae": {
-    "message": "Filled from doi.org. Check and change anything."
+    "message": "doi.orgから入力しました。確認して自由に直せます。"
   },
   "f_original_title_8400": {
-    "message": "Original title"
+    "message": "元のタイトル"
   },
   "f_rename_31f3": {
-    "message": "Rename"
+    "message": "名前を変更"
   },
   "f_renamed_10b5": {
-    "message": "Renamed"
+    "message": "名前を変更しました"
   },
   "f_title_71a9": {
-    "message": "Title"
+    "message": "タイトル"
   },
   "f_delete_about_d83d": {
-    "message": "Delete {n} (about {size})"
+    "message": "{n} 件を削除（約 {size}）"
   },
   "f_delete_articles_this_cannot__5f89": {
-    "message": "Delete {n} articles? This cannot be undone."
+    "message": "記事 {n} 件を削除しますか？元に戻せません。"
   },
   "f_deleting_removes_the_summary_b7d4": {
-    "message": "Deleting removes the summary and the saved page text. Export a backup first if unsure."
+    "message": "削除すると要約と保存したページ本文が消えます。迷うときは先にバックアップを書き出してください。"
   },
   "f_free_up_space_e9f2": {
-    "message": "Free up space"
+    "message": "空き容量を増やす"
   },
   "f_not_now_6fce": {
-    "message": "Not now"
+    "message": "今はしない"
   },
   "f_nothing_large_and_unopened_t_7635": {
-    "message": "Nothing large and unopened to remove."
+    "message": "削除できる大きな未読記事はありません。"
   },
   "f_saved_data_is_getting_large__3b00": {
-    "message": "Saved data is getting large ({size}). {n} big articles have not been opened for months."
+    "message": "保存データが大きくなっています（{size}）。大きな記事 {n} 件が何か月も開かれていません。"
   },
   "f_saved_data_these_articles_ar_c4fc": {
-    "message": "Saved data: {size}. These articles are large and have not been opened for {d}+ days."
+    "message": "保存データ：{size}。これらは大きく、{d} 日以上開かれていない記事です。"
   },
   "f_select_what_can_go_7927": {
-    "message": "Select what can go"
+    "message": "削除するものを選ぶ"
   },
   "f_showing_the_largest_of_bd2f": {
-    "message": "Showing the {n} largest of {m}."
+    "message": "{m} 件中、大きい順に {n} 件を表示。"
   },
   "f_not_opened_for_days_05c1": {
-    "message": "not opened for {d} days"
+    "message": "{d} 日間開いていません"
   },
   "f_articles_deleted_7937": {
-    "message": "{n} articles deleted"
+    "message": "記事 {n} 件を削除しました"
   },
   "f_more_are_starred_or_in_a_col_6c6e": {
-    "message": "{n} more are starred or in a collection and are never listed."
+    "message": "ほかに {n} 件はスター付きかコレクション内のため、表示されません。"
   },
   "f_add_to_favorites_3814": {
-    "message": "Add to favorites"
+    "message": "お気に入りに追加"
   },
   "f_delete_selected_articles_thi_fc7a": {
-    "message": "Delete {n} selected articles? This cannot be undone."
+    "message": "選択した記事 {n} 件を削除しますか？元に戻せません。"
   },
   "f_remove_from_favorites_bb86": {
-    "message": "Remove from favorites"
+    "message": "お気に入りから外す"
   },
   "f_summaries_in_one_file_ed78": {
-    "message": "{n} summaries in one file"
+    "message": "要約 {n} 件を1つのファイルに"
   },
   "f_summary_in_one_file_2d00": {
-    "message": "{n} summary in one file"
+    "message": "要約 {n} 件を1つのファイルに"
   },
   "f_images_removed_from_articles_8da9": {
-    "message": "Images removed from {n} articles · about {size} freed"
+    "message": "記事 {n} 件の画像を削除 · 約 {size} を解放"
   },
   "f_keeps_title_summary_tags_hig_a492": {
-    "message": "Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped."
+    "message": "タイトル、要約、タグ、ハイライト、統計は残ります。記事への質問は要約だけを使います。スター付きとコレクション内の記事は対象外です。"
   },
   "f_no_saved_images_7ea9": {
-    "message": "No saved images."
+    "message": "保存された画像はありません。"
   },
   "f_not_opened_for_at_least_days_3606": {
-    "message": "Not opened for at least (days)"
+    "message": "開いていない期間（日以上）"
   },
   "f_nothing_old_enough_5ba9": {
-    "message": "Nothing old enough."
+    "message": "該当する古い記事はありません。"
   },
   "f_off_new_articles_keep_only_t_f4c4": {
-    "message": "Off: new articles keep only the text. Pictures are what makes saved pages large."
+    "message": "オフ：新しい記事は本文だけを保存します。容量の多くは画像です。"
   },
   "f_page_text_of_articles_remove_9099": {
-    "message": "Page text of {n} articles removed"
+    "message": "記事 {n} 件のページ本文を削除しました"
   },
   "f_page_text_removed_from_artic_59a7": {
-    "message": "Page text removed from {n} articles · about {size} freed"
+    "message": "記事 {n} 件の本文を削除 · 約 {size} を解放"
   },
   "f_pick_single_articles_to_trim_a05e": {
-    "message": "Pick single articles to trim or delete."
+    "message": "軽くするか削除する記事を個別に選びます。"
   },
   "f_remove_images_ac3d": {
-    "message": "Remove images"
+    "message": "画像を削除"
   },
   "f_remove_images_from_saved_art_71cb": {
-    "message": "Remove images from saved articles"
+    "message": "保存記事の画像を削除"
   },
   "f_remove_page_text_3553": {
-    "message": "Remove page text"
+    "message": "ページ本文を削除"
   },
   "f_remove_page_text_of_old_arti_3fc8": {
-    "message": "Remove page text of old articles"
+    "message": "古い記事のページ本文を削除"
   },
   "f_remove_page_text_of_about_b647": {
-    "message": "Remove page text of {n} (about {size})"
+    "message": "{n} 件の本文を削除（約 {size}）"
   },
   "f_remove_the_images_from_all_s_b3c1": {
-    "message": "Remove the images from all saved articles? The text stays. This cannot be undone."
+    "message": "すべての保存記事から画像を削除しますか？本文は残ります。元に戻せません。"
   },
   "f_remove_the_saved_page_text_o_8d34": {
-    "message": "Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone."
+    "message": "記事 {n} 件の保存本文を削除しますか？要約と統計は残ります。元に戻せません。"
   },
   "f_removing_the_page_text_keeps_f4ca": {
-    "message": "Removing the page text keeps title, summary, tags and highlights, and the statistics stay the same. Deleting removes the whole article. Export a backup first if unsure."
+    "message": "本文を削除してもタイトル、要約、タグ、ハイライトは残り、統計も変わりません。削除は記事全体を消します。迷うときは先にバックアップを書き出してください。"
   },
   "f_review_large_unopened_articl_df0f": {
-    "message": "Review large, unopened articles"
+    "message": "大きな未読記事を確認"
   },
   "f_save_images_with_articles_7dcd": {
-    "message": "Save images with articles"
+    "message": "記事と一緒に画像を保存"
   },
   "f_saved_data_articles_2ab7": {
-    "message": "Saved data: {size} · {n} articles"
+    "message": "保存データ：{size} · 記事 {n} 件"
   },
   "f_storage_cleanup_e0d8": {
-    "message": "Storage & cleanup"
+    "message": "保存容量と整理"
   },
   "f_articles_with_images_about_8d5b": {
-    "message": "{n} articles with images · about {size}"
+    "message": "画像のある記事 {n} 件 · 約 {size}"
   },
   "f_articles_about_f741": {
-    "message": "{n} articles · about {size}"
+    "message": "記事 {n} 件 · 約 {size}"
   },
   "f_copy_of_5f2c": {
-    "message": "Copy of “{t}”"
+    "message": "「{t}」のコピー"
   },
   "f_duplicates_259f": {
-    "message": "Duplicates"
+    "message": "重複"
   },
   "f_duplicates_and_large_unopene_2310": {
-    "message": "Duplicates and large, unopened articles. Pick what to trim or delete."
+    "message": "重複と大きな未読記事。軽くするか削除するものを選びます。"
   },
   "f_images_53cb": {
-    "message": "Images"
+    "message": "画像"
   },
   "f_large_and_not_opened_31c1": {
-    "message": "Large and not opened"
+    "message": "大きくて未読"
   },
   "f_nothing_large_unopened_or_du_4ba6": {
-    "message": "Nothing large, unopened or duplicated to remove."
+    "message": "削除できる大きな記事、未読記事、重複はありません。"
   },
   "f_page_text_fa29": {
-    "message": "Page text"
+    "message": "ページ本文"
   },
   "f_saved_data_tick_what_can_go_4926": {
-    "message": "Saved data: {size}. Tick what can go."
+    "message": "保存データ：{size}。削除するものにチェックします。"
   },
   "f_show_more_bc06": {
-    "message": "Show more ({n})"
+    "message": "さらに表示（{n}）"
   },
   "f_stays_statistics_are_based_o_7b82": {
-    "message": "Stays — statistics are based on this"
+    "message": "残ります：統計の元になるデータです"
   },
   "f_summaries_tags_highlights_467b": {
-    "message": "Summaries, tags, highlights"
+    "message": "要約・タグ・ハイライト"
   },
   "f_the_same_page_saved_more_tha_5a32": {
-    "message": "The same page saved more than once. The newest copy with a summary stays."
+    "message": "同じページが複数回保存されています。要約のある最新のものが残ります。"
   },
   "f_view_analytics_report_0aaa": {
-    "message": "View analytics report"
+    "message": "分析レポートを見る"
   },
   "f_view_graph_dfcc": {
-    "message": "View graph"
+    "message": "グラフを見る"
   },
   "f_doi_7aee": {
     "message": "+ DOI"
   },
   "f_10_xxxx_or_doi_org_link_63ec": {
-    "message": "10.xxxx/… or doi.org link"
+    "message": "10.xxxx/… または doi.org のリンク"
   },
   "f_add_doi_d4a4": {
-    "message": "Add DOI"
+    "message": "DOIを追加"
   },
   "f_cite_237e": {
-    "message": "Cite"
+    "message": "引用"
   },
   "f_doi_0b23": {
     "message": "DOI ✓ ↗"
   },
   "f_article_actions_2b7e": {
-    "message": "Article actions"
+    "message": "記事の操作"
   },
   "f_article_toolbar_008a": {
-    "message": "Article toolbar"
+    "message": "記事ツールバー"
   },
   "f_markdown_116c": {
     "message": "Markdown"
   },
   "f_move_down_faa8": {
-    "message": "Move down"
+    "message": "下へ"
   },
   "f_move_up_9e41": {
-    "message": "Move up"
+    "message": "上へ"
   },
   "f_obsidian_8150": {
     "message": "Obsidian"
@@ -5214,82 +5214,82 @@
     "message": "PDF"
   },
   "f_phone_944f": {
-    "message": "Phone"
+    "message": "スマートフォン"
   },
   "f_pick_the_actions_for_the_bar_c800": {
-    "message": "Pick the actions for the bar above an article and put them in order. The first three always show; more appear when the window is wider. Everything else stays in the ⋯ menu."
+    "message": "記事の上のバーに表示する操作を選んで並べます。最初の3つは常に表示され、ウィンドウが広いと増えます。残りは⋯メニューにあります。"
   },
   "f_reset_toolbar_ee9b": {
-    "message": "Reset toolbar"
+    "message": "ツールバーを元に戻す"
   },
   "f_send_to_e_reader_kindle_or_l_48d7": {
-    "message": "Send to e-reader (Kindle or LocalSend)"
+    "message": "電子書籍リーダーに送る（KindleまたはLocalSend）"
   },
   "f_customize_toolbar_b65f": {
-    "message": "Customize toolbar…"
+    "message": "ツールバーを編集…"
   },
   "f_everything_is_in_the_bar_d67d": {
-    "message": "Everything is in the bar."
+    "message": "すべてバーにあります。"
   },
   "f_other_actions_drag_into_the__ae3e": {
-    "message": "Other actions: drag into the bar"
+    "message": "その他の操作：バーにドラッグ"
   },
   "f_copy_link_90dc": {
-    "message": "Copy link"
+    "message": "リンクをコピー"
   },
   "f_kindle_a768": {
     "message": "Kindle"
   },
   "f_last_used_5cda": {
-    "message": "Last used"
+    "message": "前回使用"
   },
   "f_link_copied_d7d3": {
-    "message": "Link copied"
+    "message": "リンクをコピーしました"
   },
   "f_manage_targets_5162": {
-    "message": "Manage targets…"
+    "message": "送信先を管理…"
   },
   "f_not_paired_pair_now_fffe": {
-    "message": "Not paired · pair now"
+    "message": "未ペアリング · 今すぐペアリング"
   },
   "f_send_to_eb5e": {
-    "message": "Send to…"
+    "message": "送信先…"
   },
   "f_share_c6da": {
-    "message": "Share…"
+    "message": "共有…"
   },
   "f_system_share_apps_airdrop_ma_a10d": {
-    "message": "System share: apps, AirDrop, mail"
+    "message": "システム共有：アプリ、AirDrop、メール"
   },
   "f_always_available_45ef": {
-    "message": "Always available"
+    "message": "いつでも利用可能"
   },
   "f_not_paired_e80f": {
-    "message": "Not paired"
+    "message": "未ペアリング"
   },
   "f_not_set_up_eacf": {
-    "message": "Not set up"
+    "message": "未設定"
   },
   "f_opens_your_system_share_shee_38bd": {
-    "message": "Opens your system share sheet (Mail, Messages, AirDrop, notes apps …) with the article link and summary. Nothing to set up."
+    "message": "記事のリンクと要約を付けてシステムの共有画面（メール、メッセージ、AirDrop、メモアプリなど）を開きます。設定は不要です。"
   },
   "f_use_as_default_target_9cee": {
-    "message": "Use as default target"
+    "message": "既定の送信先にする"
   },
   "f_devices_961c": {
-    "message": "{n} devices"
+    "message": "端末 {n} 台"
   },
   "f_send_targets_3e2c": {
-    "message": "‹ Send targets"
+    "message": "‹ 送信先"
   },
   "f_more_b42e": {
-    "message": "{n} more…"
+    "message": "他 {n} 件…"
   },
   "f_cancelled_not_sent_e7ab": {
-    "message": "Cancelled: not sent"
+    "message": "キャンセル：送信していません"
   },
   "f_sending_to_in_s_808b": {
-    "message": "Sending to {name} in {n} s"
+    "message": "{n} 秒後に {name} へ送信"
   },
   "ctxHighlightSelection": {
     "message": "✏️ 選択範囲をハイライト",
@@ -8305,5 +8305,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "まだ何もありません · ⌘/Ctrl+Enterで保存"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "メールで送った4桁の数字。"
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "その他の保存方法"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "グラフは一致のみ表示"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "EUのサーバーを優先"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "EUのモデルを使う"
+  },
+  "f_my_vault_d50b": {
+    "message": "マイ保管庫"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "バックグラウンド要約の完了を通知"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "ツールバーのアイコンに、実行中と待機中の要約の数が表示されます。すべて終わると通知します。"
   }
 }

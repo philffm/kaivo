@@ -4728,484 +4728,484 @@
     "message": "🏠 簡報一律使用我的本機模型"
   },
   "f_a_collection_bundles_saved_a_8449": {
-    "message": "A collection bundles saved articles under one question."
+    "message": "合輯把儲存的文章圍繞一個問題整理在一起。"
   },
   "f_add_to_collection_512f": {
-    "message": "Add to collection"
+    "message": "加入合輯"
   },
   "f_added_to_bd62": {
-    "message": "Added to “{name}”"
+    "message": "已加入「{name}」"
   },
   "f_already_in_43ae": {
-    "message": "Already in “{name}”"
+    "message": "已在「{name}」中"
   },
   "f_author_c776": {
-    "message": "Author"
+    "message": "作者"
   },
   "f_authority_agency_6682": {
-    "message": "Authority / agency"
+    "message": "政府機關 / 機構"
   },
   "f_check_8de7": {
-    "message": "Check"
+    "message": "查核"
   },
   "f_collection_a8b1": {
-    "message": "Collection"
+    "message": "合輯"
   },
   "f_collections_a966": {
     "message": "合集"
   },
   "f_could_not_open_collections_0d10": {
-    "message": "Could not open collections"
+    "message": "無法開啟合輯"
   },
   "f_create_e47d": {
-    "message": "Create"
+    "message": "建立"
   },
   "f_delete_collection_71b6": {
-    "message": "Delete collection"
+    "message": "刪除合輯"
   },
   "f_delete_the_collection_the_ar_f797": {
-    "message": "Delete the collection “{name}”? The articles stay in your history."
+    "message": "刪除合輯「{name}」？文章仍保留在紀錄中。"
   },
   "f_export_markdown_8a28": {
-    "message": "Export Markdown"
+    "message": "匯出 Markdown"
   },
   "f_export_as_pdf_f6e3": {
-    "message": "Export as PDF"
+    "message": "匯出為 PDF"
   },
   "f_export_as_word_docx_9060": {
-    "message": "Export as Word (DOCX)"
+    "message": "匯出為 Word（DOCX）"
   },
   "f_export_as_document_odt_a99e": {
-    "message": "Export as document (ODT)"
+    "message": "匯出為文件（ODT）"
   },
   "f_find_other_sources_about_thi_21b5": {
-    "message": "Find other sources about this"
+    "message": "尋找相關的其他來源"
   },
   "f_hints_not_ratings_you_decide_cd48": {
-    "message": "Hints, not ratings: you decide how far to trust this source."
+    "message": "僅供參考，不做評分：要多信任此來源由你決定。"
   },
   "f_in_c8be": {
-    "message": "In"
+    "message": "加入至"
   },
   "f_name_of_the_collection_83f4": {
-    "message": "Name of the collection"
+    "message": "合輯名稱"
   },
   "f_new_collection_ab5b": {
-    "message": "New collection"
+    "message": "新增合輯"
   },
   "f_no_author_found_d6ed": {
-    "message": "No author found"
+    "message": "找不到作者"
   },
   "f_no_date_found_370a": {
-    "message": "No date found"
+    "message": "找不到日期"
   },
   "f_no_source_details_yet_8e2f": {
-    "message": "No source details yet"
+    "message": "尚無來源資訊"
   },
   "f_no_sources_yet_use_add_to_co_dd26": {
-    "message": "No sources yet. Use “Add to collection” in an article’s ⋯ menu."
+    "message": "還沒有來源。在文章的 ⋯ 選單中選擇「加入合輯」。"
   },
   "f_not_in_a_collection_yet_8554": {
-    "message": "Not in a collection yet"
+    "message": "尚未加入任何合輯"
   },
   "f_older_than_5_years_e219": {
-    "message": "Older than 5 years"
+    "message": "超過 5 年"
   },
   "f_open_an_article_s_menu_and_c_0caa": {
-    "message": "Open an article’s ⋯ menu and choose “Add to collection”, or start one here."
+    "message": "開啟文章的 ⋯ 選單並選擇「加入合輯」，或在此建立。"
   },
   "f_open_in_new_tab_d191": {
-    "message": "Open in new tab"
+    "message": "在新分頁中開啟"
   },
   "f_opinion_blog_1ad4": {
-    "message": "Opinion / blog"
+    "message": "評論 / 部落格"
   },
   "f_peer_reviewed_46f1": {
-    "message": "Peer-reviewed"
+    "message": "經同儕審查"
   },
   "f_pre_selected_the_collection__f2bf": {
-    "message": "Pre-selected: the collection you used last. You can change it."
+    "message": "已預選上次使用的合輯，可以更改。"
   },
   "f_preprint_1c21": {
     "message": "Preprint"
   },
   "f_preprint_not_peer_reviewed_2153": {
-    "message": "Preprint, not peer reviewed"
+    "message": "預印本，未經同儕審查"
   },
   "f_primary_source_50de": {
-    "message": "Primary source"
+    "message": "第一手來源"
   },
   "f_publisher_ed1f": {
-    "message": "Publisher"
+    "message": "出版者"
   },
   "f_remove_from_collection_ed35": {
-    "message": "Remove from collection"
+    "message": "從合輯移除"
   },
   "f_secondary_source_87f6": {
-    "message": "Secondary source"
+    "message": "第二手來源"
   },
   "f_send_to_obsidian_a6e9": {
-    "message": "Send to Obsidian"
+    "message": "傳送到 Obsidian"
   },
   "f_source_check_4cb0": {
-    "message": "Source check"
+    "message": "來源查核"
   },
   "f_that_collection_no_longer_ex_264a": {
-    "message": "That collection no longer exists."
+    "message": "該合輯已不存在。"
   },
   "f_this_collection_is_full_sour_a6b7": {
-    "message": "This collection is full ({n} sources)."
+    "message": "此合輯已滿（{n} 個來源）。"
   },
   "f_type_d06d": {
-    "message": "Type"
+    "message": "類型"
   },
   "f_what_do_other_sources_say_ab_34c8": {
-    "message": "What do other sources say about it?"
+    "message": "其他來源怎麼說？"
   },
   "f_what_is_missing_186e": {
-    "message": "What is missing?"
+    "message": "缺少了什麼？"
   },
   "f_where_does_the_claim_come_fr_de33": {
-    "message": "Where does the claim come from?"
+    "message": "這個說法從何而來？"
   },
   "f_who_is_behind_this_f59e": {
-    "message": "Who is behind this?"
+    "message": "背後是誰？"
   },
   "f_your_question_761e": {
-    "message": "Your question"
+    "message": "你的問題"
   },
   "f_your_question_optional_cc1d": {
-    "message": "Your question (optional)"
+    "message": "你的問題（選填）"
   },
   "f_last_used_743a": {
-    "message": "last used"
+    "message": "上次使用"
   },
   "f_sources_9831": {
-    "message": "sources"
+    "message": "來源"
   },
   "f_updated_4716": {
-    "message": "updated {d}"
+    "message": "更新於 {d}"
   },
   "f_added_to_2a85": {
-    "message": "{a} added to “{name}”"
+    "message": "{a}已加入「{name}」"
   },
   "f_added_to_the_collection_is_f_3393": {
-    "message": "{a} added to “{name}”; the collection is full ({n} sources)."
+    "message": "{a}已加入「{name}」；合輯已滿（{n} 個來源）。"
   },
   "f_of_answered_a944": {
-    "message": "{a} of {n} answered"
+    "message": "已回答 {a}/{n}"
   },
   "f_of_checked_9b44": {
-    "message": "{a} of {n} checked"
+    "message": "已查核 {a}/{n}"
   },
   "f_checked_6b66": {
-    "message": "{a}/{n} checked"
+    "message": "{a}/{n} 已查核"
   },
   "f_of_sources_570e": {
-    "message": "{n} of {max} sources"
+    "message": "來源 {n}/{max}"
   },
   "f_sources_1825": {
-    "message": "{n} sources"
+    "message": "{n} 個來源"
   },
   "f_add_sources_ca4e": {
-    "message": "Add sources"
+    "message": "加入來源"
   },
   "f_all_sources_checked_export_t_a6d2": {
-    "message": "All sources checked. Export the collection as Markdown to write it up or share it."
+    "message": "所有來源都已查核。將合輯匯出為 Markdown，用於撰寫或分享。"
   },
   "f_next_check_your_sources_stil_a5d2": {
-    "message": "Next: check your sources ({n} still open), then export the collection."
+    "message": "下一步：查核來源（還剩 {n} 個），再匯出合輯。"
   },
   "f_agree_2be3": {
-    "message": "Agree"
+    "message": "一致"
   },
   "f_compare_what_your_sources_sa_ce64": {
-    "message": "Compare what your sources say: where they agree, disagree and what is missing."
+    "message": "比較各來源的說法：哪裡一致、哪裡分歧、缺少什麼。"
   },
   "f_create_overview_8cc0": {
-    "message": "Create overview"
+    "message": "產生綜覽"
   },
   "f_created_sources_56b9": {
-    "message": "Created {d}, {n} sources."
+    "message": "建立於 {d}，{n} 個來源。"
   },
   "f_disagree_94b9": {
-    "message": "Disagree"
+    "message": "分歧"
   },
   "f_from_summaries_1ec5": {
-    "message": "From summaries"
+    "message": "依據摘要"
   },
   "f_from_summaries_not_checked_a_3af2": {
-    "message": "From summaries, not checked against the full texts."
+    "message": "依據摘要，未與全文核對。"
   },
   "f_missing_d6a7": {
-    "message": "Missing"
+    "message": "缺漏"
   },
   "f_needs_at_least_2_sources_wit_8f99": {
-    "message": "Needs at least 2 sources with a summary."
+    "message": "至少需要 2 個附摘要的來源。"
   },
   "f_not_checked_against_the_full_abd6": {
-    "message": "Not checked against the full texts."
+    "message": "未與全文核對。"
   },
   "f_overview_4fba": {
-    "message": "Overview"
+    "message": "綜覽"
   },
   "f_sends_your_question_and_summ_e6d1": {
-    "message": "Sends your question and {n} summaries to your AI model. Full texts stay on your device."
+    "message": "將你的問題和 {n} 篇摘要傳送給你的 AI 模型。全文留在此裝置上。"
   },
   "f_the_sources_changed_since_re_a027": {
-    "message": "The sources changed since — refresh."
+    "message": "來源之後有變動，請重新整理。"
   },
   "f_other_saved_articles_e035": {
-    "message": "Other saved articles"
+    "message": "其他已儲存文章"
   },
   "f_suggested_fits_your_sources_efa7": {
-    "message": "Suggested: fits your sources"
+    "message": "建議：與你的來源相關"
   },
   "f_check_each_source_before_you_2659": {
-    "message": "Check each source before you trust it. Do not stay on the page: search for who is behind it and what others say."
+    "message": "信任之前請逐一查核來源。不要只停留在頁面上：查查背後是誰，別處怎麼說。"
   },
   "f_copy_references_6116": {
-    "message": "Copy references"
+    "message": "複製參考文獻"
   },
   "f_save_as_collection_36e4": {
-    "message": "Save as collection"
+    "message": "儲存為合輯"
   },
   "f_saved_as_collection_sources_8421": {
-    "message": "Saved as collection ({n} sources)"
+    "message": "已儲存為合輯（{n} 個來源）"
   },
   "f_start_a_collection_from_the__5c47": {
-    "message": "Start a collection from the newest articles of this topic (up to 15). Nothing is sent anywhere."
+    "message": "用此主題的最新文章（最多 15 篇）建立合輯。不會傳送任何內容。"
   },
   "f_task_3d8c": {
-    "message": "Task"
+    "message": "任務"
   },
   "f_worksheet_4fe3": {
-    "message": "Worksheet"
+    "message": "學習單"
   },
   "f_references_copied_a61d": {
-    "message": "{n} references copied"
+    "message": "已複製 {n} 筆參考文獻"
   },
   "f_references_copied_without_do_7bc4": {
-    "message": "{n} references copied, {m} without DOI skipped"
+    "message": "已複製 {n} 筆參考文獻，略過 {m} 筆沒有 DOI 的"
   },
   "f_doi_e927": {
     "message": "DOI"
   },
   "f_enter_a_valid_doi_first_93c8": {
-    "message": "Enter a valid DOI first."
+    "message": "請先輸入有效的 DOI。"
   },
   "f_fill_from_doi_7cb8": {
-    "message": "Fill from DOI"
+    "message": "從 DOI 填入"
   },
   "f_filled_from_doi_org_check_an_a9ae": {
-    "message": "Filled from doi.org. Check and change anything."
+    "message": "已從 doi.org 填入。請核對，可自由修改。"
   },
   "f_original_title_8400": {
-    "message": "Original title"
+    "message": "原始標題"
   },
   "f_rename_31f3": {
-    "message": "Rename"
+    "message": "重新命名"
   },
   "f_renamed_10b5": {
-    "message": "Renamed"
+    "message": "已重新命名"
   },
   "f_title_71a9": {
-    "message": "Title"
+    "message": "標題"
   },
   "f_delete_about_d83d": {
-    "message": "Delete {n} (about {size})"
+    "message": "刪除 {n} 項（約 {size}）"
   },
   "f_delete_articles_this_cannot__5f89": {
-    "message": "Delete {n} articles? This cannot be undone."
+    "message": "刪除 {n} 篇文章？此動作無法復原。"
   },
   "f_deleting_removes_the_summary_b7d4": {
-    "message": "Deleting removes the summary and the saved page text. Export a backup first if unsure."
+    "message": "刪除會移除摘要和儲存的網頁內文。若不確定，請先匯出備份。"
   },
   "f_free_up_space_e9f2": {
-    "message": "Free up space"
+    "message": "釋放空間"
   },
   "f_not_now_6fce": {
-    "message": "Not now"
+    "message": "暫時不要"
   },
   "f_nothing_large_and_unopened_t_7635": {
-    "message": "Nothing large and unopened to remove."
+    "message": "沒有可移除的大型未讀文章。"
   },
   "f_saved_data_is_getting_large__3b00": {
-    "message": "Saved data is getting large ({size}). {n} big articles have not been opened for months."
+    "message": "已儲存的資料愈來愈大（{size}）。有 {n} 篇大型文章好幾個月沒有開啟。"
   },
   "f_saved_data_these_articles_ar_c4fc": {
-    "message": "Saved data: {size}. These articles are large and have not been opened for {d}+ days."
+    "message": "已儲存資料：{size}。這些文章很大，而且超過 {d} 天沒有開啟。"
   },
   "f_select_what_can_go_7927": {
-    "message": "Select what can go"
+    "message": "選擇可清除的內容"
   },
   "f_showing_the_largest_of_bd2f": {
-    "message": "Showing the {n} largest of {m}."
+    "message": "顯示 {m} 篇中最大的 {n} 篇。"
   },
   "f_not_opened_for_days_05c1": {
-    "message": "not opened for {d} days"
+    "message": "{d} 天未開啟"
   },
   "f_articles_deleted_7937": {
-    "message": "{n} articles deleted"
+    "message": "已刪除 {n} 篇文章"
   },
   "f_more_are_starred_or_in_a_col_6c6e": {
-    "message": "{n} more are starred or in a collection and are never listed."
+    "message": "另有 {n} 篇已加星號或在合輯中，不會列出。"
   },
   "f_add_to_favorites_3814": {
-    "message": "Add to favorites"
+    "message": "加入收藏"
   },
   "f_delete_selected_articles_thi_fc7a": {
-    "message": "Delete {n} selected articles? This cannot be undone."
+    "message": "刪除選取的 {n} 篇文章？此動作無法復原。"
   },
   "f_remove_from_favorites_bb86": {
-    "message": "Remove from favorites"
+    "message": "從收藏移除"
   },
   "f_summaries_in_one_file_ed78": {
-    "message": "{n} summaries in one file"
+    "message": "{n} 篇摘要合為一個檔案"
   },
   "f_summary_in_one_file_2d00": {
-    "message": "{n} summary in one file"
+    "message": "{n} 篇摘要合為一個檔案"
   },
   "f_images_removed_from_articles_8da9": {
-    "message": "Images removed from {n} articles · about {size} freed"
+    "message": "已移除 {n} 篇文章的圖片 · 釋放約 {size}"
   },
   "f_keeps_title_summary_tags_hig_a492": {
-    "message": "Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped."
+    "message": "保留標題、摘要、標籤、標示和統計資料。之後針對文章的提問只使用摘要。已加星號和合輯中的文章會略過。"
   },
   "f_no_saved_images_7ea9": {
-    "message": "No saved images."
+    "message": "沒有儲存的圖片。"
   },
   "f_not_opened_for_at_least_days_3606": {
-    "message": "Not opened for at least (days)"
+    "message": "至少未開啟（天）"
   },
   "f_nothing_old_enough_5ba9": {
-    "message": "Nothing old enough."
+    "message": "沒有夠舊的內容。"
   },
   "f_off_new_articles_keep_only_t_f4c4": {
-    "message": "Off: new articles keep only the text. Pictures are what makes saved pages large."
+    "message": "關閉：新文章只保留文字。儲存網頁占空間的主因是圖片。"
   },
   "f_page_text_of_articles_remove_9099": {
-    "message": "Page text of {n} articles removed"
+    "message": "已移除 {n} 篇文章的網頁內文"
   },
   "f_page_text_removed_from_artic_59a7": {
-    "message": "Page text removed from {n} articles · about {size} freed"
+    "message": "已移除 {n} 篇文章的內文 · 釋放約 {size}"
   },
   "f_pick_single_articles_to_trim_a05e": {
-    "message": "Pick single articles to trim or delete."
+    "message": "逐篇選擇要精簡或刪除的文章。"
   },
   "f_remove_images_ac3d": {
-    "message": "Remove images"
+    "message": "移除圖片"
   },
   "f_remove_images_from_saved_art_71cb": {
-    "message": "Remove images from saved articles"
+    "message": "移除已儲存文章的圖片"
   },
   "f_remove_page_text_3553": {
-    "message": "Remove page text"
+    "message": "移除網頁內文"
   },
   "f_remove_page_text_of_old_arti_3fc8": {
-    "message": "Remove page text of old articles"
+    "message": "移除舊文章的網頁內文"
   },
   "f_remove_page_text_of_about_b647": {
-    "message": "Remove page text of {n} (about {size})"
+    "message": "移除 {n} 篇的內文（約 {size}）"
   },
   "f_remove_the_images_from_all_s_b3c1": {
-    "message": "Remove the images from all saved articles? The text stays. This cannot be undone."
+    "message": "移除所有已儲存文章的圖片？文字會保留。此動作無法復原。"
   },
   "f_remove_the_saved_page_text_o_8d34": {
-    "message": "Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone."
+    "message": "移除 {n} 篇文章儲存的內文？摘要和統計資料會保留。此動作無法復原。"
   },
   "f_removing_the_page_text_keeps_f4ca": {
-    "message": "Removing the page text keeps title, summary, tags and highlights, and the statistics stay the same. Deleting removes the whole article. Export a backup first if unsure."
+    "message": "移除內文會保留標題、摘要、標籤和標示，統計資料不變。刪除則移除整篇文章。若不確定，請先匯出備份。"
   },
   "f_review_large_unopened_articl_df0f": {
-    "message": "Review large, unopened articles"
+    "message": "檢查大型未讀文章"
   },
   "f_save_images_with_articles_7dcd": {
-    "message": "Save images with articles"
+    "message": "隨文章儲存圖片"
   },
   "f_saved_data_articles_2ab7": {
-    "message": "Saved data: {size} · {n} articles"
+    "message": "已儲存資料：{size} · {n} 篇文章"
   },
   "f_storage_cleanup_e0d8": {
-    "message": "Storage & cleanup"
+    "message": "儲存空間與清理"
   },
   "f_articles_with_images_about_8d5b": {
-    "message": "{n} articles with images · about {size}"
+    "message": "{n} 篇含圖片的文章 · 約 {size}"
   },
   "f_articles_about_f741": {
-    "message": "{n} articles · about {size}"
+    "message": "{n} 篇文章 · 約 {size}"
   },
   "f_copy_of_5f2c": {
-    "message": "Copy of “{t}”"
+    "message": "「{t}」的副本"
   },
   "f_duplicates_259f": {
-    "message": "Duplicates"
+    "message": "重複項目"
   },
   "f_duplicates_and_large_unopene_2310": {
-    "message": "Duplicates and large, unopened articles. Pick what to trim or delete."
+    "message": "重複項目和大型未讀文章。選擇要精簡或刪除的內容。"
   },
   "f_images_53cb": {
-    "message": "Images"
+    "message": "圖片"
   },
   "f_large_and_not_opened_31c1": {
-    "message": "Large and not opened"
+    "message": "很大且未開啟"
   },
   "f_nothing_large_unopened_or_du_4ba6": {
-    "message": "Nothing large, unopened or duplicated to remove."
+    "message": "沒有可移除的大型、未讀或重複內容。"
   },
   "f_page_text_fa29": {
-    "message": "Page text"
+    "message": "網頁內文"
   },
   "f_saved_data_tick_what_can_go_4926": {
-    "message": "Saved data: {size}. Tick what can go."
+    "message": "已儲存資料：{size}。勾選可以清除的內容。"
   },
   "f_show_more_bc06": {
-    "message": "Show more ({n})"
+    "message": "顯示更多（{n}）"
   },
   "f_stays_statistics_are_based_o_7b82": {
-    "message": "Stays — statistics are based on this"
+    "message": "保留：統計資料以此為依據"
   },
   "f_summaries_tags_highlights_467b": {
-    "message": "Summaries, tags, highlights"
+    "message": "摘要、標籤、標示"
   },
   "f_the_same_page_saved_more_tha_5a32": {
-    "message": "The same page saved more than once. The newest copy with a summary stays."
+    "message": "同一網頁儲存了多次。保留附摘要的最新副本。"
   },
   "f_view_analytics_report_0aaa": {
-    "message": "View analytics report"
+    "message": "查看分析報告"
   },
   "f_view_graph_dfcc": {
-    "message": "View graph"
+    "message": "查看圖譜"
   },
   "f_doi_7aee": {
     "message": "+ DOI"
   },
   "f_10_xxxx_or_doi_org_link_63ec": {
-    "message": "10.xxxx/… or doi.org link"
+    "message": "10.xxxx/… 或 doi.org 連結"
   },
   "f_add_doi_d4a4": {
-    "message": "Add DOI"
+    "message": "新增 DOI"
   },
   "f_cite_237e": {
-    "message": "Cite"
+    "message": "引用"
   },
   "f_doi_0b23": {
     "message": "DOI ✓ ↗"
   },
   "f_article_actions_2b7e": {
-    "message": "Article actions"
+    "message": "文章動作"
   },
   "f_article_toolbar_008a": {
-    "message": "Article toolbar"
+    "message": "文章工具列"
   },
   "f_markdown_116c": {
     "message": "Markdown"
   },
   "f_move_down_faa8": {
-    "message": "Move down"
+    "message": "下移"
   },
   "f_move_up_9e41": {
-    "message": "Move up"
+    "message": "上移"
   },
   "f_obsidian_8150": {
     "message": "Obsidian"
@@ -5214,82 +5214,82 @@
     "message": "PDF"
   },
   "f_phone_944f": {
-    "message": "Phone"
+    "message": "手機"
   },
   "f_pick_the_actions_for_the_bar_c800": {
-    "message": "Pick the actions for the bar above an article and put them in order. The first three always show; more appear when the window is wider. Everything else stays in the ⋯ menu."
+    "message": "選擇文章上方工具列的動作並排序。前三個一律顯示，視窗較寬時顯示更多。其餘留在 ⋯ 選單中。"
   },
   "f_reset_toolbar_ee9b": {
-    "message": "Reset toolbar"
+    "message": "重設工具列"
   },
   "f_send_to_e_reader_kindle_or_l_48d7": {
-    "message": "Send to e-reader (Kindle or LocalSend)"
+    "message": "傳送到電子書閱讀器（Kindle 或 LocalSend）"
   },
   "f_customize_toolbar_b65f": {
-    "message": "Customize toolbar…"
+    "message": "自訂工具列…"
   },
   "f_everything_is_in_the_bar_d67d": {
-    "message": "Everything is in the bar."
+    "message": "全部都在工具列中。"
   },
   "f_other_actions_drag_into_the__ae3e": {
-    "message": "Other actions: drag into the bar"
+    "message": "其他動作：拖到工具列"
   },
   "f_copy_link_90dc": {
-    "message": "Copy link"
+    "message": "複製連結"
   },
   "f_kindle_a768": {
     "message": "Kindle"
   },
   "f_last_used_5cda": {
-    "message": "Last used"
+    "message": "上次使用"
   },
   "f_link_copied_d7d3": {
-    "message": "Link copied"
+    "message": "已複製連結"
   },
   "f_manage_targets_5162": {
-    "message": "Manage targets…"
+    "message": "管理傳送目標…"
   },
   "f_not_paired_pair_now_fffe": {
-    "message": "Not paired · pair now"
+    "message": "尚未配對 · 立即配對"
   },
   "f_send_to_eb5e": {
-    "message": "Send to…"
+    "message": "傳送到…"
   },
   "f_share_c6da": {
-    "message": "Share…"
+    "message": "分享…"
   },
   "f_system_share_apps_airdrop_ma_a10d": {
-    "message": "System share: apps, AirDrop, mail"
+    "message": "系統分享：App、AirDrop、郵件"
   },
   "f_always_available_45ef": {
-    "message": "Always available"
+    "message": "隨時可用"
   },
   "f_not_paired_e80f": {
-    "message": "Not paired"
+    "message": "尚未配對"
   },
   "f_not_set_up_eacf": {
-    "message": "Not set up"
+    "message": "尚未設定"
   },
   "f_opens_your_system_share_shee_38bd": {
-    "message": "Opens your system share sheet (Mail, Messages, AirDrop, notes apps …) with the article link and summary. Nothing to set up."
+    "message": "開啟系統分享面板（郵件、訊息、AirDrop、筆記 App 等），附上文章連結和摘要。不需任何設定。"
   },
   "f_use_as_default_target_9cee": {
-    "message": "Use as default target"
+    "message": "設為預設目標"
   },
   "f_devices_961c": {
-    "message": "{n} devices"
+    "message": "{n} 部裝置"
   },
   "f_send_targets_3e2c": {
-    "message": "‹ Send targets"
+    "message": "‹ 傳送目標"
   },
   "f_more_b42e": {
-    "message": "{n} more…"
+    "message": "還有 {n} 個…"
   },
   "f_cancelled_not_sent_e7ab": {
-    "message": "Cancelled: not sent"
+    "message": "已取消：未傳送"
   },
   "f_sending_to_in_s_808b": {
-    "message": "Sending to {name} in {n} s"
+    "message": "{n} 秒後傳送到 {name}"
   },
   "ctxHighlightSelection": {
     "message": "✏️ 標註選取內容",
@@ -8305,5 +8305,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "還沒有相關內容 · ⌘/Ctrl+Enter 儲存"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "4 位數字，已寄到你的電子郵件。"
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "更多儲存方式"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "圖譜僅顯示符合項目"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "優先使用歐盟伺服器"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "使用歐盟模型"
+  },
+  "f_my_vault_d50b": {
+    "message": "我的儲存庫"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "背景摘要完成時通知"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "工具列圖示顯示進行中與等待中的摘要數量。佇列完成後會顯示通知。"
   }
 }

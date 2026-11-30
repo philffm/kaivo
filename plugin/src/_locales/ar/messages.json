@@ -4728,484 +4728,484 @@
     "message": "🏠 استخدم نموذجي المحلي دائمًا للإيجازات"
   },
   "f_a_collection_bundles_saved_a_8449": {
-    "message": "A collection bundles saved articles under one question."
+    "message": "تجمع المجموعة مقالات محفوظة حول سؤال واحد."
   },
   "f_add_to_collection_512f": {
-    "message": "Add to collection"
+    "message": "إضافة إلى المجموعة"
   },
   "f_added_to_bd62": {
-    "message": "Added to “{name}”"
+    "message": "أُضيف إلى «{name}»"
   },
   "f_already_in_43ae": {
-    "message": "Already in “{name}”"
+    "message": "موجود بالفعل في «{name}»"
   },
   "f_author_c776": {
-    "message": "Author"
+    "message": "المؤلف"
   },
   "f_authority_agency_6682": {
-    "message": "Authority / agency"
+    "message": "جهة رسمية / هيئة"
   },
   "f_check_8de7": {
-    "message": "Check"
+    "message": "تحقّق"
   },
   "f_collection_a8b1": {
-    "message": "Collection"
+    "message": "المجموعة"
   },
   "f_collections_a966": {
     "message": "المجموعات"
   },
   "f_could_not_open_collections_0d10": {
-    "message": "Could not open collections"
+    "message": "تعذّر فتح المجموعات"
   },
   "f_create_e47d": {
-    "message": "Create"
+    "message": "إنشاء"
   },
   "f_delete_collection_71b6": {
-    "message": "Delete collection"
+    "message": "حذف المجموعة"
   },
   "f_delete_the_collection_the_ar_f797": {
-    "message": "Delete the collection “{name}”? The articles stay in your history."
+    "message": "حذف المجموعة «{name}»؟ تبقى المقالات في السجل."
   },
   "f_export_markdown_8a28": {
-    "message": "Export Markdown"
+    "message": "تصدير Markdown"
   },
   "f_export_as_pdf_f6e3": {
-    "message": "Export as PDF"
+    "message": "تصدير بصيغة PDF"
   },
   "f_export_as_word_docx_9060": {
-    "message": "Export as Word (DOCX)"
+    "message": "تصدير بصيغة Word (DOCX)"
   },
   "f_export_as_document_odt_a99e": {
-    "message": "Export as document (ODT)"
+    "message": "تصدير كمستند (ODT)"
   },
   "f_find_other_sources_about_thi_21b5": {
-    "message": "Find other sources about this"
+    "message": "البحث عن مصادر أخرى حول هذا"
   },
   "f_hints_not_ratings_you_decide_cd48": {
-    "message": "Hints, not ratings: you decide how far to trust this source."
+    "message": "إشارات لا تقييمات: أنت من يقرر مدى الثقة بهذا المصدر."
   },
   "f_in_c8be": {
-    "message": "In"
+    "message": "في"
   },
   "f_name_of_the_collection_83f4": {
-    "message": "Name of the collection"
+    "message": "اسم المجموعة"
   },
   "f_new_collection_ab5b": {
-    "message": "New collection"
+    "message": "مجموعة جديدة"
   },
   "f_no_author_found_d6ed": {
-    "message": "No author found"
+    "message": "لم يُعثر على مؤلف"
   },
   "f_no_date_found_370a": {
-    "message": "No date found"
+    "message": "لم يُعثر على تاريخ"
   },
   "f_no_source_details_yet_8e2f": {
-    "message": "No source details yet"
+    "message": "لا توجد تفاصيل عن المصدر بعد"
   },
   "f_no_sources_yet_use_add_to_co_dd26": {
-    "message": "No sources yet. Use “Add to collection” in an article’s ⋯ menu."
+    "message": "لا توجد مصادر بعد. استخدم «إضافة إلى المجموعة» من قائمة ⋯ في المقال."
   },
   "f_not_in_a_collection_yet_8554": {
-    "message": "Not in a collection yet"
+    "message": "ليس في أي مجموعة بعد"
   },
   "f_older_than_5_years_e219": {
-    "message": "Older than 5 years"
+    "message": "أقدم من 5 سنوات"
   },
   "f_open_an_article_s_menu_and_c_0caa": {
-    "message": "Open an article’s ⋯ menu and choose “Add to collection”, or start one here."
+    "message": "افتح قائمة ⋯ في مقال واختر «إضافة إلى المجموعة»، أو ابدأ مجموعة هنا."
   },
   "f_open_in_new_tab_d191": {
-    "message": "Open in new tab"
+    "message": "فتح في علامة تبويب جديدة"
   },
   "f_opinion_blog_1ad4": {
-    "message": "Opinion / blog"
+    "message": "رأي / مدونة"
   },
   "f_peer_reviewed_46f1": {
-    "message": "Peer-reviewed"
+    "message": "محكَّم علميًا"
   },
   "f_pre_selected_the_collection__f2bf": {
-    "message": "Pre-selected: the collection you used last. You can change it."
+    "message": "محددة مسبقًا: آخر مجموعة استخدمتها. يمكنك تغييرها."
   },
   "f_preprint_1c21": {
     "message": "Preprint"
   },
   "f_preprint_not_peer_reviewed_2153": {
-    "message": "Preprint, not peer reviewed"
+    "message": "مسودة أولية غير محكَّمة"
   },
   "f_primary_source_50de": {
-    "message": "Primary source"
+    "message": "مصدر أولي"
   },
   "f_publisher_ed1f": {
-    "message": "Publisher"
+    "message": "الناشر"
   },
   "f_remove_from_collection_ed35": {
-    "message": "Remove from collection"
+    "message": "إزالة من المجموعة"
   },
   "f_secondary_source_87f6": {
-    "message": "Secondary source"
+    "message": "مصدر ثانوي"
   },
   "f_send_to_obsidian_a6e9": {
-    "message": "Send to Obsidian"
+    "message": "إرسال إلى Obsidian"
   },
   "f_source_check_4cb0": {
-    "message": "Source check"
+    "message": "فحص المصدر"
   },
   "f_that_collection_no_longer_ex_264a": {
-    "message": "That collection no longer exists."
+    "message": "لم تعد هذه المجموعة موجودة."
   },
   "f_this_collection_is_full_sour_a6b7": {
-    "message": "This collection is full ({n} sources)."
+    "message": "هذه المجموعة ممتلئة ({n} من المصادر)."
   },
   "f_type_d06d": {
-    "message": "Type"
+    "message": "النوع"
   },
   "f_what_do_other_sources_say_ab_34c8": {
-    "message": "What do other sources say about it?"
+    "message": "ماذا تقول المصادر الأخرى عنه؟"
   },
   "f_what_is_missing_186e": {
-    "message": "What is missing?"
+    "message": "ما الذي ينقص؟"
   },
   "f_where_does_the_claim_come_fr_de33": {
-    "message": "Where does the claim come from?"
+    "message": "من أين جاء هذا الادعاء؟"
   },
   "f_who_is_behind_this_f59e": {
-    "message": "Who is behind this?"
+    "message": "من يقف خلفه؟"
   },
   "f_your_question_761e": {
-    "message": "Your question"
+    "message": "سؤالك"
   },
   "f_your_question_optional_cc1d": {
-    "message": "Your question (optional)"
+    "message": "سؤالك (اختياري)"
   },
   "f_last_used_743a": {
-    "message": "last used"
+    "message": "آخر استخدام"
   },
   "f_sources_9831": {
-    "message": "sources"
+    "message": "مصادر"
   },
   "f_updated_4716": {
-    "message": "updated {d}"
+    "message": "حُدِّثت {d}"
   },
   "f_added_to_2a85": {
-    "message": "{a} added to “{name}”"
+    "message": "أُضيف {a} إلى «{name}»"
   },
   "f_added_to_the_collection_is_f_3393": {
-    "message": "{a} added to “{name}”; the collection is full ({n} sources)."
+    "message": "أُضيف {a} إلى «{name}»؛ المجموعة ممتلئة ({n} من المصادر)."
   },
   "f_of_answered_a944": {
-    "message": "{a} of {n} answered"
+    "message": "أُجيب عن {a} من {n}"
   },
   "f_of_checked_9b44": {
-    "message": "{a} of {n} checked"
+    "message": "فُحص {a} من {n}"
   },
   "f_checked_6b66": {
-    "message": "{a}/{n} checked"
+    "message": "فُحص {a}/{n}"
   },
   "f_of_sources_570e": {
-    "message": "{n} of {max} sources"
+    "message": "{n} من {max} من المصادر"
   },
   "f_sources_1825": {
-    "message": "{n} sources"
+    "message": "المصادر: {n}"
   },
   "f_add_sources_ca4e": {
-    "message": "Add sources"
+    "message": "إضافة مصادر"
   },
   "f_all_sources_checked_export_t_a6d2": {
-    "message": "All sources checked. Export the collection as Markdown to write it up or share it."
+    "message": "فُحصت كل المصادر. صدّر المجموعة بصيغة Markdown لكتابتها أو مشاركتها."
   },
   "f_next_check_your_sources_stil_a5d2": {
-    "message": "Next: check your sources ({n} still open), then export the collection."
+    "message": "التالي: افحص مصادرك (بقي {n})، ثم صدّر المجموعة."
   },
   "f_agree_2be3": {
-    "message": "Agree"
+    "message": "اتفاق"
   },
   "f_compare_what_your_sources_sa_ce64": {
-    "message": "Compare what your sources say: where they agree, disagree and what is missing."
+    "message": "قارن ما تقوله مصادرك: أين تتفق وأين تختلف وما الذي ينقص."
   },
   "f_create_overview_8cc0": {
-    "message": "Create overview"
+    "message": "إنشاء نظرة عامة"
   },
   "f_created_sources_56b9": {
-    "message": "Created {d}, {n} sources."
+    "message": "أُنشئت في {d}، المصادر: {n}."
   },
   "f_disagree_94b9": {
-    "message": "Disagree"
+    "message": "اختلاف"
   },
   "f_from_summaries_1ec5": {
-    "message": "From summaries"
+    "message": "من الملخصات"
   },
   "f_from_summaries_not_checked_a_3af2": {
-    "message": "From summaries, not checked against the full texts."
+    "message": "من الملخصات، دون مطابقتها مع النصوص الكاملة."
   },
   "f_missing_d6a7": {
-    "message": "Missing"
+    "message": "ناقص"
   },
   "f_needs_at_least_2_sources_wit_8f99": {
-    "message": "Needs at least 2 sources with a summary."
+    "message": "تحتاج إلى مصدرين على الأقل لهما ملخص."
   },
   "f_not_checked_against_the_full_abd6": {
-    "message": "Not checked against the full texts."
+    "message": "لم تُطابَق مع النصوص الكاملة."
   },
   "f_overview_4fba": {
-    "message": "Overview"
+    "message": "نظرة عامة"
   },
   "f_sends_your_question_and_summ_e6d1": {
-    "message": "Sends your question and {n} summaries to your AI model. Full texts stay on your device."
+    "message": "يرسل سؤالك وملخصات ({n}) إلى نموذج الذكاء الاصطناعي. تبقى النصوص الكاملة على جهازك."
   },
   "f_the_sources_changed_since_re_a027": {
-    "message": "The sources changed since — refresh."
+    "message": "تغيرت المصادر منذ ذلك الحين، حدِّث."
   },
   "f_other_saved_articles_e035": {
-    "message": "Other saved articles"
+    "message": "مقالات محفوظة أخرى"
   },
   "f_suggested_fits_your_sources_efa7": {
-    "message": "Suggested: fits your sources"
+    "message": "مقترح: يناسب مصادرك"
   },
   "f_check_each_source_before_you_2659": {
-    "message": "Check each source before you trust it. Do not stay on the page: search for who is behind it and what others say."
+    "message": "افحص كل مصدر قبل أن تثق به. لا تكتفِ بالصفحة: ابحث عمّن يقف خلفها وما يقوله الآخرون."
   },
   "f_copy_references_6116": {
-    "message": "Copy references"
+    "message": "نسخ المراجع"
   },
   "f_save_as_collection_36e4": {
-    "message": "Save as collection"
+    "message": "حفظ كمجموعة"
   },
   "f_saved_as_collection_sources_8421": {
-    "message": "Saved as collection ({n} sources)"
+    "message": "حُفظت كمجموعة (المصادر: {n})"
   },
   "f_start_a_collection_from_the__5c47": {
-    "message": "Start a collection from the newest articles of this topic (up to 15). Nothing is sent anywhere."
+    "message": "ابدأ مجموعة من أحدث مقالات هذا الموضوع (حتى 15). لا يُرسل أي شيء."
   },
   "f_task_3d8c": {
-    "message": "Task"
+    "message": "المهمة"
   },
   "f_worksheet_4fe3": {
-    "message": "Worksheet"
+    "message": "ورقة عمل"
   },
   "f_references_copied_a61d": {
-    "message": "{n} references copied"
+    "message": "نُسخت المراجع: {n}"
   },
   "f_references_copied_without_do_7bc4": {
-    "message": "{n} references copied, {m} without DOI skipped"
+    "message": "نُسخت المراجع: {n}، وتُخطّي {m} دون DOI"
   },
   "f_doi_e927": {
     "message": "DOI"
   },
   "f_enter_a_valid_doi_first_93c8": {
-    "message": "Enter a valid DOI first."
+    "message": "أدخل معرّف DOI صالحًا أولًا."
   },
   "f_fill_from_doi_7cb8": {
-    "message": "Fill from DOI"
+    "message": "التعبئة من DOI"
   },
   "f_filled_from_doi_org_check_an_a9ae": {
-    "message": "Filled from doi.org. Check and change anything."
+    "message": "عُبّئت من doi.org. راجعها وغيّر ما تشاء."
   },
   "f_original_title_8400": {
-    "message": "Original title"
+    "message": "العنوان الأصلي"
   },
   "f_rename_31f3": {
-    "message": "Rename"
+    "message": "إعادة تسمية"
   },
   "f_renamed_10b5": {
-    "message": "Renamed"
+    "message": "أُعيدت التسمية"
   },
   "f_title_71a9": {
-    "message": "Title"
+    "message": "العنوان"
   },
   "f_delete_about_d83d": {
-    "message": "Delete {n} (about {size})"
+    "message": "حذف {n} (نحو {size})"
   },
   "f_delete_articles_this_cannot__5f89": {
-    "message": "Delete {n} articles? This cannot be undone."
+    "message": "حذف المقالات ({n})؟ لا يمكن التراجع."
   },
   "f_deleting_removes_the_summary_b7d4": {
-    "message": "Deleting removes the summary and the saved page text. Export a backup first if unsure."
+    "message": "الحذف يزيل الملخص ونص الصفحة المحفوظ. صدّر نسخة احتياطية أولًا إن لم تكن متأكدًا."
   },
   "f_free_up_space_e9f2": {
-    "message": "Free up space"
+    "message": "تحرير مساحة"
   },
   "f_not_now_6fce": {
-    "message": "Not now"
+    "message": "ليس الآن"
   },
   "f_nothing_large_and_unopened_t_7635": {
-    "message": "Nothing large and unopened to remove."
+    "message": "لا يوجد ما هو كبير وغير مفتوح لإزالته."
   },
   "f_saved_data_is_getting_large__3b00": {
-    "message": "Saved data is getting large ({size}). {n} big articles have not been opened for months."
+    "message": "البيانات المحفوظة تكبر ({size}). لم تُفتح {n} من المقالات الكبيرة منذ أشهر."
   },
   "f_saved_data_these_articles_ar_c4fc": {
-    "message": "Saved data: {size}. These articles are large and have not been opened for {d}+ days."
+    "message": "البيانات المحفوظة: {size}. هذه المقالات كبيرة ولم تُفتح منذ {d} يومًا أو أكثر."
   },
   "f_select_what_can_go_7927": {
-    "message": "Select what can go"
+    "message": "اختر ما يمكن إزالته"
   },
   "f_showing_the_largest_of_bd2f": {
-    "message": "Showing the {n} largest of {m}."
+    "message": "تُعرض أكبر {n} من {m}."
   },
   "f_not_opened_for_days_05c1": {
-    "message": "not opened for {d} days"
+    "message": "لم يُفتح منذ {d} يومًا"
   },
   "f_articles_deleted_7937": {
-    "message": "{n} articles deleted"
+    "message": "حُذفت المقالات: {n}"
   },
   "f_more_are_starred_or_in_a_col_6c6e": {
-    "message": "{n} more are starred or in a collection and are never listed."
+    "message": "{n} أخرى مميّزة بنجمة أو ضمن مجموعة ولا تُدرج أبدًا."
   },
   "f_add_to_favorites_3814": {
-    "message": "Add to favorites"
+    "message": "إضافة إلى المفضلة"
   },
   "f_delete_selected_articles_thi_fc7a": {
-    "message": "Delete {n} selected articles? This cannot be undone."
+    "message": "حذف المقالات المحددة ({n})؟ لا يمكن التراجع."
   },
   "f_remove_from_favorites_bb86": {
-    "message": "Remove from favorites"
+    "message": "إزالة من المفضلة"
   },
   "f_summaries_in_one_file_ed78": {
-    "message": "{n} summaries in one file"
+    "message": "ملخصات في ملف واحد: {n}"
   },
   "f_summary_in_one_file_2d00": {
-    "message": "{n} summary in one file"
+    "message": "ملخصات في ملف واحد: {n}"
   },
   "f_images_removed_from_articles_8da9": {
-    "message": "Images removed from {n} articles · about {size} freed"
+    "message": "أُزيلت الصور من المقالات ({n}) · تحرر نحو {size}"
   },
   "f_keeps_title_summary_tags_hig_a492": {
-    "message": "Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped."
+    "message": "يبقى العنوان والملخص والوسوم والتظليلات وإحصاءاتك. وتعتمد الأسئلة عن المقال على الملخص وحده. تُتخطّى المقالات المميّزة بنجمة أو الموجودة في مجموعة."
   },
   "f_no_saved_images_7ea9": {
-    "message": "No saved images."
+    "message": "لا توجد صور محفوظة."
   },
   "f_not_opened_for_at_least_days_3606": {
-    "message": "Not opened for at least (days)"
+    "message": "لم يُفتح منذ (أيام) على الأقل"
   },
   "f_nothing_old_enough_5ba9": {
-    "message": "Nothing old enough."
+    "message": "لا يوجد ما هو قديم بما يكفي."
   },
   "f_off_new_articles_keep_only_t_f4c4": {
-    "message": "Off: new articles keep only the text. Pictures are what makes saved pages large."
+    "message": "متوقف: تحتفظ المقالات الجديدة بالنص فقط. الصور هي ما يضخّم الصفحات المحفوظة."
   },
   "f_page_text_of_articles_remove_9099": {
-    "message": "Page text of {n} articles removed"
+    "message": "أُزيل نص الصفحة من المقالات: {n}"
   },
   "f_page_text_removed_from_artic_59a7": {
-    "message": "Page text removed from {n} articles · about {size} freed"
+    "message": "أُزيل النص من المقالات ({n}) · تحرر نحو {size}"
   },
   "f_pick_single_articles_to_trim_a05e": {
-    "message": "Pick single articles to trim or delete."
+    "message": "اختر مقالات بعينها لتقليصها أو حذفها."
   },
   "f_remove_images_ac3d": {
-    "message": "Remove images"
+    "message": "إزالة الصور"
   },
   "f_remove_images_from_saved_art_71cb": {
-    "message": "Remove images from saved articles"
+    "message": "إزالة الصور من المقالات المحفوظة"
   },
   "f_remove_page_text_3553": {
-    "message": "Remove page text"
+    "message": "إزالة نص الصفحة"
   },
   "f_remove_page_text_of_old_arti_3fc8": {
-    "message": "Remove page text of old articles"
+    "message": "إزالة نص المقالات القديمة"
   },
   "f_remove_page_text_of_about_b647": {
-    "message": "Remove page text of {n} (about {size})"
+    "message": "إزالة نص {n} (نحو {size})"
   },
   "f_remove_the_images_from_all_s_b3c1": {
-    "message": "Remove the images from all saved articles? The text stays. This cannot be undone."
+    "message": "إزالة الصور من كل المقالات المحفوظة؟ يبقى النص. لا يمكن التراجع."
   },
   "f_remove_the_saved_page_text_o_8d34": {
-    "message": "Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone."
+    "message": "إزالة النص المحفوظ للمقالات ({n})؟ تبقى الملخصات والإحصاءات. لا يمكن التراجع."
   },
   "f_removing_the_page_text_keeps_f4ca": {
-    "message": "Removing the page text keeps title, summary, tags and highlights, and the statistics stay the same. Deleting removes the whole article. Export a backup first if unsure."
+    "message": "إزالة نص الصفحة تُبقي العنوان والملخص والوسوم والتظليلات، ولا تتغير الإحصاءات. الحذف يزيل المقال كله. صدّر نسخة احتياطية أولًا إن لم تكن متأكدًا."
   },
   "f_review_large_unopened_articl_df0f": {
-    "message": "Review large, unopened articles"
+    "message": "مراجعة المقالات الكبيرة غير المفتوحة"
   },
   "f_save_images_with_articles_7dcd": {
-    "message": "Save images with articles"
+    "message": "حفظ الصور مع المقالات"
   },
   "f_saved_data_articles_2ab7": {
-    "message": "Saved data: {size} · {n} articles"
+    "message": "البيانات المحفوظة: {size} · المقالات: {n}"
   },
   "f_storage_cleanup_e0d8": {
-    "message": "Storage & cleanup"
+    "message": "التخزين والتنظيف"
   },
   "f_articles_with_images_about_8d5b": {
-    "message": "{n} articles with images · about {size}"
+    "message": "مقالات بها صور: {n} · نحو {size}"
   },
   "f_articles_about_f741": {
-    "message": "{n} articles · about {size}"
+    "message": "المقالات: {n} · نحو {size}"
   },
   "f_copy_of_5f2c": {
-    "message": "Copy of “{t}”"
+    "message": "نسخة من «{t}»"
   },
   "f_duplicates_259f": {
-    "message": "Duplicates"
+    "message": "المكررات"
   },
   "f_duplicates_and_large_unopene_2310": {
-    "message": "Duplicates and large, unopened articles. Pick what to trim or delete."
+    "message": "المكررات والمقالات الكبيرة غير المفتوحة. اختر ما تقلّصه أو تحذفه."
   },
   "f_images_53cb": {
-    "message": "Images"
+    "message": "الصور"
   },
   "f_large_and_not_opened_31c1": {
-    "message": "Large and not opened"
+    "message": "كبيرة وغير مفتوحة"
   },
   "f_nothing_large_unopened_or_du_4ba6": {
-    "message": "Nothing large, unopened or duplicated to remove."
+    "message": "لا يوجد ما هو كبير أو غير مفتوح أو مكرر لإزالته."
   },
   "f_page_text_fa29": {
-    "message": "Page text"
+    "message": "نص الصفحات"
   },
   "f_saved_data_tick_what_can_go_4926": {
-    "message": "Saved data: {size}. Tick what can go."
+    "message": "البيانات المحفوظة: {size}. حدِّد ما يمكن إزالته."
   },
   "f_show_more_bc06": {
-    "message": "Show more ({n})"
+    "message": "عرض المزيد ({n})"
   },
   "f_stays_statistics_are_based_o_7b82": {
-    "message": "Stays — statistics are based on this"
+    "message": "يبقى: الإحصاءات تعتمد عليه"
   },
   "f_summaries_tags_highlights_467b": {
-    "message": "Summaries, tags, highlights"
+    "message": "الملخصات والوسوم والتظليلات"
   },
   "f_the_same_page_saved_more_tha_5a32": {
-    "message": "The same page saved more than once. The newest copy with a summary stays."
+    "message": "الصفحة نفسها محفوظة أكثر من مرة. تبقى أحدث نسخة لها ملخص."
   },
   "f_view_analytics_report_0aaa": {
-    "message": "View analytics report"
+    "message": "عرض تقرير التحليلات"
   },
   "f_view_graph_dfcc": {
-    "message": "View graph"
+    "message": "عرض الرسم البياني"
   },
   "f_doi_7aee": {
     "message": "+ DOI"
   },
   "f_10_xxxx_or_doi_org_link_63ec": {
-    "message": "10.xxxx/… or doi.org link"
+    "message": "‎10.xxxx/…‎ أو رابط doi.org"
   },
   "f_add_doi_d4a4": {
-    "message": "Add DOI"
+    "message": "إضافة DOI"
   },
   "f_cite_237e": {
-    "message": "Cite"
+    "message": "استشهاد"
   },
   "f_doi_0b23": {
     "message": "DOI ✓ ↗"
   },
   "f_article_actions_2b7e": {
-    "message": "Article actions"
+    "message": "إجراءات المقال"
   },
   "f_article_toolbar_008a": {
-    "message": "Article toolbar"
+    "message": "شريط أدوات المقال"
   },
   "f_markdown_116c": {
     "message": "Markdown"
   },
   "f_move_down_faa8": {
-    "message": "Move down"
+    "message": "تحريك لأسفل"
   },
   "f_move_up_9e41": {
-    "message": "Move up"
+    "message": "تحريك لأعلى"
   },
   "f_obsidian_8150": {
     "message": "Obsidian"
@@ -5214,82 +5214,82 @@
     "message": "PDF"
   },
   "f_phone_944f": {
-    "message": "Phone"
+    "message": "الهاتف"
   },
   "f_pick_the_actions_for_the_bar_c800": {
-    "message": "Pick the actions for the bar above an article and put them in order. The first three always show; more appear when the window is wider. Everything else stays in the ⋯ menu."
+    "message": "اختر إجراءات الشريط أعلى المقال ورتّبها. الثلاثة الأولى تظهر دائمًا، ويظهر المزيد عندما تكون النافذة أعرض. يبقى الباقي في قائمة ⋯."
   },
   "f_reset_toolbar_ee9b": {
-    "message": "Reset toolbar"
+    "message": "إعادة ضبط الشريط"
   },
   "f_send_to_e_reader_kindle_or_l_48d7": {
-    "message": "Send to e-reader (Kindle or LocalSend)"
+    "message": "إرسال إلى قارئ إلكتروني (Kindle أو LocalSend)"
   },
   "f_customize_toolbar_b65f": {
-    "message": "Customize toolbar…"
+    "message": "تخصيص الشريط…"
   },
   "f_everything_is_in_the_bar_d67d": {
-    "message": "Everything is in the bar."
+    "message": "كل شيء في الشريط."
   },
   "f_other_actions_drag_into_the__ae3e": {
-    "message": "Other actions: drag into the bar"
+    "message": "إجراءات أخرى: اسحبها إلى الشريط"
   },
   "f_copy_link_90dc": {
-    "message": "Copy link"
+    "message": "نسخ الرابط"
   },
   "f_kindle_a768": {
     "message": "Kindle"
   },
   "f_last_used_5cda": {
-    "message": "Last used"
+    "message": "آخر استخدام"
   },
   "f_link_copied_d7d3": {
-    "message": "Link copied"
+    "message": "نُسخ الرابط"
   },
   "f_manage_targets_5162": {
-    "message": "Manage targets…"
+    "message": "إدارة الوجهات…"
   },
   "f_not_paired_pair_now_fffe": {
-    "message": "Not paired · pair now"
+    "message": "غير مقترن · اقترن الآن"
   },
   "f_send_to_eb5e": {
-    "message": "Send to…"
+    "message": "إرسال إلى…"
   },
   "f_share_c6da": {
-    "message": "Share…"
+    "message": "مشاركة…"
   },
   "f_system_share_apps_airdrop_ma_a10d": {
-    "message": "System share: apps, AirDrop, mail"
+    "message": "مشاركة النظام: التطبيقات وAirDrop والبريد"
   },
   "f_always_available_45ef": {
-    "message": "Always available"
+    "message": "متاح دائمًا"
   },
   "f_not_paired_e80f": {
-    "message": "Not paired"
+    "message": "غير مقترن"
   },
   "f_not_set_up_eacf": {
-    "message": "Not set up"
+    "message": "غير مُعدّ"
   },
   "f_opens_your_system_share_shee_38bd": {
-    "message": "Opens your system share sheet (Mail, Messages, AirDrop, notes apps …) with the article link and summary. Nothing to set up."
+    "message": "يفتح ورقة المشاركة في النظام (البريد والرسائل وAirDrop وتطبيقات الملاحظات…) مع رابط المقال وملخصه. لا حاجة إلى أي إعداد."
   },
   "f_use_as_default_target_9cee": {
-    "message": "Use as default target"
+    "message": "استخدامه وجهةً افتراضية"
   },
   "f_devices_961c": {
-    "message": "{n} devices"
+    "message": "الأجهزة: {n}"
   },
   "f_send_targets_3e2c": {
-    "message": "‹ Send targets"
+    "message": "‹ وجهات الإرسال"
   },
   "f_more_b42e": {
-    "message": "{n} more…"
+    "message": "{n} أخرى…"
   },
   "f_cancelled_not_sent_e7ab": {
-    "message": "Cancelled: not sent"
+    "message": "أُلغي: لم يُرسل"
   },
   "f_sending_to_in_s_808b": {
-    "message": "Sending to {name} in {n} s"
+    "message": "الإرسال إلى {name} خلال {n} ث"
   },
   "ctxHighlightSelection": {
     "message": "✏️ تمييز التحديد",
@@ -8305,5 +8305,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "لا شيء عن هذا بعد · ⌘/Ctrl+Enter يحفظه"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "4 أرقام أُرسلت إلى بريدك الإلكتروني."
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "طرق أخرى للحفظ"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "يعرض الرسم البياني النتائج المطابقة فقط"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "تفضيل خوادم الاتحاد الأوروبي"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "استخدام نموذج الاتحاد الأوروبي"
+  },
+  "f_my_vault_d50b": {
+    "message": "خزنتي"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "التنبيه عند اكتمال الملخصات في الخلفية"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "يعرض رمز شريط الأدوات عدد الملخصات الجارية أو المنتظرة. يظهر إشعار عند انتهاء قائمة الانتظار."
   }
 }

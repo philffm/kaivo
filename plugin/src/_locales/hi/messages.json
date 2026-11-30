@@ -4728,484 +4728,484 @@
     "message": "🏠 ब्रीफ़िंग के लिए हमेशा मेरा लोकल मॉडल इस्तेमाल करें"
   },
   "f_a_collection_bundles_saved_a_8449": {
-    "message": "A collection bundles saved articles under one question."
+    "message": "संग्रह सहेजे गए लेखों को एक सवाल के इर्द-गिर्द जोड़ता है।"
   },
   "f_add_to_collection_512f": {
-    "message": "Add to collection"
+    "message": "संग्रह में जोड़ें"
   },
   "f_added_to_bd62": {
-    "message": "Added to “{name}”"
+    "message": "“{name}” में जोड़ा गया"
   },
   "f_already_in_43ae": {
-    "message": "Already in “{name}”"
+    "message": "पहले से “{name}” में है"
   },
   "f_author_c776": {
-    "message": "Author"
+    "message": "लेखक"
   },
   "f_authority_agency_6682": {
-    "message": "Authority / agency"
+    "message": "प्राधिकरण / संस्था"
   },
   "f_check_8de7": {
-    "message": "Check"
+    "message": "जाँचें"
   },
   "f_collection_a8b1": {
-    "message": "Collection"
+    "message": "संग्रह"
   },
   "f_collections_a966": {
     "message": "संग्रह"
   },
   "f_could_not_open_collections_0d10": {
-    "message": "Could not open collections"
+    "message": "संग्रह नहीं खुल सके"
   },
   "f_create_e47d": {
-    "message": "Create"
+    "message": "बनाएँ"
   },
   "f_delete_collection_71b6": {
-    "message": "Delete collection"
+    "message": "संग्रह हटाएँ"
   },
   "f_delete_the_collection_the_ar_f797": {
-    "message": "Delete the collection “{name}”? The articles stay in your history."
+    "message": "“{name}” संग्रह हटाएँ? लेख आपके इतिहास में रहेंगे।"
   },
   "f_export_markdown_8a28": {
-    "message": "Export Markdown"
+    "message": "Markdown निर्यात करें"
   },
   "f_export_as_pdf_f6e3": {
-    "message": "Export as PDF"
+    "message": "PDF के रूप में निर्यात करें"
   },
   "f_export_as_word_docx_9060": {
-    "message": "Export as Word (DOCX)"
+    "message": "Word (DOCX) के रूप में निर्यात करें"
   },
   "f_export_as_document_odt_a99e": {
-    "message": "Export as document (ODT)"
+    "message": "दस्तावेज़ (ODT) के रूप में निर्यात करें"
   },
   "f_find_other_sources_about_thi_21b5": {
-    "message": "Find other sources about this"
+    "message": "इस पर अन्य स्रोत खोजें"
   },
   "f_hints_not_ratings_you_decide_cd48": {
-    "message": "Hints, not ratings: you decide how far to trust this source."
+    "message": "ये संकेत हैं, रेटिंग नहीं: इस स्रोत पर कितना भरोसा करना है, आप तय करें।"
   },
   "f_in_c8be": {
-    "message": "In"
+    "message": "इसमें"
   },
   "f_name_of_the_collection_83f4": {
-    "message": "Name of the collection"
+    "message": "संग्रह का नाम"
   },
   "f_new_collection_ab5b": {
-    "message": "New collection"
+    "message": "नया संग्रह"
   },
   "f_no_author_found_d6ed": {
-    "message": "No author found"
+    "message": "कोई लेखक नहीं मिला"
   },
   "f_no_date_found_370a": {
-    "message": "No date found"
+    "message": "कोई तारीख नहीं मिली"
   },
   "f_no_source_details_yet_8e2f": {
-    "message": "No source details yet"
+    "message": "स्रोत का विवरण अभी नहीं है"
   },
   "f_no_sources_yet_use_add_to_co_dd26": {
-    "message": "No sources yet. Use “Add to collection” in an article’s ⋯ menu."
+    "message": "अभी कोई स्रोत नहीं। किसी लेख के ⋯ मेन्यू में “संग्रह में जोड़ें” चुनें।"
   },
   "f_not_in_a_collection_yet_8554": {
-    "message": "Not in a collection yet"
+    "message": "अभी किसी संग्रह में नहीं"
   },
   "f_older_than_5_years_e219": {
-    "message": "Older than 5 years"
+    "message": "5 साल से पुराना"
   },
   "f_open_an_article_s_menu_and_c_0caa": {
-    "message": "Open an article’s ⋯ menu and choose “Add to collection”, or start one here."
+    "message": "किसी लेख का ⋯ मेन्यू खोलकर “संग्रह में जोड़ें” चुनें, या यहाँ नया शुरू करें।"
   },
   "f_open_in_new_tab_d191": {
-    "message": "Open in new tab"
+    "message": "नए टैब में खोलें"
   },
   "f_opinion_blog_1ad4": {
-    "message": "Opinion / blog"
+    "message": "राय / ब्लॉग"
   },
   "f_peer_reviewed_46f1": {
-    "message": "Peer-reviewed"
+    "message": "सहकर्मी-समीक्षित"
   },
   "f_pre_selected_the_collection__f2bf": {
-    "message": "Pre-selected: the collection you used last. You can change it."
+    "message": "पहले से चुना गया: आपका पिछला संग्रह। आप इसे बदल सकते हैं।"
   },
   "f_preprint_1c21": {
     "message": "Preprint"
   },
   "f_preprint_not_peer_reviewed_2153": {
-    "message": "Preprint, not peer reviewed"
+    "message": "प्रीप्रिंट, सहकर्मी समीक्षा नहीं हुई"
   },
   "f_primary_source_50de": {
-    "message": "Primary source"
+    "message": "प्राथमिक स्रोत"
   },
   "f_publisher_ed1f": {
-    "message": "Publisher"
+    "message": "प्रकाशक"
   },
   "f_remove_from_collection_ed35": {
-    "message": "Remove from collection"
+    "message": "संग्रह से हटाएँ"
   },
   "f_secondary_source_87f6": {
-    "message": "Secondary source"
+    "message": "द्वितीयक स्रोत"
   },
   "f_send_to_obsidian_a6e9": {
-    "message": "Send to Obsidian"
+    "message": "Obsidian पर भेजें"
   },
   "f_source_check_4cb0": {
-    "message": "Source check"
+    "message": "स्रोत की जाँच"
   },
   "f_that_collection_no_longer_ex_264a": {
-    "message": "That collection no longer exists."
+    "message": "वह संग्रह अब मौजूद नहीं है।"
   },
   "f_this_collection_is_full_sour_a6b7": {
-    "message": "This collection is full ({n} sources)."
+    "message": "यह संग्रह भर गया है ({n} स्रोत)।"
   },
   "f_type_d06d": {
-    "message": "Type"
+    "message": "प्रकार"
   },
   "f_what_do_other_sources_say_ab_34c8": {
-    "message": "What do other sources say about it?"
+    "message": "अन्य स्रोत इस पर क्या कहते हैं?"
   },
   "f_what_is_missing_186e": {
-    "message": "What is missing?"
+    "message": "क्या छूट गया है?"
   },
   "f_where_does_the_claim_come_fr_de33": {
-    "message": "Where does the claim come from?"
+    "message": "यह दावा कहाँ से आया है?"
   },
   "f_who_is_behind_this_f59e": {
-    "message": "Who is behind this?"
+    "message": "इसके पीछे कौन है?"
   },
   "f_your_question_761e": {
-    "message": "Your question"
+    "message": "आपका सवाल"
   },
   "f_your_question_optional_cc1d": {
-    "message": "Your question (optional)"
+    "message": "आपका सवाल (वैकल्पिक)"
   },
   "f_last_used_743a": {
-    "message": "last used"
+    "message": "पिछली बार इस्तेमाल"
   },
   "f_sources_9831": {
-    "message": "sources"
+    "message": "स्रोत"
   },
   "f_updated_4716": {
-    "message": "updated {d}"
+    "message": "{d} को अपडेट"
   },
   "f_added_to_2a85": {
-    "message": "{a} added to “{name}”"
+    "message": "{a} “{name}” में जोड़ा गया"
   },
   "f_added_to_the_collection_is_f_3393": {
-    "message": "{a} added to “{name}”; the collection is full ({n} sources)."
+    "message": "{a} “{name}” में जोड़ा गया; संग्रह भर गया है ({n} स्रोत)।"
   },
   "f_of_answered_a944": {
-    "message": "{a} of {n} answered"
+    "message": "{n} में से {a} के उत्तर"
   },
   "f_of_checked_9b44": {
-    "message": "{a} of {n} checked"
+    "message": "{n} में से {a} जाँचे गए"
   },
   "f_checked_6b66": {
-    "message": "{a}/{n} checked"
+    "message": "{a}/{n} जाँचे गए"
   },
   "f_of_sources_570e": {
-    "message": "{n} of {max} sources"
+    "message": "{max} में से {n} स्रोत"
   },
   "f_sources_1825": {
-    "message": "{n} sources"
+    "message": "{n} स्रोत"
   },
   "f_add_sources_ca4e": {
-    "message": "Add sources"
+    "message": "स्रोत जोड़ें"
   },
   "f_all_sources_checked_export_t_a6d2": {
-    "message": "All sources checked. Export the collection as Markdown to write it up or share it."
+    "message": "सभी स्रोत जाँच लिए। लिखने या साझा करने के लिए संग्रह को Markdown में निर्यात करें।"
   },
   "f_next_check_your_sources_stil_a5d2": {
-    "message": "Next: check your sources ({n} still open), then export the collection."
+    "message": "आगे: अपने स्रोत जाँचें ({n} बाकी), फिर संग्रह निर्यात करें।"
   },
   "f_agree_2be3": {
-    "message": "Agree"
+    "message": "सहमत"
   },
   "f_compare_what_your_sources_sa_ce64": {
-    "message": "Compare what your sources say: where they agree, disagree and what is missing."
+    "message": "अपने स्रोतों की तुलना करें: कहाँ सहमत हैं, कहाँ असहमत और क्या छूटा है।"
   },
   "f_create_overview_8cc0": {
-    "message": "Create overview"
+    "message": "सार-दृश्य बनाएँ"
   },
   "f_created_sources_56b9": {
-    "message": "Created {d}, {n} sources."
+    "message": "{d} को बनाया गया, {n} स्रोत।"
   },
   "f_disagree_94b9": {
-    "message": "Disagree"
+    "message": "असहमत"
   },
   "f_from_summaries_1ec5": {
-    "message": "From summaries"
+    "message": "सारांशों से"
   },
   "f_from_summaries_not_checked_a_3af2": {
-    "message": "From summaries, not checked against the full texts."
+    "message": "सारांशों के आधार पर, पूरे पाठ से मिलान नहीं किया गया।"
   },
   "f_missing_d6a7": {
-    "message": "Missing"
+    "message": "छूटा हुआ"
   },
   "f_needs_at_least_2_sources_wit_8f99": {
-    "message": "Needs at least 2 sources with a summary."
+    "message": "सारांश वाले कम से कम 2 स्रोत चाहिए।"
   },
   "f_not_checked_against_the_full_abd6": {
-    "message": "Not checked against the full texts."
+    "message": "पूरे पाठ से मिलान नहीं किया गया।"
   },
   "f_overview_4fba": {
-    "message": "Overview"
+    "message": "सार-दृश्य"
   },
   "f_sends_your_question_and_summ_e6d1": {
-    "message": "Sends your question and {n} summaries to your AI model. Full texts stay on your device."
+    "message": "आपका सवाल और {n} सारांश आपके AI मॉडल को भेजता है। पूरे पाठ आपके डिवाइस पर रहते हैं।"
   },
   "f_the_sources_changed_since_re_a027": {
-    "message": "The sources changed since — refresh."
+    "message": "तब से स्रोत बदल गए हैं — रीफ़्रेश करें।"
   },
   "f_other_saved_articles_e035": {
-    "message": "Other saved articles"
+    "message": "अन्य सहेजे गए लेख"
   },
   "f_suggested_fits_your_sources_efa7": {
-    "message": "Suggested: fits your sources"
+    "message": "सुझाव: आपके स्रोतों से मेल खाता है"
   },
   "f_check_each_source_before_you_2659": {
-    "message": "Check each source before you trust it. Do not stay on the page: search for who is behind it and what others say."
+    "message": "भरोसा करने से पहले हर स्रोत जाँचें। सिर्फ़ पेज पर न रुकें: पता करें कि इसके पीछे कौन है और दूसरे क्या कहते हैं।"
   },
   "f_copy_references_6116": {
-    "message": "Copy references"
+    "message": "संदर्भ कॉपी करें"
   },
   "f_save_as_collection_36e4": {
-    "message": "Save as collection"
+    "message": "संग्रह के रूप में सहेजें"
   },
   "f_saved_as_collection_sources_8421": {
-    "message": "Saved as collection ({n} sources)"
+    "message": "संग्रह के रूप में सहेजा गया ({n} स्रोत)"
   },
   "f_start_a_collection_from_the__5c47": {
-    "message": "Start a collection from the newest articles of this topic (up to 15). Nothing is sent anywhere."
+    "message": "इस विषय के सबसे नए लेखों (15 तक) से संग्रह शुरू करें। कहीं कुछ नहीं भेजा जाता।"
   },
   "f_task_3d8c": {
-    "message": "Task"
+    "message": "कार्य"
   },
   "f_worksheet_4fe3": {
-    "message": "Worksheet"
+    "message": "वर्कशीट"
   },
   "f_references_copied_a61d": {
-    "message": "{n} references copied"
+    "message": "{n} संदर्भ कॉपी किए गए"
   },
   "f_references_copied_without_do_7bc4": {
-    "message": "{n} references copied, {m} without DOI skipped"
+    "message": "{n} संदर्भ कॉपी किए गए, बिना DOI वाले {m} छोड़े गए"
   },
   "f_doi_e927": {
     "message": "DOI"
   },
   "f_enter_a_valid_doi_first_93c8": {
-    "message": "Enter a valid DOI first."
+    "message": "पहले मान्य DOI डालें।"
   },
   "f_fill_from_doi_7cb8": {
-    "message": "Fill from DOI"
+    "message": "DOI से भरें"
   },
   "f_filled_from_doi_org_check_an_a9ae": {
-    "message": "Filled from doi.org. Check and change anything."
+    "message": "doi.org से भरा गया। जाँचें और जो चाहें बदलें।"
   },
   "f_original_title_8400": {
-    "message": "Original title"
+    "message": "मूल शीर्षक"
   },
   "f_rename_31f3": {
-    "message": "Rename"
+    "message": "नाम बदलें"
   },
   "f_renamed_10b5": {
-    "message": "Renamed"
+    "message": "नाम बदल दिया गया"
   },
   "f_title_71a9": {
-    "message": "Title"
+    "message": "शीर्षक"
   },
   "f_delete_about_d83d": {
-    "message": "Delete {n} (about {size})"
+    "message": "{n} हटाएँ (लगभग {size})"
   },
   "f_delete_articles_this_cannot__5f89": {
-    "message": "Delete {n} articles? This cannot be undone."
+    "message": "{n} लेख हटाएँ? इसे पूर्ववत नहीं किया जा सकता।"
   },
   "f_deleting_removes_the_summary_b7d4": {
-    "message": "Deleting removes the summary and the saved page text. Export a backup first if unsure."
+    "message": "हटाने से सारांश और पेज का सहेजा पाठ मिट जाता है। संदेह हो तो पहले बैकअप निर्यात करें।"
   },
   "f_free_up_space_e9f2": {
-    "message": "Free up space"
+    "message": "जगह खाली करें"
   },
   "f_not_now_6fce": {
-    "message": "Not now"
+    "message": "अभी नहीं"
   },
   "f_nothing_large_and_unopened_t_7635": {
-    "message": "Nothing large and unopened to remove."
+    "message": "हटाने लायक कोई बड़ा, न खोला गया लेख नहीं।"
   },
   "f_saved_data_is_getting_large__3b00": {
-    "message": "Saved data is getting large ({size}). {n} big articles have not been opened for months."
+    "message": "सहेजा डेटा बड़ा होता जा रहा है ({size})। {n} बड़े लेख महीनों से नहीं खोले गए।"
   },
   "f_saved_data_these_articles_ar_c4fc": {
-    "message": "Saved data: {size}. These articles are large and have not been opened for {d}+ days."
+    "message": "सहेजा डेटा: {size}। ये लेख बड़े हैं और {d}+ दिनों से नहीं खोले गए।"
   },
   "f_select_what_can_go_7927": {
-    "message": "Select what can go"
+    "message": "चुनें क्या हटाना है"
   },
   "f_showing_the_largest_of_bd2f": {
-    "message": "Showing the {n} largest of {m}."
+    "message": "{m} में से सबसे बड़े {n} दिखाए जा रहे हैं।"
   },
   "f_not_opened_for_days_05c1": {
-    "message": "not opened for {d} days"
+    "message": "{d} दिनों से नहीं खोला"
   },
   "f_articles_deleted_7937": {
-    "message": "{n} articles deleted"
+    "message": "{n} लेख हटाए गए"
   },
   "f_more_are_starred_or_in_a_col_6c6e": {
-    "message": "{n} more are starred or in a collection and are never listed."
+    "message": "{n} और लेख स्टार किए हुए या किसी संग्रह में हैं और कभी सूची में नहीं आते।"
   },
   "f_add_to_favorites_3814": {
-    "message": "Add to favorites"
+    "message": "पसंदीदा में जोड़ें"
   },
   "f_delete_selected_articles_thi_fc7a": {
-    "message": "Delete {n} selected articles? This cannot be undone."
+    "message": "चुने हुए {n} लेख हटाएँ? इसे पूर्ववत नहीं किया जा सकता।"
   },
   "f_remove_from_favorites_bb86": {
-    "message": "Remove from favorites"
+    "message": "पसंदीदा से हटाएँ"
   },
   "f_summaries_in_one_file_ed78": {
-    "message": "{n} summaries in one file"
+    "message": "एक फ़ाइल में {n} सारांश"
   },
   "f_summary_in_one_file_2d00": {
-    "message": "{n} summary in one file"
+    "message": "एक फ़ाइल में {n} सारांश"
   },
   "f_images_removed_from_articles_8da9": {
-    "message": "Images removed from {n} articles · about {size} freed"
+    "message": "{n} लेखों से चित्र हटाए गए · लगभग {size} खाली"
   },
   "f_keeps_title_summary_tags_hig_a492": {
-    "message": "Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped."
+    "message": "शीर्षक, सारांश, टैग, हाइलाइट और आपके आँकड़े बने रहते हैं। लेख पर सवाल फिर सिर्फ़ सारांश से चलते हैं। स्टार किए हुए और संग्रह वाले लेख छोड़ दिए जाते हैं।"
   },
   "f_no_saved_images_7ea9": {
-    "message": "No saved images."
+    "message": "कोई सहेजा चित्र नहीं।"
   },
   "f_not_opened_for_at_least_days_3606": {
-    "message": "Not opened for at least (days)"
+    "message": "कम से कम इतने दिनों से न खोला (दिन)"
   },
   "f_nothing_old_enough_5ba9": {
-    "message": "Nothing old enough."
+    "message": "कुछ भी इतना पुराना नहीं।"
   },
   "f_off_new_articles_keep_only_t_f4c4": {
-    "message": "Off: new articles keep only the text. Pictures are what makes saved pages large."
+    "message": "बंद: नए लेख सिर्फ़ पाठ रखते हैं। सहेजे पेज चित्रों के कारण बड़े होते हैं।"
   },
   "f_page_text_of_articles_remove_9099": {
-    "message": "Page text of {n} articles removed"
+    "message": "{n} लेखों का पेज पाठ हटाया गया"
   },
   "f_page_text_removed_from_artic_59a7": {
-    "message": "Page text removed from {n} articles · about {size} freed"
+    "message": "{n} लेखों से पाठ हटाया गया · लगभग {size} खाली"
   },
   "f_pick_single_articles_to_trim_a05e": {
-    "message": "Pick single articles to trim or delete."
+    "message": "छाँटने या हटाने के लिए एक-एक लेख चुनें।"
   },
   "f_remove_images_ac3d": {
-    "message": "Remove images"
+    "message": "चित्र हटाएँ"
   },
   "f_remove_images_from_saved_art_71cb": {
-    "message": "Remove images from saved articles"
+    "message": "सहेजे लेखों से चित्र हटाएँ"
   },
   "f_remove_page_text_3553": {
-    "message": "Remove page text"
+    "message": "पेज पाठ हटाएँ"
   },
   "f_remove_page_text_of_old_arti_3fc8": {
-    "message": "Remove page text of old articles"
+    "message": "पुराने लेखों का पेज पाठ हटाएँ"
   },
   "f_remove_page_text_of_about_b647": {
-    "message": "Remove page text of {n} (about {size})"
+    "message": "{n} का पेज पाठ हटाएँ (लगभग {size})"
   },
   "f_remove_the_images_from_all_s_b3c1": {
-    "message": "Remove the images from all saved articles? The text stays. This cannot be undone."
+    "message": "सभी सहेजे लेखों से चित्र हटाएँ? पाठ बना रहेगा। इसे पूर्ववत नहीं किया जा सकता।"
   },
   "f_remove_the_saved_page_text_o_8d34": {
-    "message": "Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone."
+    "message": "{n} लेखों का सहेजा पाठ हटाएँ? सारांश और आँकड़े रहेंगे। इसे पूर्ववत नहीं किया जा सकता।"
   },
   "f_removing_the_page_text_keeps_f4ca": {
-    "message": "Removing the page text keeps title, summary, tags and highlights, and the statistics stay the same. Deleting removes the whole article. Export a backup first if unsure."
+    "message": "पेज पाठ हटाने पर शीर्षक, सारांश, टैग और हाइलाइट रहते हैं और आँकड़े नहीं बदलते। लेख हटाने पर पूरा लेख चला जाता है। संदेह हो तो पहले बैकअप निर्यात करें।"
   },
   "f_review_large_unopened_articl_df0f": {
-    "message": "Review large, unopened articles"
+    "message": "बड़े, न खोले गए लेख देखें"
   },
   "f_save_images_with_articles_7dcd": {
-    "message": "Save images with articles"
+    "message": "लेखों के साथ चित्र सहेजें"
   },
   "f_saved_data_articles_2ab7": {
-    "message": "Saved data: {size} · {n} articles"
+    "message": "सहेजा डेटा: {size} · {n} लेख"
   },
   "f_storage_cleanup_e0d8": {
-    "message": "Storage & cleanup"
+    "message": "स्टोरेज और सफ़ाई"
   },
   "f_articles_with_images_about_8d5b": {
-    "message": "{n} articles with images · about {size}"
+    "message": "चित्र वाले {n} लेख · लगभग {size}"
   },
   "f_articles_about_f741": {
-    "message": "{n} articles · about {size}"
+    "message": "{n} लेख · लगभग {size}"
   },
   "f_copy_of_5f2c": {
-    "message": "Copy of “{t}”"
+    "message": "“{t}” की प्रति"
   },
   "f_duplicates_259f": {
-    "message": "Duplicates"
+    "message": "डुप्लिकेट"
   },
   "f_duplicates_and_large_unopene_2310": {
-    "message": "Duplicates and large, unopened articles. Pick what to trim or delete."
+    "message": "डुप्लिकेट और बड़े, न खोले गए लेख। चुनें क्या छाँटना या हटाना है।"
   },
   "f_images_53cb": {
-    "message": "Images"
+    "message": "चित्र"
   },
   "f_large_and_not_opened_31c1": {
-    "message": "Large and not opened"
+    "message": "बड़े और न खोले गए"
   },
   "f_nothing_large_unopened_or_du_4ba6": {
-    "message": "Nothing large, unopened or duplicated to remove."
+    "message": "हटाने लायक कोई बड़ा, न खोला गया या डुप्लिकेट लेख नहीं।"
   },
   "f_page_text_fa29": {
-    "message": "Page text"
+    "message": "पेज पाठ"
   },
   "f_saved_data_tick_what_can_go_4926": {
-    "message": "Saved data: {size}. Tick what can go."
+    "message": "सहेजा डेटा: {size}। जो हटाना है उस पर निशान लगाएँ।"
   },
   "f_show_more_bc06": {
-    "message": "Show more ({n})"
+    "message": "और दिखाएँ ({n})"
   },
   "f_stays_statistics_are_based_o_7b82": {
-    "message": "Stays — statistics are based on this"
+    "message": "रहता है — आँकड़े इसी पर आधारित हैं"
   },
   "f_summaries_tags_highlights_467b": {
-    "message": "Summaries, tags, highlights"
+    "message": "सारांश, टैग, हाइलाइट"
   },
   "f_the_same_page_saved_more_tha_5a32": {
-    "message": "The same page saved more than once. The newest copy with a summary stays."
+    "message": "एक ही पेज एक से ज़्यादा बार सहेजा गया। सारांश वाली सबसे नई प्रति रहती है।"
   },
   "f_view_analytics_report_0aaa": {
-    "message": "View analytics report"
+    "message": "विश्लेषण रिपोर्ट देखें"
   },
   "f_view_graph_dfcc": {
-    "message": "View graph"
+    "message": "ग्राफ़ देखें"
   },
   "f_doi_7aee": {
     "message": "+ DOI"
   },
   "f_10_xxxx_or_doi_org_link_63ec": {
-    "message": "10.xxxx/… or doi.org link"
+    "message": "10.xxxx/… या doi.org लिंक"
   },
   "f_add_doi_d4a4": {
-    "message": "Add DOI"
+    "message": "DOI जोड़ें"
   },
   "f_cite_237e": {
-    "message": "Cite"
+    "message": "उद्धृत करें"
   },
   "f_doi_0b23": {
     "message": "DOI ✓ ↗"
   },
   "f_article_actions_2b7e": {
-    "message": "Article actions"
+    "message": "लेख की क्रियाएँ"
   },
   "f_article_toolbar_008a": {
-    "message": "Article toolbar"
+    "message": "लेख टूलबार"
   },
   "f_markdown_116c": {
     "message": "Markdown"
   },
   "f_move_down_faa8": {
-    "message": "Move down"
+    "message": "नीचे करें"
   },
   "f_move_up_9e41": {
-    "message": "Move up"
+    "message": "ऊपर करें"
   },
   "f_obsidian_8150": {
     "message": "Obsidian"
@@ -5214,82 +5214,82 @@
     "message": "PDF"
   },
   "f_phone_944f": {
-    "message": "Phone"
+    "message": "फ़ोन"
   },
   "f_pick_the_actions_for_the_bar_c800": {
-    "message": "Pick the actions for the bar above an article and put them in order. The first three always show; more appear when the window is wider. Everything else stays in the ⋯ menu."
+    "message": "लेख के ऊपर वाली पट्टी की क्रियाएँ चुनें और क्रम लगाएँ। पहली तीन हमेशा दिखती हैं; विंडो चौड़ी होने पर और दिखती हैं। बाकी ⋯ मेन्यू में रहती हैं।"
   },
   "f_reset_toolbar_ee9b": {
-    "message": "Reset toolbar"
+    "message": "टूलबार रीसेट करें"
   },
   "f_send_to_e_reader_kindle_or_l_48d7": {
-    "message": "Send to e-reader (Kindle or LocalSend)"
+    "message": "ई-रीडर पर भेजें (Kindle या LocalSend)"
   },
   "f_customize_toolbar_b65f": {
-    "message": "Customize toolbar…"
+    "message": "टूलबार बदलें…"
   },
   "f_everything_is_in_the_bar_d67d": {
-    "message": "Everything is in the bar."
+    "message": "सब कुछ पट्टी में है।"
   },
   "f_other_actions_drag_into_the__ae3e": {
-    "message": "Other actions: drag into the bar"
+    "message": "अन्य क्रियाएँ: पट्टी में खींचें"
   },
   "f_copy_link_90dc": {
-    "message": "Copy link"
+    "message": "लिंक कॉपी करें"
   },
   "f_kindle_a768": {
     "message": "Kindle"
   },
   "f_last_used_5cda": {
-    "message": "Last used"
+    "message": "पिछली बार इस्तेमाल"
   },
   "f_link_copied_d7d3": {
-    "message": "Link copied"
+    "message": "लिंक कॉपी हो गया"
   },
   "f_manage_targets_5162": {
-    "message": "Manage targets…"
+    "message": "गंतव्य प्रबंधित करें…"
   },
   "f_not_paired_pair_now_fffe": {
-    "message": "Not paired · pair now"
+    "message": "पेयर नहीं · अभी पेयर करें"
   },
   "f_send_to_eb5e": {
-    "message": "Send to…"
+    "message": "यहाँ भेजें…"
   },
   "f_share_c6da": {
-    "message": "Share…"
+    "message": "साझा करें…"
   },
   "f_system_share_apps_airdrop_ma_a10d": {
-    "message": "System share: apps, AirDrop, mail"
+    "message": "सिस्टम शेयर: ऐप, AirDrop, मेल"
   },
   "f_always_available_45ef": {
-    "message": "Always available"
+    "message": "हमेशा उपलब्ध"
   },
   "f_not_paired_e80f": {
-    "message": "Not paired"
+    "message": "पेयर नहीं"
   },
   "f_not_set_up_eacf": {
-    "message": "Not set up"
+    "message": "सेट नहीं"
   },
   "f_opens_your_system_share_shee_38bd": {
-    "message": "Opens your system share sheet (Mail, Messages, AirDrop, notes apps …) with the article link and summary. Nothing to set up."
+    "message": "लेख के लिंक और सारांश के साथ सिस्टम की शेयर शीट (मेल, संदेश, AirDrop, नोट ऐप…) खोलता है। कुछ सेट करने की ज़रूरत नहीं।"
   },
   "f_use_as_default_target_9cee": {
-    "message": "Use as default target"
+    "message": "डिफ़ॉल्ट गंतव्य बनाएँ"
   },
   "f_devices_961c": {
-    "message": "{n} devices"
+    "message": "{n} डिवाइस"
   },
   "f_send_targets_3e2c": {
-    "message": "‹ Send targets"
+    "message": "‹ भेजने के गंतव्य"
   },
   "f_more_b42e": {
-    "message": "{n} more…"
+    "message": "{n} और…"
   },
   "f_cancelled_not_sent_e7ab": {
-    "message": "Cancelled: not sent"
+    "message": "रद्द: नहीं भेजा"
   },
   "f_sending_to_in_s_808b": {
-    "message": "Sending to {name} in {n} s"
+    "message": "{n} से. में {name} पर भेजा जाएगा"
   },
   "ctxHighlightSelection": {
     "message": "✏️ चयन हाइलाइट करें",
@@ -8305,5 +8305,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "इस पर अभी कुछ नहीं · ⌘/Ctrl+Enter इसे सहेजता है"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "4 अंक, आपके ईमेल पर भेजे गए।"
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "सहेजने के और तरीके"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "ग्राफ़ सिर्फ़ मिलान दिखा रहा है"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "EU सर्वर को प्राथमिकता दें"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "EU मॉडल इस्तेमाल करें"
+  },
+  "f_my_vault_d50b": {
+    "message": "मेरा वॉल्ट"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "बैकग्राउंड सारांश पूरे होने पर सूचित करें"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "टूलबार आइकन दिखाता है कि कितने सारांश चल रहे या कतार में हैं। कतार पूरी होने पर सूचना आती है।"
   }
 }

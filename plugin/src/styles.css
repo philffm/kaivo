@@ -3109,17 +3109,18 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px 8px;
   margin-top: var(--spacing-s-2);
   padding-top: var(--spacing-s-2);
   border-top: 1px solid var(--outline);
 }
 .bubble-foot:empty { display: none; }
-.bubble-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.bubble-foot > .ask-actions { margin-top: 0; flex: none; }
+.bubble-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin-inline-end: auto; }   /* the tags keep the left edge, everything else sits right */
+.bubble-foot > .ask-actions { order: 2; margin-top: 0; flex: none; justify-content: flex-end; }   /* after the model name: replies and Ask end every card at the right edge */
 .bubble-foot .ask-actions > * { order: 1; }
 .bubble-foot .ask-actions > .ask-btn { order: 2; }   /* Ask is the last item, at the very right of the card */
-.bubble-foot > .card-model--block { display: inline-block; margin: 0 0 0 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bubble-foot > .card-model--block { display: inline-block; margin: 0; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .bubble-tag {
   display: inline-block;

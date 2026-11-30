@@ -4710,484 +4710,484 @@
     "message": "🏠 브리핑에는 항상 내 로컬 모델 사용"
   },
   "f_a_collection_bundles_saved_a_8449": {
-    "message": "A collection bundles saved articles under one question."
+    "message": "컬렉션은 하나의 질문 아래 저장한 글을 모읍니다."
   },
   "f_add_to_collection_512f": {
-    "message": "Add to collection"
+    "message": "컬렉션에 추가"
   },
   "f_added_to_bd62": {
-    "message": "Added to “{name}”"
+    "message": "‘{name}’에 추가했습니다"
   },
   "f_already_in_43ae": {
-    "message": "Already in “{name}”"
+    "message": "이미 ‘{name}’에 있습니다"
   },
   "f_author_c776": {
-    "message": "Author"
+    "message": "저자"
   },
   "f_authority_agency_6682": {
-    "message": "Authority / agency"
+    "message": "기관 / 당국"
   },
   "f_check_8de7": {
-    "message": "Check"
+    "message": "확인"
   },
   "f_collection_a8b1": {
-    "message": "Collection"
+    "message": "컬렉션"
   },
   "f_collections_a966": {
     "message": "컬렉션"
   },
   "f_could_not_open_collections_0d10": {
-    "message": "Could not open collections"
+    "message": "컬렉션을 열 수 없습니다"
   },
   "f_create_e47d": {
-    "message": "Create"
+    "message": "만들기"
   },
   "f_delete_collection_71b6": {
-    "message": "Delete collection"
+    "message": "컬렉션 삭제"
   },
   "f_delete_the_collection_the_ar_f797": {
-    "message": "Delete the collection “{name}”? The articles stay in your history."
+    "message": "‘{name}’ 컬렉션을 삭제할까요? 글은 기록에 남습니다."
   },
   "f_export_markdown_8a28": {
-    "message": "Export Markdown"
+    "message": "Markdown 내보내기"
   },
   "f_export_as_pdf_f6e3": {
-    "message": "Export as PDF"
+    "message": "PDF로 내보내기"
   },
   "f_export_as_word_docx_9060": {
-    "message": "Export as Word (DOCX)"
+    "message": "Word(DOCX)로 내보내기"
   },
   "f_export_as_document_odt_a99e": {
-    "message": "Export as document (ODT)"
+    "message": "문서(ODT)로 내보내기"
   },
   "f_find_other_sources_about_thi_21b5": {
-    "message": "Find other sources about this"
+    "message": "이 주제의 다른 출처 찾기"
   },
   "f_hints_not_ratings_you_decide_cd48": {
-    "message": "Hints, not ratings: you decide how far to trust this source."
+    "message": "평점이 아닌 단서입니다. 이 출처를 얼마나 믿을지는 직접 판단하세요."
   },
   "f_in_c8be": {
-    "message": "In"
+    "message": "위치"
   },
   "f_name_of_the_collection_83f4": {
-    "message": "Name of the collection"
+    "message": "컬렉션 이름"
   },
   "f_new_collection_ab5b": {
-    "message": "New collection"
+    "message": "새 컬렉션"
   },
   "f_no_author_found_d6ed": {
-    "message": "No author found"
+    "message": "저자를 찾을 수 없음"
   },
   "f_no_date_found_370a": {
-    "message": "No date found"
+    "message": "날짜를 찾을 수 없음"
   },
   "f_no_source_details_yet_8e2f": {
-    "message": "No source details yet"
+    "message": "아직 출처 정보가 없습니다"
   },
   "f_no_sources_yet_use_add_to_co_dd26": {
-    "message": "No sources yet. Use “Add to collection” in an article’s ⋯ menu."
+    "message": "아직 출처가 없습니다. 글의 ⋯ 메뉴에서 ‘컬렉션에 추가’를 선택하세요."
   },
   "f_not_in_a_collection_yet_8554": {
-    "message": "Not in a collection yet"
+    "message": "아직 컬렉션에 없음"
   },
   "f_older_than_5_years_e219": {
-    "message": "Older than 5 years"
+    "message": "5년 이상 지남"
   },
   "f_open_an_article_s_menu_and_c_0caa": {
-    "message": "Open an article’s ⋯ menu and choose “Add to collection”, or start one here."
+    "message": "글의 ⋯ 메뉴에서 ‘컬렉션에 추가’를 선택하거나 여기서 만드세요."
   },
   "f_open_in_new_tab_d191": {
-    "message": "Open in new tab"
+    "message": "새 탭에서 열기"
   },
   "f_opinion_blog_1ad4": {
-    "message": "Opinion / blog"
+    "message": "의견 / 블로그"
   },
   "f_peer_reviewed_46f1": {
-    "message": "Peer-reviewed"
+    "message": "동료 심사 완료"
   },
   "f_pre_selected_the_collection__f2bf": {
-    "message": "Pre-selected: the collection you used last. You can change it."
+    "message": "마지막으로 쓴 컬렉션이 선택되어 있습니다. 바꿀 수 있습니다."
   },
   "f_preprint_1c21": {
     "message": "Preprint"
   },
   "f_preprint_not_peer_reviewed_2153": {
-    "message": "Preprint, not peer reviewed"
+    "message": "프리프린트, 동료 심사 전"
   },
   "f_primary_source_50de": {
-    "message": "Primary source"
+    "message": "1차 출처"
   },
   "f_publisher_ed1f": {
-    "message": "Publisher"
+    "message": "발행처"
   },
   "f_remove_from_collection_ed35": {
-    "message": "Remove from collection"
+    "message": "컬렉션에서 제거"
   },
   "f_secondary_source_87f6": {
-    "message": "Secondary source"
+    "message": "2차 출처"
   },
   "f_send_to_obsidian_a6e9": {
-    "message": "Send to Obsidian"
+    "message": "Obsidian으로 보내기"
   },
   "f_source_check_4cb0": {
-    "message": "Source check"
+    "message": "출처 확인"
   },
   "f_that_collection_no_longer_ex_264a": {
-    "message": "That collection no longer exists."
+    "message": "그 컬렉션은 더 이상 없습니다."
   },
   "f_this_collection_is_full_sour_a6b7": {
-    "message": "This collection is full ({n} sources)."
+    "message": "이 컬렉션은 가득 찼습니다(출처 {n}개)."
   },
   "f_type_d06d": {
-    "message": "Type"
+    "message": "유형"
   },
   "f_what_do_other_sources_say_ab_34c8": {
-    "message": "What do other sources say about it?"
+    "message": "다른 출처는 뭐라고 하나요?"
   },
   "f_what_is_missing_186e": {
-    "message": "What is missing?"
+    "message": "무엇이 빠져 있나요?"
   },
   "f_where_does_the_claim_come_fr_de33": {
-    "message": "Where does the claim come from?"
+    "message": "이 주장은 어디에서 나왔나요?"
   },
   "f_who_is_behind_this_f59e": {
-    "message": "Who is behind this?"
+    "message": "누가 만든 것인가요?"
   },
   "f_your_question_761e": {
-    "message": "Your question"
+    "message": "내 질문"
   },
   "f_your_question_optional_cc1d": {
-    "message": "Your question (optional)"
+    "message": "내 질문 (선택)"
   },
   "f_last_used_743a": {
-    "message": "last used"
+    "message": "마지막 사용"
   },
   "f_sources_9831": {
-    "message": "sources"
+    "message": "출처"
   },
   "f_updated_4716": {
-    "message": "updated {d}"
+    "message": "{d} 업데이트"
   },
   "f_added_to_2a85": {
-    "message": "{a} added to “{name}”"
+    "message": "{a}을(를) ‘{name}’에 추가했습니다"
   },
   "f_added_to_the_collection_is_f_3393": {
-    "message": "{a} added to “{name}”; the collection is full ({n} sources)."
+    "message": "{a}을(를) ‘{name}’에 추가했습니다. 컬렉션이 가득 찼습니다(출처 {n}개)."
   },
   "f_of_answered_a944": {
-    "message": "{a} of {n} answered"
+    "message": "{n}개 중 {a}개 답변"
   },
   "f_of_checked_9b44": {
-    "message": "{a} of {n} checked"
+    "message": "{n}개 중 {a}개 확인"
   },
   "f_checked_6b66": {
-    "message": "{a}/{n} checked"
+    "message": "{a}/{n} 확인"
   },
   "f_of_sources_570e": {
-    "message": "{n} of {max} sources"
+    "message": "출처 {n}/{max}개"
   },
   "f_sources_1825": {
-    "message": "{n} sources"
+    "message": "출처 {n}개"
   },
   "f_add_sources_ca4e": {
-    "message": "Add sources"
+    "message": "출처 추가"
   },
   "f_all_sources_checked_export_t_a6d2": {
-    "message": "All sources checked. Export the collection as Markdown to write it up or share it."
+    "message": "모든 출처를 확인했습니다. Markdown으로 내보내 정리하거나 공유하세요."
   },
   "f_next_check_your_sources_stil_a5d2": {
-    "message": "Next: check your sources ({n} still open), then export the collection."
+    "message": "다음: 출처를 확인하고({n}개 남음) 컬렉션을 내보내세요."
   },
   "f_agree_2be3": {
-    "message": "Agree"
+    "message": "일치"
   },
   "f_compare_what_your_sources_sa_ce64": {
-    "message": "Compare what your sources say: where they agree, disagree and what is missing."
+    "message": "출처의 내용을 비교합니다. 일치하는 점, 다른 점, 빠진 점."
   },
   "f_create_overview_8cc0": {
-    "message": "Create overview"
+    "message": "개요 만들기"
   },
   "f_created_sources_56b9": {
-    "message": "Created {d}, {n} sources."
+    "message": "{d} 생성, 출처 {n}개."
   },
   "f_disagree_94b9": {
-    "message": "Disagree"
+    "message": "불일치"
   },
   "f_from_summaries_1ec5": {
-    "message": "From summaries"
+    "message": "요약 기반"
   },
   "f_from_summaries_not_checked_a_3af2": {
-    "message": "From summaries, not checked against the full texts."
+    "message": "요약을 바탕으로 했으며 전문과 대조하지 않았습니다."
   },
   "f_missing_d6a7": {
-    "message": "Missing"
+    "message": "빠짐"
   },
   "f_needs_at_least_2_sources_wit_8f99": {
-    "message": "Needs at least 2 sources with a summary."
+    "message": "요약이 있는 출처가 2개 이상 필요합니다."
   },
   "f_not_checked_against_the_full_abd6": {
-    "message": "Not checked against the full texts."
+    "message": "전문과 대조하지 않았습니다."
   },
   "f_overview_4fba": {
-    "message": "Overview"
+    "message": "개요"
   },
   "f_sends_your_question_and_summ_e6d1": {
-    "message": "Sends your question and {n} summaries to your AI model. Full texts stay on your device."
+    "message": "질문과 요약 {n}개를 AI 모델에 보냅니다. 전문은 기기에 남습니다."
   },
   "f_the_sources_changed_since_re_a027": {
-    "message": "The sources changed since — refresh."
+    "message": "그 뒤로 출처가 바뀌었습니다. 새로 고치세요."
   },
   "f_other_saved_articles_e035": {
-    "message": "Other saved articles"
+    "message": "다른 저장한 글"
   },
   "f_suggested_fits_your_sources_efa7": {
-    "message": "Suggested: fits your sources"
+    "message": "추천: 내 출처와 잘 맞음"
   },
   "f_check_each_source_before_you_2659": {
-    "message": "Check each source before you trust it. Do not stay on the page: search for who is behind it and what others say."
+    "message": "믿기 전에 출처를 하나씩 확인하세요. 페이지에만 머물지 말고 누가 만들었는지, 다른 곳에서는 뭐라고 하는지 찾아보세요."
   },
   "f_copy_references_6116": {
-    "message": "Copy references"
+    "message": "참고 문헌 복사"
   },
   "f_save_as_collection_36e4": {
-    "message": "Save as collection"
+    "message": "컬렉션으로 저장"
   },
   "f_saved_as_collection_sources_8421": {
-    "message": "Saved as collection ({n} sources)"
+    "message": "컬렉션으로 저장함(출처 {n}개)"
   },
   "f_start_a_collection_from_the__5c47": {
-    "message": "Start a collection from the newest articles of this topic (up to 15). Nothing is sent anywhere."
+    "message": "이 주제의 최신 글(최대 15개)로 컬렉션을 시작합니다. 아무것도 전송하지 않습니다."
   },
   "f_task_3d8c": {
-    "message": "Task"
+    "message": "과제"
   },
   "f_worksheet_4fe3": {
-    "message": "Worksheet"
+    "message": "활동지"
   },
   "f_references_copied_a61d": {
-    "message": "{n} references copied"
+    "message": "참고 문헌 {n}개 복사함"
   },
   "f_references_copied_without_do_7bc4": {
-    "message": "{n} references copied, {m} without DOI skipped"
+    "message": "참고 문헌 {n}개 복사, DOI가 없는 {m}개 제외"
   },
   "f_doi_e927": {
     "message": "DOI"
   },
   "f_enter_a_valid_doi_first_93c8": {
-    "message": "Enter a valid DOI first."
+    "message": "먼저 올바른 DOI를 입력하세요."
   },
   "f_fill_from_doi_7cb8": {
-    "message": "Fill from DOI"
+    "message": "DOI로 채우기"
   },
   "f_filled_from_doi_org_check_an_a9ae": {
-    "message": "Filled from doi.org. Check and change anything."
+    "message": "doi.org에서 채웠습니다. 확인하고 자유롭게 수정하세요."
   },
   "f_original_title_8400": {
-    "message": "Original title"
+    "message": "원래 제목"
   },
   "f_rename_31f3": {
-    "message": "Rename"
+    "message": "이름 바꾸기"
   },
   "f_renamed_10b5": {
-    "message": "Renamed"
+    "message": "이름을 바꿨습니다"
   },
   "f_title_71a9": {
-    "message": "Title"
+    "message": "제목"
   },
   "f_delete_about_d83d": {
-    "message": "Delete {n} (about {size})"
+    "message": "{n}개 삭제(약 {size})"
   },
   "f_delete_articles_this_cannot__5f89": {
-    "message": "Delete {n} articles? This cannot be undone."
+    "message": "글 {n}개를 삭제할까요? 되돌릴 수 없습니다."
   },
   "f_deleting_removes_the_summary_b7d4": {
-    "message": "Deleting removes the summary and the saved page text. Export a backup first if unsure."
+    "message": "삭제하면 요약과 저장한 페이지 본문이 사라집니다. 확실하지 않으면 먼저 백업을 내보내세요."
   },
   "f_free_up_space_e9f2": {
-    "message": "Free up space"
+    "message": "공간 확보"
   },
   "f_not_now_6fce": {
-    "message": "Not now"
+    "message": "나중에"
   },
   "f_nothing_large_and_unopened_t_7635": {
-    "message": "Nothing large and unopened to remove."
+    "message": "지울 만한 크고 안 연 글이 없습니다."
   },
   "f_saved_data_is_getting_large__3b00": {
-    "message": "Saved data is getting large ({size}). {n} big articles have not been opened for months."
+    "message": "저장 데이터가 커지고 있습니다({size}). 큰 글 {n}개를 몇 달째 열지 않았습니다."
   },
   "f_saved_data_these_articles_ar_c4fc": {
-    "message": "Saved data: {size}. These articles are large and have not been opened for {d}+ days."
+    "message": "저장 데이터: {size}. 크기가 크고 {d}일 넘게 열지 않은 글입니다."
   },
   "f_select_what_can_go_7927": {
-    "message": "Select what can go"
+    "message": "지울 것 선택"
   },
   "f_showing_the_largest_of_bd2f": {
-    "message": "Showing the {n} largest of {m}."
+    "message": "{m}개 중 가장 큰 {n}개를 표시합니다."
   },
   "f_not_opened_for_days_05c1": {
-    "message": "not opened for {d} days"
+    "message": "{d}일 동안 열지 않음"
   },
   "f_articles_deleted_7937": {
-    "message": "{n} articles deleted"
+    "message": "글 {n}개 삭제함"
   },
   "f_more_are_starred_or_in_a_col_6c6e": {
-    "message": "{n} more are starred or in a collection and are never listed."
+    "message": "별표 표시했거나 컬렉션에 있는 {n}개는 목록에 나오지 않습니다."
   },
   "f_add_to_favorites_3814": {
-    "message": "Add to favorites"
+    "message": "즐겨찾기에 추가"
   },
   "f_delete_selected_articles_thi_fc7a": {
-    "message": "Delete {n} selected articles? This cannot be undone."
+    "message": "선택한 글 {n}개를 삭제할까요? 되돌릴 수 없습니다."
   },
   "f_remove_from_favorites_bb86": {
-    "message": "Remove from favorites"
+    "message": "즐겨찾기에서 제거"
   },
   "f_summaries_in_one_file_ed78": {
-    "message": "{n} summaries in one file"
+    "message": "요약 {n}개를 파일 하나로"
   },
   "f_summary_in_one_file_2d00": {
-    "message": "{n} summary in one file"
+    "message": "요약 {n}개를 파일 하나로"
   },
   "f_images_removed_from_articles_8da9": {
-    "message": "Images removed from {n} articles · about {size} freed"
+    "message": "글 {n}개의 이미지 제거 · 약 {size} 확보"
   },
   "f_keeps_title_summary_tags_hig_a492": {
-    "message": "Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped."
+    "message": "제목, 요약, 태그, 하이라이트, 통계는 남습니다. 글에 대한 질문은 요약만 사용합니다. 별표 표시했거나 컬렉션에 있는 글은 건너뜁니다."
   },
   "f_no_saved_images_7ea9": {
-    "message": "No saved images."
+    "message": "저장한 이미지가 없습니다."
   },
   "f_not_opened_for_at_least_days_3606": {
-    "message": "Not opened for at least (days)"
+    "message": "열지 않은 기간(일 이상)"
   },
   "f_nothing_old_enough_5ba9": {
-    "message": "Nothing old enough."
+    "message": "충분히 오래된 항목이 없습니다."
   },
   "f_off_new_articles_keep_only_t_f4c4": {
-    "message": "Off: new articles keep only the text. Pictures are what makes saved pages large."
+    "message": "끔: 새 글은 본문만 저장합니다. 용량 대부분은 이미지가 차지합니다."
   },
   "f_page_text_of_articles_remove_9099": {
-    "message": "Page text of {n} articles removed"
+    "message": "글 {n}개의 페이지 본문 제거함"
   },
   "f_page_text_removed_from_artic_59a7": {
-    "message": "Page text removed from {n} articles · about {size} freed"
+    "message": "글 {n}개의 본문 제거 · 약 {size} 확보"
   },
   "f_pick_single_articles_to_trim_a05e": {
-    "message": "Pick single articles to trim or delete."
+    "message": "줄이거나 삭제할 글을 하나씩 고르세요."
   },
   "f_remove_images_ac3d": {
-    "message": "Remove images"
+    "message": "이미지 제거"
   },
   "f_remove_images_from_saved_art_71cb": {
-    "message": "Remove images from saved articles"
+    "message": "저장한 글의 이미지 제거"
   },
   "f_remove_page_text_3553": {
-    "message": "Remove page text"
+    "message": "페이지 본문 제거"
   },
   "f_remove_page_text_of_old_arti_3fc8": {
-    "message": "Remove page text of old articles"
+    "message": "오래된 글의 페이지 본문 제거"
   },
   "f_remove_page_text_of_about_b647": {
-    "message": "Remove page text of {n} (about {size})"
+    "message": "{n}개의 본문 제거(약 {size})"
   },
   "f_remove_the_images_from_all_s_b3c1": {
-    "message": "Remove the images from all saved articles? The text stays. This cannot be undone."
+    "message": "저장한 모든 글에서 이미지를 제거할까요? 본문은 남습니다. 되돌릴 수 없습니다."
   },
   "f_remove_the_saved_page_text_o_8d34": {
-    "message": "Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone."
+    "message": "글 {n}개의 저장된 본문을 제거할까요? 요약과 통계는 남습니다. 되돌릴 수 없습니다."
   },
   "f_removing_the_page_text_keeps_f4ca": {
-    "message": "Removing the page text keeps title, summary, tags and highlights, and the statistics stay the same. Deleting removes the whole article. Export a backup first if unsure."
+    "message": "본문을 제거해도 제목, 요약, 태그, 하이라이트는 남고 통계도 그대로입니다. 삭제하면 글 전체가 사라집니다. 확실하지 않으면 먼저 백업을 내보내세요."
   },
   "f_review_large_unopened_articl_df0f": {
-    "message": "Review large, unopened articles"
+    "message": "크고 안 연 글 검토"
   },
   "f_save_images_with_articles_7dcd": {
-    "message": "Save images with articles"
+    "message": "글과 함께 이미지 저장"
   },
   "f_saved_data_articles_2ab7": {
-    "message": "Saved data: {size} · {n} articles"
+    "message": "저장 데이터: {size} · 글 {n}개"
   },
   "f_storage_cleanup_e0d8": {
-    "message": "Storage & cleanup"
+    "message": "저장 공간 및 정리"
   },
   "f_articles_with_images_about_8d5b": {
-    "message": "{n} articles with images · about {size}"
+    "message": "이미지가 있는 글 {n}개 · 약 {size}"
   },
   "f_articles_about_f741": {
-    "message": "{n} articles · about {size}"
+    "message": "글 {n}개 · 약 {size}"
   },
   "f_copy_of_5f2c": {
-    "message": "Copy of “{t}”"
+    "message": "‘{t}’ 사본"
   },
   "f_duplicates_259f": {
-    "message": "Duplicates"
+    "message": "중복"
   },
   "f_duplicates_and_large_unopene_2310": {
-    "message": "Duplicates and large, unopened articles. Pick what to trim or delete."
+    "message": "중복 항목과 크고 안 연 글입니다. 줄이거나 삭제할 것을 고르세요."
   },
   "f_images_53cb": {
-    "message": "Images"
+    "message": "이미지"
   },
   "f_large_and_not_opened_31c1": {
-    "message": "Large and not opened"
+    "message": "크고 안 연 글"
   },
   "f_nothing_large_unopened_or_du_4ba6": {
-    "message": "Nothing large, unopened or duplicated to remove."
+    "message": "지울 만한 크거나 안 연 글, 중복이 없습니다."
   },
   "f_page_text_fa29": {
-    "message": "Page text"
+    "message": "페이지 본문"
   },
   "f_saved_data_tick_what_can_go_4926": {
-    "message": "Saved data: {size}. Tick what can go."
+    "message": "저장 데이터: {size}. 지울 것을 체크하세요."
   },
   "f_show_more_bc06": {
-    "message": "Show more ({n})"
+    "message": "더 보기({n})"
   },
   "f_stays_statistics_are_based_o_7b82": {
-    "message": "Stays — statistics are based on this"
+    "message": "남음: 통계의 바탕입니다"
   },
   "f_summaries_tags_highlights_467b": {
-    "message": "Summaries, tags, highlights"
+    "message": "요약, 태그, 하이라이트"
   },
   "f_the_same_page_saved_more_tha_5a32": {
-    "message": "The same page saved more than once. The newest copy with a summary stays."
+    "message": "같은 페이지가 여러 번 저장되었습니다. 요약이 있는 최신 사본이 남습니다."
   },
   "f_view_analytics_report_0aaa": {
-    "message": "View analytics report"
+    "message": "분석 보고서 보기"
   },
   "f_view_graph_dfcc": {
-    "message": "View graph"
+    "message": "그래프 보기"
   },
   "f_doi_7aee": {
     "message": "+ DOI"
   },
   "f_10_xxxx_or_doi_org_link_63ec": {
-    "message": "10.xxxx/… or doi.org link"
+    "message": "10.xxxx/… 또는 doi.org 링크"
   },
   "f_add_doi_d4a4": {
-    "message": "Add DOI"
+    "message": "DOI 추가"
   },
   "f_cite_237e": {
-    "message": "Cite"
+    "message": "인용"
   },
   "f_doi_0b23": {
     "message": "DOI ✓ ↗"
   },
   "f_article_actions_2b7e": {
-    "message": "Article actions"
+    "message": "글 작업"
   },
   "f_article_toolbar_008a": {
-    "message": "Article toolbar"
+    "message": "글 도구 모음"
   },
   "f_markdown_116c": {
     "message": "Markdown"
   },
   "f_move_down_faa8": {
-    "message": "Move down"
+    "message": "아래로"
   },
   "f_move_up_9e41": {
-    "message": "Move up"
+    "message": "위로"
   },
   "f_obsidian_8150": {
     "message": "Obsidian"
@@ -5196,82 +5196,82 @@
     "message": "PDF"
   },
   "f_phone_944f": {
-    "message": "Phone"
+    "message": "휴대전화"
   },
   "f_pick_the_actions_for_the_bar_c800": {
-    "message": "Pick the actions for the bar above an article and put them in order. The first three always show; more appear when the window is wider. Everything else stays in the ⋯ menu."
+    "message": "글 위의 막대에 둘 작업을 고르고 순서를 정하세요. 처음 세 개는 항상 보이고, 창이 넓으면 더 나타납니다. 나머지는 ⋯ 메뉴에 있습니다."
   },
   "f_reset_toolbar_ee9b": {
-    "message": "Reset toolbar"
+    "message": "도구 모음 초기화"
   },
   "f_send_to_e_reader_kindle_or_l_48d7": {
-    "message": "Send to e-reader (Kindle or LocalSend)"
+    "message": "전자책 리더로 보내기(Kindle 또는 LocalSend)"
   },
   "f_customize_toolbar_b65f": {
-    "message": "Customize toolbar…"
+    "message": "도구 모음 사용자 설정…"
   },
   "f_everything_is_in_the_bar_d67d": {
-    "message": "Everything is in the bar."
+    "message": "모두 막대에 있습니다."
   },
   "f_other_actions_drag_into_the__ae3e": {
-    "message": "Other actions: drag into the bar"
+    "message": "다른 작업: 막대로 끌어오기"
   },
   "f_copy_link_90dc": {
-    "message": "Copy link"
+    "message": "링크 복사"
   },
   "f_kindle_a768": {
     "message": "Kindle"
   },
   "f_last_used_5cda": {
-    "message": "Last used"
+    "message": "마지막 사용"
   },
   "f_link_copied_d7d3": {
-    "message": "Link copied"
+    "message": "링크를 복사했습니다"
   },
   "f_manage_targets_5162": {
-    "message": "Manage targets…"
+    "message": "대상 관리…"
   },
   "f_not_paired_pair_now_fffe": {
-    "message": "Not paired · pair now"
+    "message": "페어링 안 됨 · 지금 페어링"
   },
   "f_send_to_eb5e": {
-    "message": "Send to…"
+    "message": "보내기…"
   },
   "f_share_c6da": {
-    "message": "Share…"
+    "message": "공유…"
   },
   "f_system_share_apps_airdrop_ma_a10d": {
-    "message": "System share: apps, AirDrop, mail"
+    "message": "시스템 공유: 앱, AirDrop, 메일"
   },
   "f_always_available_45ef": {
-    "message": "Always available"
+    "message": "항상 사용 가능"
   },
   "f_not_paired_e80f": {
-    "message": "Not paired"
+    "message": "페어링 안 됨"
   },
   "f_not_set_up_eacf": {
-    "message": "Not set up"
+    "message": "설정 안 됨"
   },
   "f_opens_your_system_share_shee_38bd": {
-    "message": "Opens your system share sheet (Mail, Messages, AirDrop, notes apps …) with the article link and summary. Nothing to set up."
+    "message": "글 링크와 요약을 담아 시스템 공유 화면(메일, 메시지, AirDrop, 메모 앱 등)을 엽니다. 설정할 것은 없습니다."
   },
   "f_use_as_default_target_9cee": {
-    "message": "Use as default target"
+    "message": "기본 대상으로 사용"
   },
   "f_devices_961c": {
-    "message": "{n} devices"
+    "message": "기기 {n}대"
   },
   "f_send_targets_3e2c": {
-    "message": "‹ Send targets"
+    "message": "‹ 보내기 대상"
   },
   "f_more_b42e": {
-    "message": "{n} more…"
+    "message": "{n}개 더…"
   },
   "f_cancelled_not_sent_e7ab": {
-    "message": "Cancelled: not sent"
+    "message": "취소함: 보내지 않음"
   },
   "f_sending_to_in_s_808b": {
-    "message": "Sending to {name} in {n} s"
+    "message": "{n}초 후 {name}(으)로 보내기"
   },
   "ctxHighlightSelection": {
     "message": "✏️ 선택 영역 하이라이트",
@@ -8287,5 +8287,29 @@
   },
   "f_nothing_on_this_yet_ctrl_ent_e15e": {
     "message": "아직 관련 항목 없음 · ⌘/Ctrl+Enter로 저장"
+  },
+  "f_4_digits_sent_to_your_email_9e31": {
+    "message": "이메일로 보낸 4자리 숫자."
+  },
+  "f_more_ways_to_save_2c8a": {
+    "message": "다른 저장 방법"
+  },
+  "f_filtering_graph_to_matches_o_08fb": {
+    "message": "그래프에 일치 항목만 표시"
+  },
+  "f_prefer_eu_servers_a4cb": {
+    "message": "EU 서버 우선 사용"
+  },
+  "f_use_the_eu_model_2f7a": {
+    "message": "EU 모델 사용"
+  },
+  "f_my_vault_d50b": {
+    "message": "내 보관함"
+  },
+  "f_notify_when_background_summa_e6fb": {
+    "message": "백그라운드 요약이 끝나면 알림"
+  },
+  "f_the_toolbar_icon_shows_how_m_d734": {
+    "message": "도구 모음 아이콘이 진행 중이거나 대기 중인 요약 수를 보여 줍니다. 대기열이 끝나면 알림이 나타납니다."
   }
 }

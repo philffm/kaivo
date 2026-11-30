@@ -74,7 +74,6 @@ export function createComposer(bar, { onChange } = {}) {
         working: () => T('■ Stop'),
         followup: () => T('Send')
     };
-    if (textarea && !textarea.dataset.fetchPlaceholder) textarea.dataset.fetchPlaceholder = T('Focus on something… (optional)');   // short: it must fit one line in a narrow popup
     const apply = () => {
         bar.dataset.state = state;
         if (button) {
@@ -86,7 +85,8 @@ export function createComposer(bar, { onChange } = {}) {
         }
         if (label) label.hidden = state !== 'fetch';
         if (textarea) {
-            textarea.placeholder = state === 'fetch' ? textarea.dataset.fetchPlaceholder
+            textarea.placeholder = state === 'fetch' ? (textarea.dataset.fetchPlaceholder || T('Focus on something… (optional)'))   // short: it must fit one line in a narrow popup
+               
                 : state === 'followup' ? T('Ask a follow-up…')
                 : T('Queue a question…');
             textarea.setAttribute('aria-label', textarea.placeholder);   // the visible label only fits the fetch state

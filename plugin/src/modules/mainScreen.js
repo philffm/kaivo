@@ -8,7 +8,7 @@ import { debug } from './log.js';
 // Handles main screen UI — chat-style summary feed
 
 import StorageManager from './storageManager.js';
-import { T, TN, uiLocale } from './feedI18n.js';
+import { T, TN, uiLocale, locale } from './feedI18n.js';
 import { topicLabel } from './topicConcepts.js';
 import { t } from './i18n.js';
 import { paperChips } from './paperInfo.js';
@@ -49,7 +49,7 @@ export function initMainScreen(ui) {
         // Plain text preview: strip all HTML tags and truncate to 100 chars
         // inert parse (no loads, no handlers), so entities and half tags from a restored or synced summary end up as text, then escaped
         const preview = escapeHtml(previewText(summaryHtml));
-        const date = article.timestamp ? new Date(article.timestamp).toLocaleDateString() : '';
+        const date = article.timestamp ? new Date(article.timestamp).toLocaleDateString(locale()) : '';
 
         // Tags in the UI language, like History shows them (known and learned topics are translated, one chip per topic)
         const tags = [...new Set((article.tags || []).map(tag => topicLabel(tag, uiLocale())))];
