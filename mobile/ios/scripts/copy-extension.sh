@@ -17,3 +17,9 @@ rsync -a --exclude '.DS_Store' "$SRC/" "$DEST/"
 for dir in "$SRC"/*/; do
     rsync -a --delete --exclude '.DS_Store' "$dir" "$DEST/$(basename "$dir")/"
 done
+# A test build is told apart in Safari too: by its name, and by the app's marked icon (KAIVO_ICON, see Config/Base.xcconfig).
+case "${KAIVO_ICON:-AppIcon}" in
+    AppIcon-Dev|AppIcon-Beta)
+        node "$REPO/mobile/ios/scripts/mark-extension.mjs" "$DEST" "${KAIVO_EXT_NAME:-Kaivo ${KAIVO_ICON#AppIcon-}}" \
+            "$REPO/mobile/ios/App/Assets.xcassets/$KAIVO_ICON.appiconset/icon-1024.png" ;;
+esac

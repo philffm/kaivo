@@ -24,10 +24,15 @@ read = 1100; tab('day').click(); await tick(60); read = 0; tab('feed').click(); 
 assert.equal(jumps.length, 1, 'to the heading of that day');
 // the bar hides only once the list has moved further than it is high
 Object.defineProperty(bar, 'offsetHeight', { configurable: true, get: () => 150 });
-await tick(1300);
+for (const until = Date.now() + 1300; Date.now() < until;) await tick(50);   // by the clock: the test's timers run faster
 const scrollTo = (y) => { top = y; screen.dispatchEvent(new w.Event('scroll')); };
 scrollTo(0); scrollTo(100); assert(!bar.classList.contains('scroll-hidden'), 'not yet: no hole');
 scrollTo(400); assert(bar.classList.contains('scroll-hidden'));
 scrollTo(380); assert(!bar.classList.contains('scroll-hidden'), 'back on the way up');
 scrollTo(500); scrollTo(120); assert(!bar.classList.contains('scroll-hidden'));
+{   // the iPhone has no header: that holds with the light theme chosen, whose token block names the height again
+  const css = (await import('node:fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const light = css.indexOf(":root[data-theme='light'] {"), compact = css.indexOf(':root[data-compact] { --header-h: 0px; }');
+  assert(light >= 0 && compact > light && !/\nhtml\[data-compact\] \{ --header-h/.test(css), 'same weight, and later');
+}
 console.log('TEST 309 OK'); process.exit(0);

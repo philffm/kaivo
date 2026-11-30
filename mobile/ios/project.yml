@@ -200,7 +200,7 @@ targets:
     info:
       path: Extension/Info.plist
       properties:
-        CFBundleDisplayName: Kaivo
+        CFBundleDisplayName: $(KAIVO_EXT_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         KaivoAppGroup: $(KAIVO_APP_GROUP)
