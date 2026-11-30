@@ -96,8 +96,8 @@ function AISH:onDispatcherRegisterActions()
 end
 
 -- ── messages ──────────────────────────────────────────────────────────────
--- how long one sync sends (the reader does not react meanwhile): from the menu, and in the background
-local SEND_SECONDS, SEND_SECONDS_QUIET = 120, 30
+-- how long a background sync sends (the reader does not react meanwhile); from the menu it sends until done or stopped
+local SEND_SECONDS_QUIET = 30
 -- a background sync cannot be stopped by a tap: it downloads for this long at most, the rest follows later
 local DOWNLOAD_SECONDS_QUIET = 30
 -- after a sync with problems, nothing starts by itself for this long: it would block the reader with the message still up
@@ -898,19 +898,20 @@ function AISH:pullAndWrite(store, meta, keys)
         local shown = 0
         -- a message costs a moment each time (it waits for a tap): at most every two seconds
         local function every(text) if os.time() - shown < 2 then return true end; shown = os.time(); return self:progress(text) end
-        local res, perr = lib.pull(keys, function(done, todo)
+        local res, perr, part = lib.pull(keys, function(done, todo)
             if todo > 0 then return every(T(_("Downloading %1 of %2…"), done, todo)) end
         end, {
             seconds = self.quiet and DOWNLOAD_SECONDS_QUIET or nil,
             plan = function(todo, new, total) logger.info("Kaivo: to download", todo, "of", total, "files: new", new, "changed", todo - new) end,
         })
-        if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
-        if res.back then   -- records the server holds an older form of: they are sent again; the log says what differs
+        local got = res or part   -- also what came in before the connection was lost
+        if got and got.back then   -- records the server holds an older form of: they are sent again; the log says what differs
             local list = {}
-            for k, count in pairs(res.why) do list[#list + 1] = k .. "=" .. count end
+            for k, count in pairs(got.why) do list[#list + 1] = k .. "=" .. count end
             table.sort(list)
-            logger.info("Kaivo: to send back", res.back, "downloaded records:", table.concat(list, " "))
+            logger.info("Kaivo: to send back", got.back, "downloaded records:", table.concat(list, " "))
         end
+        if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
         if res.stopped then
             return self:stopped(T(_("Stopped. %1 files are still to be downloaded; the next sync goes on from there."), res.waiting))
         end
@@ -936,11 +937,12 @@ function AISH:pullAndWrite(store, meta, keys)
         if lib.pendingCount() > 0 then
             self:progress(_("Sending changes…"))
             -- "Download everything again" sends everything: nothing is deleted while a change waits
-            local seconds = not self.fresh and (self.quiet and SEND_SECONDS_QUIET or SEND_SECONDS) or nil
+            local seconds = not self.fresh and self.quiet and SEND_SECONDS_QUIET or nil
             shown = 0
             sent = lib.push(keys, function(done, todo)
                 if done > 0 then return every(T(_("Sending changes: %1 of %2…"), done, todo)) end
             end, { seconds = seconds })
+            logger.info("Kaivo: sent", sent.pushed, "changes; failed", #sent.failed, "; waiting", sent.waiting or 0)
             if sent.stopped or self.stop_requested then return self:stopped(T(_("Stopped. %1 changes made on this reader are sent at the next sync."), lib.pendingCount())) end
         end
         if self.fresh then   -- "Download everything again": what the reader changed is in Kaivo now; then start over

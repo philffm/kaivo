@@ -268,7 +268,7 @@ function M.new(o)
             if reason and reason ~= "gone" then res.failed[#res.failed + 1] = { name = e.name, reason = reason } end
             if large or not ran then collectgarbage() end
             offline = unreachable(reason) and offline + 1 or 0
-            if offline >= M.OFFLINE_AFTER then save(); return nil, reason end   -- what came in is kept
+            if offline >= M.OFFLINE_AFTER then save(); return nil, reason, res end   -- what came in is kept
             if i % 25 == 0 then save() end   -- a long first run keeps what it has if it stops
         end
         save()
@@ -330,7 +330,14 @@ function M.new(o)
         local res = { pushed = 0, failed = {} }
         local todo = {}
         for key, e in pairs(self.index) do if e.dirty then todo[#todo + 1] = key end end
-        table.sort(todo)
+        -- what the server does not have yet goes first (new highlights and notes made here): a long queue of other changes
+        -- must not hold it back
+        local new = {}
+        for _, key in ipairs(todo) do
+            local typ, id = key:match(KEY_RX)
+            new[key] = self.ledger.items[crypto.nameOf(keys, typ, id)] == nil
+        end
+        table.sort(todo, function(a, b) if new[a] ~= new[b] then return new[a] end return a < b end)
         local offline, start = 0, self.now()
         local seconds = opts and opts.seconds
         for i, key in ipairs(todo) do

@@ -45,7 +45,7 @@ Highlights and notes go **both ways**: what you mark on the reader appears in th
 - an **error** stays in a window with a Close button until you close it;
 - an article deleted in Kaivo is removed from the reader at the next sync (with its KOReader sidecar and images);
   renaming an article keeps its file, so your reading position stays;
-- each sync downloads only the files that changed (ETags); a file that cannot be read (or is too large for the reader's memory) is skipped and tried again later, and a sync that loses the connection stops. One sync sends changes for at most two minutes (half a minute in the background); the rest follows at the next one.
+- each sync downloads only the files that changed (ETags); a file that cannot be read (or is too large for the reader's memory) is skipped and tried again later, and a sync that loses the connection stops. A sync from the menu sends until it is done or stopped, what the server does not have yet first; in the background it sends for half a minute at most.
 
 *Download everything again* removes the Kaivo articles from the reader and loads the library anew (highlights and notes
 made on the reader are sent first and come back; reading positions start over).
