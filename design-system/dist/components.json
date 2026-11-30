@@ -2086,7 +2086,7 @@
     {
       "name": "Phone inbox list",
       "status": "beta",
-      "purpose": "History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.",
+      "purpose": "History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, Dismiss in the top corner, its origin, then Save only and, at the right edge, Summarize (as on a feed card).",
       "selectors": [
         ".phone-head",
         ".phone-card",

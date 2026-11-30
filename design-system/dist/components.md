@@ -693,7 +693,7 @@ Feeds list: a day's items as one list; title, two lines of text, the source with
 
 Status: beta · not in Figma yet
 
-History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.
+History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, Dismiss in the top corner, its origin, then Save only and, at the right edge, Summarize (as on a feed card).
 
 - CSS: `.phone-head`, `.phone-card`, `.phone-row`, `.phone-card-actions`, `.phone-act`, `.row-pct`
 - Source: `plugin/src/modules/inboxView.js`

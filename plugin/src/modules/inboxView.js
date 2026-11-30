@@ -402,16 +402,17 @@ function phoneCard(entry) {
     if (entry.description) { const desc = document.createElement('span'); desc.className = 'phone-card-desc'; desc.textContent = entry.description.length > 160 ? entry.description.slice(0, 159) + '…' : entry.description; meta.append(desc); }
     meta.title = meta.textContent;
     col.append(h4);
-    head.append(col);
+    // removing a link sits apart, in the top corner; what keeps it stands below, Summarize at the very right like on a feed card
+    const x = button('', 'phone-act phone-card-x', (e) => { e.stopPropagation(); dismiss(entry); });
+    setRoundFace(x, 'x', T('Dismiss'));
+    head.append(col, x);
 
     const actions = document.createElement('div'); actions.className = 'phone-card-actions';
     const sum = button('', 'phone-act feed-sum-btn', (e) => { e.stopPropagation(); summarize(entry); });
     sum.dataset.id = entry.id; setRoundFace(sum, 'sparkles', T('✨ Summarize'));
     const save = button('', 'phone-act phone-inbox-save', (e) => { e.stopPropagation(); saveOnly(entry); });
     save.dataset.id = entry.id; setRoundFace(save, 'download', T('Save only')); save.title = T('Keep it in History, no AI, nothing sent');
-    const x = button('', 'phone-act phone-card-x', (e) => { e.stopPropagation(); dismiss(entry); });
-    setRoundFace(x, 'x', T('Dismiss'));
-    actions.append(sum, save, x);
+    actions.append(save, sum);
     const row = document.createElement('div'); row.className = 'phone-row';
     row.append(meta, actions);
     li.append(head, row);

@@ -38,9 +38,12 @@ const card = d.querySelector('#articleList .phone-card');
 assert(card && card.tabIndex === 0 && card.getAttribute('role') === 'button', 'focusable like the other cards');
 card.click(); await tick(30);
 assert.deepEqual(openedTabs, ['https://example.com/save-me']);
-{   // a row of the list: title, where it is from, three round buttons named by their words
+{   // a row of the list: title and, in the corner, Dismiss; below where it is from, Save only and (rightmost) Summarize
   const acts = [...card.querySelectorAll('.phone-card-actions > button')];
-  assert.deepEqual(acts.map((b) => b.querySelector('.sr-only').textContent), ['Summarize', 'Save only', 'Dismiss']);
+  assert.deepEqual(acts.map((b) => b.querySelector('.sr-only').textContent), ['Save only', 'Summarize']);
+  const x = card.querySelector('.article-header > .phone-card-x');
+  assert(x && x === card.querySelector('.article-header').lastElementChild, 'Dismiss ends the heading line');
+  acts.unshift(x);
   assert(acts.every((b) => b.title && b.querySelector('svg')), 'an icon each, with a tooltip');
   assert(!card.textContent.includes('📱') && !card.querySelector('.status-badge'), 'the heading says it is from the phone');
   const { linkName } = await imp('modules/inboxView.js');

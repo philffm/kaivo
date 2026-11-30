@@ -5404,10 +5404,13 @@ a.phone-inbox-link:hover strong { text-decoration: underline; }
 .article-card.phone-head + .phone-card, .phone-head + .article-card.phone-card { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .article-card.phone-card:not(:has(+ .phone-card)) { margin-bottom: var(--spacing-s-4); border-bottom-width: 1px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .phone-head + .article-card.phone-card:not(:has(+ .phone-card)) { border-radius: var(--radius-lg); }
-.phone-card .article-header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin: 0; padding-inline-end: 8px; }
+.phone-card .article-header h4 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin: 0; }
 .phone-row { display: flex; align-items: center; gap: 4px; }
 .phone-row .article-date { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-size: var(--fs-sm); }
 .phone-card-actions { display: flex; flex: none; }
+.phone-card .article-header { align-items: flex-start; }
+.phone-card .article-header > :first-child { flex: 1 1 0; min-width: 0; }
+.phone-card .article-header > .phone-card-x { margin-block: -10px; }   /* in the corner, without making the heading taller */
 .phone-act { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-secondary); cursor: pointer; }
 .phone-act:hover { background: var(--glass-input); color: var(--text-primary); }
 .phone-act.feed-sum-btn { background: var(--accent-a12); color: var(--accent); }
