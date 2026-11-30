@@ -38,6 +38,19 @@ assert(/\.rp-fold-head \.icon \{[^}]*width:[^}]*height:/.test(fs.readFileSync(ne
   const css = fs.readFileSync(new URL('../src/readerPage.css', import.meta.url), 'utf8');
   assert(/\.rp-side \{ grid-column: 2;/.test(css) && /> \.rp-content \{ grid-column: 1;/.test(css), 'text left, rows right');
 }
+{   // three rows of one kind, no heading of its own above the text, and the page's picture rule leaves our icons alone
+  assert.deepEqual([...d.querySelectorAll('.rp-side > section')].map((e) => e.classList.contains('rp-fold') && !!e.querySelector('.rp-fold-head')), [true, true, true], 'summary, ask, contents');
+  assert(!d.querySelector('.rp-sec'), 'no "Original content" heading');
+  const css = fs.readFileSync(new URL('../src/readerPage.css', import.meta.url), 'utf8');
+  assert(!/\.rp-page svg \{|\.rp-page svg,/.test(css) && /\.rp-page svg:not\(\.icon\)/.test(css), 'icons keep their size');
+  assert(!/\.rp-summary[^{]*\{[^}]*(background|border)/.test(css), 'the summary row looks like the others');
+}
+{   // Close, the last button of the bar, leads to the home page in the same tab
+  const gone = []; const open = w.open; globalThis.window.open = (u, target) => gone.push([u, target]); chrome.runtime.getURL = chrome.runtime.getURL || ((p) => p);
+  const close = d.getElementById('rpClose'); assert(close && close.getAttribute('aria-label') === 'Close' && close.parentElement.lastElementChild === close);
+  close.click(); assert(gone.length === 1 && /home\.html$/.test(gone[0][0]) && gone[0][1] === '_self', JSON.stringify(gone));
+  globalThis.window.open = open;
+}
 const askHead = d.querySelector('.rp-ask .rp-fold-head'); assert(askHead && d.getElementById('rpAskBody').hidden);
 d.getElementById('rpAskItem').click(); await tick(200);
 assert(!d.getElementById('rpAskBody').hidden && d.getElementById('rpAskBody').children.length > 0, 'the menu opens the Ask row and builds the question box');

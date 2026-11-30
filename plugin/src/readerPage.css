@@ -35,20 +35,16 @@ a:focus-visible, summary:focus-visible { outline: var(--focus-ring-width) solid 
 .rp-meta { font: .75rem/1.5 var(--rp-ui); color: var(--rp-muted); margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 .rp-meta a { color: var(--rp-link); }
 .rp-desc { color: var(--rp-muted); font-style: italic; margin: 0 0 1.5rem; }
-.rp-toc { font: .85rem/1.5 var(--rp-ui); border: 1px solid var(--rp-line); border-radius: .5rem; padding: .5rem .9rem; margin: 0 0 2rem; background: var(--rp-surface); }
-.rp-toc summary { cursor: pointer; font-weight: 600; }
-.rp-toc ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.rp-toc ul { list-style: none; margin: 0; padding: 0; font: .85rem/1.7 var(--rp-ui); }
 .rp-toc li[data-l='3'] { padding-inline-start: 1rem; } .rp-toc li[data-l='4'] { padding-inline-start: 2rem; }
 .rp-toc a { color: var(--rp-text); text-decoration: none; } .rp-toc a:hover { color: var(--rp-accent); text-decoration: underline; }
-.rp-content > h2.rp-sec { font: 700 .8rem var(--rp-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--rp-muted); margin: 1rem 0 .5rem; }
-/* Summary and Ask: rows that fold open (as in the iOS reader); beside the text where the page is wide */
+/* Summary, Ask and Contents: three rows of one kind that fold open (as in the iOS reader); beside the text where the page is wide */
 .rp-side { display: flex; flex-direction: column; gap: .6rem; margin: 0 0 2rem; }
 .rp-side[hidden] { display: none; }
 .rp-fold { border: 1px solid var(--rp-line); border-radius: var(--radius-lg); }
-.rp-summary { border-color: transparent; background: var(--rp-surface); }
 .rp-fold .rp-fold-title { margin: 0; padding: 0; font: inherit; line-height: 1.3; }   /* above the text's own heading spacing */
 .rp-fold-head { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 44px; margin: 0; padding: 0 1rem; border: 0; border-radius: var(--radius-lg); background: transparent; box-shadow: none; color: var(--rp-text); font: 600 .95rem var(--rp-ui); text-align: start; cursor: pointer; }
-.rp-summary .rp-fold-head { color: var(--rp-accent); }
+.rp-fold-head > .icon:first-child { color: var(--rp-accent); }
 .rp-fold-head .icon { flex: none; width: var(--icon-md, 18px); height: var(--icon-md, 18px); }
 .rp-fold-head:active { transform: none; }
 .rp-fold-head:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
@@ -59,9 +55,7 @@ a:focus-visible, summary:focus-visible { outline: var(--focus-ring-width) solid 
 .rp-fold .rp-fold-body > :first-child { margin-top: 0; }
 .rp-fold .rp-fold-body > :last-child { margin-bottom: 0; }
 .rp-ask .rp-fold-body { font: var(--fs-base)/1.5 var(--rp-ui); }   /* the question box is the app's, not the article's type */
-.rp-side .rp-toc { margin: 0; }
-.rp-content > h2.rp-sec { border-top: 1px solid var(--rp-line); padding-top: 1.5rem; }
-.rp-page img, .rp-page video, .rp-page svg { max-width: 100%; height: auto; border-radius: .25rem; }
+.rp-page img, .rp-page video, .rp-page svg:not(.icon) { max-width: 100%; height: auto; border-radius: .25rem; }   /* not our icons: "auto" blew them up to 150 px */
 .rp-page figure { margin: 1.5rem 0; } .rp-page figcaption { font: .8rem var(--rp-ui); color: var(--rp-muted); }
 .rp-page a { color: var(--rp-link); }
 .rp-page blockquote { margin: 1.25rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--rp-line); color: var(--rp-muted); }

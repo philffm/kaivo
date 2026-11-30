@@ -81,6 +81,7 @@ function labelControls() {
   $('rpAskItem').addEventListener('click', () => { const m = $('rpMoreMenu'); if (m) m.hidden = true; openAsk(); });
   setText($('rpListen'), T('Read aloud'));
   setText($('rpApp'), T('Open app'), T('App'));
+  setText($('rpClose'), T('Close'));
   setText($('rpMoreBtn'), T('More'));
   setText($('rpBookmarkBtn'), T('Bookmark'));
   $('rpBmJump').textContent = T('Jump to bookmark'); $('rpBmRemove').textContent = T('Remove place bookmark'); $('rpBmBrowser').textContent = T('Save in browser bookmarks');
@@ -92,6 +93,7 @@ function wireControls() {
   $('rpSmaller').addEventListener('click', () => setPref({ size: prefs.size - 1 }));
   $('rpLarger').addEventListener('click', () => setPref({ size: prefs.size + 1 }));
   $('rpPrint').addEventListener('click', () => window.print());
+  $('rpClose').addEventListener('click', () => window.open(chrome.runtime.getURL('home.html'), '_self'));   // leaving the article leads home, in this tab
   document.querySelectorAll('[data-font]').forEach(b => b.addEventListener('click', () => setPref({ font: b.dataset.font })));
   document.querySelectorAll('button[data-theme]').forEach(b => b.addEventListener('click', () => setPref({ theme: b.dataset.theme })));
   document.addEventListener('keydown', (e) => {
@@ -108,11 +110,9 @@ function wireControls() {
 }
 
 function buildToc(page) {
-  const heads = [...page.querySelectorAll('.rp-content h1, .rp-content h2:not(.rp-sec), .rp-content h3, .rp-content h4')]
+  const heads = [...page.querySelectorAll('.rp-content h1, .rp-content h2, .rp-content h3, .rp-content h4')]
     .filter(h => h.textContent.trim()).slice(0, 60);
   if (heads.length < 3) return null;
-  const det = document.createElement('details'); det.className = 'rp-toc';
-  const sum = document.createElement('summary'); sum.textContent = T('Contents'); det.append(sum);
   const ul = document.createElement('ul');
   heads.forEach((h, i) => {
     h.id = h.id || 'rp-h' + i;
@@ -123,8 +123,13 @@ function buildToc(page) {
     a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
     li.append(a); ul.append(li);
   });
-  det.append(ul);
-  return det;
+  // the third row of the side: the same fold as Summary and Ask
+  const row = document.createElement('section'); row.className = 'rp-toc rp-fold'; row.setAttribute('aria-labelledby', 'rpTocH');
+  // eslint-disable-next-line no-unsanitized/property -- our own markup; the label goes through escapeHtml
+  row.innerHTML = foldHead('rpTocH', 'rpTocBody', 'clipboard-list', T('Contents')) + '<div class="rp-fold-body" id="rpTocBody" hidden></div>';
+  row.querySelector('.rp-fold-body').append(ul);
+  wireFold(row, 'contents', isKeptOpen('contents'));
+  return row;
 }
 
 async function loadArticle(id) {
@@ -349,7 +354,7 @@ async function render() {
       <aside class="rp-side">
         ${summaryHtml ? `<section class="rp-summary rp-fold" aria-labelledby="rpSumH">${foldHead('rpSumH', 'rpSumBody', 'sparkles', T('Summary'))}<div class="rp-fold-body" id="rpSumBody" hidden>${summaryHtml}</div></section>` : ''}
       </aside>
-      <section class="rp-content">${contentHtml ? `<h2 class="rp-sec">${escapeHtml(T('📄 Original Content'))}</h2>${contentHtml}` : `<p class="rp-empty">${escapeHtml(T('No content available.'))}</p>`}</section>
+      <section class="rp-content" aria-label="${escapeHtml(T('Article'))}">${contentHtml || `<p class="rp-empty">${escapeHtml(T('No content available.'))}</p>`}</section>
     </article>`;
   paintAll([page.querySelector('.rp-content'), page.querySelector('.rp-summary')], annotations);   // after the page exists: placed by text + context, like on the website
   const side = page.querySelector('.rp-side');
