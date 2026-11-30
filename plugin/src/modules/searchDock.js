@@ -9,14 +9,16 @@ const DOCKS = [
 export function initSearchDocks(doc = document) {
     const $ = (id) => doc.getElementById(id), Observer = doc.defaultView.MutationObserver;
     for (const cfg of DOCKS) {
-        const screen = $(cfg.screen), home = $(cfg.home), items = cfg.items.map($).filter(Boolean);
-        if (!screen || !home || !items.length || $(cfg.id)) continue;
+        const screen = $(cfg.screen), home = $(cfg.home);
+        // a field with its ✕ moves as one: searchField.js puts both into a .search-wrap
+        const items = () => cfg.items.map($).filter(Boolean).map((e) => e.closest('.search-wrap') || e);
+        if (!screen || !home || !items().length || $(cfg.id)) continue;
         const dock = doc.createElement('div'); dock.id = cfg.id; dock.className = 'search-dock'; dock.setAttribute('role', 'search');
         doc.body.append(dock);   // outside the screens: those slide (a transform), and inside one a fixed bar would scroll along
         const place = () => {
-            const down = !screen.classList.contains('ws-active');
-            if (down === (items[0].parentElement === dock)) return;
-            (down ? dock : home).append(...items);
+            const down = !screen.classList.contains('ws-active'), what = items();
+            if (down === (what[0].parentElement === dock)) return;
+            (down ? dock : home).append(...what);
             if (down) doc.body.dataset[cfg.key] = '1'; else delete doc.body.dataset[cfg.key];
         };
         new Observer(place).observe(screen, { attributes: true, attributeFilter: ['class'] });

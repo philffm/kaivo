@@ -22,7 +22,7 @@ const HINT_RE = /\s*\((?:⌘|Ctrl)\s*\+\s*F\)\s*$/;
 
 /** Appends "(⌘ + F)" / "(Ctrl + F)" to the three search placeholders (idempotent, re-run after translations). */
 export function applySearchHints(doc = document) {
-    Object.values(SEARCH_BY_SCREEN).forEach((id) => {
+    Object.values(SEARCH_BY_SCREEN).filter((id) => id !== 'notesInput').forEach((id) => {   // the Notes field shares its row with a button: no room
         const input = doc.getElementById(id);
         if (!input) return;
         const base = (input.getAttribute('placeholder') || '').replace(HINT_RE, '');

@@ -86,7 +86,8 @@ assert.equal(heads().length, 4, 'back in the list');
 // one field searches and writes: matches while typing, the whole list (and a hint) when there is none
 const field = document.getElementById('notesInput'), hint = () => root().parentElement.querySelector('#notesComposer .notes-hint').textContent;
 const write = async (v) => { field.value = v; field.dispatchEvent(new w.Event('input')); await new Promise((r) => setTimeout(r, 260)); };
-assert(root().querySelector('.notes-bar').hidden, 'no second field above the list'); assert.equal(field.placeholder, 'Search or write a note…');
+assert(root().querySelector('.notes-bar').hidden, 'no second field above the list');
+(await imp('modules/shortcuts.js')).applySearchHints(document); assert.equal(field.placeholder, 'Search or write a note…');
 await write('not saved');
 assert.equal(heads().length, 1); assert.match(hint(), /^1 matching/);
 await write('not saved #idea');

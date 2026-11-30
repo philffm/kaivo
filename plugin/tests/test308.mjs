@@ -1,0 +1,30 @@
+// Search dock: Feeds and History keep their field at the bottom, with its ✕; the split layout takes it back above the list;
+// an open article hides History's.
+import { setup, imp, tick, SRC } from './harness.mjs'; import assert from 'assert'; import fs from 'fs'; import path from 'path';
+const { w } = setup({});
+const d = w.document;
+d.documentElement.innerHTML = fs.readFileSync(path.join(SRC, 'popup.html'), 'utf8').replace(/^[\s\S]*?<html[^>]*>/i, '').replace(/<\/html>[\s\S]*$/i, '').replace(/<script[\s\S]*?<\/script>/g, '');
+globalThis.MutationObserver = w.MutationObserver;
+const $ = (id) => d.getElementById(id);
+(await imp('modules/searchField.js')).initSearchFields(d);
+(await imp('modules/searchDock.js')).initSearchDocks(d);
+const feed = $('feedDock'), hist = $('historyDock');
+assert.deepEqual([...feed.children].map((e) => e.id || e.className), ['search-wrap', 'feedGraphBtn', 'feedInsightsBtn']);
+assert(feed.querySelector('.search-wrap > #feedSearch') && feed.querySelector('.search-wrap .search-clear'), 'the feed field came with its ✕');
+assert(!$('feedToolbar').querySelector('.search-wrap, .search-clear'), 'nothing left behind');
+const input = $('feedSearch'); input.value = 'x'; input.dispatchEvent(new w.Event('input'));
+assert(!feed.querySelector('.search-clear').hidden); feed.querySelector('.search-clear').click(); assert.equal(input.value, '');
+assert.deepEqual([...hist.children].map((e) => e.id), ['searchInputWrap', 'graphToggleBtn', 'reportToggleBtn']);
+assert(d.body.dataset.dockFeeds && d.body.dataset.dockHistory);
+// split panes: back above the list, and down again
+$('feedsScreen').classList.add('ws-active'); await tick(30);
+assert(!feed.children.length && $('feedToolbar').querySelector('.search-wrap > #feedSearch') && !d.body.dataset.dockFeeds);
+$('feedsScreen').classList.remove('ws-active'); await tick(30);
+assert(feed.querySelector('#feedSearch') && d.body.dataset.dockFeeds);
+// an open article
+$('historyTopBar').style.display = 'none'; await tick(30); assert(d.body.classList.contains('history-detail'));
+$('historyTopBar').style.display = 'flex'; await tick(30); assert(!d.body.classList.contains('history-detail'));
+const css = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
+assert(/body\[data-dock-history\] #historyTopBar \.history-tabs \{ margin-top: 0; \}/.test(css), 'no room kept for the search row above the tabs');
+assert(!/\.feed-stack-rows \{[^}]*border-left/.test(css), 'similar items carry no side stripe');
+console.log('TEST 308 OK'); process.exit(0);
