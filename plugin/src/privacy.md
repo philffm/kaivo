@@ -86,7 +86,7 @@ Off until you add it as a place. Kaivo Cloud is an encrypted place that we keep 
 
 - **We cannot read it.** Everything is encrypted on your device (AES-256-GCM, with a key derived from your six words) before it is uploaded, and file names are scrambled. The words and the key never reach us. If you lose the words, nobody can restore the library, including us.
 - **What we can see:** which account the files belong to, how many there are, their sizes, when they changed, and the technical data of the requests (for example the IP address).
-- **Where it is:** on object storage of IONOS SE in Germany. Our server passes the files through; the app and the extension get no access keys.
+- **Where it is:** on object storage of IONOS SE in Berlin, Germany. Our server passes the files through; the app and the extension get no access keys.
 - **How long:** as long as your pass runs. After it ends the stored library stays readable and can be deleted by you, but nothing new is written; 90 days after the end we may delete it.
 - **Deleting:** deleting your account deletes your cloud storage. Removing the place on a device only disconnects that device; to have the stored files deleted while keeping the account, write to us.
 
@@ -144,7 +144,7 @@ Almost everything is processed on your device and never reaches us. Where we do 
 - **byphil Cloud** (relaying the text you summarize, usage counters, token usage, last request, last model) — to perform the service, Art. 6(1)(b). The text is only relayed and not stored. The usage metadata is kept as long as the account exists and deleted with it.
 - **Kaivo Cloud** (your encrypted files, their sizes and times) — to provide the storage you switch on, Art. 6(1)(b). Retention as described above.
 - **Subscription bought through Apple and Sign in with Apple** (the data listed above) — to perform the contract and to sign you in, Art. 6(1)(b), and to meet accounting duties, Art. 6(1)(c). Kept as long as the account exists; billing records as long as the law requires.
-- **Server logs** (sign-ins with the email address, technical data of requests) — our legitimate interest in running and securing the service, Art. 6(1)(f).
+- **Server logs** (sign-ins with the email address, technical data of requests) — our legitimate interest in running and securing the service, Art. 6(1)(f). Deleted after 90 days at the latest.
 - **Send to Kindle** (the article you send, your Kindle address) — to perform the sending you trigger, Art. 6(1)(b). Used only to create and send that email.
 - **Payments and license verification** — to perform the contract and meet accounting duties, Art. 6(1)(b) and (c). Billing records are kept as long as the law requires.
 - **Website analytics and uninstall feedback** — our legitimate interest in improving the site and the extension, Art. 6(1)(f). The data is anonymous (see Analytics & cookies).

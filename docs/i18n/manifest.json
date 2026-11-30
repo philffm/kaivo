@@ -247574,6 +247574,26 @@
           "model": "Claude Sonnet 5.5"
         }
       }
+    },
+    "d95e339bc03828f60517b23d6076c1b58dc677b93e0506ab8ec3d622dbe7fb4f": {
+      "en": "on object storage of IONOS SE in Berlin, Germany. Our server passes the files through; the app and the extension get no access keys.",
+      "translations": {
+        "de": {
+          "text": "auf einem Objektspeicher der IONOS SE in Berlin. Unser Server reicht die Dateien durch; App und Erweiterung erhalten keine Zugriffsschlüssel.",
+          "translatedAt": "2026-11-30T23:35:26.074Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "cd5f6541b3546dcfd1689c2d643d1cb178b8fa3f31f894283adcf91b349eafea": {
+      "en": "(sign-ins with the email address, technical data of requests) — our legitimate interest in running and securing the service, Art. 6(1)(f). Deleted after 90 days at the latest.",
+      "translations": {
+        "de": {
+          "text": "(Anmeldungen mit der E-Mail-Adresse, technische Daten der Anfragen) — unser berechtigtes Interesse am Betrieb und an der Sicherheit des Dienstes, Art. 6 Abs. 1 lit. f DSGVO. Gelöscht spätestens nach 90 Tagen.",
+          "translatedAt": "2026-11-30T23:35:26.074Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
     }
   }
 }
