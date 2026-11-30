@@ -2030,9 +2030,48 @@
       ]
     },
     {
+      "name": "Article ask box",
+      "status": "beta",
+      "purpose": "Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).",
+      "selectors": [
+        ".ask-thread",
+        ".ask-starters",
+        ".ask-chip",
+        ".ask-chip-text",
+        ".ask-form",
+        ".ask-status"
+      ],
+      "source": [
+        "plugin/src/modules/articleAsk.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Idle",
+          "Answering"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "The field is labelled and the pill shows its focus",
+        "While answering the button reads Stop",
+        "Errors are announced as status"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--danger-text",
+        "--fs-sm",
+        "--glass-card",
+        "--outline",
+        "--radius-full"
+      ]
+    },
+    {
       "name": "Article sections",
       "status": "beta",
-      "purpose": "Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.",
+      "purpose": "Article view: Summary, Ask, Source, Links and Notes as rows that fold open above the article's text, as in the iOS reader.",
       "selectors": [
         ".detail-sections",
         ".detail-sec",

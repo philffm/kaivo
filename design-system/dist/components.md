@@ -675,11 +675,26 @@ Highlight a passage in the briefing of the home page: select text, press the but
 - Don't:
   - Highlight without a button press: selecting text must stay free for copying
 
+## Article ask box
+
+Status: beta · not in Figma yet
+
+Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).
+
+- CSS: `.ask-thread`, `.ask-starters`, `.ask-chip`, `.ask-chip-text`, `.ask-form`, `.ask-status`
+- Source: `plugin/src/modules/articleAsk.js`
+- Variants: State (Idle / Answering)
+- Tokens: `--accent`, `--danger-text`, `--fs-sm`, `--glass-card`, `--outline`, `--radius-full`
+- Accessibility:
+  - The field is labelled and the pill shows its focus
+  - While answering the button reads Stop
+  - Errors are announced as status
+
 ## Article sections
 
 Status: beta · not in Figma yet
 
-Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.
+Article view: Summary, Ask, Source, Links and Notes as rows that fold open above the article's text, as in the iOS reader.
 
 - CSS: `.detail-sections`, `.detail-sec`, `.detail-head`, `.detail-chevron`, `.detail-panel`, `.detail-tab-n`
 - Source: `plugin/src/modules/history/detail.js`
