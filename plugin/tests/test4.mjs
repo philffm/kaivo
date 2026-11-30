@@ -42,6 +42,7 @@ assert.ok(scored.length >= 3);
 assert.equal(store['feeds:items'].find(i => i.id === 'd').sent, 0.8);
 await tick(30);
 const tinted = $$('.feed-item.has-mood'); assert.equal(tinted.length, 2, 'tint on non-neutral');
+{ const css = (await import('fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8'); assert.ok(!/\.feed-item\.has-mood[^{]*\{[^}]*(inset [0-9]|border-(left|inline-start))/.test(css), 'no stripe down the side of a card'); }
 console.log('tint', tinted.map(t => t.style.getPropertyValue('--mood-tint')));
 // no double scoring: second run makes no AI call
 const before = calls.length;
