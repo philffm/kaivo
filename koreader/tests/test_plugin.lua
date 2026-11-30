@@ -41,7 +41,9 @@ mod("docsettings", { updateLocation = function() end,
         return { readSetting = function(_, k) return d[k] end, saveSetting = function(_, k, v) d[k] = v end, flush = saveSidecars } end })
 mod("ui/event", { new = function(_, name, args) return { name = name, args = args } end })
 mod("ui/widget/infomessage", widget("info")); mod("ui/widget/inputdialog", widget("input")); mod("ui/widget/confirmbox", widget("confirm"))
-mod("ui/widget/multiinputdialog", widget("multi")); mod("luasettings", LuaSettings); mod("ui/widget/qrmessage", widget("qr"))
+mod("ui/widget/textviewer", widget("viewer")); local wrapped = false   -- as KOReader's: true inside wrap (a sync wraps itself once)
+mod("ui/trapper", { wrap = function(_, f) local was = wrapped; wrapped = true; f(); wrapped = was; return true end, isWrapped = function() return wrapped end,
+    info = function() return true end, setPausedText = function() end, reset = function() end }); mod("ui/widget/multiinputdialog", widget("multi")); mod("luasettings", LuaSettings); mod("ui/widget/qrmessage", widget("qr"))
 -- pressing a button of the last dialog that has it, with what was typed
 local function press(label, input)
     for i = #shown, 1, -1 do
@@ -237,7 +239,7 @@ if phase == "plugin2" then
     print("TEST plugin2 OK")
     os.exit(0)
 end
-assert(menu.aish_library and #menu.aish_library.sub_item_table == 19, "menu")
+assert(menu.aish_library and #menu.aish_library.sub_item_table == 20, "menu")
 assert(menu.aish_library.sub_item_table[5].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
@@ -309,7 +311,7 @@ for i = #items, 1, -1 do if items[i].aish_id == "h-2" then table.remove(items, i
 plugin:onAnnotationsModified()
 shown = {}
 closeBook(ui)   -- online: sent right away, quietly
-for _, w in ipairs(shown) do assert(w.kind ~= "info" or not w.text:find("failed"), "no error: " .. tostring(w.text)) end
+for _, w in ipairs(shown) do assert(not (w.text and w.text:find("failed")), "no error: " .. tostring(w.text)) end
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.pending == 0, "everything sent")
 assert(ordered("Kaivo · Read") == "Why we sleep what the new studies show [ka1].epub" and ordered("Kaivo · Inbox") == "Only a summary here (renamed) [ka3].epub", "opened → Read: " .. ordered("Kaivo · Read"))
 -- Wi-Fi comes on: a sync when one is due, not before
@@ -320,7 +322,7 @@ settingsStore[work .. "/settings/aish.lua"].last_sync.time = 0
 shown = {}
 plugin:onNetworkConnected()
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time > 0, "synced")
-for _, w in ipairs(shown) do assert(w.kind ~= "info", "quietly: " .. tostring(w.text)) end
+for _, w in ipairs(shown) do assert(w.kind ~= "info" and w.kind ~= "viewer", "quietly: " .. tostring(w.text)) end
 -- only the newest article on the reader: the older one goes (its highlights are in AISH), and comes back
 s.limit = 1
 shown = {}
@@ -331,4 +333,16 @@ s.limit = nil
 shown = {}
 plugin:syncNow()
 assert(fsu.exists(sleepFile) and shown[#shown].text:find("0 downloaded, 1 files written", 1, true), "back, nothing downloaded: " .. shown[#shown].text)
+-- messages: every error, short or long, is a window with a Close button
+shown = {}
+plugin:fail("Short."); assert(shown[#shown].kind == "viewer" and shown[#shown].title)
+plugin:fail(string.rep("long ", 100)); assert(shown[#shown].kind == "viewer")
+-- right behind a failure Wi-Fi starts no sync (it would block the reader with the message up); five minutes later it does
+settingsStore[work .. "/settings/aish.lua"].last_sync.time = 0
+shown = {}
+plugin:onNetworkConnected()
+assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time == 0, "paused after a failure")
+AISH._shared.failed = os.time() - 301
+plugin:onNetworkConnected()
+assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time > 0, "synced again")
 print("TEST plugin OK")

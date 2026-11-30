@@ -164,9 +164,10 @@ function M.number(n)
     return s
 end
 
--- the UTF-16 view of a UTF-8 (WTF-8) string: { code units }
-function M.utf16(s)
-    local out, n, i, len = {}, 0, 1, #s
+--- Calls fn(unit) for each UTF-16 code unit of a UTF-8 (WTF-8) string. One at a time: a table of all of them takes many
+--- times the string's size, which an e-reader does not have for an article with its images.
+function M.units(s, fn)
+    local i, len = 1, #s
     while i <= len do
         local c = s:byte(i)
         local cp, size
@@ -177,11 +178,16 @@ function M.utf16(s)
         else cp, size = 0xFFFD, 1 end
         if cp >= 0x10000 then
             cp = cp - 0x10000
-            n = n + 1; out[n] = 0xD800 + math.floor(cp / 0x400)
-            n = n + 1; out[n] = 0xDC00 + cp % 0x400
-        else n = n + 1; out[n] = cp end
+            fn(0xD800 + math.floor(cp / 0x400)); fn(0xDC00 + cp % 0x400)
+        else fn(cp) end
         i = i + size
     end
+end
+
+--- The same as a table: { code units } (short strings only).
+function M.utf16(s)
+    local out, n = {}, 0
+    M.units(s, function(u) n = n + 1; out[n] = u end)
     return out
 end
 

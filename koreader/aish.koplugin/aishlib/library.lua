@@ -23,12 +23,15 @@ local render = require("aishlib.render")
 local stamps = require("aishlib.stamps")
 local marks = require("aishlib.marks")
 local epub = require("aishlib.epub")
+local books = require("aishlib.books")
 
 local M = {}
 local TYPES = { article = true, hl = true, coll = true, note = true }
 local KEY_RX = "^(%a+):([%w_%.:%-]+)$"
 M.RECORD_DIR = "r"
 M.RENDER_VERSION = "6"   -- 2: no marks in the text (KOReader's highlights keep their place); 3: chapters, key points, images; 4: made covers; 5: one-line cover band, title without the publication; 6: HTML files get their cover as KOReader's custom cover
+M.LARGE = 200 * 1024                    -- a record above this: memory is freed right after it
+M.OFFLINE_AFTER = 3                     -- so many files in a row without reaching the server: the connection is gone
 M.IMAGE_MAX = 3 * 1024 * 1024          -- one image (bytes); larger ones keep only their description
 M.IMAGES_PER_ARTICLE = 12 * 1024 * 1024
 M.IMAGE_DIR = ".images"                 -- hidden in KOReader's file browser
@@ -69,6 +72,8 @@ function M.pageKey(href)
 end
 local function looseKey(href) return (M.pageKey(href):gsub("/+$", ""):gsub("^https?://www%.", "https://"):gsub("^http://", "https://")) end
 
+local function unreachable(reason) return type(reason) == "string" and reason:find("^The server could not be reached") ~= nil end
+
 -- ── the local record store ───────────────────────────────────────────────────
 --[[--
 o = { store = webdav store, dataDir, outDir, fs = { mkdirp, exists, read, write, remove }, labels, now }
@@ -81,6 +86,7 @@ function M.new(o)
     -- what goes onto the reader: the newest `limit` articles (nil: all), archived ones only with `archive`
     self.limit = tonumber(o.limit) and tonumber(o.limit) > 0 and tonumber(o.limit) or nil
     self.archive = o.archive ~= false
+    self.favorites = o.favorites == true   -- favourites go onto the reader too, beyond the limit and from the archive
     self.sidecarCover = o.sidecarCover   -- function(file, bytes): puts a cover beside an HTML file (KOReader's custom cover)
     self.cover = o.cover    -- function(info) → PNG bytes: draws an article's cover (KOReader on the reader)
     fs.mkdirp(self.dataDir .. "/records")
@@ -98,6 +104,10 @@ function M.new(o)
     self.state = readJson(self.dataDir .. "/files.json") or {}      -- article id → { file, sig }
     self.ledger.items = self.ledger.items or {}
     self.links = readJson(self.dataDir .. "/links.json") or {}      -- article id → { hl id → { note } }: what KOReader showed at the last sync
+    -- highlights of other books (books.lua): which book files are unchanged, and what was sent of each book
+    local function noBooks() return { files = {}, links = {} } end
+    self.books = readJson(self.dataDir .. "/books.json") or noBooks()
+    self.books.files, self.books.links = self.books.files or {}, self.books.links or {}
     local dev = readJson(self.dataDir .. "/device.json") or {}
     if not dev.device then dev.device = "koreader-" .. crypto.toHex(crypto.randomBytes(5)) end
     self.device, self.clock = dev.device, { t = tonumber(dev.clock) or 0 }
@@ -108,6 +118,7 @@ function M.new(o)
         writeJson(self.dataDir .. "/index.json", self.index)
         writeJson(self.dataDir .. "/ledger.json", self.ledger)
         writeJson(self.dataDir .. "/links.json", json.object(self.links))
+        writeJson(self.dataDir .. "/books.json", json.object({ files = json.object(self.books.files), links = json.object(self.books.links) }))
         writeJson(self.dataDir .. "/device.json", { device = self.device, clock = self.clock.t })
     end
     self.save = save
@@ -149,8 +160,12 @@ function M.new(o)
             for f, x in pairs(v) do if f:sub(1, 4) == "tag:" and type(x) == "string" and x ~= "" then tags[#tags + 1] = x end end
             table.sort(tags)
             e.tg = #tags > 0 and json.array(tags) or nil
+            e.fav = json.val(v.favorite) == true   -- (missing: an entry from before the mark; looked up when favourites count)
             e.lv = 3   -- which of these the entry holds (an older entry is filled in from its record once)
         end
+        -- what belongs to a book on the reader is no article's: gather() and goneHighlights() need not read it
+        if (typ == "hl" or typ == "note") and not rec.deleted and rec.values and type(rec.values.url) == "string"
+                and rec.values.url:sub(1, #books.HOST) == books.HOST then e.bk = true end
         self.index[key] = e
     end
 
@@ -159,8 +174,24 @@ function M.new(o)
         if self.ledger.salt and self.ledger.salt ~= salt then
             for key in pairs(self.index) do fs.remove(recPath(key)) end
             self.index, self.ledger = {}, { items = {} }
+            self.books = noBooks()   -- the new library has none of them yet
         end
         self.ledger.salt = salt
+    end
+
+    -- why the copy here counts as newer than the server's, as names for the log: "here:<field>" only this reader holds
+    -- the field, "stamp:<field>" its stamp differs, "value:<field>" same stamp but another value, "rev" the revision
+    local function why(merged, remote, into)
+        local function add(k) into[k] = (into[k] or 0) + 1 end
+        local mf, rf, mv, rv = merged.f or {}, remote.f or {}, merged.values or {}, remote.values or {}
+        local any
+        for name, st in pairs(mf) do
+            local n, other = name:gsub(":.*", ":*"), rf[name]
+            if not other then add("here:" .. n); any = true
+            elseif st.h ~= other.h or st.t ~= other.t then add("stamp:" .. n); any = true
+            elseif not stamps.equal(mv[name], rv[name]) then add("value:" .. n); any = true end
+        end
+        if not any then add((merged.deleted or remote.deleted) and "deleted" or "rev") end
     end
 
     --- A record from the server: merged with the copy here (which may hold changes not sent yet).
@@ -174,6 +205,10 @@ function M.new(o)
             if res then res.changed[rec.key] = true end
         else
             local merged, changedLocal, changedRemote = stamps.mergeRecord(mine, remote)
+            if res and changedRemote and not cur.dirty then   -- nothing waited here, yet it goes back to the server
+                res.back, res.why = (res.back or 0) + 1, res.why or {}
+                why(merged, remote, res.why)
+            end
             if changedLocal or (cur.dirty and not changedRemote) then
                 store(rec.key, merged, changedRemote)
                 if res and changedLocal then res.changed[rec.key] = true end
@@ -186,40 +221,58 @@ function M.new(o)
 
     --[[--
     Downloads what changed. → { fetched, failed = { {name, reason} }, changed = { key = true }, total }, or nil, reason.
-    progress(done, todo) is called while files come in.
+    progress(done, todo) is called while files come in; returning false stops (what came in is kept).
+    opts = { plan = function(todo, new, total) before the download, seconds = stop after this long }
+    A stopped download also returns stopped = true and waiting = the files not tried this time.
     ]]
-    function self.pull(keys, progress)
+    function self.pull(keys, progress, opts)
         local list, err = self.store.list(M.RECORD_DIR)
         if not list then return nil, err end
         local todo = {}
         for _, e in ipairs(list) do
             if e.name:match("^%x+$") and self.ledger.items[e.name] ~= e.etag then todo[#todo + 1] = e end
         end
+        if opts and opts.plan then
+            local new = 0
+            for _, e in ipairs(todo) do if self.ledger.items[e.name] == nil then new = new + 1 end end
+            opts.plan(#todo, new, #list)
+        end
+        local start, seconds = self.now(), opts and opts.seconds
         local res = { fetched = 0, failed = {}, changed = {}, total = #list }
-        for i, e in ipairs(todo) do
-            if progress then progress(i - 1, #todo) end
+        local large
+        local function take(e)   -- → nil, or why the file was not taken
             local bytes, gerr = self.store.get(M.RECORD_DIR .. "/" .. e.name)
-            local reason
-            if bytes == false then reason = "gone"
-            elseif not bytes then reason = gerr
-            else
-                local text, derr = crypto.decryptFile(keys, bytes)
-                local rec = text and json.decode(text)
-                local typ, id
-                if type(rec) == "table" and type(rec.key) == "string" then typ, id = rec.key:match(KEY_RX) end
-                if not text then reason = derr
-                elseif type(rec) ~= "table" or rec.aish ~= "rec/1" or not typ or not TYPES[typ] or type(rec.rev) ~= "table" then reason = "not a record"
-                elseif crypto.nameOf(keys, typ, id) ~= e.name then reason = "name does not match its record"
-                else
-                    self.ingest(rec, e.name, e.etag, res)
-                    res.fetched = res.fetched + 1
-                end
+            if bytes == false then return "gone" end
+            if not bytes then return gerr end
+            local text, derr = crypto.decryptFile(keys, bytes)
+            large = text and #text > M.LARGE
+            local rec = text and json.decode(text)
+            local typ, id
+            if type(rec) == "table" and type(rec.key) == "string" then typ, id = rec.key:match(KEY_RX) end
+            if not text then return derr
+            elseif type(rec) ~= "table" or rec.aish ~= "rec/1" or not typ or not TYPES[typ] or type(rec.rev) ~= "table" then return "not a record"
+            elseif crypto.nameOf(keys, typ, id) ~= e.name then return "name does not match its record" end
+            self.ingest(rec, e.name, e.etag, res)
+            res.fetched = res.fetched + 1
+        end
+        local offline = 0
+        for i, e in ipairs(todo) do
+            if (progress and progress(i - 1, #todo) == false) or (seconds and i > 1 and self.now() - start >= seconds * 1000) then
+                res.stopped, res.waiting = true, #todo - i + 1
+                break
             end
+            -- one record that fails (damaged, too large for the memory) is skipped: it does not stop the sync
+            large = nil
+            local ran, reason = pcall(take, e)
+            if not ran then reason = tostring(reason) end
             if reason and reason ~= "gone" then res.failed[#res.failed + 1] = { name = e.name, reason = reason } end
+            if large or not ran then collectgarbage() end
+            offline = unreachable(reason) and offline + 1 or 0
+            if offline >= M.OFFLINE_AFTER then save(); return nil, reason end   -- what came in is kept
             if i % 25 == 0 then save() end   -- a long first run keeps what it has if it stops
         end
         save()
-        if progress then progress(#todo, #todo) end
+        if progress and not res.stopped then progress(#todo, #todo) end
         return res
     end
 
@@ -239,6 +292,14 @@ function M.new(o)
         return true
     end
     function self.setLinks(articleId, base) self.links[articleId] = base; unsaved = true end
+    --- nil (unknown to this library), "live" or "deleted"
+    function self.stateOf(key)
+        local e = self.index[key]
+        if not e then return nil end
+        return e.deleted and "deleted" or "live"
+    end
+    --- Something kept beside the records changed: saved at the next flush.
+    function self.touch() unsaved = true end
     function self.pendingCount()
         local n = 0
         for _, e in pairs(self.index) do if e.dirty then n = n + 1 end end
@@ -251,49 +312,62 @@ function M.new(o)
     end
 
     --[[--
-    Sends the changes made here. → { pushed, failed = { {key, reason} } }
+    Sends the changes made here. → { pushed, failed = { {key, reason} }, waiting = not tried this time }
+    opts = { seconds = stop after this long: the reader does not react while it sends; the rest goes at the next sync }
     ]]
-    function self.push(keys, progress)
+    function self.push(keys, progress, opts)
         local res = { pushed = 0, failed = {} }
         local todo = {}
         for key, e in pairs(self.index) do if e.dirty then todo[#todo + 1] = key end end
         table.sort(todo)
+        local offline, start = 0, self.now()
+        local seconds = opts and opts.seconds
         for i, key in ipairs(todo) do
-            if progress then progress(i - 1, #todo) end
+            if seconds and i > 1 and self.now() - start >= seconds * 1000 then res.waiting = #todo - i + 1; break end
+            if progress and progress(i - 1, #todo) == false then res.stopped, res.waiting = true, #todo - i + 1; break end
             local typ, id = key:match(KEY_RX)
             local name = crypto.nameOf(keys, typ, id)
             local path = M.RECORD_DIR .. "/" .. name
             local ok, reason
-            for attempt = 1, 2 do
-                local rec = self.record(key)
-                if not rec then reason = "the record is missing here"; break end
-                local known = self.ledger.items[name]
-                local etag, err, status = self.store.put(path, crypto.encryptFile(keys, json.encode(fileRecord(key, rec))),
-                    known and { ifMatch = known } or { ifNoneMatch = "*" })
-                if etag then
-                    self.ledger.items[name] = etag ~= "" and etag or nil
-                    self.index[key].dirty = nil
-                    ok = true; break
+            local large
+            local ran, err = pcall(function()
+                for attempt = 1, 2 do
+                    local rec = self.record(key)
+                    if not rec then reason = "the record is missing here"; break end
+                    local known = self.ledger.items[name]
+                    local text = json.encode(fileRecord(key, rec))
+                    large = #text > M.LARGE
+                    local etag, err, status = self.store.put(path, crypto.encryptFile(keys, text),
+                        known and { ifMatch = known } or { ifNoneMatch = "*" })
+                    if etag then
+                        self.ledger.items[name] = etag ~= "" and etag or nil
+                        self.index[key].dirty = nil
+                        ok = true; break
+                    end
+                    reason = err
+                    if status ~= 412 or attempt == 2 then break end
+                    -- someone else wrote it first: merge with their copy, then try once more
+                    local bytes, etagNow = self.store.get(path)
+                    if bytes == false then self.ledger.items[name] = nil
+                    elseif not bytes then reason = etagNow; break
+                    else
+                        local text, derr = crypto.decryptFile(keys, bytes)
+                        local remote = text and json.decode(text)
+                        if type(remote) ~= "table" or remote.key ~= key then reason = derr or "the server copy cannot be read, not overwriting it"; break end
+                        self.ingest(remote, name, etagNow)
+                        self.index[key].dirty = true
+                    end
                 end
-                reason = err
-                if status ~= 412 or attempt == 2 then break end
-                -- someone else wrote it first: merge with their copy, then try once more
-                local bytes, etagNow = self.store.get(path)
-                if bytes == false then self.ledger.items[name] = nil
-                elseif not bytes then reason = etagNow; break
-                else
-                    local text, derr = crypto.decryptFile(keys, bytes)
-                    local remote = text and json.decode(text)
-                    if type(remote) ~= "table" or remote.key ~= key then reason = derr or "the server copy cannot be read, not overwriting it"; break end
-                    self.ingest(remote, name, etagNow)
-                    self.index[key].dirty = true
-                end
-            end
+            end)
+            if not ran then reason = tostring(err) end
+            if large or not ran then collectgarbage() end
             if ok then res.pushed = res.pushed + 1 else res.failed[#res.failed + 1] = { key = key, reason = reason } end
+            offline = (not ok and unreachable(reason)) and offline + 1 or 0
+            if offline >= M.OFFLINE_AFTER then res.waiting = #todo - i; break end   -- the rest goes at the next sync
             if i % 25 == 0 then save() end
         end
         save(); unsaved = false
-        if progress then progress(#todo, #todo) end
+        if progress and not res.stopped then progress(#todo, #todo) end
         return res
     end
 
@@ -310,7 +384,7 @@ function M.new(o)
         if gathered then return (table.unpack or unpack)(gathered) end
         local hlByPage, notesByPage, notesByHl, collsOf = {}, {}, {}, {}
         for key, e in pairs(self.index) do
-            if not e.deleted then
+            if not e.deleted and not e.bk then
                 local typ, id = key:match(KEY_RX)
                 if typ == "hl" then
                     local r = live(key)
@@ -365,7 +439,28 @@ function M.new(o)
     function self.materialize(removeFile, progress, opts)
         opts = opts or {}
         fs.mkdirp(self.outDir)
-        -- the articles that go onto the reader: newest first, within the limit
+        -- Favourites count, and entries from before the mark do not say whether they are one: look it up once. Only the
+        -- index entry changes (no record file is written again); saved now and then, so an interrupted run goes on.
+        if self.favorites then
+            local unknown = {}
+            for key, e in pairs(self.index) do if e.fav == nil and not e.deleted and key:sub(1, 8) == "article:" then unknown[#unknown + 1] = key end end
+            for i, key in ipairs(unknown) do
+                if progress and progress(i - 1, #unknown) == false then
+                    save()
+                    return { written = {}, removed = {}, failed = {}, collections = {}, skipped = 0, articles = 0, left = 0, tabs = { inbox = {}, read = {}, archive = {} }, tags = {}, stopped = true }
+                end
+                local large
+                local ran = pcall(function()
+                    local rec = self.record(key)
+                    large = rec and rec.values and type(rec.values.content) == "string" and #rec.values.content > M.LARGE
+                    self.index[key].fav = rec and rec.values and json.val(rec.values.favorite) == true or false
+                end)
+                if large or not ran or i % 25 == 0 then collectgarbage() end
+                if i % 25 == 0 then save() end
+            end
+            if #unknown > 0 then save() end
+        end
+        -- the articles that go onto the reader: newest first, within the limit (and the favourites, when wanted)
         local allowed
         if self.limit or not self.archive then
             local list = {}
@@ -378,6 +473,12 @@ function M.new(o)
             table.sort(list, function(x, y) return x.ts > y.ts or (x.ts == y.ts and x.id > y.id) end)
             allowed = {}
             for i, it in ipairs(list) do if not self.limit or i <= self.limit then allowed[it.id] = true end end
+            if self.favorites then
+                for key, e in pairs(self.index) do
+                    local typ, id = key:match(KEY_RX)
+                    if typ == "article" and e.fav and not e.deleted then allowed[id] = true end
+                end
+            end
         end
         local function dropFiles(id, st)
             if fs.exists(st.file) then removeFile(st.file) end
@@ -385,7 +486,7 @@ function M.new(o)
             for k = 1, (st.imgs or 0) do for _, ext in ipairs({ "jpg", "png", "gif", "webp", "svg" }) do fs.remove(self.outDir .. "/" .. M.IMAGE_DIR .. "/" .. safe .. "-" .. k .. "." .. ext) end end
         end
         local hlByPage, notesByPage, _, collsOf = gather()
-        local res = { written = {}, removed = {}, collections = {}, skipped = 0, articles = 0, left = 0, tabs = { inbox = {}, read = {}, archive = {} }, tags = {} }
+        local res = { written = {}, removed = {}, failed = {}, collections = {}, skipped = 0, articles = 0, left = 0, tabs = { inbox = {}, read = {}, archive = {} }, tags = {} }
         local used = {}
         for _, st in pairs(self.state) do used[st.file] = true end
         -- the series of an EPUB: its first Kaivo collection (by name), numbered by the date the articles were saved
@@ -407,7 +508,7 @@ function M.new(o)
             local typ, id = key:match(KEY_RX)
             if typ == "article" then
                 done = done + 1
-                if progress and done % 25 == 0 then progress(done, total) end
+                if progress and progress(done, total) == false then res.stopped = true; break end
                 local st = self.state[id]
                 -- from the index when it knows the article (no record to read); else from the record
                 local rec, v
@@ -479,56 +580,69 @@ function M.new(o)
                         while used[file] or fs.exists(file) do file = self.outDir .. "/" .. name:gsub("%.%a+$", " " .. k .. "." .. self.format); k = k + 1 end
                     end
                     if not (st and st.sig == sig and fs.exists(file)) then
-                        if not v then rec = live(key); v = rec and rec.values end
-                        if v then
-                            local vals = {}
-                            for f, x in pairs(v) do vals[f] = json.val(x) end
-                            -- images saved inside the article → files in .images/ next to it (within the caps)
-                            local imgDir, safe, total, nImgs = self.outDir .. "/" .. M.IMAGE_DIR, tostring(id):gsub("[^%w%-_]", "_"), 0, 0
-                            for k = 1, (st and st.imgs or 0) do for _, ext in ipairs({ "jpg", "png", "gif", "webp", "svg" }) do fs.remove(imgDir .. "/" .. safe .. "-" .. k .. "." .. ext) end end
-                            local function image(mime, b64, k)
-                                if not self.images then return nil end
-                                local size = math.floor(#b64 * 3 / 4)
-                                if size > M.IMAGE_MAX or total + size > M.IMAGES_PER_ARTICLE then return nil end
-                                local ext = ({ jpeg = "jpg", jpg = "jpg", png = "png", gif = "gif", webp = "webp", ["svg+xml"] = "svg" })[mime]
-                                local bytes = ext and crypto.fromB64Fast(b64)
-                                if not bytes then return nil end
-                                if nImgs == 0 then fs.mkdirp(imgDir) end
-                                fs.write(imgDir .. "/" .. safe .. "-" .. k .. "." .. ext, bytes)
-                                total, nImgs = total + #bytes, math.max(nImgs, k)
-                                return M.IMAGE_DIR .. "/" .. safe .. "-" .. k .. "." .. ext
-                            end
-                            if self.format == "epub" then
-                                local tags = {}
-                                for _, tg in ipairs(e.tg or {}) do tags[#tags + 1] = tg end
-                                fs.write(file, (epub.build(vals, notes, self.labels, { id = id, keyPoints = keyPoints, tags = tags, series = series,
-                                    seriesIndex = seriesIndex, imageMax = M.IMAGE_MAX, imagesMax = self.images and M.IMAGES_PER_ARTICLE or 0, modified = M.isoToEpoch(e.ts), cover = self.cover })))
-                            else
-                                fs.write(file, render.article(vals, {}, notes, self.labels, { keyPoints = keyPoints, image = image }))
-                                -- an HTML file has no place for a cover: KOReader takes one from the sidecar (cover.jpg in <book>.sdr)
-                                if self.cover and self.sidecarCover then
-                                    local ok, bytes = pcall(self.cover, epub.coverInfo(vals, e.tg))
-                                    if ok and type(bytes) == "string" and (bytes:sub(1, 2) == "\255\216" or bytes:sub(1, 4) == "\137PNG") then pcall(self.sidecarCover, file, bytes) end
+                        local large
+                        local ran, err = pcall(function()
+                            if not v then rec = live(key); v = rec and rec.values end
+                            if v then
+                                large = type(v.content) == "string" and #v.content > M.LARGE
+                                local vals = {}
+                                for f, x in pairs(v) do vals[f] = json.val(x) end
+                                -- images saved inside the article → files in .images/ next to it (within the caps)
+                                local imgDir, safe, total, nImgs = self.outDir .. "/" .. M.IMAGE_DIR, tostring(id):gsub("[^%w%-_]", "_"), 0, 0
+                                for k = 1, (st and st.imgs or 0) do for _, ext in ipairs({ "jpg", "png", "gif", "webp", "svg" }) do fs.remove(imgDir .. "/" .. safe .. "-" .. k .. "." .. ext) end end
+                                local function image(mime, b64, k)
+                                    if not self.images then return nil end
+                                    local size = math.floor(#b64 * 3 / 4)
+                                    if size > M.IMAGE_MAX or total + size > M.IMAGES_PER_ARTICLE then return nil end
+                                    local ext = ({ jpeg = "jpg", jpg = "jpg", png = "png", gif = "gif", webp = "webp", ["svg+xml"] = "svg" })[mime]
+                                    local bytes = ext and crypto.fromB64Fast(b64)
+                                    if not bytes then return nil end
+                                    if nImgs == 0 then fs.mkdirp(imgDir) end
+                                    fs.write(imgDir .. "/" .. safe .. "-" .. k .. "." .. ext, bytes)
+                                    total, nImgs = total + #bytes, math.max(nImgs, k)
+                                    return M.IMAGE_DIR .. "/" .. safe .. "-" .. k .. "." .. ext
                                 end
+                                if self.format == "epub" then
+                                    local tags = {}
+                                    for _, tg in ipairs(e.tg or {}) do tags[#tags + 1] = tg end
+                                    fs.write(file, (epub.build(vals, notes, self.labels, { id = id, keyPoints = keyPoints, tags = tags, series = series,
+                                        seriesIndex = seriesIndex, imageMax = M.IMAGE_MAX, imagesMax = self.images and M.IMAGES_PER_ARTICLE or 0, modified = M.isoToEpoch(e.ts), cover = self.cover })))
+                                else
+                                    fs.write(file, render.article(vals, {}, notes, self.labels, { keyPoints = keyPoints, image = image }))
+                                    -- an HTML file has no place for a cover: KOReader takes one from the sidecar (cover.jpg in <book>.sdr)
+                                    if self.cover and self.sidecarCover then
+                                        local ok, bytes = pcall(self.cover, epub.coverInfo(vals, e.tg))
+                                        if ok and type(bytes) == "string" and (bytes:sub(1, 2) == "\255\216" or bytes:sub(1, 4) == "\137PNG") then pcall(self.sidecarCover, file, bytes) end
+                                    end
+                                end
+                                res.written[#res.written + 1] = file
+                                st = { imgs = nImgs }
                             end
-                            res.written[#res.written + 1] = file
-                            st = { imgs = nImgs }
+                        end)
+                        if not ran then   -- tried again at the next sync (no signature kept)
+                            res.failed[#res.failed + 1] = { id = id, reason = tostring(err) }
+                            sig = nil
                         end
+                        v, rec = nil, nil
+                        if large or not ran then collectgarbage() end
                     end
-                    -- the file's date is the day it was saved in Kaivo: "sort by date modified" lists the newest first
-                    local mt = M.isoToEpoch(e.ts)
-                    if mt and fs.touch and (not self.state[id] or self.state[id].mt ~= mt or res.written[#res.written] == file) then fs.touch(file, mt) end
-                    used[file] = true
-                    self.state[id] = { file = file, sig = sig, imgs = st and st.imgs or 0, mt = mt }
-                    -- the Kaivo tabs and tags
-                    local item = { file = file, ts = e.ts or "" }
-                    local tab = e.ar and "archive" or (e.ra and "read" or "inbox")
-                    table.insert(res.tabs[tab], item)
-                    for _, tg in ipairs(e.tg or {}) do
-                        res.tags[tg] = res.tags[tg] or {}
-                        table.insert(res.tags[tg], item)
+                    if not fs.exists(file) then res.articles = res.articles - 1   -- not written: no entry, tried again
+                    else
+                        -- the file's date is the day it was saved in Kaivo: "sort by date modified" lists the newest first
+                        local mt = M.isoToEpoch(e.ts)
+                        if mt and fs.touch and (not self.state[id] or self.state[id].mt ~= mt or res.written[#res.written] == file) then fs.touch(file, mt) end
+                        used[file] = true
+                        self.state[id] = { file = file, sig = sig, imgs = st and st.imgs or 0, mt = mt }
+                        -- the Kaivo tabs and tags
+                        local item = { file = file, ts = e.ts or "" }
+                        local tab = e.ar and "archive" or (e.ra and "read" or "inbox")
+                        table.insert(res.tabs[tab], item)
+                        for _, tg in ipairs(e.tg or {}) do
+                            res.tags[tg] = res.tags[tg] or {}
+                            table.insert(res.tags[tg], item)
+                        end
+                        if collsOf[id] then res.collections[file] = collsOf[id] end
                     end
-                    if collsOf[id] then res.collections[file] = collsOf[id] end
                 end
             end
         end
@@ -585,7 +699,7 @@ function M.new(o)
             local typ, id = key:match(KEY_RX)
             if typ == "hl" then
                 if e.deleted then gone[id] = true
-                else
+                elseif not e.bk then
                     local r = self.record(key)
                     if r and (r.deleted or (r.values and json.val(r.values.dismissed))) then gone[id] = true end
                 end
@@ -632,6 +746,7 @@ function M.new(o)
         end
         for key in pairs(self.index) do fs.remove(recPath(key)) end
         self.index, self.ledger, self.links, self.state = {}, { items = {} }, {}, {}
+        self.books.files = {}   -- what was sent of the other books stays known: the books themselves are as before
         gathered = nil; unsaved = false
         writeJson(self.dataDir .. "/files.json", self.state)
         save()
