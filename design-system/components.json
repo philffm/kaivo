@@ -1608,6 +1608,7 @@
       "dont": [
         "Highlight without a button press: selecting text must stay free for copying"
       ]
-    }
+    },
+    {"name": "Dock sheet", "status": "beta", "purpose": "Home page: a bar at the bottom edge that grows into the app (sheet, kept small in the corner, or full size).", "selectors": [".dsheet", ".dsheet-nav", ".dsheet-tab", ".dsheet-bar", ".dsheet-ctl", ".dsheet-frame", ".dsheet-scrim"], "source": ["plugin/src/modules/dockSheet.js"], "figmaPending": true, "variants": {"State": ["Closed", "Sheet", "Pinned", "Full"]}, "props": {}, "a11y": ["Tabs are buttons with the screen name; the open one is aria-pressed", "Escape and a click beside the sheet close it (not while kept in the corner)", "Focus moves into the app when it opens and back to the opener when it closes"], "do": [], "dont": []}
   ]
 }

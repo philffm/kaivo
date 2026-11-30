@@ -6353,3 +6353,35 @@ html[data-compact] :is(#graphContainer, #feedGraph):not(.legend-open) :is(.graph
 html[data-compact] .legend-open .graph-controls-bottom-right { inset-inline: 8px; bottom: 66px; max-width: none; align-items: stretch; padding: 8px; border: 1px solid var(--outline); border-radius: 14px; background: var(--bg-page); }
 html[data-compact] .legend-open .graph-controls-bottom-right .graph-legend { justify-content: flex-start; }
 html[data-compact] .legend-open .graph-controls-bottom-center { top: calc(var(--graph-topbar-h, 46px) + 64px) !important; bottom: auto !important; }
+
+/* ── Dock sheet ── the home page's dock that grows into the app (modules/dockSheet.js). States on .dsheet[data-state]:
+   closed (a bar at the bottom edge), sheet, pin (small, in the corner, the page stays usable), full. */
+.dsheet { --dsheet-w: min(300px, calc(100% - 24px)); --dsheet-h: 76px; position: fixed; inset-block-end: 16px; inset-inline-start: calc((100% - var(--dsheet-w)) / 2); width: var(--dsheet-w); height: var(--dsheet-h); z-index: var(--z-sheet); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; background: var(--surface-sheet); border: 1px solid var(--outline); border-radius: var(--radius-sheet); box-shadow: var(--elevation-sheet); transition: inset-inline-start var(--duration-slower) var(--easing-decelerate), inset-block-end var(--duration-slower) var(--easing-decelerate), width var(--duration-slower) var(--easing-decelerate), height var(--duration-slower) var(--easing-decelerate); }
+.dsheet[data-state='sheet'] { --dsheet-w: min(560px, calc(100% - 24px)); --dsheet-h: calc(100dvh - 40px); }
+.dsheet[data-state='pin'] { --dsheet-w: 400px; --dsheet-h: min(640px, calc(100dvh - 32px)); inset-inline-start: calc(100% - var(--dsheet-w) - 16px); }
+.dsheet[data-state='full'] { --dsheet-w: calc(100% - 24px); --dsheet-h: calc(100dvh - 24px); inset-block-end: 12px; }
+
+.dsheet-nav { flex: 1 1 auto; display: flex; justify-content: center; align-items: center; gap: 4px; padding: 6px 8px; }
+.dsheet-nav[hidden], .dsheet-bar[hidden], .dsheet-scrim[hidden] { display: none; }
+.dsheet-tab { flex: 1 1 0; width: auto; min-width: 0; height: 60px; margin: 0; padding: 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: var(--radius-md); background: transparent; box-shadow: none; color: var(--text-secondary); font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; transition: background var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard); }
+.dsheet-tab:hover { background: var(--accent-soft); color: var(--accent); }
+.dsheet-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
+.dsheet-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dsheet-bar { flex: none; display: flex; justify-content: flex-end; gap: 4px; padding: 4px 10px; border-block-end: 1px solid var(--outline); }
+.dsheet-ctl { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; box-shadow: none; color: var(--text-muted); cursor: pointer; }
+.dsheet-ctl:hover { background: var(--accent-soft); color: var(--accent); }
+.dsheet-ctl[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.dsheet-ctl:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
+
+.dsheet-frame { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: var(--surface-sheet); color-scheme: light dark; }
+.dsheet[data-state='closed'] .dsheet-frame { position: absolute; width: 0; height: 0; visibility: hidden; }
+.dsheet-scrim { position: fixed; inset: 0; z-index: calc(var(--z-sheet) - 1); width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--sheet-scrim); box-shadow: none; cursor: default; }
+.dsheet-scrim:hover { background: var(--sheet-scrim); }
+.dsheet-scrim:active, .dsheet-tab:active, .dsheet-ctl:active { transform: none; }
+
+@media (max-width: 719px) {
+  .dsheet[data-state='sheet'] { --dsheet-w: 100%; --dsheet-h: calc(100dvh - 12px); inset-block-end: 0; border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; }
+  .dsheet-bar { display: none; }
+}
+@media print { .dsheet, .dsheet-scrim { display: none; } }

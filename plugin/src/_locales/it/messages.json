@@ -8242,5 +8242,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Visibile nelle tue note"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "Tieni piccolo nell’angolo"
+  },
+  "f_full_size_ebed": {
+    "message": "Dimensione intera"
   }
 }

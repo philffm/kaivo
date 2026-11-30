@@ -8242,5 +8242,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "ノートに表示されます"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "右下に小さく固定"
+  },
+  "f_full_size_ebed": {
+    "message": "全体表示"
   }
 }

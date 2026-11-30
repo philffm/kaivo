@@ -8242,5 +8242,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Показывается в ваших заметках"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "Оставить маленьким в углу"
+  },
+  "f_full_size_ebed": {
+    "message": "Полный размер"
   }
 }

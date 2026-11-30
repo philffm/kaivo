@@ -8242,5 +8242,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "顯示在你的筆記中"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "縮小固定在角落"
+  },
+  "f_full_size_ebed": {
+    "message": "完整大小"
   }
 }

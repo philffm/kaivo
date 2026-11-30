@@ -8524,5 +8524,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Näkyy muistiinpanoissasi"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "Pidä pienenä kulmassa"
+  },
+  "f_full_size_ebed": {
+    "message": "Täysi koko"
   }
 }

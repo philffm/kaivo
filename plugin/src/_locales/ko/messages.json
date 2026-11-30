@@ -8224,5 +8224,11 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "내 노트에 표시됨"
+  },
+  "f_keep_it_small_in_the_corner_27b7": {
+    "message": "구석에 작게 고정"
+  },
+  "f_full_size_ebed": {
+    "message": "전체 크기"
   }
 }

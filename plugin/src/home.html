@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="appDock.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home">
@@ -113,11 +112,13 @@
     <p id="hmStatus" class="hm-status" role="status" aria-live="polite" hidden></p>
     <div id="hmGrid" class="hm-grid"></div>
   </main>
-  <nav class="hm-rail" aria-label="App">
-    <button type="button" class="hm-rail-btn" data-screen="feeds" aria-pressed="false" aria-label="Feeds" title="Feeds"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-newspaper"/></svg></button>
-    <button type="button" class="hm-rail-btn" data-screen="history" aria-pressed="false" aria-label="History" title="History"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-clock"/></svg></button>
-    <button type="button" class="hm-rail-btn" data-screen="notes" aria-pressed="false" aria-label="Notes" title="Notes"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-sticky-note"/></svg></button>
-  </nav>
+  <div id="hmDock" class="dsheet">
+    <nav class="dsheet-nav" aria-label="App">
+      <button type="button" class="dsheet-tab" data-screen="feeds" aria-pressed="false" aria-label="Feeds" title="Feeds"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-newspaper"/></svg><span class="dsheet-label">Feeds</span></button>
+      <button type="button" class="dsheet-tab" data-screen="history" aria-pressed="false" aria-label="History" title="History"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-clock"/></svg><span class="dsheet-label">History</span></button>
+      <button type="button" class="dsheet-tab" data-screen="notes" aria-pressed="false" aria-label="Notes" title="Notes"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#i-sticky-note"/></svg><span class="dsheet-label">Notes</span></button>
+    </nav>
+  </div>
   <script type="module" src="home.js"></script>
 </body>
 </html>
