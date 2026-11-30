@@ -8525,10 +8525,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Notlarında görünüyor"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Köşede küçük tut"
-  },
   "f_full_size_ebed": {
     "message": "Tam boyut"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Pencereyi taşı"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Rıhtımdan ayır"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Rıhtıma tuttur"
   }
 }

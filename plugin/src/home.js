@@ -215,7 +215,7 @@ const builders = {
 };
 const LABELS = { graph: 'Your topics', quiz: 'Time to repeat', gaps: 'Started, never deepened', briefing: 'Today at a glance', continue: 'Continue reading', recent: 'Recently saved', quote: 'From your highlights', stats: 'Your library' };
 
-const dockPrefs = { dock: undefined, sheet: undefined };   // dock: the width of the side panel (still kept); sheet: how the dock sheet opens
+const dockPrefs = { dock: undefined, sheet: undefined, pos: undefined };   // dock: the side panel's width (still kept); sheet, pos: how and where the dock's window opens
 // The size of a card on the wide page, in rows of the grid (eight rows fill the window): the defaults below, or what the user dragged / set. The columns are fixed by kind.
 const DEFAULT_ROWS = { briefing: 8, quote: 2, stats: 2, continue: 3, recent: 3, graph: 3, quiz: 2, gaps: 3 }, COLS = { briefing: 2, graph: 2 };
 const MIN_ROWS = 1, MAX_ROWS = 14;
@@ -223,7 +223,7 @@ let userSizes = {};
 const rowsOf = (w) => Math.min(MAX_ROWS, Math.max(MIN_ROWS, Number(userSizes[w]) || DEFAULT_ROWS[w] || 3));
 let dayLineOn = true, recapNoteWanted = false, dayShift = 0, dayOwn = null;   // the line under the greeting: shown, the AI note asked for, "New line" steps, what the user saved
 let userOrder = [];   // the order of the cards the user arranged (widget ids); the briefing stays on the left, the others follow it
-const savePrefs = () => { try { chrome.storage.local.set({ [PREFS_KEY]: { hidden, dock: dockPrefs.dock, sheet: dockPrefs.sheet, order: userOrder, sizes: userSizes, dayLine: dayLineOn } }); } catch (_) { /* optional */ } };
+const savePrefs = () => { try { chrome.storage.local.set({ [PREFS_KEY]: { hidden, dock: dockPrefs.dock, sheet: dockPrefs.sheet, pos: dockPrefs.pos, order: userOrder, sizes: userSizes, dayLine: dayLineOn } }); } catch (_) { /* optional */ } };
 /** Position of a card: where the user put it, else its place in the default order. */
 const rank = (w) => { const i = userOrder.indexOf(w); return i >= 0 ? i : userOrder.length + WIDGETS.indexOf(w); };
 const byRank = (list) => [...list].sort((a, b) => rank(a) - rank(b));
@@ -416,7 +416,7 @@ async function init() {
   const hour = new Date().getHours();
   $('hmGreeting').textContent = { night: T('Good night'), morning: T('Good morning'), afternoon: T('Good afternoon'), evening: T('Good evening') }[greetingKey(hour)];
   bindSearchKeys();
-  dock = createDockSheet({ host: $('hmDock'), startScreen: 'history', onChange: (isOpen, screen) => document.querySelectorAll('[data-screen]').forEach((b) => b.setAttribute('aria-pressed', String(isOpen && b.dataset.screen === screen))), getMode: () => dockPrefs.sheet, saveMode: (m) => { dockPrefs.sheet = m; savePrefs(); } });
+  dock = createDockSheet({ host: $('hmDock'), startScreen: 'history', titles: SECTION, getPosition: () => dockPrefs.pos, savePosition: (p) => { dockPrefs.pos = p; savePrefs(); }, onChange: (isOpen, screen) => document.querySelectorAll('[data-screen]').forEach((b) => b.setAttribute('aria-pressed', String(isOpen && b.dataset.screen === screen))), getMode: () => dockPrefs.sheet, saveMode: (m) => { dockPrefs.sheet = m; savePrefs(); } });
   document.querySelectorAll('[data-screen]').forEach((b) => b.addEventListener('click', () => dock.toggle(b.dataset.screen)));   // the rail and Settings: the same screen again closes the app
   await loadData();
   render(); mountSearch();
@@ -507,7 +507,7 @@ async function loadData() {
   try {
     const got = await chrome.storage.local.get({ [PREFS_KEY]: {}, [SK.feedItems]: [], [SK.feedBackground]: {}, [SK.feedRecaps]: {}, [SK.feedSettings]: {} });
     hidden = Array.isArray(got[PREFS_KEY].hidden) ? got[PREFS_KEY].hidden : [];
-    if (got[PREFS_KEY].dock) dockPrefs.dock = got[PREFS_KEY].dock; if (got[PREFS_KEY].sheet) dockPrefs.sheet = got[PREFS_KEY].sheet;
+    if (got[PREFS_KEY].dock) dockPrefs.dock = got[PREFS_KEY].dock; if (got[PREFS_KEY].sheet) dockPrefs.sheet = got[PREFS_KEY].sheet; if (got[PREFS_KEY].pos) dockPrefs.pos = got[PREFS_KEY].pos;
     userOrder = Array.isArray(got[PREFS_KEY].order) ? got[PREFS_KEY].order.filter((w) => WIDGETS.includes(w)) : [];
     dayLineOn = got[PREFS_KEY].dayLine !== false;
     recapNoteWanted = (got[SK.feedSettings] || {}).recapNote === true;

@@ -663,13 +663,14 @@ Highlight a passage in the briefing of the home page: select text, press the but
 
 Status: beta · not in Figma yet
 
-Home page: a bar at the bottom edge that grows into the app (sheet, kept small in the corner, or full size).
+Home page: a dock at the bottom edge out of which the app grows as a window (attached, detached and movable, or full size).
 
-- CSS: `.dsheet`, `.dsheet-nav`, `.dsheet-tab`, `.dsheet-bar`, `.dsheet-ctl`, `.dsheet-frame`, `.dsheet-scrim`
+- CSS: `.dsheet`, `.dsheet-dock`, `.dsheet-nav`, `.dsheet-tab`, `.dsheet-bar`, `.dsheet-handle`, `.dsheet-ctl`, `.dsheet-frame`, `.dsheet-scrim`
 - Source: `plugin/src/modules/dockSheet.js`
-- Variants: State (Closed / Sheet / Pinned / Full)
-- Tokens: `--accent`, `--accent-soft`, `--duration-fast`, `--duration-slower`, `--easing-decelerate`, `--easing-standard`, `--elevation-sheet`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--font-ui`, `--fs-xs`, `--outline`, `--radius-md`, `--radius-sheet`, `--radius-sm`, `--sheet-scrim`, `--surface-sheet`, `--text-muted`, `--text-secondary`, `--z-sheet`
+- Variants: State (Closed / Sheet / Floating / Full)
+- Tokens: `--accent`, `--accent-soft`, `--duration-fast`, `--duration-slower`, `--easing-decelerate`, `--easing-standard`, `--elevation-sheet`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--font-ui`, `--fs-base`, `--fs-xs`, `--outline`, `--radius-md`, `--radius-sheet`, `--radius-sm`, `--sheet-scrim`, `--surface-sheet`, `--text-muted`, `--text-primary`, `--text-secondary`, `--z-sheet`
 - Accessibility:
   - Tabs are buttons with the screen name; the open one is aria-pressed
-  - Escape and a click beside the sheet close it (not while kept in the corner)
+  - Escape and a click beside the window close it (not while detached)
+  - The detached window moves with the arrow keys on its title
   - Focus moves into the app when it opens and back to the opener when it closes

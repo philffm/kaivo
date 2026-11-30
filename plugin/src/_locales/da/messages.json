@@ -8525,10 +8525,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Vises i dine noter"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Behold lille i hjørnet"
-  },
   "f_full_size_ebed": {
     "message": "Fuld størrelse"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Flyt vinduet"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Løsn fra docken"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Fastgør til docken"
   }
 }

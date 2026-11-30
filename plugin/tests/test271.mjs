@@ -183,19 +183,29 @@ const refresh = d.querySelector('.hm-refresh');
 assert(refresh && refresh.getAttribute('aria-label') === 'Update briefing', 'the briefing is 3 hours old: an update button sits next to the time');
 refresh.click(); await tick(60);
 assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.dsheet-frame').src), 'it opens the app on Feeds with that day\'s briefing: ' + d.querySelector('iframe.dsheet-frame').src);
-// the dock bar (Feeds, History, Notes) at the bottom grows into the app; closing goes back to the bar and keeps the app loaded
+// the dock bar (Feeds, History, Notes) at the bottom grows into a window with its own title bar; it can leave the dock
 {
-  const host = d.getElementById('hmDock'), tabs = [...host.querySelectorAll('.dsheet-tab')]; assert.deepEqual(tabs.map((b) => b.dataset.screen), ['feeds', 'history', 'notes']);
+  const host = d.getElementById('hmDock'), dockBar = d.querySelector('.dsheet-dock'), tabs = [...dockBar.querySelectorAll('.dsheet-tab')]; assert.deepEqual(tabs.map((b) => b.dataset.screen), ['feeds', 'history', 'notes']);
   assert(d.querySelector('.hm-appbar [data-screen="settings"]') && !d.querySelector('.hm-appbar [data-screen="feeds"]'), 'Settings sits in the header; the three screens in the dock');
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick(20);
-  assert.equal(host.dataset.state, 'closed', 'Esc closes the sheet'); assert(d.querySelector('.dsheet-scrim').hidden && !host.querySelector('.dsheet-nav').hidden);
+  const esc = () => d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  esc(); await tick(20);
+  assert.equal(host.dataset.state, 'closed', 'Esc closes the window'); assert(d.querySelector('.dsheet-scrim').hidden && !dockBar.hidden);
   const [feedsBtn, , notesBtn] = tabs; feedsBtn.click(); await tick(60);
-  assert(host.dataset.state === 'sheet' && /#feeds$/.test(host.querySelector('iframe.dsheet-frame').src) && feedsBtn.getAttribute('aria-pressed') === 'true', 'a tab opens the sheet on its screen');
-  assert(host.querySelector('.dsheet-nav').hidden && !host.querySelector('.dsheet-bar').hidden && !d.querySelector('.dsheet-scrim').hidden, 'the bar gives way to the app, the page steps back');
-  host.querySelector('.dsheet-pin').click(); await tick(20);
-  assert(host.dataset.state === 'pin' && d.querySelector('.dsheet-scrim').hidden, 'kept small in the corner: the page stays usable');
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick(20);
-  assert.equal(host.dataset.state, 'pin', 'Esc leaves a kept sheet where it is');
+  assert(host.dataset.state === 'sheet' && /host=sheet.*#feeds$/.test(host.querySelector('iframe.dsheet-frame').src) && feedsBtn.getAttribute('aria-pressed') === 'true', 'a tab opens the window on its screen');
+  assert(!dockBar.hidden && !host.querySelector('.dsheet-bar').hidden && !d.querySelector('.dsheet-scrim').hidden, 'the dock stays, the window grows above it, the page steps back');
+  assert.equal(host.querySelector('.dsheet-handle').textContent, 'Feeds', 'the title bar names the screen');
+  assert.deepEqual([...host.querySelectorAll('.dsheet-bar button')].map((b) => b.getAttribute('aria-label') || 'handle'), ['handle', 'Settings', 'Detach from the dock', 'Full size', 'Close']);
+  const attach = host.querySelector('.dsheet-attach'); attach.click(); await tick(20);
+  assert(host.dataset.state === 'float' && d.querySelector('.dsheet-scrim').hidden && !dockBar.hidden && attach.getAttribute('aria-label') === 'Attach to the dock', 'detached: the page stays usable and the dock is back');
+  esc(); await tick(20); assert.equal(host.dataset.state, 'float', 'Esc leaves a detached window where it is');
+  const left = () => parseInt(host.style.getPropertyValue('--dsheet-x'), 10), before = left();
+  host.querySelector('.dsheet-handle').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })); await tick(20);
+  assert.equal(left(), before - 24, 'the arrow keys on the title move it');
+  notesBtn.click(); await tick(60); assert(host.dataset.state === 'float' && /#notes$/.test(host.querySelector('iframe').src), 'the dock switches the screen of the detached window');
+  attach.click(); await tick(20); assert.equal(host.dataset.state, 'sheet', 'attached again');
+  const bar = host.querySelector('.dsheet-bar'), at = (type, x, y) => { const e = new w.MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y }); bar.dispatchEvent(e); };
+  at('pointerdown', 400, 40); at('pointermove', 600, 200); at('pointerup', 600, 200); await tick(20);
+  assert(host.dataset.state === 'float' && !host.classList.contains('dsheet-dragging'), 'dragging the title bar detaches it');
   host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'full');
   host.querySelector('.dsheet-full').click(); await tick(20); assert.equal(host.dataset.state, 'sheet');
   d.querySelector('.dsheet-scrim').click(); await tick(20);
@@ -203,6 +213,7 @@ assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.dsheet-frame').src), 'it
   assert(host.querySelector('iframe.dsheet-frame'), 'the app stays loaded');
   notesBtn.click(); await tick(60);
   assert(/#notes$/.test(host.querySelector('iframe.dsheet-frame').src) && notesBtn.getAttribute('aria-pressed') === 'true' && host.querySelectorAll('iframe').length === 1, 'the next opening reuses it, on the chosen screen');
+  host.querySelector('.dsheet-close').click(); await tick(20); assert.equal(host.dataset.state, 'closed', 'Close sits in the title bar');
 }
 // the library numbers sit above their labels (labels wrap differently, the numbers stay in one line)
 {

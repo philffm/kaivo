@@ -8243,10 +8243,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Visibile nelle tue note"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Tieni piccolo nell’angolo"
-  },
   "f_full_size_ebed": {
     "message": "Dimensione intera"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Sposta la finestra"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Stacca dal dock"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Aggancia al dock"
   }
 }

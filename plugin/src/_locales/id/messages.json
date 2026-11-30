@@ -8525,10 +8525,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Tampil di catatan Anda"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Tetap kecil di sudut"
-  },
   "f_full_size_ebed": {
     "message": "Ukuran penuh"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Pindahkan jendela"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Lepas dari dok"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Pasang ke dok"
   }
 }

@@ -8243,10 +8243,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "顯示在你的筆記中"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "縮小固定在角落"
-  },
   "f_full_size_ebed": {
     "message": "完整大小"
+  },
+  "f_move_the_window_0a25": {
+    "message": "移動視窗"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "從 Dock 分離"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "固定到 Dock"
   }
 }

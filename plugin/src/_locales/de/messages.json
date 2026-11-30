@@ -8324,10 +8324,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Steht in deinen Notizen"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Klein in der Ecke behalten"
-  },
   "f_full_size_ebed": {
     "message": "Volle Größe"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Fenster verschieben"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Vom Dock lösen"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Ans Dock andocken"
   }
 }

@@ -8689,10 +8689,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "Shown in your notes"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "Keep it small in the corner"
-  },
   "f_full_size_ebed": {
     "message": "Full size"
+  },
+  "f_move_the_window_0a25": {
+    "message": "Move the window"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "Detach from the dock"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "Attach to the dock"
   }
 }

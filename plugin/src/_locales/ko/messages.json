@@ -8225,10 +8225,16 @@
   "f_shown_in_your_notes_9b71": {
     "message": "내 노트에 표시됨"
   },
-  "f_keep_it_small_in_the_corner_27b7": {
-    "message": "구석에 작게 고정"
-  },
   "f_full_size_ebed": {
     "message": "전체 크기"
+  },
+  "f_move_the_window_0a25": {
+    "message": "창 이동"
+  },
+  "f_detach_from_the_dock_9bc8": {
+    "message": "독에서 분리"
+  },
+  "f_attach_to_the_dock_1111": {
+    "message": "독에 붙이기"
   }
 }

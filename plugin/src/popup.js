@@ -210,6 +210,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else if (surface === 'tab') {
             popoutBtn.hidden = true;   // already a full page: closing is the browser tab's job
         } else if (surface === 'float') {
+            if (new URLSearchParams(location.search).get('host') === 'sheet') document.body.dataset.host = 'sheet';   // the dock sheet brings the title bar
             // Floating panel in the reader: the button closes it (the hosting page removes the iframe).
             setIcon(popoutBtn, 'x', 'icon--lg');
             popoutBtn.title = T('Close'); popoutBtn.setAttribute('aria-label', T('Close'));
