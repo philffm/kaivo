@@ -1,6 +1,6 @@
 # App Review notes (draft, 2026-11-30)
 
-Paste the English text below into App Store Connect, version page, "App Review Information". Fill in the two marks first.
+Paste the English text below into App Store Connect, version page, "App Review Information".
 Nothing here has been entered yet.
 
 ---
@@ -15,15 +15,16 @@ Kaivo is a reading app with a Safari web extension.
 3. The tab "Page" summarizes the open page. What you save appears in the app's Library.
 
 **AI summaries for the review**
-Summaries come from a provider the user chooses: byPhil Cloud (our hosted option), the user's own API key, or a model
-server in the user's own network. For the review you can use:
-[TEST ACCOUNT: e-mail address and how the one-time code reaches the reviewer, OR a test API key and its provider]
+Summaries come from a provider the user chooses: byPhil Cloud (our hosted option, part of the Support Pass), the
+user's own API key, or a model server in the user's own network. For the review: sign in with Apple in the app
+(Settings > Account and Support Pass) and buy the Support Pass as a sandbox purchase; the app then summarizes through
+byPhil Cloud. No test account is needed.
 
 Before the first request to a server on the internet, the extension and the app name the recipient and ask for
 permission. The permission can be withdrawn under Models & API (extension) and Model (app).
 
 **Support Pass (in-app subscription)**
-Settings (gear) > Account and Support Pass > sign in with the test account above > Support Pass. Two auto-renewable
+Settings (gear) > Account and Support Pass > Sign in with Apple > Support Pass. Two auto-renewable
 subscriptions, monthly and yearly; "Restore purchases" is on the same screen, with the terms of use and the privacy
 policy. The pass unlocks (a) AI summaries from byPhil Cloud and (b) Kaivo Cloud, encrypted storage that keeps the
 library on all devices: Settings > Sync > Kaivo Cloud. The account is needed because the pass and the stored library
@@ -45,10 +46,8 @@ Audio: reading articles aloud and playing podcast episodes. Fetch: refreshing th
 ---
 
 Before sending:
-* This repository is public: type the test account into App Store Connect only, never into this file.
-* The test account must work without a code that only we receive (open: a fixed code for one review address, set on the
-  server only).
-* That account must stand in `BILLING_TESTERS` on the server, or the reviewer's sandbox purchase unlocks nothing.
+* Sign in with Apple lets the reviewer in with any Apple ID. Before submitting set `APPLE_SANDBOX_OPEN=true` on the
+  server, so that the reviewer's sandbox purchase unlocks the pass; set it back to false after the approval.
 * The Paid Apps agreement must be active, the server deployed with `APPLE_APP_ID` and the `CLOUD_S3_*` values, and the
   notification address entered, before the app is submitted.
 * Check the menu names above on the build that is submitted.

@@ -188,6 +188,28 @@ final class AccountTests: XCTestCase {
         XCTAssertTrue(String(decoding: FakeByPhil.asked.last!.body, as: UTF8.self).contains("DELETE"))
     }
 
+    func testSignInWithAppleAndAFreshConfirmationBeforeDeleting() async {
+        FakeByPhil.answer("/v1/auth/apple", 200, #"{"success":true,"token":"\#(FakeByPhil.token(ends: .now + 90 * 86_400))","record":\#(user)}"#)
+        let account = account()
+        let nonce = AppleSignIn.newNonce()
+        XCTAssertEqual(nonce.count, 64)
+        XCTAssertEqual(AppleSignIn.hashed("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        await account.signInWithApple(identityToken: "from-apple", nonce: nonce)
+        XCTAssertEqual(account.session?.apple, true)
+        let sent = String(decoding: FakeByPhil.asked.last!.body, as: UTF8.self)
+        XCTAssertTrue(sent.contains("from-apple") && sent.contains(nonce))
+        FakeByPhil.answer("/v1/auth/delete-account", 200, #"{"success":true}"#)
+        let stopped = await account.delete(confirm: { nil })
+        XCTAssertEqual(stopped, .failed)
+        XCTAssertTrue(account.signedIn, "without the confirmation nothing is deleted")
+        let gone = await account.delete(confirm: { "apple-code" })
+        XCTAssertEqual(gone, .done)
+        XCTAssertTrue(String(decoding: FakeByPhil.asked.last!.body, as: UTF8.self).contains("apple-code"))
+        FakeByPhil.answer("/v1/auth/apple", 400, #"{"success":false,"code":"no_email"}"#)
+        await account.signInWithApple(identityToken: "t", nonce: nonce)
+        XCTAssertEqual(account.problem, .appleNoEmail)
+    }
+
     func testWhatATransactionDoesAfterTheAnswer() {
         XCTAssertEqual(PassStore.settle(ByPhilAPI.Offline()).finish, false)
         XCTAssertEqual(PassStore.settle(ByPhilAPI.Refused(status: 500, code: "")).finish, false)

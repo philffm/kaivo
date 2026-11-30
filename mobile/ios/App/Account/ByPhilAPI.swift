@@ -82,6 +82,11 @@ struct ByPhilAPI: Sendable {
         try read(Signed.self, from: await send("v1/auth/verify-otp", body: ["otpId": otpId, "code": code]))
     }
 
+    /// Signs in with Apple's signed identity token; `nonce` is the value whose hash went into the request to Apple.
+    func apple(identityToken: String, nonce: String) async throws -> Signed {
+        try read(Signed.self, from: await send("v1/auth/apple", body: ["identity_token": identityToken, "nonce": nonce]))
+    }
+
     func me(token: String) async throws -> User {
         struct Answer: Decodable { let record: User }
         return try read(Answer.self, from: await send("v1/auth/me", method: "GET", token: token)).record
@@ -93,9 +98,12 @@ struct ByPhilAPI: Sendable {
     }
 
     /// true when a subscription bought with Apple goes on: only the buyer can end that one.
-    func deleteAccount(token: String) async throws -> Bool {
+    /// `appleCode`: from a fresh confirmation, for an account that signs in with Apple.
+    func deleteAccount(token: String, appleCode: String? = nil) async throws -> Bool {
         struct Answer: Decodable { let apple_subscription_active: Bool? }
-        return try read(Answer.self, from: await send("v1/auth/delete-account", body: ["confirmation": "DELETE"], token: token)).apple_subscription_active ?? false
+        var body = ["confirmation": "DELETE"]
+        if let appleCode { body["apple_authorization_code"] = appleCode }
+        return try read(Answer.self, from: await send("v1/auth/delete-account", body: body, token: token)).apple_subscription_active ?? false
     }
 
     /// Hands over a signed App Store transaction; answers with the account as it is afterwards.

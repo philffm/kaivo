@@ -3041,6 +3041,82 @@
         }
       }
     },
+    "Apple did not share an e-mail address. Remove Kaivo under Settings → Apple Account → Sign in with Apple, then try again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تشارك Apple عنوان بريد. أزل Kaivo من الإعدادات ← حساب Apple ← تسجيل الدخول بحساب Apple ثم أعد المحاولة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple hat keine E-Mail-Adresse mitgegeben. Entferne Kaivo unter Einstellungen → Apple Account → Mit Apple anmelden und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple no compartió ningún correo. Quita Kaivo en Ajustes → Cuenta de Apple → Iniciar sesión con Apple y vuelve a intentarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple ei jakanut sähköpostiosoitetta. Poista Kaivo kohdasta Asetukset → Apple-tili → Kirjaudu Applella ja yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple n’a pas transmis d’adresse e-mail. Retirez Kaivo dans Réglages → Compte Apple → Se connecter avec Apple, puis réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Appleからメールアドレスが共有されませんでした。「設定」→ Apple Account →「Appleでサインイン」でKaivoを削除してから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple이 이메일 주소를 전달하지 않았습니다. 설정 → Apple 계정 → Apple로 로그인에서 Kaivo를 제거한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A Apple não compartilhou um e-mail. Remova o Kaivo em Ajustes → Conta Apple → Iniciar sessão com a Apple e tente de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple не передала адрес почты. Удалите Kaivo в Настройки → Учётная запись Apple → Вход с Apple и повторите."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple не передала адресу пошти. Видаліть Kaivo в Параметри → Обліковий запис Apple → Вхід з Apple і спробуйте ще."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple 未提供邮箱地址。请在“设置”→ Apple 账户 →“通过 Apple 登录”中移除 Kaivo 后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple 未提供電子郵件地址。請在「設定」→ Apple 帳號 →「使用 Apple 登入」中移除 Kaivo 後重試。"
+          }
+        }
+      }
+    },
     "Arrange": {
       "localizations": {
         "ar": {
@@ -10485,6 +10561,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "已儲存，開始"
+          }
+        }
+      }
+    },
+    "If you bought a pass on the web, choose “Share My Email” with that address: “Hide My Email” makes a new account.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إن اشتريت بطاقة عبر الويب فاختر «مشاركة بريدي» بذلك العنوان: «إخفاء بريدي» ينشئ حسابًا جديدًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hast du einen Pass im Web gekauft, wähle „E-Mail teilen“ mit dieser Adresse: „E-Mail verbergen“ legt ein neues Konto an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si compraste un pase en la web, elige «Compartir mi correo» con esa dirección: «Ocultar mi correo» crea una cuenta nueva."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jos ostit passin verkosta, valitse ”Jaa sähköpostini” sillä osoitteella: ”Piilota sähköpostini” luo uuden tilin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si vous avez acheté un pass sur le web, choisissez « Partager mon adresse » avec cette adresse : « Masquer mon adresse » crée un nouveau compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ウェブでパスを購入した場合は、そのアドレスで「メールを共有」を選んでください。「メールを非公開」にすると新しいアカウントになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "웹에서 패스를 구매했다면 그 주소로 ‘나의 이메일 공유하기’를 선택하세요. ‘나의 이메일 가리기’는 새 계정을 만듭니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se você comprou um passe na web, escolha “Compartilhar meu e-mail” com esse endereço: “Ocultar meu e-mail” cria uma conta nova."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Если вы купили пропуск в интернете, выберите «Поделиться e-mail» с тем же адресом: «Скрыть e-mail» создаст новый аккаунт."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Якщо ви купили пропуск у вебі, виберіть «Поділитися е-поштою» з тією адресою: «Приховати е-пошту» створить новий обліковий запис."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "如果你在网页上购买过通行证，请选择“共享我的邮箱”并使用该地址：“隐藏邮件地址”会创建新账户。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "如果你在網頁上購買過通行證，請選擇「分享我的電子郵件」並使用該地址：「隱藏我的電子郵件」會建立新帳號。"
           }
         }
       }
@@ -18013,6 +18165,82 @@
         }
       }
     },
+    "Or by e-mail": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "أو بالبريد الإلكتروني"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oder per E-Mail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O por correo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tai sähköpostilla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ou par e-mail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "またはメールで"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "또는 이메일로"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ou por e-mail"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Или по почте"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Або поштою"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "或使用邮箱"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "或使用電子郵件"
+          }
+        }
+      }
+    },
     "Own file": {
       "localizations": {
         "ar": {
@@ -24393,6 +24621,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "請在「設定」→「帳號」登入以使用 Kaivo Cloud。"
+          }
+        }
+      }
+    },
+    "Sign in with Apple did not work. Please try again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعذّر تسجيل الدخول بحساب Apple. حاول مجددًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Anmeldung mit Apple hat nicht geklappt. Versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo iniciar sesión con Apple. Inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple-kirjautuminen ei onnistunut. Yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La connexion avec Apple n’a pas fonctionné. Réessayez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Appleでサインインできませんでした。もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apple 로그인에 실패했습니다. 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O login com a Apple não funcionou. Tente de novo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Не удалось войти с Apple. Повторите попытку."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Не вдалося увійти з Apple. Спробуйте ще раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法通过 Apple 登录，请重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "無法使用 Apple 登入，請重試。"
           }
         }
       }

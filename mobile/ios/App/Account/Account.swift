@@ -9,10 +9,14 @@ final class Account {
     struct Session: Codable, Equatable, Sendable {
         var token: String
         var user: ByPhilAPI.User
+        /// Signed in with Apple: confirmed with Apple once more before the account is deleted.
+        var apple: Bool?
     }
 
     enum Problem: Equatable {
         case badEmail, wrongCode, tooMany, offline, expired, other(Int)
+        /// Sign in with Apple: no address was shared, or it did not work.
+        case appleNoEmail, apple
     }
 
     private(set) var session: Session?
@@ -87,6 +91,26 @@ final class Account {
         } catch { problem = said(error, verifying: true) }
     }
 
+    /// Apple's answer to the button: its identity token and the value the request was tied to.
+    func signInWithApple(identityToken: String, nonce: String) async {
+        guard !busy else { return }
+        busy = true
+        defer { busy = false }
+        problem = nil
+        do {
+            let signed = try await api.apple(identityToken: identityToken, nonce: nonce)
+            keep(Session(token: signed.token, user: signed.record, apple: true))
+            otpId = nil
+            code = ""
+        } catch let no as ByPhilAPI.Refused where no.code == "no_email" {
+            problem = .appleNoEmail
+        } catch let no as ByPhilAPI.Refused {
+            problem = no.status == 429 ? .tooMany : .apple
+        } catch { problem = .offline }
+    }
+
+    func appleStopped() { problem = .apple }
+
     func startOver() {
         otpId = nil
         code = ""
@@ -100,7 +124,7 @@ final class Account {
         do {
             if let end = Account.end(of: current.token), end.timeIntervalSince(now) < 7 * 86_400, end > now {
                 let signed = try await api.refresh(token: current.token)
-                current = Session(token: signed.token, user: signed.record)
+                current = Session(token: signed.token, user: signed.record, apple: current.apple)
                 keep(current)
             }
             current.user = try await api.me(token: current.token)
@@ -132,13 +156,19 @@ final class Account {
 
     enum Deleted: Equatable { case done, subscriptionGoesOn, failed }
 
-    func delete() async -> Deleted {
+    /// `confirm`: asks Apple once more (an account that signs in with it); nil stops the deletion.
+    func delete(confirm: () async -> String? = { await AppleSignIn.confirm() }) async -> Deleted {
         guard let current = session, !busy else { return .failed }
         busy = true
         defer { busy = false }
         problem = nil
+        var appleCode: String?
+        if current.apple == true {
+            guard let code = await confirm() else { return .failed }
+            appleCode = code
+        }
         do {
-            let goesOn = try await api.deleteAccount(token: current.token)
+            let goesOn = try await api.deleteAccount(token: current.token, appleCode: appleCode)
             CloudWords.forget(account: current.user.id)
             await forget()
             return goesOn ? .subscriptionGoesOn : .done

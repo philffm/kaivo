@@ -1,3 +1,4 @@
+import AuthenticationServices
 import StoreKit
 import SwiftUI
 
@@ -62,10 +63,46 @@ struct AccountView: View {
 /// The two steps of signing in: the address, then the code.
 struct SignInSections: View {
     @Environment(Account.self) private var account
+    @Environment(\.colorScheme) private var scheme
+    /// What ties Apple's answer to the request that asked for it.
+    @State private var nonce = ""
+
+    private var apple: some View {
+        SignInWithAppleButton(.signIn) { request in
+            nonce = AppleSignIn.newNonce()
+            request.requestedScopes = [.email]
+            request.nonce = AppleSignIn.hashed(nonce)
+        } onCompletion: { result in
+            switch result {
+            case .success(let authorization):
+                guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential, let data = credential.identityToken else {
+                    account.appleStopped()
+                    return
+                }
+                let token = String(decoding: data, as: UTF8.self), asked = nonce
+                Task { await account.signInWithApple(identityToken: token, nonce: asked) }
+            case .failure(let error):
+                // closing the sheet is not a failure
+                if (error as? ASAuthorizationError)?.code != .canceled { account.appleStopped() }
+            }
+        }
+        .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
+        .frame(height: 46)
+        .id(scheme)
+        .disabled(account.busy)
+        .accessibilityIdentifier("sign-in-apple")
+    }
 
     var body: some View {
         @Bindable var account = account
         if account.otpId == nil {
+            Section {
+                apple
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            } footer: {
+                Text("If you bought a pass on the web, choose “Share My Email” with that address: “Hide My Email” makes a new account.")
+            }
             Section {
                 TextField("E-mail address", text: $account.email)
                     .textContentType(.emailAddress)
@@ -77,7 +114,7 @@ struct SignInSections: View {
                 Button("Send me a code") { Task { await account.sendCode() } }
                     .disabled(account.busy || account.email.isEmpty)
             } header: {
-                Text("Sign in")
+                Text("Or by e-mail")
             } footer: {
                 VStack(alignment: .leading, spacing: 8) {
                     AccountProblem()
@@ -118,6 +155,8 @@ struct AccountProblem: View {
                 case .offline: Text("No answer from byPhil. Check your connection.")
                 case .expired: Text("Your sign-in has ended. Please sign in again.")
                 case .other(let status): Text("That did not work (error \(String(status))).")
+                case .appleNoEmail: Text("Apple did not share an e-mail address. Remove Kaivo under Settings → Apple Account → Sign in with Apple, then try again.")
+                case .apple: Text("Sign in with Apple did not work. Please try again.")
                 }
             }
             .font(.footnote.weight(.semibold))

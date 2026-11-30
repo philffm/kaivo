@@ -47,6 +47,7 @@ targets:
       path: App/Kaivo.entitlements
       properties:
         com.apple.security.application-groups: [$(KAIVO_APP_GROUP)]
+        com.apple.developer.applesignin: [Default]
     info:
       path: App/Info.plist
       properties:

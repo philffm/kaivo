@@ -98,7 +98,8 @@ The Support Pass is sold in the app as an auto-renewable subscription (decided 2
   good; restore), Kaivo Cloud under Settings > Sync.
 * Local testing: `Tests/Kaivo.storekit` (used by the unit tests and when run from Xcode).
 * Server (byphilapi, `docs/APPLE.md`, `docs/CLOUD.md`): verifies Apple's signature, one pass for Stripe and Apple,
-  sandbox purchases for `BILLING_TESTERS` only.
+  sandbox purchases for `BILLING_TESTERS` only, or for everyone while `APPLE_SANDBOX_OPEN=true` (during the review).
+* Sign in with Apple beside the e-mail code (`App/Account/AppleSignIn.swift`; byphilapi `POST /v1/auth/apple`).
 * Open before submission: Paid Apps agreement and banking; deploy with `APPLE_APP_ID` and `CLOUD_S3_*`; notification
   address (version 2, production and sandbox) `https://api.byphil.eu/v1/webhooks/appstore`; review screenshot of the
-  purchase screen on each subscription; a review account that can sign in without e-mail; privacy policy.
+  purchase screen on each subscription; the Sign in with Apple key in the server's `.env`; privacy policy.
