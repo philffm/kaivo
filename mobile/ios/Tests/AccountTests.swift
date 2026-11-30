@@ -95,7 +95,7 @@ final class AccountTests: XCTestCase {
         FakeByPhil.reset()
         vault = SyncVault(scope: "test-account-" + UUID().uuidString)
     }
-    override func tearDown() { try? vault.write("session", nil) }
+    override func tearDown() { try? vault.write("session", nil); try? vault.write("owner", nil) }
 
     private func account() -> Account { Account(api: ByPhilAPI(base: URL(string: "https://byphil.test")!, session: FakeByPhil.session), vault: vault) }
 
@@ -156,14 +156,28 @@ final class AccountTests: XCTestCase {
         FakeByPhil.answer("/v1/auth/me", 500, "{}")
         await account.refresh()
         XCTAssertTrue(account.signedIn)
-        var left = false
-        account.leaving = { left = true }
+        var left = 0
+        account.leaving = { left += 1 }
         FakeByPhil.answer("/v1/auth/me", 401, "{}")
         await account.refresh()
         XCTAssertFalse(account.signedIn)
-        XCTAssertTrue(left)
+        XCTAssertEqual(left, 0, "a sign-in that ran out keeps the library")
         XCTAssertEqual(account.problem, .expired)
         XCTAssertNil(Account.stored(in: vault))
+        account.email = "a@example.org"
+        await account.sendCode()
+        account.code = "1234"
+        await account.confirm()
+        XCTAssertEqual(left, 0, "the same account carries on")
+        await account.refresh()   // /v1/auth/me still answers 401
+        FakeByPhil.answer("/v1/auth/verify-otp", 200, #"{"success":true,"token":"\#(FakeByPhil.token(ends: .now + 86_400 * 30))","record":{"id":"zzzzzzzzzzzzzzz","email":"b@example.org"}}"#)
+        account.email = "b@example.org"
+        await account.sendCode()
+        account.code = "1234"
+        await account.confirm()
+        XCTAssertEqual(left, 1, "another account takes nothing over")
+        await account.signOut()
+        XCTAssertEqual(left, 2)
     }
 
     func testASessionCloseToItsEndIsRenewed() async {

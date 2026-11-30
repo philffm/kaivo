@@ -26,7 +26,8 @@ final class Account {
     var email = ""
     var code = ""
     var problem: Problem?
-    /// Told when the account goes from this device: what belongs to it is let go.
+    /// Told when the reader signs out, deletes the account or another one signs in: what belongs to it is let go. A
+    /// sign-in that merely ran out keeps everything, so that signing in again carries on.
     @ObservationIgnored var leaving: (() async -> Void)?
 
     let api: ByPhilAPI
@@ -50,6 +51,16 @@ final class Account {
     var user: ByPhilAPI.User? { session?.user }
     var signedIn: Bool { session != nil }
     var hasPass: Bool { session?.user.hasPass == true }
+
+    /// Whose library this device holds, remembered beyond a sign-in that ran out.
+    private static let owner = "owner"
+
+    /// A session that has just been made. Another account than before takes nothing over.
+    private func arrive(_ session: Session) async {
+        if let before = try? vault.read(Account.owner), before != session.user.id { await leaving?() }
+        try? vault.write(Account.owner, session.user.id)
+        keep(session)
+    }
 
     private func keep(_ session: Session?) {
         self.session = session
@@ -85,7 +96,7 @@ final class Account {
         problem = nil
         do {
             let signed = try await api.verify(otpId: otpId, code: digits)
-            keep(Session(token: signed.token, user: signed.record))
+            await arrive(Session(token: signed.token, user: signed.record))
             self.otpId = nil
             code = ""
         } catch { problem = said(error, verifying: true) }
@@ -99,7 +110,7 @@ final class Account {
         problem = nil
         do {
             let signed = try await api.apple(identityToken: identityToken, nonce: nonce)
-            keep(Session(token: signed.token, user: signed.record, apple: true))
+            await arrive(Session(token: signed.token, user: signed.record, apple: true))
             otpId = nil
             code = ""
         } catch let no as ByPhilAPI.Refused where no.code == "no_email" {
@@ -131,7 +142,8 @@ final class Account {
             guard session?.token == current.token else { return }
             keep(current)
         } catch let no as ByPhilAPI.Refused where no.status == 401 {
-            await forget()
+            keep(nil)
+            otpId = nil
             problem = .expired
         } catch {}
     }
@@ -150,6 +162,7 @@ final class Account {
 
     private func forget() async {
         await leaving?()
+        try? vault.write(Account.owner, nil)
         keep(nil)
         otpId = nil
     }
