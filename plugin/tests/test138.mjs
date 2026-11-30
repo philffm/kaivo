@@ -38,11 +38,11 @@ const card = d.querySelector('#articleList .phone-card');
 assert(card && card.tabIndex === 0 && card.getAttribute('role') === 'button', 'focusable like the other cards');
 card.click(); await tick(30);
 assert.deepEqual(openedTabs, ['https://example.com/save-me']);
-{   // tidy: one line of origin, two actions, closing in the corner
-  assert.equal(card.querySelectorAll('.phone-card-actions > button').length, 2);
-  assert(card.querySelector('.article-date .status-badge.phone') && !card.querySelector('.card-tags'), 'the phone is said once, in the line of the source');
-  assert(!card.textContent.includes('📱 ' + new Date().getFullYear()), 'no second phone sign before the date');
-  const x = card.querySelector('.phone-card-x'); assert(x && x.title === 'Dismiss' && x.querySelector('.sr-only').textContent === 'Dismiss');
+{   // a row of the list: title, where it is from, three round buttons named by their words
+  const acts = [...card.querySelectorAll('.phone-card-actions > button')];
+  assert.deepEqual(acts.map((b) => b.querySelector('.sr-only').textContent), ['Summarize', 'Save only', 'Dismiss']);
+  assert(acts.every((b) => b.title && b.querySelector('svg')), 'an icon each, with a tooltip');
+  assert(!card.textContent.includes('📱') && !card.querySelector('.status-badge'), 'the heading says it is from the phone');
   const { linkName } = await imp('modules/inboxView.js');
   assert.equal(linkName('https://www.nytimes.com/2026/10/28/world/europe/train-crash-spain.html'), 'Train crash spain');
   assert.equal(linkName('https://share.google/AiOa0yCATZ2vH79Wd'), 'share.google/AiOa0yCATZ2vH79Wd');

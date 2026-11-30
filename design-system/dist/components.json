@@ -2030,6 +2030,54 @@
       ]
     },
     {
+      "name": "Phone inbox list",
+      "status": "beta",
+      "purpose": "History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.",
+      "selectors": [
+        ".phone-head",
+        ".phone-card",
+        ".phone-row",
+        ".phone-card-actions",
+        ".phone-act",
+        ".phone-pct"
+      ],
+      "source": [
+        "plugin/src/modules/inboxView.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Waiting",
+          "Queued",
+          "Summarizing"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each button is named by its words (visually hidden) and shows them as tooltip",
+        "Progress is announced as a progressbar"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--accent-a12",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-md",
+        "--fs-sm",
+        "--fs-xs",
+        "--glass-input",
+        "--radius-full",
+        "--radius-lg",
+        "--spacing-s-4",
+        "--text-primary",
+        "--text-secondary",
+        "--tone-new-fg"
+      ]
+    },
+    {
       "name": "Article sections",
       "status": "beta",
       "purpose": "Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.",
