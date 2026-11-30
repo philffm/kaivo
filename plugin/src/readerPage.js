@@ -329,6 +329,7 @@ async function render() {
   const contentRaw = article.content || article.html || article.text || '';
   const contentHtml = clean(contentRaw);
   const summaryHtml = clean(article.summary);
+  shownSummary = summaryHtml;
 
   const title = article.title || T('Article');
   document.title = title;
@@ -352,7 +353,7 @@ async function render() {
         ${meta.description ? `<p class="rp-desc">${escapeHtml(meta.description)}</p>` : ''}
       </header>
       <aside class="rp-side">
-        ${summaryHtml ? `<section class="rp-summary rp-fold" aria-labelledby="rpSumH">${foldHead('rpSumH', 'rpSumBody', 'sparkles', T('Summary'))}<div class="rp-fold-body" id="rpSumBody" hidden>${summaryHtml}</div></section>` : ''}
+        ${summaryHtml ? summaryMarkup(summaryHtml) : ''}
       </aside>
       <section class="rp-content" aria-label="${escapeHtml(T('Article'))}">${contentHtml || `<p class="rp-empty">${escapeHtml(T('No content available.'))}</p>`}</section>
     </article>`;
@@ -379,6 +380,29 @@ function wireFold(row, name, open, onOpen) {
   show(open);
   row.rpShow = show;
   return show;
+}
+const summaryMarkup = (html) => `<section class="rp-summary rp-fold" aria-labelledby="rpSumH">${foldHead('rpSumH', 'rpSumBody', 'sparkles', T('Summary'))}<div class="rp-fold-body" id="rpSumBody" hidden>${html}</div></section>`;   // html: cleaned by the caller
+let shownSummary = '';
+/** After a question: a pinned answer belongs to the summary. Only that text is swapped; the page, its open rows and every scroll place stay. */
+async function refreshSummary() {
+  const article = await loadArticle(raw.id);   // reads the record again (raw too, for sending and sharing)
+  const html = article ? clean(article.summary) : shownSummary;
+  if (html === shownSummary) return;
+  shownSummary = html;
+  const page = $('rpPage'), side = page.querySelector('.rp-side');
+  let row = side.querySelector('.rp-summary');
+  if (!row) {
+    if (!html) return;
+    // eslint-disable-next-line no-unsanitized/method -- reviewed: html went through clean() above
+    side.insertAdjacentHTML('afterbegin', summaryMarkup(''));
+    row = side.querySelector('.rp-summary'); side.hidden = false;
+    wireFold(row, 'summary', isKeptOpen('summary'));
+  }
+  const body = row.querySelector('.rp-fold-body');
+  // eslint-disable-next-line no-unsanitized/property -- reviewed: html went through clean() above
+  body.innerHTML = html;
+  const content = page.querySelector('.rp-content');
+  paintAll([body], hlList.map((a, n) => (content.querySelector(`[data-hl-n="${n}"]`) ? null : a)));   // marks the text does not carry
 }
 const showRow = (el) => { const row = el && el.closest && el.closest('.rp-fold'); if (row && row.rpShow && row.querySelector('.rp-fold-body').hidden) row.rpShow(true); };
 
@@ -472,7 +496,7 @@ function wireApp() {
 }
 
 // Ask about this article: a row with the same question box as the article view's Ask section (modules/articleAsk.js).
-// It is made once and put back after every redraw (a new answer redraws the summary): what is typed there stays.
+// It is made once; a new answer only refreshes the summary's text (refreshSummary), the reader stays where they are.
 let ask = null;   // { row, mounting, ctl }
 function askRow() {
   if (!ask) {
@@ -490,7 +514,7 @@ function mountAsk() {
     const { createArticleAsk } = await import('./modules/articleAsk.js');
     const [turns, pool, quick] = await Promise.all([StorageManager.getConversation(raw.id), StorageManager.getSuggested(raw.id), StorageManager.getSuggestedAnswers(raw.id)]);
     ask.ctl = createArticleAsk({ mount: ask.row.querySelector('.rp-fold-body'), article: { id: raw.id, title: raw.title }, content: raw.content || raw.html || raw.text || '', summary: raw.summaryBase !== undefined ? raw.summaryBase : (raw.summary || ''),
-      turns, pool, quick, save: (t, p, q) => StorageManager.saveConversation(raw.id, t, p, q), onChange: async () => { const y = window.scrollY; await render(); window.scrollTo(0, y); } });   // the pinned answers belong to the summary: redraw it, but stay where
+      turns, pool, quick, save: (t, p, q) => StorageManager.saveConversation(raw.id, t, p, q), onChange: refreshSummary });
     return ask.ctl;
   })();
   return ask.mounting;

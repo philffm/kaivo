@@ -9,7 +9,7 @@ assert(!/<script(?![^>]*\bsrc=)/i.test(page), 'no inline script (extension CSP)'
 w.document.documentElement.innerHTML = page.replace(/^[\s\S]*?<html[^>]*>/i, '').replace(/<\/html>[\s\S]*$/i, '');
 const url = 'https://example.com/post';
 store[SK.annotations] = [{ url, text: 'important sentence here', type: 'user', timestamp: new Date().toISOString() }];
-const art = { id: 'a1', url, title: 'Hello <b>World</b>', timestamp: new Date().toISOString(), summary: '<p>Short summary</p>', content: '<h2>One</h2><p>An important sentence here and more.</p><h2>Two</h2><h3>Three</h3><script>alert(1)</script><img src="x" onerror="alert(1)"><a href="javascript:alert(1)">bad</a>' };
+const art = { id: 'a1', url, title: 'Hello <b>World</b>', timestamp: new Date().toISOString(), summary: '<p>Short summary</p>', suggested: ['What stands here?'], suggestedAnswers: { 'What stands here?': 'A sentence.' }, content: '<h2>One</h2><p>An important sentence here and more.</p><h2>Two</h2><h3>Three</h3><script>alert(1)</script><img src="x" onerror="alert(1)"><a href="javascript:alert(1)">bad</a>' };
 store['articles:index'] = [{ id: 'a1', url, title: art.title, timestamp: art.timestamp }];
 store[articleRecKey('a1')] = art;
 w.location.hash = '#id=a1';
@@ -54,4 +54,19 @@ assert(/\.rp-fold-head \.icon \{[^}]*width:[^}]*height:/.test(fs.readFileSync(ne
 const askHead = d.querySelector('.rp-ask .rp-fold-head'); assert(askHead && d.getElementById('rpAskBody').hidden);
 d.getElementById('rpAskItem').click(); await tick(200);
 assert(!d.getElementById('rpAskBody').hidden && d.getElementById('rpAskBody').children.length > 0, 'the menu opens the Ask row and builds the question box');
+{   // a question does not rebuild the page: the same nodes, the summary folded as the reader left it
+  sumHead.click(); assert(sumBody.hidden, 'folded by the reader');
+  const text = d.querySelector('.rp-content'), side = d.querySelector('.rp-side'), askRowEl = d.querySelector('.rp-ask');
+  const input = d.querySelector('.rp-ask .ask-form input');
+  const chip = d.querySelector('.rp-ask .ask-chip'); assert(chip && /What stands here/.test(chip.textContent), 'a suggestion with its answer');
+  globalThis.window.scrollTo = () => assert.fail('nothing moves the page');
+  chip.click(); await tick(250);
+  assert(/A sentence\./.test(d.querySelector('.rp-ask .ask-thread').textContent), 'answered in place');
+  assert(/A sentence\./.test(sumBody.textContent) && /Short summary/.test(sumBody.textContent), 'the first answer is pinned: it joins the summary, in the same row');
+  d.querySelector('.rp-ask .chat-pin').click(); await tick(250);
+  assert(!/A sentence\./.test(sumBody.textContent) && sumBody.hidden && sumBody.isConnected, 'unpinned: it leaves the summary again');
+  assert(d.querySelector('.rp-content') === text && d.querySelector('.rp-side') === side && d.querySelector('.rp-ask') === askRowEl && d.querySelector('.rp-summary .rp-fold-head') === sumHead, 'nothing was rebuilt');
+  assert(sumBody.hidden, 'the summary stays folded'); assert(input.isConnected);
+}
+assert(!/render\(\); window\.scrollTo/.test(fs.readFileSync(new URL('../src/readerPage.js', import.meta.url), 'utf8')), 'no redraw after an answer');
 console.log('TEST 136 OK');

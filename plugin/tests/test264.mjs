@@ -1,4 +1,4 @@
-// Article sections: Summary · Ask · Links · Notes as folded rows above the article's text. Rows open on their own, what is open stays
+// Article sections: Summary · Ask · Source · Links · Notes as folded rows above the article's text. Rows open on their own, what is open stays
 // open for the next article, Links shows once links are found (with a count), read-aloud/contents open the row they need.
 import { setup, imp, tick } from './harness.mjs'; import assert from 'assert';
 const { store, w } = setup({});
@@ -15,13 +15,16 @@ am.initArticleManager({ showToast() {}, showScreen() {} });
 const head = (n) => d.querySelector(`.detail-head[data-tab="${n}"]`);
 const row = (n) => head(n).closest('.detail-sec');
 const panel = (n) => d.getElementById('detailPanel' + n[0].toUpperCase() + n.slice(1));
-const shown = () => ['summary', 'ask', 'links', 'notes'].filter(n => !row(n).hidden && !panel(n).hidden);
+const shown = () => ['summary', 'ask', 'source', 'links', 'notes'].filter(n => !row(n).hidden && !panel(n).hidden);
 
 await am.showArticleDetail({ ...withLinks }); await tick(150);
 assert.deepEqual(shown(), [], 'every section starts folded');
 assert(!panel('article').hidden && panel('article').textContent.includes('Body one.'), 'the article stands below them, never folded');
 assert(head('summary').compareDocumentPosition(panel('article')) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'summary above the text');
 assert(!row('links').hidden && head('links').querySelector('.detail-tab-n').textContent === '2', 'links found: their row, with the number');
+assert.deepEqual([...d.querySelectorAll('.detail-head')].map((h) => h.dataset.tab), ['summary', 'ask', 'source', 'links', 'notes']);
+assert(row('source').querySelector('.paper-row .source-card') && !d.querySelector('.article-detail-card > .paper-row'), 'the source card has its own row, not a box above');
+head('source').click(); assert.deepEqual(shown(), ['source']); head('source').click();
 head('summary').click();
 assert.deepEqual(shown(), ['summary']); assert.equal(head('summary').getAttribute('aria-expanded'), 'true');
 head('notes').click(); assert.deepEqual(shown(), ['summary', 'notes'], 'rows open on their own');
@@ -46,5 +49,5 @@ await am.showArticleDetail({ ...withLinks }); await tick(150);
 const rt = await imp('modules/readingTools.js');
 const heads = rt.collectHeadings(d.getElementById('articleDetailContent'));
 assert(heads.some(h => h.text === 'Part one'), 'headings of the article are in the contents');
-assert(!heads.some(h => /^(Summary|Notes|Links|Ask)\s*\d*$/.test(h.text)), 'the row heads are no contents entries: ' + heads.map(h => h.text).join());
+assert(!heads.some(h => /^(Summary|Notes|Links|Ask|Source)\s*\d*$/.test(h.text)), 'the row heads are no contents entries: ' + heads.map(h => h.text).join());
 console.log('TEST 264 OK'); process.exit(0);
