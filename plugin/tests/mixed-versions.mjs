@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import assert from 'assert';
 import { createStampStore } from '../src/modules/syncStampStore.js';
 import { createSyncService } from '../src/modules/syncService.js';
+import { createHighlightStore } from '../src/modules/highlightStore.js';
 import { hashValue } from '../src/modules/syncStamps.js';
 import { TargetError } from '../src/modules/targets/targetError.js';
 import { withQuestions } from '../src/modules/conversation.js';
@@ -21,6 +22,8 @@ execFileSync('tar', ['-x', '-C', released], { input: execFileSync('git', ['-C', 
 const fromReleased = (name) => import(pathToFileURL(path.join(released, 'plugin/src/modules', name)).href);
 const { createStampStore: oldStamps } = await fromReleased('syncStampStore.js');
 const { createSyncService: oldService } = await fromReleased('syncService.js');
+const { createHighlightStore: oldMarks } = await fromReleased('highlightStore.js');
+const { createNotesStore: oldNotes } = await fromReleased('notesStore.js');
 
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
 function memoryStorage() {
@@ -95,6 +98,9 @@ for (const d of [young, old]) {
 }
 
 // ── prepared questions ───────────────────────────────────────────────────
+// (about a release from before they were synced, up to 2.2.57)
+const knowsPrepared = (await fromReleased('syncStamps.js')).RECORD_SIDE.includes('prepared');
+if (!knowsPrepared) {
 const rec = async (d) => (await d.storage.get('articles:rec:a1'))['articles:rec:a1'];
 const entryOf = async (d) => (await d.storage.get('articles:index'))['articles:index'][0];
 const patch = async (d, change) => { await d.storage.set({ 'articles:rec:a1': { ...(await rec(d)), ...change } }); await new Promise((r) => setTimeout(r, 40)); };
@@ -136,6 +142,41 @@ const now = await device(false, had.storage);
 await now.sync(); await other.sync();
 assert.deepEqual((await rec(other)).suggested, questions); assert.deepEqual((await rec(other)).suggestedAnswers, answers);
 writes = puts; await now.sync(); await other.sync(); assert.equal(puts, writes);
+}
+// ── a highlight from a book on an e-reader ───────────────────────────────
+// it has no web page, only the made-up address of the book; the released one keeps that and the book through its own changes
+files.clear();
+const reader = await device(), browser = await device(true);
+const page = 'https://books.invalid/f1ng3r', book = { id: 'f1ng3r', title: 'The Trial', authors: 'Franz Kafka' };
+const marks = (d, make = createHighlightStore) => make({ storage: d.storage });
+const markOf = async (d) => (await marks(d).all({ dismissed: true })).find((h) => h.id === 'kb_1');
+const wait = () => new Promise((r) => setTimeout(r, 40));
+await reader.storage.set({ 'hl:schema': 2 });
+await marks(reader).apply([{ op: 'upsert', hl: { id: 'kb_1', url: page, text: 'Like a dog!', type: 'user', timestamp: '2026-11-02T10:00:00.000Z', v: 2, source: 'koreader', book } }]);
+await wait(); await reader.sync(); await browser.storage.set({ 'hl:schema': 2 }); await browser.sync();
+assert.deepEqual((await markOf(browser)).book, book, 'the released one holds the book'); assert.equal((await markOf(browser)).url, page);
+await marks(browser, oldMarks).apply([{ op: 'patch', page, id: 'kb_1', patch: { text: 'Like a dog! he said' } }]);
+await wait(); await browser.sync(); await reader.sync(); await browser.sync(); await reader.sync();
+assert.equal((await markOf(reader)).text, 'Like a dog! he said', 'its change arrived');
+assert.deepEqual((await markOf(reader)).book, book, 'and the book stayed'); assert.equal((await markOf(reader)).url, page);
+const third2 = await device(); await third2.storage.set({ 'hl:schema': 2 }); await third2.sync();
+assert.deepEqual((await markOf(third2)).book, book, 'the library still names it');
+// ── what was typed on the e-reader about a passage ───────────────────────
+// the comment says so (readerText beside text); the released one keeps that through its own changes, so the new one can still
+// tell the reader's words from words changed in a browser
+const typed = 'my words';
+await reader.storage.set({ 'notes:rec:c_kb_1': { id: 'c_kb_1', kind: 'comment', highlightId: 'kb_1', text: typed, readerText: typed, tags: [], url: page, created: '2026-11-02T10:00:00.000Z' },
+    'notes:index': [{ id: 'c_kb_1', kind: 'comment', hl: 'kb_1', created: '2026-11-02T10:00:00.000Z' }] });
+const comment = async (d) => (await d.storage.get('notes:rec:c_kb_1'))['notes:rec:c_kb_1'];
+const round = async () => { await wait(); await reader.sync(); await browser.sync(); await wait(); await browser.sync(); await reader.sync(); };
+await wait(); await reader.sync(); await browser.sync();
+assert.equal((await comment(browser)).readerText, typed);
+const theirs = oldNotes({ storage: browser.storage, mark: async () => {} });
+await theirs.setComment('kb_1', { text: typed, tags: ['todo'], url: page }); await round();
+assert.deepEqual((await comment(reader)).tags, ['todo']); assert.equal((await comment(reader)).readerText, typed);
+assert.equal((await comment(reader)).text, typed, 'still the reader\'s words');
+await theirs.setComment('kb_1', { text: 'other words', tags: ['todo'], url: page }); await round();
+assert.equal((await comment(reader)).text, 'other words'); assert.equal((await comment(reader)).readerText, typed, 'kept, and no longer the same');
 fs.rmSync(released, { recursive: true, force: true });
 console.log('ok: released and new version side by side');
 process.exit(0);

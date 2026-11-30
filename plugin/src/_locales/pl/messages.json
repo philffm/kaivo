@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Pytania"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Pytania"
+  },
   "f_mix_5c01": {
     "message": "Mieszanka"
   },
@@ -8524,5 +8527,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Widoczne w Twoich notatkach"
+  },
+  "f_books_36b1": {
+    "message": "Książki"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Dodaj notatkę o tej książce"
+  },
+  "f_arrange_2187": {
+    "message": "Układ"
+  },
+  "f_book_2158": {
+    "message": "Książka"
+  },
+  "f_by_date_c398": {
+    "message": "Wg daty"
+  },
+  "f_by_source_ab69": {
+    "message": "Wg źródła"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Z książki"
+  },
+  "f_show_more_6a5d": {
+    "message": "Pokaż jeszcze {n}"
+  },
+  "f_without_a_source_334d": {
+    "message": "Bez źródła"
+  },
+  "f_your_note_df9a": {
+    "message": "Twoja notatka"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Twoja notatka z czytnika"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Twoja notatka o książce"
   }
 }

@@ -28,6 +28,19 @@ class AppModel(context: Context) {
     val library = libraryOf(app)
     val notes = eu.byphil.aishcompanion.sync.NotesRepo(library)
 
+    /** Everything "Notes" lists: notes, highlights and saved questions. Reads many files: call off the main thread. */
+    fun noteEntries(): List<NoteEntry> {
+        val marks = articles.list().flatMap { m ->
+            val mine = articles.userHighlights(m.id)
+            // only an article made on this phone holds AI marks the library does not have
+            if (mine.isEmpty() && !m.local) return@flatMap emptyList<PhoneMark>()
+            val ai = if (m.local) articles.load(m.id)?.highlights?.filter { it.ghost }.orEmpty() else emptyList()
+            mine.map { PhoneMark(m.url, m.title, it, false, m.receivedAt) } + ai.map { PhoneMark(m.url, m.title, it.text, true, m.receivedAt) }
+        }
+        val madeHere = PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).ownKeys().filter { it.startsWith("hl:") }.toSet()
+        return NoteStream.build(library.records, notes.list(), marks, madeHere)
+    }
+
     /** Turns what the library synced into reading-list articles (and removes what the browser deleted); the list on screen follows. Call off the main thread. */
     fun materialize(): Int {
         val r = ArticleMaterializer(library.records, ArticleStoreSink(articles), File(app.filesDir, "sync/materialized.json"), own = { PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).ownKeys() }).run()

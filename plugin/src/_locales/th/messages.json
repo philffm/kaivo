@@ -7659,6 +7659,9 @@
     "message": "ไม่รวม “{title}”"
   },
   "f_questions_22a2": {
+    "message": "คำถาม"
+  },
+  "f_number_of_questions_d25c": {
     "message": "จำนวนคำถาม"
   },
   "f_mix_5c01": {
@@ -8524,5 +8527,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "แสดงในโน้ตของคุณ"
+  },
+  "f_books_36b1": {
+    "message": "หนังสือ"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "เพิ่มโน้ตเกี่ยวกับหนังสือนี้"
+  },
+  "f_arrange_2187": {
+    "message": "การจัดเรียง"
+  },
+  "f_book_2158": {
+    "message": "หนังสือ"
+  },
+  "f_by_date_c398": {
+    "message": "ตามวันที่"
+  },
+  "f_by_source_ab69": {
+    "message": "ตามแหล่งที่มา"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "จากหนังสือ"
+  },
+  "f_show_more_6a5d": {
+    "message": "แสดงอีก {n} รายการ"
+  },
+  "f_without_a_source_334d": {
+    "message": "ไม่มีแหล่งที่มา"
+  },
+  "f_your_note_df9a": {
+    "message": "โน้ตของคุณ"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "โน้ตของคุณจากเครื่องอ่าน"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "โน้ตของคุณเกี่ยวกับหนังสือ"
   }
 }

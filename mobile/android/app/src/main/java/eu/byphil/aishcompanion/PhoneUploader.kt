@@ -96,7 +96,7 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
             }
             // its highlights go up for a page the library has or now has because of this phone
             if (inLibrary || upArticles.has(a.id)) for (text in a.userHighlights) {
-                val key = "hl:ph_" + sha(a.url + "\n" + text).take(16); desiredHl.add(key)
+                val key = markKey(a.url, text); desiredHl.add(key)
                 val f = JSONObject().put("id", key.removePrefix("hl:")).put("url", a.url).put("text", text).put("type", "user").put("timestamp", Instant.ofEpochMilli(a.at).toString())
                 if (put(key, f)) out.highlights++
             }
@@ -110,7 +110,11 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
         return out
     }
 
-    private fun sha(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    companion object {
+        /** The record of a passage marked on this phone. */
+        fun markKey(url: String, text: String): String = "hl:ph_" + sha(url + "\n" + text).take(16)
+        private fun sha(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    }
 }
 
 /** The same identity of a page as the extension's articleKey (syncIdentity.js): tracking parameters, the fragment, the scheme, www. and a trailing slash do not count. */

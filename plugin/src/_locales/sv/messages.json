@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Frågor"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Frågor"
+  },
   "f_mix_5c01": {
     "message": "Blandning"
   },
@@ -8524,5 +8527,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Visas i dina anteckningar"
+  },
+  "f_books_36b1": {
+    "message": "Böcker"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Lägg till anteckning om boken"
+  },
+  "f_arrange_2187": {
+    "message": "Ordning"
+  },
+  "f_book_2158": {
+    "message": "Bok"
+  },
+  "f_by_date_c398": {
+    "message": "Efter datum"
+  },
+  "f_by_source_ab69": {
+    "message": "Efter källa"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Ur boken"
+  },
+  "f_show_more_6a5d": {
+    "message": "Visa {n} till"
+  },
+  "f_without_a_source_334d": {
+    "message": "Utan källa"
+  },
+  "f_your_note_df9a": {
+    "message": "Din anteckning"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Din anteckning från läsplattan"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Din anteckning om boken"
   }
 }

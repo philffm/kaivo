@@ -7379,6 +7379,9 @@
   "f_questions_22a2": {
     "message": "Domande"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Domande"
+  },
   "f_mix_5c01": {
     "message": "Combinazione"
   },
@@ -8242,5 +8245,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Visibile nelle tue note"
+  },
+  "f_books_36b1": {
+    "message": "Libri"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Aggiungi una nota sul libro"
+  },
+  "f_arrange_2187": {
+    "message": "Ordine"
+  },
+  "f_book_2158": {
+    "message": "Libro"
+  },
+  "f_by_date_c398": {
+    "message": "Per data"
+  },
+  "f_by_source_ab69": {
+    "message": "Per fonte"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Dal libro"
+  },
+  "f_show_more_6a5d": {
+    "message": "Mostra altri {n}"
+  },
+  "f_without_a_source_334d": {
+    "message": "Senza fonte"
+  },
+  "f_your_note_df9a": {
+    "message": "Tua nota"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Tua nota dal lettore"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Tua nota sul libro"
   }
 }

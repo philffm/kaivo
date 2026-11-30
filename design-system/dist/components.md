@@ -138,10 +138,10 @@ One tab of the shared underline tab bar.
 
 Status: stable · Figma node 1258:79
 
-Switches views inside History (Inbox, Read, Sent, Research, Collections, Archive) and Feeds (Feed, Day, Week, Month).
+Switches views inside History (Inbox, Read, Sent, Research, Collections, Archive), Feeds (Feed, Day, Week, Month) and Notes (Everything, Mine, AI, Notes, Questions, Books).
 
 - CSS: `.tabbar`
-- Source: `plugin/src/modules/tabbar.js`
+- Source: `plugin/src/modules/tabbar.js`, `plugin/src/modules/notesView.js`
 - Tokens: `--outline`
 - Accessibility:
   - role=tablist with aria-label
@@ -489,6 +489,22 @@ A note, a highlight, an AI highlight or a saved question with its answer in Note
   - <article> labelled with its kind
   - Actions are buttons; Remove asks first
   - Remove text --saved-note-danger ≥ 5.5:1 on every sticky
+
+## Notes source group
+
+Status: beta · not in Figma yet
+
+Notes "By source": one heading per book, article, page or none that opens and closes, with its entries listed one by one below it.
+
+- CSS: `.notes-src`, `.notes-src-head`, `.notes-src-actions`, `.notes-arrange`
+- Source: `plugin/src/modules/notesView.js`
+- Variants: Source (Book / Article / Without a source) · State (Closed / Open / Focus)
+- Properties: Title (text)
+- Tokens: `--focus-ring`, `--focus-ring-offset`, `--focus-ring-width`, `--outline`, `--text-primary`
+- Accessibility:
+  - The heading is a button with aria-expanded and keeps focus when it opens
+  - Heading at least 48px high
+  - Origin is said in words, not by colour alone
 
 ## Reorder grip
 

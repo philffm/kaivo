@@ -7379,6 +7379,9 @@
   "f_questions_22a2": {
     "message": "الأسئلة"
   },
+  "f_number_of_questions_d25c": {
+    "message": "الأسئلة"
+  },
   "f_mix_5c01": {
     "message": "المزيج"
   },
@@ -8242,5 +8245,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "يظهر في ملاحظاتك"
+  },
+  "f_books_36b1": {
+    "message": "الكتب"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "إضافة ملاحظة عن هذا الكتاب"
+  },
+  "f_arrange_2187": {
+    "message": "الترتيب"
+  },
+  "f_book_2158": {
+    "message": "كتاب"
+  },
+  "f_by_date_c398": {
+    "message": "حسب التاريخ"
+  },
+  "f_by_source_ab69": {
+    "message": "حسب المصدر"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "من الكتاب"
+  },
+  "f_show_more_6a5d": {
+    "message": "عرض {n} أخرى"
+  },
+  "f_without_a_source_334d": {
+    "message": "بلا مصدر"
+  },
+  "f_your_note_df9a": {
+    "message": "ملاحظتك"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "ملاحظتك من القارئ"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "ملاحظتك عن الكتاب"
   }
 }

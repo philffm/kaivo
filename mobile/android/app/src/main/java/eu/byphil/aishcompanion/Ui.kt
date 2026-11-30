@@ -210,7 +210,7 @@ fun groupRow(): Color = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
 /** AI passages sit on the secondary container, the reader's own marks on the tertiary container: both are theme roles, so dark and high contrast follow. */
 @Composable
-private fun markColors(ghost: Boolean): Pair<Color, Color> =
+internal fun markColors(ghost: Boolean): Pair<Color, Color> =
     if (ghost) MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
     else MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
 

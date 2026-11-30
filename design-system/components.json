@@ -339,12 +339,13 @@
     {
       "name": "Tab bar",
       "status": "stable",
-      "purpose": "Switches views inside History (Inbox, Read, Sent, Research, Collections, Archive) and Feeds (Feed, Day, Week, Month).",
+      "purpose": "Switches views inside History (Inbox, Read, Sent, Research, Collections, Archive), Feeds (Feed, Day, Week, Month) and Notes (Everything, Mine, AI, Notes, Questions, Books).",
       "selectors": [
         ".tabbar"
       ],
       "source": [
-        "plugin/src/modules/tabbar.js"
+        "plugin/src/modules/tabbar.js",
+        "plugin/src/modules/notesView.js"
       ],
       "figma": {
         "node": "1258:79",
@@ -1229,6 +1230,46 @@
         "<article> labelled with its kind",
         "Actions are buttons; Remove asks first",
         "Remove text --saved-note-danger ≥ 5.5:1 on every sticky"
+      ],
+      "do": [],
+      "dont": []
+    },
+    {
+      "name": "Notes source group",
+      "status": "beta",
+      "figmaPending": true,
+      "purpose": "Notes \"By source\": one heading per book, article, page or none that opens and closes, with its entries listed one by one below it.",
+      "selectors": [
+        ".notes-src",
+        ".notes-src-head",
+        ".notes-src-actions",
+        ".notes-arrange"
+      ],
+      "source": [
+        "plugin/src/modules/notesView.js"
+      ],
+      "variants": {
+        "Source": [
+          "Book",
+          "Article",
+          "Without a source"
+        ],
+        "State": [
+          "Closed",
+          "Open",
+          "Focus"
+        ]
+      },
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "The Trial"
+        }
+      },
+      "a11y": [
+        "The heading is a button with aria-expanded and keeps focus when it opens",
+        "Heading at least 48px high",
+        "Origin is said in words, not by colour alone"
       ],
       "do": [],
       "dont": []

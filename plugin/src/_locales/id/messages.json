@@ -7661,6 +7661,9 @@
   "f_questions_22a2": {
     "message": "Pertanyaan"
   },
+  "f_number_of_questions_d25c": {
+    "message": "Pertanyaan"
+  },
   "f_mix_5c01": {
     "message": "Campuran"
   },
@@ -8524,5 +8527,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "Tampil di catatan Anda"
+  },
+  "f_books_36b1": {
+    "message": "Buku"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "Tambah catatan tentang buku ini"
+  },
+  "f_arrange_2187": {
+    "message": "Susunan"
+  },
+  "f_book_2158": {
+    "message": "Buku"
+  },
+  "f_by_date_c398": {
+    "message": "Menurut tanggal"
+  },
+  "f_by_source_ab69": {
+    "message": "Menurut sumber"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "Dari buku"
+  },
+  "f_show_more_6a5d": {
+    "message": "Tampilkan {n} lagi"
+  },
+  "f_without_a_source_334d": {
+    "message": "Tanpa sumber"
+  },
+  "f_your_note_df9a": {
+    "message": "Catatan Anda"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "Catatan Anda dari e-reader"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "Catatan Anda tentang buku"
   }
 }

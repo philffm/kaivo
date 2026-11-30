@@ -7377,6 +7377,9 @@
     "message": "「{title}」を外す"
   },
   "f_questions_22a2": {
+    "message": "質問"
+  },
+  "f_number_of_questions_d25c": {
     "message": "問題数"
   },
   "f_mix_5c01": {
@@ -8242,5 +8245,41 @@
   },
   "f_shown_in_your_notes_9b71": {
     "message": "ノートに表示されます"
+  },
+  "f_books_36b1": {
+    "message": "本"
+  },
+  "f_add_a_note_on_this_book_c4ff": {
+    "message": "この本のメモを追加"
+  },
+  "f_arrange_2187": {
+    "message": "並べ方"
+  },
+  "f_book_2158": {
+    "message": "本"
+  },
+  "f_by_date_c398": {
+    "message": "日付順"
+  },
+  "f_by_source_ab69": {
+    "message": "出典別"
+  },
+  "f_from_the_book_7cf3": {
+    "message": "本から"
+  },
+  "f_show_more_6a5d": {
+    "message": "あと{n}件を表示"
+  },
+  "f_without_a_source_334d": {
+    "message": "出典なし"
+  },
+  "f_your_note_df9a": {
+    "message": "自分のメモ"
+  },
+  "f_your_note_from_the_reader_0700": {
+    "message": "リーダーで書いたメモ"
+  },
+  "f_your_note_on_the_book_d519": {
+    "message": "本についてのメモ"
   }
 }
