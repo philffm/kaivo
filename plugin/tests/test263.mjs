@@ -37,7 +37,7 @@ assert(!writes.some(k => k.includes('feeds:items')), 'unchanged list not written
 
 // marking several items read in a row: the writes made while one runs are shared
 writes.length = 0;
-const btns = [...document.querySelectorAll('button')].filter(b => b.textContent === 'Mark read').slice(0, 4);
+const btns = [...document.querySelectorAll('.feed-item .feed-read')].filter(b => b.title === 'Mark read').slice(0, 4);
 assert(btns.length >= 3, 'mark-read buttons');
 btns.forEach(b => b.click());
 await tick(100);

@@ -49,7 +49,7 @@ import { saveFeedBodies, pruneFeedBodies } from './feedBodies.js';
 import { stackItems } from './feedStacks.js';
 import { conceptKey, topicLabel } from './topicConcepts.js';
 import { loadLexicon, saveLexicon } from './topicLexicon.js';
-import { icon, iconEl, setLabel, stripEmoji } from './icons.js';
+import { icon, iconEl, setLabel, setRoundFace, stripEmoji } from './icons.js';
 import { paintSeg, bindSegKeys } from './segmented.js';
 import { makeReorderable, reorderGrip } from './reorder.js';
 import { estimateFeedInterval, feedPriority, feedQualityWeight, reconcileItemIds } from './feedWorker.js';
@@ -764,15 +764,14 @@ function paintSum(id) {
         b.setAttribute('aria-busy', st ? 'true' : 'false');
         if (queued) {
             b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role');
-            setLabel(b, T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
+            setRoundFace(b, 'loader', T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
             return;
         }
-        b.removeAttribute('title');
         if (st) {
             b.style.setProperty('--p', String(st.pct));
-            setLabel(b, T('⏳ {n}%', { n: Math.round(st.pct) }));
+            setRoundFace(b, 'loader', T('⏳ {n}%', { n: Math.round(st.pct) }), Math.round(st.pct) + '%');
             b.setAttribute('role', 'progressbar'); b.setAttribute('aria-valuenow', String(Math.round(st.pct)));
-        } else { b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role'); }
+        } else { b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role'); idleSum(b); }
     });
 }
 function startSumProgress(item) {
@@ -1219,50 +1218,63 @@ function renderCard(item, sm) {
         const hue = sc >= 0 ? 95 + sc * 45 : 5 + (1 + sc) * 30;
         li.classList.add('has-mood');
         li.style.setProperty('--mood-tint', `hsla(${Math.round(hue)}, 75%, 48%, ${(0.07 + 0.10 * a).toFixed(3)})`);
-        li.style.setProperty('--mood-bar', `hsla(${Math.round(hue)}, 70%, 46%, ${(0.55 + 0.35 * a).toFixed(2)})`);
     }
-    const meta = el('p', 'article-date', `${subTitle(sm.get(item.feedId))} · ${timeAgo(item.published)}`);
-    if (item.cat) { const c = el('span', 'feed-cat', topicLabel(item.cat, topicLang || uiLocale())); c.title = T('AI category'); meta.append(' · ', c); }
-    if (item.audio) { const d = el('span', 'feed-dur', ' · '); d.append(iconEl('headphones'), document.createTextNode(item.dur ? ' ' + formatDuration(item.dur) : '')); meta.append(d); }
+    // one line: the source (cut first when it is long), then when, what about, and the signs
+    const meta = el('p', 'article-date');
+    const source = el('span', 'feed-src', subTitle(sm.get(item.feedId))), about = el('span', 'feed-about', ` · ${timeAgo(item.published)}`);
+    meta.append(source, about);
+    if (item.cat) { const c = el('span', 'feed-cat', topicLabel(item.cat, topicLang || uiLocale())); c.title = T('AI category'); about.append(' · ', c); }
+    if (item.audio) { const d = el('span', 'feed-dur', ' · '); d.append(iconEl('headphones'), document.createTextNode(item.dur ? ' ' + formatDuration(item.dur) : '')); about.append(d); }
     if (scoringIds.has(item.id)) {
         li.classList.add('is-scoring');
         const s = el('span', 'feed-scoring', ' ⏳');
         s.title = T('Scoring with AI…');
-        meta.append(s);
+        about.append(s);
     } else if (MOOD_EMOJI[mood]) {
         const m = el('span', 'feed-mood', ' ' + MOOD_EMOJI[mood]);
         m.title = mood === 'pos' ? T('AI-rated: positive news') : T('AI-rated: heavy news');
-        meta.append(m);
+        about.append(m);
     }
     const title = el('h4', null, item.title);
     const head = el('div', 'article-header');
     const headText = el('div');
-    headText.append(title, meta);
+    headText.append(title);
     if (hist.summarized) {
-        const badge = el('span', 'feed-badge', T('✓ Summarized'));
+        li.classList.add('is-summarized');
+        const badge = el('span', 'feed-badge');
         badge.title = T('You have a saved summary of this page');
-        headText.append(badge);
+        const mark = el('span', null, '✓'); mark.setAttribute('aria-hidden', 'true');
+        badge.append(mark, el('span', 'sr-only', T('✓ Summarized').replace(/^[^\p{L}\p{N}]+/u, '')));
+        about.append(' ', badge);
     }
-    const star = btn('star-button', '', (e) => { e.stopPropagation(); toggleFavorite(item); }, T('Favorite'));
-    star.insertAdjacentHTML('afterbegin', icon('star', 'icon--lg'));
-    star.setAttribute('aria-pressed', String(hist.fav));
-    head.append(headText, star);
+    meta.title = meta.textContent;
+    head.append(headText);
     li.appendChild(head);
     if (item.snippet) li.appendChild(el('p', 'feed-snippet', item.snippet));
 
+    // below: where it is from on the left, what to do with it on the right (round buttons, as in the phone inbox)
+    const star = btn('star-button feed-act', '', (e) => { e.stopPropagation(); toggleFavorite(item); }, T('Favorite'));
+    star.insertAdjacentHTML('afterbegin', icon('star'));
+    star.setAttribute('aria-pressed', String(hist.fav));
     const actions = el('div', 'feed-actions');
-    const sum = btn('button-primary btn-sm feed-sum-btn', hist.summarized ? T('📄 View summary') : T('✨ Summarize'), (e) => { e.stopPropagation(); onSummarizeClick(item); });
-    sum.dataset.id = item.id;
+    const sum = btn('feed-act feed-sum-btn', '', (e) => { e.stopPropagation(); onSummarizeClick(item); });
+    sum.dataset.id = item.id; sum.dataset.done = hist.summarized ? '1' : ''; idleSum(sum);
     if (sumBusy.has(item.id)) queueMicrotask(() => paintSum(item.id));
-    const open = btn('button-secondary btn-sm', T('Open ↗'), (e) => { e.stopPropagation(); openItem(item, false); });
-    const read = btn('button-secondary btn-sm', item.read ? T('Mark unread') : T('Mark read'), (e) => { e.stopPropagation(); setRead([item], !item.read, { silent: true, keep: true }); });
+    // a press on the card opens the page; the button is for cards whose press shows the summary instead
+    const open = btn('button-secondary feed-act feed-open', '', (e) => { e.stopPropagation(); openItem(item, false); });
+    setRoundFace(open, 'external-link', T('Open ↗').replace(/\s*↗$/, ''));
+    const read = btn('button-secondary feed-act feed-read', '', (e) => { e.stopPropagation(); setRead([item], !item.read, { silent: true, keep: true }); });
+    setRoundFace(read, item.read ? 'undo-2' : 'check', item.read ? T('Mark unread') : T('Mark read'));
+    actions.append(open, read, star);
     if (item.audio) {
-        const playing = isPlaying(item.id);
-        const pb = btn('button-primary btn-sm feed-play-btn' + (playing ? ' is-playing' : ''), playing ? T('⏸ Pause') : T('▶ Play'), (e) => { e.stopPropagation(); onPlayClick(item); }, T('Play episode in AISH'));
+        const pb = btn('feed-act feed-play-btn', '', (e) => { e.stopPropagation(); onPlayClick(item); });
         pb.dataset.id = item.id;
-        actions.append(pb, open, read, sum);
-    } else actions.append(open, read, sum);
-    li.appendChild(actions);
+        paintPlay(pb, isPlaying(item.id));
+        actions.append(pb);
+    }
+    actions.append(sum);
+    const row = el('div', 'feed-row'); row.append(meta, actions);
+    li.appendChild(row);
     li.tabIndex = 0;
     li.setAttribute('role', 'link');
     li.addEventListener('click', () => onCardClick(item));
@@ -1280,12 +1292,15 @@ async function onPlayClick(item) {
 }
 function syncPlayButtons(st) {
     document.body.classList.toggle('has-player', !!(st && st.cur));
-    document.querySelectorAll('.feed-play-btn').forEach(b => {
-        const on = isPlaying(b.dataset.id);
-        b.classList.toggle('is-playing', on);
-        setLabel(b, on ? T('⏸ Pause') : T('▶ Play'));
-    });
+    document.querySelectorAll('.feed-play-btn').forEach(b => paintPlay(b, isPlaying(b.dataset.id)));
 }
+function paintPlay(b, on) {
+    b.classList.toggle('is-playing', on);
+    setRoundFace(b, on ? 'pause' : 'play', on ? T('⏸ Pause') : T('▶ Play'));
+    if (!on) b.title = T('Play episode in AISH');
+}
+/** The Summarize button at rest: ✨, or the summary that is there already. */
+function idleSum(b) { setRoundFace(b, b.dataset.done ? 'file-text' : 'sparkles', b.dataset.done ? T('📄 View summary') : T('✨ Summarize')); }
 
 // Days (start-of-day timestamps, ascending) that have items under every filter except the date.
 function dayStops() {

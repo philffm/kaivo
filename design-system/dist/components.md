@@ -675,6 +675,34 @@ Highlight a passage in the briefing of the home page: select text, press the but
 - Don't:
   - Highlight without a button press: selecting text must stay free for copying
 
+## Feed row
+
+Status: beta · not in Figma yet
+
+Feeds list: a day's items as one list; title, two lines of text, the source with time and category, and round buttons.
+
+- CSS: `.feed-item`, `.feed-row`, `.feed-src`, `.feed-about`, `.feed-actions`, `.feed-act`, `.feed-badge`, `.row-pct`
+- Source: `plugin/src/modules/feedManager.js`
+- Variants: State (Unread / Read / Favourite / Summarized / Summarizing)
+- Tokens: `--accent`, `--accent-a12`, `--favorite`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-base`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--ok-bright`, `--on-accent`, `--outline`, `--radius-full`, `--radius-lg`, `--text-primary`, `--text-secondary`
+- Accessibility:
+  - Each button is named by its words (visually hidden) and shows them as tooltip
+  - A press on the row opens the page or its summary
+
+## Phone inbox list
+
+Status: beta · not in Figma yet
+
+History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.
+
+- CSS: `.phone-head`, `.phone-card`, `.phone-row`, `.phone-card-actions`, `.phone-act`, `.row-pct`
+- Source: `plugin/src/modules/inboxView.js`
+- Variants: State (Waiting / Queued / Summarizing)
+- Tokens: `--accent`, `--accent-a12`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-md`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--radius-full`, `--radius-lg`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--tone-new-fg`
+- Accessibility:
+  - Each button is named by its words (visually hidden) and shows them as tooltip
+  - Progress is announced as a progressbar
+
 ## Article ask box
 
 Status: beta · not in Figma yet

@@ -2030,6 +2030,108 @@
       ]
     },
     {
+      "name": "Feed row",
+      "status": "beta",
+      "purpose": "Feeds list: a day's items as one list; title, two lines of text, the source with time and category, and round buttons.",
+      "selectors": [
+        ".feed-item",
+        ".feed-row",
+        ".feed-src",
+        ".feed-about",
+        ".feed-actions",
+        ".feed-act",
+        ".feed-badge",
+        ".row-pct"
+      ],
+      "source": [
+        "plugin/src/modules/feedManager.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Unread",
+          "Read",
+          "Favourite",
+          "Summarized",
+          "Summarizing"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each button is named by its words (visually hidden) and shows them as tooltip",
+        "A press on the row opens the page or its summary"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--accent-a12",
+        "--favorite",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-base",
+        "--fs-sm",
+        "--fs-xs",
+        "--glass-input",
+        "--ok-bright",
+        "--on-accent",
+        "--outline",
+        "--radius-full",
+        "--radius-lg",
+        "--text-primary",
+        "--text-secondary"
+      ]
+    },
+    {
+      "name": "Phone inbox list",
+      "status": "beta",
+      "purpose": "History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.",
+      "selectors": [
+        ".phone-head",
+        ".phone-card",
+        ".phone-row",
+        ".phone-card-actions",
+        ".phone-act",
+        ".row-pct"
+      ],
+      "source": [
+        "plugin/src/modules/inboxView.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Waiting",
+          "Queued",
+          "Summarizing"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each button is named by its words (visually hidden) and shows them as tooltip",
+        "Progress is announced as a progressbar"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--accent-a12",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-md",
+        "--fs-sm",
+        "--fs-xs",
+        "--glass-input",
+        "--radius-full",
+        "--radius-lg",
+        "--spacing-s-4",
+        "--text-primary",
+        "--text-secondary",
+        "--tone-new-fg"
+      ]
+    },
+    {
       "name": "Article ask box",
       "status": "beta",
       "purpose": "Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).",
