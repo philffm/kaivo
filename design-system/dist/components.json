@@ -2037,6 +2037,7 @@
         ".ask-thread",
         ".ask-starters",
         ".ask-chip",
+        ".ask-chip-text",
         ".ask-form",
         ".ask-status"
       ],

@@ -67,8 +67,8 @@ export function createArticleAsk({ mount, article, content, summary, turns, pool
       const b = mk('button', 'button-secondary btn-sm ask-chip' + (isInstant ? ' ask-chip--instant' : ''));
       b.type = 'button';
       if (isInstant) b.append(iconEl('zap', 'icon--sm'));
-      b.append(doc.createTextNode(q));
-      b.title = isInstant ? T('Answer is ready: shown at once') : T('Asks the model');
+      b.append(mk('span', 'ask-chip-text', q));
+      b.title = q + '\n' + (isInstant ? T('Answer is ready: shown at once') : T('Asks the model'));   // a long question is cut short on the chip
       b.addEventListener('click', () => submit(q));
       return b;
     }));

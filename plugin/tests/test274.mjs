@@ -42,4 +42,10 @@ assert.equal(calls, 2, 'a suggestion without an answer goes to the model'); asse
   assert(/\.ask-form \{[^}]*flex-direction: row/.test(css) && /\.ask-form > button \{[^}]*width: auto/.test(css), 'one pill');
   const f = m3.querySelector('.ask-form'); assert(f.children.length === 2 && f.firstElementChild.tagName === 'INPUT' && f.lastElementChild.tagName === 'BUTTON');
 }
+{   // a long question is cut short with an ellipsis; the whole one is in the tooltip
+  const chip = d.querySelector('.ask-chip') || m3.querySelector('.ask-chip'); const text = chip && chip.querySelector('.ask-chip-text');
+  assert(text && chip.title.startsWith(text.textContent + '\n'), 'full question on hover');
+  const css = (await import('node:fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert(/\.ask-chip \{[^}]*max-width: 100%/.test(css) && /\.ask-chip-text \{[^}]*text-overflow: ellipsis/.test(css));
+}
 console.log('TEST 274 OK'); process.exit(0);

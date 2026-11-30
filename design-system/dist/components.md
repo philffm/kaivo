@@ -681,7 +681,7 @@ Status: beta · not in Figma yet
 
 Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).
 
-- CSS: `.ask-thread`, `.ask-starters`, `.ask-chip`, `.ask-form`, `.ask-status`
+- CSS: `.ask-thread`, `.ask-starters`, `.ask-chip`, `.ask-chip-text`, `.ask-form`, `.ask-status`
 - Source: `plugin/src/modules/articleAsk.js`
 - Variants: State (Idle / Answering)
 - Tokens: `--accent`, `--danger-text`, `--fs-sm`, `--glass-card`, `--outline`, `--radius-full`
