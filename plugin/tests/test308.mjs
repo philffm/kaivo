@@ -32,4 +32,5 @@ assert(/\.search-dock \{[^}]*bottom: calc\(var\(--bottom-nav-height\) \+ var\(--
 assert(/#mainScreen \.controls-bar:not\(\.notes-dock\) \{ bottom: calc\(var\(--bottom-nav-space\) \+ 10px\); padding-right: calc\(var\(--spacing-s-4\) \+ 6px\); \}/.test(css));
 assert($('mainScreen').querySelector('.controls-bar'), 'the Summarize composer is the bar that rule means');
 assert(/body\[data-host='sheet'\]:not\(:has\(\.header \.ws-seg:not\(\[hidden\]\)\)\) \.header \{ display: none; \}/.test(css), 'in the home window no empty header lies over the content');
+assert(!/\.tabbar-btn\.(on|active)[^{]*\{[^}]*font-weight/.test(css), 'the open tab is not set heavier: the row would shift');
 console.log('TEST 308 OK'); process.exit(0);

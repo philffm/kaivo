@@ -4146,7 +4146,7 @@ body.has-player .feed-undo { bottom: calc(var(--bottom-nav-space) + 190px); }
   font-size: var(--fs-md); font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--duration-base) var(--easing-standard);
 }
 .tabbar-btn:hover { color: var(--text-secondary); }
-.tabbar-btn.on, .tabbar-btn.active { color: var(--text-primary); font-weight: 600; }
+.tabbar-btn.on, .tabbar-btn.active { color: var(--text-primary); }   /* no heavier type: it would push the other tabs along; colour and the bar below say which is open */
 .tabbar-n { font-size: var(--fs-xs); font-weight: 400; color: var(--text-muted); }
 .tabbar-ind {
   position: absolute; left: 0; bottom: 0; height: 3px; width: var(--tb-w, 0); transform: translateX(var(--tb-x, 0));
