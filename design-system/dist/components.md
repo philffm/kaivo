@@ -732,6 +732,20 @@ Article view: Summary, Ask, Source, Links and Notes as rows that fold open above
   - Each head is a button in a heading with aria-expanded
   - The article's text is a labelled region, never folded
 
+## Search dock
+
+Status: beta · not in Figma yet
+
+Feeds and History: the search field with Graph and Analytics at the bottom, above the bottom navigation, where Summarize and Notes have their fields.
+
+- CSS: `.search-dock`
+- Source: `plugin/src/modules/searchDock.js`
+- Variants: Screen (Feeds / History)
+- Tokens: `--bg-page`, `--bottom-nav-gap`, `--bottom-nav-height`, `--radius-full`, `--spacing-s-4`, `--surface-sheet`, `--z-bar`
+- Accessibility:
+  - A search landmark; the buttons keep their names
+  - Hidden while an article is open
+
 ## Dock sheet
 
 Status: beta · not in Figma yet

@@ -8578,5 +8578,14 @@
   },
   "f_resize_the_window_7d8e": {
     "message": "Змінити розмір вікна"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "Шукати або написати нотатку…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "Збігів: {n} · ⌘/Ctrl+Enter збереже нову нотатку"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "Про це ще нічого · ⌘/Ctrl+Enter збереже"
   }
 }

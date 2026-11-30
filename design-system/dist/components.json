@@ -2216,6 +2216,40 @@
       ]
     },
     {
+      "name": "Search dock",
+      "status": "beta",
+      "purpose": "Feeds and History: the search field with Graph and Analytics at the bottom, above the bottom navigation, where Summarize and Notes have their fields.",
+      "selectors": [
+        ".search-dock"
+      ],
+      "source": [
+        "plugin/src/modules/searchDock.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "Screen": [
+          "Feeds",
+          "History"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "A search landmark; the buttons keep their names",
+        "Hidden while an article is open"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--bg-page",
+        "--bottom-nav-gap",
+        "--bottom-nav-height",
+        "--radius-full",
+        "--spacing-s-4",
+        "--surface-sheet",
+        "--z-bar"
+      ]
+    },
+    {
       "name": "Dock sheet",
       "status": "beta",
       "purpose": "Home page: a dock at the bottom edge out of which the app grows as a window (attached, detached and movable, or full size).",

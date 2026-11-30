@@ -331,7 +331,13 @@ async function render(inst, focus = '', entered = false) {
     const bySource = inst.mode === 'stream' && arrangement() === 'source';
     const about = bySource ? openSource(inst) : shared.article;   // on a book's page, what is written below is about that book
     if (inst.composer) { const of = about.startsWith(BOOK) ? all.find((i) => i.source && i.source.id === about) : null; inst.composer.setBook(of ? { url: of.url, title: of.source.title } : null); }
-    const list = filterStream(all, { filter: inst.filter, q: inst.q, tag: shared.tag, article: bySource ? '' : shared.article });
+    const narrow = { filter: inst.filter, tag: shared.tag, article: bySource ? '' : shared.article };
+    let list = filterStream(all, { ...narrow, q: inst.q });
+    if (inst.live && inst.composer) {   // while one writes, the list never empties: without a match it stays whole and the field says so
+        const searching = !!inst.q.trim(), found = list.length;
+        if (searching && !found) list = filterStream(all, narrow);
+        inst.composer.say(!searching ? '' : found ? T('{n} matching · ⌘/Ctrl+Enter saves a new note', { n: found }) : T('Nothing on this yet · ⌘/Ctrl+Enter saves it'));
+    }
     const mode = viewMode();
     const frag = document.createDocumentFragment();
 
@@ -471,6 +477,9 @@ export function createNotesPane(root, { mode = 'stream', primary = false, compos
         const search = withId(document.createElement('input'), id('notesSearch')); search.type = 'search'; search.className = 'notes-search'; search.placeholder = T('Search highlights, comments, notes…'); search.autocomplete = 'off'; search.setAttribute('aria-label', T('Search'));
         let t = 0; search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { inst.q = search.value; render(inst); }, 120); });
         bar.append(search);
+        // where a field for writing stands below, it searches too (the iPhone keeps its search button)
+        inst.live = withComposer && !document.documentElement.dataset.compact;
+        bar.hidden = inst.live;
         // the tab bar of History and Feeds
         const filters = el('div', 'tabbar notes-filters'); filters.dataset.tabbar = primary ? 'notes' : 'notes-pane'; filters.setAttribute('aria-label', T('Show'));
         const tabs = new Map();
@@ -486,7 +495,11 @@ export function createNotesPane(root, { mode = 'stream', primary = false, compos
     }
     inst.body = withId(el('div', 'notes-body'), id('notesBody'));
     parts.push(inst.body);
-    if (withComposer) { inst.composer = composerEl(primary); parts.push(inst.composer); }
+    if (withComposer) {
+        let t = 0;
+        const typed = inst.live ? (words, now) => { clearTimeout(t); const run = () => { if (inst.q === words) return; inst.q = words; render(inst); }; if (now) run(); else t = setTimeout(run, 120); } : null;
+        inst.composer = composerEl(primary, typed); parts.push(inst.composer);
+    }
     if (mode === 'article') parts.push(articleComposer(inst));
     root.replaceChildren(...parts);
     instances.add(inst);
@@ -498,15 +511,18 @@ export function createNotesPane(root, { mode = 'stream', primary = false, compos
 export function destroyNotesPane(inst) { if (!inst) return; instances.delete(inst); if (inst.root) inst.root.replaceChildren(); }
 
 /** The docked composer: the Summarize screen's own pill (field + primary button) above the nav, in thumb and mouse reach. */
-function composerEl(primary) {
+/** `typed(words, now)`: the field searches while one writes (null: it only writes). */
+function composerEl(primary, typed = null) {
     const dock = el('div', 'controls-bar notes-dock notes-composer'); if (primary) dock.id = 'notesComposer';
     const card = el('div', 'input-card');
     const label = el('label', 'input-card-label', T('New note'));
-    const hintRow = el('div', 'chip-row'); hintRow.append(el('span', 'notes-hint', T('End with #tags · ⌘/Ctrl+Enter to add')));
+    const hintRow = el('div', 'chip-row'); const hint = el('span', 'notes-hint', T('End with #tags · ⌘/Ctrl+Enter to add')); hintRow.append(hint);
+    if (typed) hint.setAttribute('role', 'status');
+    const fieldName = typed ? T('Search or write a note…') : T('New note');
     const target = el('span', 'notes-target'); target.hidden = true; hintRow.prepend(target);   // the book the note will be about
     let about = null;
     const pill = el('div', 'composer-pill');
-    const ta = document.createElement('textarea'); ta.rows = 1; ta.className = 'input-card-textarea'; ta.placeholder = T('Write a note, or a thought worth keeping…'); ta.setAttribute('aria-label', T('New note'));
+    const ta = document.createElement('textarea'); ta.rows = 1; ta.className = 'input-card-textarea'; ta.placeholder = typed ? fieldName : T('Write a note, or a thought worth keeping…'); ta.setAttribute('aria-label', fieldName);
     if (primary) { ta.id = 'notesInput'; label.htmlFor = 'notesInput'; }
     const add = button('', 'button-primary notes-add', async () => { await submit(); });
     add.append(iconEl('plus'), document.createTextNode(' '), el('span', null, T('Add')));
@@ -516,17 +532,20 @@ function composerEl(primary) {
     async function submit() {
         const { text, tags } = splitTags(ta.value); if (!text) { ta.focus(); return; }
         add.disabled = true;
-        try { await store.add({ text, tags, ...(about || {}) }); ta.value = ''; grow(); renderAll(); } finally { add.disabled = false; }
+        try { await store.add({ text, tags, ...(about || {}) }); ta.value = ''; grow(); if (typed) typed('', true); renderAll(); } finally { add.disabled = false; }
     }
-    ta.addEventListener('input', grow);
-    ta.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); submit(); } else if (e.key === 'Escape') { ta.value = ''; grow(); ta.blur(); } });
+    // one line is searched for (without its #tags); from the second line on it is writing, and the list stays whole
+    const wanted = () => (ta.value.includes('\n') ? '' : splitTags(ta.value).text);
+    ta.addEventListener('input', () => { grow(); if (typed) typed(wanted()); });
+    ta.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); submit(); } else if (e.key === 'Escape') { ta.value = ''; grow(); if (typed) typed('', true); ta.blur(); } });
+    dock.say = (text) => { const next = text || T('End with #tags · ⌘/Ctrl+Enter to add'); if (hint.textContent !== next) hint.textContent = next; };
     pill.append(ta, add);
     card.append(label, hintRow, pill);
     dock.append(card);
     dock.setBook = (book) => {
         about = book; target.hidden = !book;
         target.replaceChildren(...(book ? [iconEl('book-open'), document.createTextNode(' ' + book.title)] : []));
-        ta.setAttribute('aria-label', book ? T('New note') + ': ' + book.title : T('New note'));
+        ta.setAttribute('aria-label', book ? fieldName + ': ' + book.title : fieldName);
     };
     return dock;
 }

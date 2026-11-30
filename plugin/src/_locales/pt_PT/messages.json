@@ -8296,5 +8296,14 @@
   },
   "f_resize_the_window_7d8e": {
     "message": "Redimensionar a janela"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "Pesquise ou escreva uma nota…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n} correspondências · ⌘/Ctrl+Enter guarda uma nova nota"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "Ainda nada sobre isto · ⌘/Ctrl+Enter guarda"
   }
 }

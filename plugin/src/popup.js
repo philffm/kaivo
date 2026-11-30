@@ -26,6 +26,7 @@ import { initAccordion } from './modules/accordion.js';
 import { initBackToTop } from './modules/backToTop.js';
 import { initDock } from './modules/dockPrefs.js';
 import { initCompact, isCompact } from './modules/compactNav.js';
+import { initSearchDocks } from './modules/searchDock.js';
 import { bindHomeButtons } from './modules/settings/homePage.js';
 import { initAiConsent } from './modules/aiConsent.js';
 import { T } from './modules/feedI18n.js';
@@ -81,7 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     initBackToTop();
     await initDock(ui).catch(() => {});   // dock order + hidden tabs before the first screen is placed
     // Safari's sheet on an iPhone: its own, tighter way around (modules/compactNav.js)
-    if (currentSurface() === 'popup' && isCompact()) initCompact(document);
+    if (currentSurface() === 'popup' && isCompact()) initCompact(document); else initSearchDocks(document);
     initAiConsent(document);
 
     // Tab modules. Settings (it also drives the sign-in mask), History, the phone inbox and About load right after the

@@ -6503,3 +6503,18 @@ body[data-host='sheet']:not([data-own-dock='true']) #bottomNav { display: none; 
   .dsheet-bar, .dsheet-handle { cursor: default; }
 }
 @media print { .dsheet, .dsheet-dock, .dsheet-scrim { display: none; } }
+
+/* ── Feeds and History: search, Graph and Analytics at the bottom, above the dock (modules/searchDock.js) ── */
+.search-dock { position: fixed; inset-inline: 0; bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-gap)); z-index: var(--z-bar); display: none; align-items: center; gap: 8px; box-sizing: border-box; max-width: calc(720px + 2 * var(--spacing-s-4)); margin-inline: auto; padding: 18px var(--spacing-s-4) 8px; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-page) 86%, transparent) 14px, var(--bg-page) 26px); pointer-events: none; }
+.search-dock > * { pointer-events: auto; }
+body[data-screen='history'][data-dock-history]:not(.history-detail) > #historyDock, body[data-screen='feeds'][data-dock-feeds] > #feedDock { display: flex; }
+/* lists, floating buttons and the player keep clear of it */
+body[data-screen='feeds'][data-dock-feeds], body[data-screen='history'][data-dock-history]:not(.history-detail) { --search-dock-height: 58px; --bottom-nav-space: calc(var(--bottom-nav-height) + var(--bottom-nav-gap) + var(--search-dock-height)); --nav-clearance: calc(var(--bottom-nav-space) + var(--controls-bottom-gap) + var(--spacing-s-4)); --floating-stack-height: calc(var(--bottom-nav-space) + var(--controls-bottom-gap) + var(--controls-overlay-height)); }
+.search-dock > .search-wrap, .search-dock > .feed-search { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; }
+.search-dock input[type='text'], .search-dock input[type='search'] { height: 46px; margin: 0; border-radius: var(--radius-full); background: var(--surface-sheet); }
+.search-dock > .action-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 46px; margin: 0; padding: 0; border-radius: var(--radius-full); }
+.search-dock > .action-btn:not(.active, [aria-pressed='true']) { background: var(--surface-sheet); }
+.search-dock > .action-btn .btn-label { display: none; }
+.topbar-row:not(:has(> *)), .feed-toolbar:not(:has(> *)) { display: none; }
+@media (forced-colors: active) { .search-dock { background: Canvas; } }
+@media print { .search-dock { display: none !important; } }
