@@ -420,7 +420,7 @@
     "message": "すべて"
   },
   "f_all_sources_0e1e": {
-    "message": "全ソース"
+    "message": "すべての出典"
   },
   "f_already_scoring_one_moment_f8d6": {
     "message": "採点中です"
@@ -8293,5 +8293,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "ドックに戻す"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "ウィンドウのサイズを変更"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "検索またはメモを書く…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n}件が一致 · ⌘/Ctrl+Enterで新しいメモを保存"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "まだ何もありません · ⌘/Ctrl+Enterで保存"
   }
 }

@@ -38,6 +38,15 @@ const card = d.querySelector('#articleList .phone-card');
 assert(card && card.tabIndex === 0 && card.getAttribute('role') === 'button', 'focusable like the other cards');
 card.click(); await tick(30);
 assert.deepEqual(openedTabs, ['https://example.com/save-me']);
+{   // a row of the list: title, where it is from, three round buttons named by their words
+  const acts = [...card.querySelectorAll('.phone-card-actions > button')];
+  assert.deepEqual(acts.map((b) => b.querySelector('.sr-only').textContent), ['Summarize', 'Save only', 'Dismiss']);
+  assert(acts.every((b) => b.title && b.querySelector('svg')), 'an icon each, with a tooltip');
+  assert(!card.textContent.includes('📱') && !card.querySelector('.status-badge'), 'the heading says it is from the phone');
+  const { linkName } = await imp('modules/inboxView.js');
+  assert.equal(linkName('https://www.nytimes.com/2026/10/28/world/europe/train-crash-spain.html'), 'Train crash spain');
+  assert.equal(linkName('https://share.google/AiOa0yCATZ2vH79Wd'), 'share.google/AiOa0yCATZ2vH79Wd');
+}
 const hostLink = card.querySelector('.article-date a'); hostLink.addEventListener('click', (e) => e.preventDefault());
 hostLink.click(); await tick(10);
 assert.equal(openedTabs.length, 1, 'a click on the host link does not also open the page twice');

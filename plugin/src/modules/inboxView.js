@@ -2,12 +2,12 @@
 // The phone inbox in the popup: the Settings panel (pair with a QR code, status, unpair) and the "From phone" list at the
 // top of History (Summarize / Dismiss). All state lives in storage (see inboxManager.js); this file only renders it.
 import qrcode from '../lib/qrcode.js';
-import { T } from './feedI18n.js';
+import { T, locale } from './feedI18n.js';
 import { undoToast } from './confirmSheet.js';
 import { SK } from './storageKeys.js';
 import { createInboxManager } from './inboxManager.js';
 import { feedSyncAdapter } from './feedSyncStore.js';
-import { setLabel, setIconLabel } from './icons.js';
+import { setRoundFace, iconEl } from './icons.js';
 import { normalizeUrl } from './textUtils.js';
 import { withArticleLock } from './articleLock.js';
 import { storeBuild } from './storeBuild.js';
@@ -166,17 +166,16 @@ function paintSum(id) {
         b.setAttribute('aria-busy', st ? 'true' : 'false');
         if (queued) {
             b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role');
-            setLabel(b, T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
+            setRoundFace(b, 'loader', T('⏳ Queued')); b.title = T('Waiting for the running summary — click to remove from the queue');
             return;
         }
-        b.removeAttribute('title');
         if (st) {
             b.style.setProperty('--p', String(st.pct));
-            setLabel(b, T('⏳ {n}%', { n: Math.round(st.pct) }));
+            setRoundFace(b, 'loader', T('⏳ {n}%', { n: Math.round(st.pct) }), Math.round(st.pct) + '%');
             b.setAttribute('role', 'progressbar'); b.setAttribute('aria-valuenow', String(Math.round(st.pct)));
         } else {
             b.style.removeProperty('--p'); b.removeAttribute('aria-valuenow'); b.removeAttribute('role');
-            setLabel(b, T('✨ Summarize'));
+            setRoundFace(b, 'sparkles', T('✨ Summarize'));
         }
     });
 }
@@ -239,7 +238,8 @@ function paintSaving(id) {
         if (b.dataset.id !== id) return;
         const on = saving.has(id);
         b.disabled = on; b.setAttribute('aria-busy', on ? 'true' : 'false');
-        setIconLabel(b, on ? 'loader' : 'download', on ? T('Saving…') : T('Save only'));
+        setRoundFace(b, on ? 'loader' : 'download', on ? T('Saving…') : T('Save only'));
+        if (!on) b.title = T('Keep it in History, no AI, nothing sent');
     });
     document.querySelectorAll('.phone-card .feed-sum-btn').forEach((b) => { if (b.dataset.id === id && !sumBusy.has(id)) b.disabled = saving.has(id); });
 }
@@ -370,40 +370,51 @@ async function renderList() {
     document.dispatchEvent(new CustomEvent('aish:phone-inbox', { detail: { count: phoneEntries.length } }));
 }
 
+/** A heading for a link that has no title yet: the words of its address ("train-crash-spain.html"), else the address itself. */
+export function linkName(url) {
+    const { host, path } = shortLink(url);
+    let last = '';
+    try { last = decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop() || ''); } catch (_) { /* not an address, or oddly encoded */ }
+    const words = last.replace(/\.(html?|php|aspx?)$/i, '').split(/[-_+]+/).filter((w) => w && !/^\d{5,}$/.test(w));
+    if (words.length >= 3 && words.every((w) => w.length < 24)) { const s = words.join(' '); return s.charAt(0).toUpperCase() + s.slice(1); }
+    return host + (path.length > 1 ? path.slice(0, 40) + (path.length > 40 ? '…' : '') : '');
+}
+
 function phoneCard(entry) {
-    const { host, path } = shortLink(entry.url);
+    const { host } = shortLink(entry.url);
     const li = document.createElement('li');
     li.className = 'article-card phone-card';
     li.dataset.phoneId = entry.id;
     li.dataset.ts = String(entry.receivedAt || 0);
-    const when = new Date(entry.receivedAt || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    const got = new Date(entry.receivedAt || Date.now()), thisYear = got.getFullYear() === new Date().getFullYear();
+    const when = got.toLocaleDateString(locale(), { month: 'short', day: 'numeric', ...(thisYear ? {} : { year: 'numeric' }) });
     const head = document.createElement('div'); head.className = 'article-header';
     const col = document.createElement('div');
     const h4 = document.createElement('h4');
-    h4.textContent = entry.title || (host + (path.length > 1 ? path.slice(0, 70) + (path.length > 70 ? '…' : '') : '')); h4.title = entry.url;
-    const date = document.createElement('p'); date.className = 'article-date';
-    date.append(document.createTextNode('📱 ' + when + ' '));
+    h4.textContent = entry.title || linkName(entry.url); h4.title = entry.url;
+    // one row per link: the title; below it where it is from, and the three things to do with it
+    const meta = document.createElement('p'); meta.className = 'article-date';
     if (/^https?:\/\//i.test(entry.url)) {
-        date.append(document.createTextNode(T('from') + ' '));
         const a = document.createElement('a'); a.href = entry.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = host;
-        date.append(a, document.createTextNode(' ↗'));
+        meta.append(a, document.createTextNode(' · '));
     }
-    const chips = document.createElement('div'); chips.className = 'card-tags';
-    const chip = document.createElement('span'); chip.className = 'tag-chip status-badge phone'; setLabel(chip, '📱 ' + T('From phone'));
-    chips.append(chip);
-    col.append(h4, date);
-    if (entry.description) { const desc = document.createElement('p'); desc.className = 'phone-card-desc'; desc.textContent = entry.description.length > 160 ? entry.description.slice(0, 159) + '…' : entry.description; col.append(desc); }
-    col.append(chips);
+    meta.append(document.createTextNode(when + (entry.description ? ' · ' : '')));
+    if (entry.description) { const desc = document.createElement('span'); desc.className = 'phone-card-desc'; desc.textContent = entry.description.length > 160 ? entry.description.slice(0, 159) + '…' : entry.description; meta.append(desc); }
+    meta.title = meta.textContent;
+    col.append(h4);
     head.append(col);
 
     const actions = document.createElement('div'); actions.className = 'phone-card-actions';
-    const sum = button('', 'button-primary btn-sm feed-sum-btn', (e) => { e.stopPropagation(); summarize(entry); });
-    sum.dataset.id = entry.id; setLabel(sum, T('✨ Summarize'));
-    const save = button('', 'button-secondary btn-sm phone-inbox-save', (e) => { e.stopPropagation(); saveOnly(entry); });
-    save.dataset.id = entry.id; save.title = T('Keep it in History, no AI, nothing sent'); setIconLabel(save, 'download', T('Save only'));
-    const dismiss_ = button(T('Dismiss'), 'button-tertiary btn-sm', (e) => { e.stopPropagation(); dismiss(entry); });
-    actions.append(sum, save, dismiss_);
-    li.append(head, actions);
+    const sum = button('', 'phone-act feed-sum-btn', (e) => { e.stopPropagation(); summarize(entry); });
+    sum.dataset.id = entry.id; setRoundFace(sum, 'sparkles', T('✨ Summarize'));
+    const save = button('', 'phone-act phone-inbox-save', (e) => { e.stopPropagation(); saveOnly(entry); });
+    save.dataset.id = entry.id; setRoundFace(save, 'download', T('Save only')); save.title = T('Keep it in History, no AI, nothing sent');
+    const x = button('', 'phone-act phone-card-x', (e) => { e.stopPropagation(); dismiss(entry); });
+    setRoundFace(x, 'x', T('Dismiss'));
+    actions.append(sum, save, x);
+    const row = document.createElement('div'); row.className = 'phone-row';
+    row.append(meta, actions);
+    li.append(head, row);
     // Like every other card: clicking the card opens it (here: the page itself; there is no summary to show yet).
     li.tabIndex = 0; li.setAttribute('role', 'button');
     li.addEventListener('click', (e) => { if (e.target.closest('button') || e.target.closest('a')) return; openLink(entry); });
@@ -424,11 +435,14 @@ function phoneCard(entry) {
  */
 export function mountPhoneCards(ul) {
     if (!ul) return 0;
-    ul.querySelectorAll('.phone-card').forEach(n => n.remove());
+    ul.querySelectorAll('.phone-card, .phone-head').forEach(n => n.remove());
     const q = (($('searchInput') || {}).value || '').trim().toLowerCase();
     const list = phoneEntries.filter(e => !q || String(e.url).toLowerCase().includes(q));
     if (!list.length) return 0;
     const frag = document.createDocumentFragment();
+    const title = document.createElement('li'); title.className = 'phone-head';   // says once where all of these are from
+    title.append(iconEl('smartphone'), document.createTextNode(' ' + T('From phone') + ' · ' + list.length));
+    frag.append(title);
     for (const entry of list) frag.append(phoneCard(entry));
     ul.prepend(frag);
     list.forEach(e => { paintSum(e.id); paintSaving(e.id); });

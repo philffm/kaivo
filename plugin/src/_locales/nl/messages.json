@@ -8575,5 +8575,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "Vastzetten aan het dock"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "Venstergrootte wijzigen"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "Zoek of schrijf een notitie…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n} gevonden · ⌘/Ctrl+Enter bewaart een nieuwe notitie"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "Hier is nog niets over · ⌘/Ctrl+Enter bewaart het"
   }
 }

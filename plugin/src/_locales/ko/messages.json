@@ -8275,5 +8275,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "독에 붙이기"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "창 크기 조절"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "검색하거나 메모 작성…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n}개 일치 · ⌘/Ctrl+Enter로 새 메모 저장"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "아직 관련 항목 없음 · ⌘/Ctrl+Enter로 저장"
   }
 }

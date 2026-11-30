@@ -405,7 +405,7 @@
     "message": "ทั้งหมด"
   },
   "f_all_sources_0e1e": {
-    "message": "ทุกแหล่งที่มา"
+    "message": "แหล่งที่มาทั้งหมด"
   },
   "f_already_scoring_one_moment_f8d6": {
     "message": "กำลังให้คะแนนอยู่ รอสักครู่"
@@ -8575,5 +8575,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "ติดกับด็อก"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "ปรับขนาดหน้าต่าง"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "ค้นหาหรือเขียนบันทึก…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "ตรงกัน {n} รายการ · ⌘/Ctrl+Enter บันทึกเป็นบันทึกใหม่"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "ยังไม่มีเรื่องนี้ · ⌘/Ctrl+Enter เพื่อบันทึก"
   }
 }

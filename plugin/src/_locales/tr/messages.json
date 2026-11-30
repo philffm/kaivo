@@ -8575,5 +8575,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "Rıhtıma tuttur"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "Pencereyi yeniden boyutlandır"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "Ara veya not yaz…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n} eşleşme · ⌘/Ctrl+Enter yeni not kaydeder"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "Bununla ilgili henüz bir şey yok · ⌘/Ctrl+Enter kaydeder"
   }
 }

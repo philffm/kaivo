@@ -230,6 +230,12 @@ assert(/#feeds\/recap\/1$/.test(d.querySelector('iframe.dsheet-frame').src), 'it
   assert(/#notes$/.test(host.querySelector('iframe.dsheet-frame').src) && notesBtn.getAttribute('aria-pressed') === 'true' && host.querySelectorAll('iframe').length === 1, 'the next opening reuses it, on the chosen screen');
   host.querySelector('.dsheet-close').click(); await tick(20); assert.equal(host.dataset.state, 'closed', 'Close sits in the title bar');
 }
+// without its own dock the app keeps no room for one: every sum that counts it is set again where the dock is hidden
+{
+  const css = fs.readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  const rule = css.match(/body\[data-host='sheet'\]:not\(\[data-own-dock='true'\]\) \{([^}]*)\}/)[1];
+  for (const name of ['--bottom-nav-height', '--bottom-nav-space', '--nav-clearance', '--floating-stack-height']) assert(rule.includes(name + ':'), name);
+}
 // the library numbers sit above their labels (labels wrap differently, the numbers stay in one line)
 {
   const css = fs.readFileSync(new URL('../src/home.css', import.meta.url), 'utf8');

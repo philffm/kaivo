@@ -2030,9 +2030,150 @@
       ]
     },
     {
+      "name": "Feed row",
+      "status": "beta",
+      "purpose": "Feeds list: a day's items as one list; title, two lines of text, the source with time and category, and round buttons.",
+      "selectors": [
+        ".feed-item",
+        ".feed-row",
+        ".feed-src",
+        ".feed-about",
+        ".feed-actions",
+        ".feed-act",
+        ".feed-badge",
+        ".row-pct"
+      ],
+      "source": [
+        "plugin/src/modules/feedManager.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Unread",
+          "Read",
+          "Favourite",
+          "Summarized",
+          "Summarizing"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each button is named by its words (visually hidden) and shows them as tooltip",
+        "A press on the row opens the page or its summary"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--accent-a12",
+        "--favorite",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-base",
+        "--fs-sm",
+        "--fs-xs",
+        "--glass-input",
+        "--ok-bright",
+        "--on-accent",
+        "--outline",
+        "--radius-full",
+        "--radius-lg",
+        "--text-primary",
+        "--text-secondary"
+      ]
+    },
+    {
+      "name": "Phone inbox list",
+      "status": "beta",
+      "purpose": "History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.",
+      "selectors": [
+        ".phone-head",
+        ".phone-card",
+        ".phone-row",
+        ".phone-card-actions",
+        ".phone-act",
+        ".row-pct"
+      ],
+      "source": [
+        "plugin/src/modules/inboxView.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Waiting",
+          "Queued",
+          "Summarizing"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each button is named by its words (visually hidden) and shows them as tooltip",
+        "Progress is announced as a progressbar"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--accent-a12",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-md",
+        "--fs-sm",
+        "--fs-xs",
+        "--glass-input",
+        "--radius-full",
+        "--radius-lg",
+        "--spacing-s-4",
+        "--text-primary",
+        "--text-secondary",
+        "--tone-new-fg"
+      ]
+    },
+    {
+      "name": "Article ask box",
+      "status": "beta",
+      "purpose": "Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).",
+      "selectors": [
+        ".ask-thread",
+        ".ask-starters",
+        ".ask-chip",
+        ".ask-chip-text",
+        ".ask-form",
+        ".ask-status"
+      ],
+      "source": [
+        "plugin/src/modules/articleAsk.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "State": [
+          "Idle",
+          "Answering"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "The field is labelled and the pill shows its focus",
+        "While answering the button reads Stop",
+        "Errors are announced as status"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--accent",
+        "--danger-text",
+        "--fs-sm",
+        "--glass-card",
+        "--outline",
+        "--radius-full"
+      ]
+    },
+    {
       "name": "Article sections",
       "status": "beta",
-      "purpose": "Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.",
+      "purpose": "Article view: Summary, Ask, Source, Links and Notes as rows that fold open above the article's text, as in the iOS reader.",
       "selectors": [
         ".detail-sections",
         ".detail-sec",
@@ -2075,6 +2216,40 @@
       ]
     },
     {
+      "name": "Search dock",
+      "status": "beta",
+      "purpose": "Feeds and History: the search field with Graph and Analytics at the bottom, above the bottom navigation, where Summarize and Notes have their fields.",
+      "selectors": [
+        ".search-dock"
+      ],
+      "source": [
+        "plugin/src/modules/searchDock.js"
+      ],
+      "figmaPending": true,
+      "variants": {
+        "Screen": [
+          "Feeds",
+          "History"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "A search landmark; the buttons keep their names",
+        "Hidden while an article is open"
+      ],
+      "do": [],
+      "dont": [],
+      "tokens": [
+        "--bg-page",
+        "--bottom-nav-gap",
+        "--bottom-nav-height",
+        "--radius-full",
+        "--spacing-s-4",
+        "--surface-sheet",
+        "--z-bar"
+      ]
+    },
+    {
       "name": "Dock sheet",
       "status": "beta",
       "purpose": "Home page: a dock at the bottom edge out of which the app grows as a window (attached, detached and movable, or full size).",
@@ -2088,6 +2263,7 @@
         ".dsheet-handle",
         ".dsheet-ctl",
         ".dsheet-frame",
+        ".dsheet-grip",
         ".dsheet-scrim"
       ],
       "source": [
@@ -2108,7 +2284,7 @@
       "a11y": [
         "Tabs are buttons with the screen name; the open one is aria-pressed",
         "Escape and a click beside the window close it (not while detached)",
-        "The detached window moves with the arrow keys on its title",
+        "The detached window moves with the arrow keys on its title and resizes with them on its lower right corner",
         "Focus moves into the app when it opens and back to the opener when it closes"
       ],
       "do": [],

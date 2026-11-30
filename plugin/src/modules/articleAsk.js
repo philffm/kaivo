@@ -11,6 +11,14 @@ const defaultAsk = async (system, user, signal, onProgress) => {
   return aiComplete(system, user, null, signal, onProgress, { partial: true, feature: 'qa' });
 };
 
+/** The box that scrolls what holds `el`: the nearest scrolling ancestor, else the page. */
+function scrollerOf(el, doc) {
+  for (let e = el.parentElement; e && e !== doc.body && e !== doc.documentElement; e = e.parentElement) {
+    if (/auto|scroll/.test(doc.defaultView.getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight) return e;
+  }
+  return doc.scrollingElement || doc.documentElement;
+}
+
 /**
  * mount: the element to fill. article: { id, title }. content / summary: HTML strings (the model gets them as plain text).
  * turns: the article's conversation array (changed in place). save(turns, pool, quick): stores it. onChange(): after a turn was added or pinned.
@@ -31,7 +39,14 @@ export function createArticleAsk({ mount, article, content, summary, turns, pool
   let ctrl = null, pool = (initialPool || []).filter((q) => typeof q === 'string' && q.trim()), quick = { ...(initialQuick || {}) };
   const asked = () => new Set(turns.map((t) => t.q.trim().toLowerCase()));
   const persist = async () => { try { await save(turns, pool, quick); } catch (_) { /* kept in memory; the next save retries */ } };
-  const onPin = async () => { await persist(); onChange(); };
+  // what onChange draws above this box (a pinned answer joins the summary) must not push the reader's place away
+  const changed = async () => {
+    const top = mount.getBoundingClientRect().top;
+    try { await onChange(); } catch (_) { /* the answer stands here either way */ }
+    const moved = mount.isConnected ? mount.getBoundingClientRect().top - top : 0;
+    if (moved) scrollerOf(mount, doc).scrollTop += moved;
+  };
+  const onPin = async () => { await persist(); await changed(); };
   const paint = () => {
     const nodes = turns.map((t) => {
       const el = turnEl(t, { onPin, onSource: (quote, chip) => { chip.classList.toggle('chat-src--open'); chip.textContent = chip.classList.contains('chat-src--open') ? '¶ ' + quote : '¶ ' + (quote.length > 38 ? quote.slice(0, 37) + '…' : quote); } });
@@ -52,8 +67,8 @@ export function createArticleAsk({ mount, article, content, summary, turns, pool
       const b = mk('button', 'button-secondary btn-sm ask-chip' + (isInstant ? ' ask-chip--instant' : ''));
       b.type = 'button';
       if (isInstant) b.append(iconEl('zap', 'icon--sm'));
-      b.append(doc.createTextNode(q));
-      b.title = isInstant ? T('Answer is ready: shown at once') : T('Asks the model');
+      b.append(mk('span', 'ask-chip-text', q));
+      b.title = q + '\n' + (isInstant ? T('Answer is ready: shown at once') : T('Asks the model'));   // a long question is cut short on the chip
       b.addEventListener('click', () => submit(q));
       return b;
     }));
@@ -67,7 +82,7 @@ export function createArticleAsk({ mount, article, content, summary, turns, pool
     // a suggestion that came with its answer: no model call
     if (!dig && typeof quick[q] === 'string' && quick[q] && !asked().has(q.toLowerCase())) {
       turns.push({ ...newTurn(turns, { q, a: quick[q], sources: [] }), quick: true });
-      forget(q); await persist(); onChange(); paint(); return;
+      forget(q); await persist(); changed(); paint(); return;
     }
     input.value = ''; status.hidden = true; ctrl = new AbortController(); setBusy(true);
     const live = mk('div', 'chat-turn-group'); live.append(mk('div', 'chat-q', q)); const liveA = mk('div', 'chat-a'); const liveBody = mk('div', 'chat-a-body', dig ? dig.a : T('Thinking…')); liveA.append(liveBody); live.append(liveA);
@@ -82,13 +97,13 @@ export function createArticleAsk({ mount, article, content, summary, turns, pool
       else turns.push(newTurn(turns, { q, a: parsed.a || T('No answer.'), sources: parsed.sources }));
       forget(q);
       pool = [...(parsed.questions || []).filter(Boolean), ...pool]; quick = { ...quick, ...(parsed.quick || {}) };
-      await persist(); onChange();
+      await persist(); changed();
     } catch (e) {
       if (e && (e.name === 'AbortError' || e.cancelled)) {   // stopped: keep what was written
-        if (partial && dig) { dig.a = joinContinuation(dig.a, partial); delete dig.quick; await persist(); onChange(); }
-        else if (partial) { turns.push({ ...newTurn(turns, { q, a: partial, sources: [] }), pinned: false }); forget(q); await persist(); onChange(); }
+        if (partial && dig) { dig.a = joinContinuation(dig.a, partial); delete dig.quick; await persist(); changed(); }
+        else if (partial) { turns.push({ ...newTurn(turns, { q, a: partial, sources: [] }), pinned: false }); forget(q); await persist(); changed(); }
       } else { status.textContent = T('Could not get an answer: {why}', { why: String((e && e.message) || e) }); status.hidden = false; if (!dig) input.value = q; }
-    } finally { ctrl = null; setBusy(false); paint(); input.focus(); }
+    } finally { ctrl = null; setBusy(false); paint(); input.focus({ preventScroll: true }); }   // the reader stays at the answer's start
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); submit(input.value); });
   paint();

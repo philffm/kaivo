@@ -675,11 +675,54 @@ Highlight a passage in the briefing of the home page: select text, press the but
 - Don't:
   - Highlight without a button press: selecting text must stay free for copying
 
+## Feed row
+
+Status: beta · not in Figma yet
+
+Feeds list: a day's items as one list; title, two lines of text, the source with time and category, and round buttons.
+
+- CSS: `.feed-item`, `.feed-row`, `.feed-src`, `.feed-about`, `.feed-actions`, `.feed-act`, `.feed-badge`, `.row-pct`
+- Source: `plugin/src/modules/feedManager.js`
+- Variants: State (Unread / Read / Favourite / Summarized / Summarizing)
+- Tokens: `--accent`, `--accent-a12`, `--favorite`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-base`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--ok-bright`, `--on-accent`, `--outline`, `--radius-full`, `--radius-lg`, `--text-primary`, `--text-secondary`
+- Accessibility:
+  - Each button is named by its words (visually hidden) and shows them as tooltip
+  - A press on the row opens the page or its summary
+
+## Phone inbox list
+
+Status: beta · not in Figma yet
+
+History, Inbox tab: links shared from the phone as one list under one heading; a row per link with its title, origin and three round buttons.
+
+- CSS: `.phone-head`, `.phone-card`, `.phone-row`, `.phone-card-actions`, `.phone-act`, `.row-pct`
+- Source: `plugin/src/modules/inboxView.js`
+- Variants: State (Waiting / Queued / Summarizing)
+- Tokens: `--accent`, `--accent-a12`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-md`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--radius-full`, `--radius-lg`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--tone-new-fg`
+- Accessibility:
+  - Each button is named by its words (visually hidden) and shows them as tooltip
+  - Progress is announced as a progressbar
+
+## Article ask box
+
+Status: beta · not in Figma yet
+
+Ask a saved article a question: suggested questions, the answers, and one pill holding the field and its button (article view and reading view).
+
+- CSS: `.ask-thread`, `.ask-starters`, `.ask-chip`, `.ask-chip-text`, `.ask-form`, `.ask-status`
+- Source: `plugin/src/modules/articleAsk.js`
+- Variants: State (Idle / Answering)
+- Tokens: `--accent`, `--danger-text`, `--fs-sm`, `--glass-card`, `--outline`, `--radius-full`
+- Accessibility:
+  - The field is labelled and the pill shows its focus
+  - While answering the button reads Stop
+  - Errors are announced as status
+
 ## Article sections
 
 Status: beta · not in Figma yet
 
-Article view: Summary, Ask, Links and Notes as rows that fold open above the article's text, as in the iOS reader.
+Article view: Summary, Ask, Source, Links and Notes as rows that fold open above the article's text, as in the iOS reader.
 
 - CSS: `.detail-sections`, `.detail-sec`, `.detail-head`, `.detail-chevron`, `.detail-panel`, `.detail-tab-n`
 - Source: `plugin/src/modules/history/detail.js`
@@ -689,18 +732,32 @@ Article view: Summary, Ask, Links and Notes as rows that fold open above the art
   - Each head is a button in a heading with aria-expanded
   - The article's text is a labelled region, never folded
 
+## Search dock
+
+Status: beta · not in Figma yet
+
+Feeds and History: the search field with Graph and Analytics at the bottom, above the bottom navigation, where Summarize and Notes have their fields.
+
+- CSS: `.search-dock`
+- Source: `plugin/src/modules/searchDock.js`
+- Variants: Screen (Feeds / History)
+- Tokens: `--bg-page`, `--bottom-nav-gap`, `--bottom-nav-height`, `--radius-full`, `--spacing-s-4`, `--surface-sheet`, `--z-bar`
+- Accessibility:
+  - A search landmark; the buttons keep their names
+  - Hidden while an article is open
+
 ## Dock sheet
 
 Status: beta · not in Figma yet
 
 Home page: a dock at the bottom edge out of which the app grows as a window (attached, detached and movable, or full size).
 
-- CSS: `.dsheet`, `.dsheet-snap`, `.dsheet-dock`, `.dsheet-nav`, `.dsheet-tab`, `.dsheet-bar`, `.dsheet-handle`, `.dsheet-ctl`, `.dsheet-frame`, `.dsheet-scrim`
+- CSS: `.dsheet`, `.dsheet-snap`, `.dsheet-dock`, `.dsheet-nav`, `.dsheet-tab`, `.dsheet-bar`, `.dsheet-handle`, `.dsheet-ctl`, `.dsheet-frame`, `.dsheet-grip`, `.dsheet-scrim`
 - Source: `plugin/src/modules/dockSheet.js`
 - Variants: State (Closed / Sheet / Floating / Full / Left column / Right column)
 - Tokens: `--accent`, `--accent-soft`, `--duration-fast`, `--duration-slower`, `--easing-decelerate`, `--easing-standard`, `--elevation-sheet`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--font-ui`, `--fs-base`, `--fs-xs`, `--outline`, `--radius-lg`, `--radius-md`, `--radius-sheet`, `--radius-sm`, `--sheet-scrim`, `--surface-sheet`, `--text-muted`, `--text-primary`, `--text-secondary`, `--z-sheet`
 - Accessibility:
   - Tabs are buttons with the screen name; the open one is aria-pressed
   - Escape and a click beside the window close it (not while detached)
-  - The detached window moves with the arrow keys on its title
+  - The detached window moves with the arrow keys on its title and resizes with them on its lower right corner
   - Focus moves into the app when it opens and back to the opener when it closes

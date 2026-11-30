@@ -15,7 +15,7 @@ const open = async (hash = '#id=a1') => {
   await imp('../src/readerPage.js'); await tick(250);
   const d = w.document;
   // no layout in jsdom: the first paragraph is above the toolbar, the others below it
-  [...d.querySelectorAll('.rp-content p, .rp-content h2')].forEach((b, i) => { b.getBoundingClientRect = () => ({ top: i * 50 - 160, bottom: i * 50 - 120 }); });
+  [...d.querySelectorAll('.rp-content p, .rp-content h2')].forEach((b, i) => { b.getBoundingClientRect = () => ({ top: i * 50 - 110, bottom: i * 50 - 70 }); });
   return d;
 };
 seed();

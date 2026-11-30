@@ -17,7 +17,7 @@ export const isPhone = () => !!globalThis.matchMedia?.('(hover: none) and (point
 export const modPressed = (e) => (isMac() ? e.metaKey : e.ctrlKey);
 export const searchHint = () => (isMac() ? '⌘ + F' : 'Ctrl + F');
 
-const SEARCH_BY_SCREEN = { feeds: 'feedSearch', history: 'searchInput', settings: 'settingsSearch' };
+const SEARCH_BY_SCREEN = { feeds: 'feedSearch', history: 'searchInput', notes: 'notesInput', settings: 'settingsSearch' };   // in Notes one field searches and writes
 const HINT_RE = /\s*\((?:⌘|Ctrl)\s*\+\s*F\)\s*$/;
 
 /** Appends "(⌘ + F)" / "(Ctrl + F)" to the three search placeholders (idempotent, re-run after translations). */

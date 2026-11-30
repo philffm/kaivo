@@ -41,6 +41,7 @@ await am.showArticleDetail({ ...store['articles:index'][1] }); await tick(100);
 const sc2 = d.querySelector('.source-card');
 assert(sc2 && sc2.classList.contains('no-paper') && !sc2.querySelector('.source-sec-facts') && sc2.querySelector('.source-sec-check:not([open])'), 'non-paper card: check only');
 assert(sc2.querySelector('.source-doi-add'), '+ DOI button in the card');
+assert(!sc2.querySelector('.source-type') && sc2.querySelector('.source-line1 .source-line2'), 'without a type the card does not repeat the row\'s name');
 // wide top bar: actions move up once and are not duplicated when another article is opened
 {
   const tb = d.getElementById('detailTopBar');

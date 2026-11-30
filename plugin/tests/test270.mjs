@@ -48,4 +48,6 @@ input.value = ''; const i2 = d.querySelector('.cmdk-input'); i2.value = 'history
 key('ArrowDown'); assert(/-0$/.test(d.querySelector('[aria-selected="true"]').id), 'a single hit stays selected');
 key('Escape'); assert(!paletteOpen(), 'Escape closes');
 openPalette({ doc: d, getCommands: () => built }); closePalette(); assert(!d.querySelector('.cmdk'), 'closePalette');
+{ const css = (await import('node:fs')).readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  if (!/\.cmdk-panel > \.cmdk-input \{ border-radius: calc\(var\(--radius-lg\) - 1px\)/.test(css)) throw new Error('the focus ring of the command field follows the panel\'s corners'); }
 console.log('TEST 270 OK'); process.exit(0);

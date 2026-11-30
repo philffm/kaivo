@@ -8293,5 +8293,17 @@
   },
   "f_attach_to_the_dock_1111": {
     "message": "Aggancia al dock"
+  },
+  "f_resize_the_window_7d8e": {
+    "message": "Ridimensiona la finestra"
+  },
+  "f_search_or_write_a_note_6380": {
+    "message": "Cerca o scrivi una nota…"
+  },
+  "f_matching_ctrl_enter_saves_a__1165": {
+    "message": "{n} corrispondenze · ⌘/Ctrl+Invio salva una nuova nota"
+  },
+  "f_nothing_on_this_yet_ctrl_ent_e15e": {
+    "message": "Ancora niente su questo · ⌘/Ctrl+Invio lo salva"
   }
 }

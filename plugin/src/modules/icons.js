@@ -63,6 +63,15 @@ export function setIconLabel(el, name, label, cls = '') {
     return el;
 }
 
+/** A round button of a list row (inbox, feeds): it shows an icon, or a few characters such as "42%"; the words are its name and tooltip. */
+export function setRoundFace(b, name, words, shown = '') {
+    const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = stripEmoji(words);
+    let look = iconEl(name);
+    if (shown) { look = document.createElement('span'); look.className = 'row-pct'; look.setAttribute('aria-hidden', 'true'); look.textContent = shown; }
+    b.replaceChildren(look, said); b.title = said.textContent;
+    return b;
+}
+
 /** Icon-only control: swap the icon, keep the accessible name on the button itself. */
 export function setIcon(el, name, cls = '') {
     el.replaceChildren(iconEl(name, cls));

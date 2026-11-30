@@ -1,5 +1,6 @@
 // history/detail.js — the article detail view: title edit, source card, Q&A, tags, citation, the action toolbar and its
 // editor. Loaded the first time an article is opened (articleManager.js re-exports showArticleDetail / openArticleInHistory).
+import { isKeptOpen, keepOpen } from '../foldState.js';
 import { mountReadingTools } from '../readingTools.js';
 import { modelIcon } from '../modelBadge.js';
 import { icon, iconEl, labelNodes, setLabel } from '../icons.js';
@@ -92,7 +93,7 @@ async function renderDetailQa(article, mount) {
             onSource: (quote, chip) => { chip.classList.toggle('chat-src--open'); chip.textContent = chip.classList.contains('chat-src--open') ? '¶ ' + quote : '¶ ' + (quote.length > 38 ? quote.slice(0, 37) + '…' : quote); }
         }));
     };
-    draw();
+    await draw();
 }
 
 /** 🎓 row in the detail view: badges, authors · journal · year, DOI link and the "Mark as paper / Not a paper" override. */
@@ -246,7 +247,7 @@ function renderCiteBlock(article, host) {
 }
 
 // ── Source card (Paper details + Source check in one) ─────────────────────
-// One card under the tags: a summary that is always visible (type, hints, authors · year · publisher, DOI — or a field to add one)
+// What the Source row holds: a summary on top (type, hints, authors · year · publisher, DOI — or a field to add one)
 // and up to three sections, collapsed by default (Key facts opens when a DOI is set): Key facts and Cite (papers), Source check (every saved article).
 // Wide pane: facts + cite on the left, the check on the right (CSS container query).
 let sourceOpen = {};
@@ -261,9 +262,14 @@ async function paintSourceSummary(article, box, row) {
         const hints = C.profileHints(profile);
         box.replaceChildren();
         const l1 = document.createElement('div'); l1.className = 'source-line1';
-        const ty = document.createElement('strong'); ty.className = 'source-type';
-        ty.textContent = (paperState(article) ? '🎓 ' : '🔎 ') + (CV.typeLabel(profile.type) || T('Source'));
-        l1.append(ty);
+        const kind = CV.typeLabel(profile.type);
+        const line = [profile.author, yearOf(profile.date), profile.publisher].filter(Boolean).join(' · ');
+        const l2 = document.createElement('div'); l2.className = 'source-line2' + (line ? '' : ' is-empty'); l2.textContent = line || T('No source details yet');
+        if (kind || paperState(article)) {
+            const ty = document.createElement('strong'); ty.className = 'source-type';
+            ty.textContent = (paperState(article) ? '🎓 ' : '🔎 ') + (kind || T('Source'));
+            l1.append(ty);
+        } else l1.append(l2);   // the row is called Source already: without a type, the details lead
         if (hints.includes('preprint')) { const h = document.createElement('span'); h.className = 'source-hint'; h.textContent = CV.hintLabel('preprint'); l1.append(h); }
         const sp = document.createElement('span'); sp.className = 'source-sp'; l1.append(sp);
         const doi = paperDoi(rec);
@@ -284,7 +290,7 @@ async function paintSourceSummary(article, box, row) {
                     if (d && doiUrl(d)) {
                         input.disabled = true;
                         await assignDoiTo(article, d);
-                        const tags = row.parentNode && row.parentNode.querySelector('.detail-tags');
+                        const tags = (row.closest('.article-detail-card') || row.parentNode)?.querySelector('.detail-tags');
                         if (tags) renderDetailTags(article, tags); else renderPaperRow(article, row);
                     } else { if (v && hist.ui) hist.ui.showToast(T('Enter a valid DOI first.')); paintSourceSummary(article, box, row); }
                 };
@@ -294,9 +300,8 @@ async function paintSourceSummary(article, box, row) {
             });
             l1.append(add);
         }
-        const line = [profile.author, yearOf(profile.date), profile.publisher].filter(Boolean).join(' · ');
-        const l2 = document.createElement('div'); l2.className = 'source-line2' + (line ? '' : ' is-empty'); l2.textContent = line || T('No source details yet');
-        box.append(l1, l2);
+        box.append(l1);
+        if (l2.parentNode !== l1) box.append(l2);
         // check progress in the (closed) section header
         const pr = C.checkProgress(rec.sourceCheck);
         paintCheckProgress(row, pr);
@@ -389,10 +394,8 @@ export function openArticleInHistory(article) {
     return showArticleDetail(article, { open: ['summary'] });   // opened for its summary (the bubble, the feed): it stands open
 }
 
-// ── Sections: Summary · Ask · Links · Notes, folded rows above the article's text (as in the iOS reader) ──
+// ── Sections: Summary · Ask · Source · Links · Notes, folded rows above the article's text (as in the iOS reader) ──
 // Each row opens on its own; what is open stays open for the next article. Links shows once links are found.
-const OPEN_PREF = 'aish.detailOpen';
-const openRows = new Set((() => { try { const v = JSON.parse(localStorage.getItem(OPEN_PREF) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; } })());
 /** Wires the section rows inside `root`; `open` names rows to show open this time. Returns { show(name, on), count(name, n), isOpen(name) }. */
 export function mountDetailSections(root, { open = [] } = {}) {
     const heads = [...root.querySelectorAll('.detail-head')];
@@ -412,12 +415,11 @@ export function mountDetailSections(root, { open = [] } = {}) {
     };
     for (const h of heads) {
         const name = h.dataset.tab;
-        paint(h, openRows.has(name) || open.includes(name));
+        paint(h, isKeptOpen(name) || open.includes(name));
         h.addEventListener('click', () => {   // what the reader opens or folds is what the next article shows
             const on = !isOpen(name);
             show(name, on);
-            if (on) openRows.add(name); else openRows.delete(name);
-            try { localStorage.setItem(OPEN_PREF, JSON.stringify([...openRows])); } catch (_) { /* per-viewer convenience only */ }
+            keepOpen(name, on);
         });
     }
     const count = (name, n) => {
@@ -526,7 +528,6 @@ export async function showArticleDetail(article, { open = [] } = {}) {
         </p>
         <div class="detail-tags"></div>
         ${decisionBadge}
-        <div class="paper-row" hidden></div>
         <div class="action-bar detail-actions">
           <button class="button-secondary open-button">${icon('book-open')} <span class="act-label">${lbl('Read 👓')}</span></button>
           <button class="button-secondary copy-button">${icon('copy')} <span class="act-label">${lbl('Copy 📋')}</span></button>
@@ -543,6 +544,7 @@ export async function showArticleDetail(article, { open = [] } = {}) {
             <div id="sourceCheckMount" class="detail-source"></div>
             <div id="localInsights" class="detail-insights"></div>`)}
           ${sectionRow('ask', 'Ask', 'message-square', T('Ask'), '<div id="askMount" class="detail-ask"></div>', !(article.id && detailDoc.body.textContent.trim()))}
+          ${sectionRow('source', 'Source', 'search', T('Source'), '<div class="paper-row" hidden></div>', !(article.id && !article.feedStub))}
           ${sectionRow('links', 'Links', 'link', T('Links'), '<div id="articleLinksMount" class="detail-links" hidden></div>', true)}
           ${sectionRow('notes', 'Notes', 'sticky-note', T('Notes'), '<div id="articleNotesMount" class="detail-notes"></div>', !article.id)}
         </div>

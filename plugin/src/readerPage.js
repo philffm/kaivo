@@ -17,12 +17,13 @@ import { createHighlightStore } from './modules/highlightStore.js';
 import { createReaderHighlights, selectionIn, paintAll } from './modules/readerHighlights.js';
 import { blockAtTop, placeOfBlock, blockOfPlace } from './modules/readerBookmark.js';
 import { createAppDock } from './modules/appDock.js';
+import { isKeptOpen, keepOpen } from './modules/foldState.js';
 import { openExternalPalette, bindPaletteKey } from './modules/paletteExternal.js';
 import { browserBookmarksPossible, ensureBookmarksAccess, saveBrowserBookmark, hasBrowserBookmark } from './modules/browserBookmark.js';
 
 const PREFS_KEY = 'reader:prefs';
 const SIZES = [15, 17, 19, 21, 24, 28];
-const DEFAULTS = { size: 2, font: 'serif', theme: 'auto', view: 'both' };
+const DEFAULTS = { size: 2, font: 'serif', theme: 'auto' };
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 let prefs = { ...DEFAULTS };
@@ -42,10 +43,9 @@ function applyPrefs() {
   // the plugin's tokens switch on data-theme: Light/Sepia are light, Dark is dark, Auto leaves it to the app setting / the system
   const tk = prefs.theme === 'dark' ? 'dark' : (prefs.theme === 'light' || prefs.theme === 'sepia') ? 'light' : appTheme;
   if (tk) root.setAttribute('data-theme', tk); else root.removeAttribute('data-theme');
-  root.dataset.rpFont = prefs.font; root.dataset.rpTheme = prefs.theme; root.dataset.rpView = prefs.view;
+  root.dataset.rpFont = prefs.font; root.dataset.rpTheme = prefs.theme;
   document.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === prefs.font)));
   document.querySelectorAll('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === prefs.theme)));
-  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === prefs.view)));
   $('rpSmaller').disabled = prefs.size === 0; $('rpLarger').disabled = prefs.size === SIZES.length - 1;
 }
 const setPref = (patch) => { prefs = { ...prefs, ...patch }; applyPrefs(); try { chrome.storage.local.set({ [PREFS_KEY]: prefs }); } catch (_) { /* optional */ } };
@@ -70,19 +70,18 @@ function wireMenus() {
 
 function labelControls() {
   $('rpSmaller').setAttribute('aria-label', T('Smaller text')); $('rpLarger').setAttribute('aria-label', T('Larger text'));
-  $('rpFontGroup').setAttribute('aria-label', T('Font')); $('rpThemeGroup').setAttribute('aria-label', T('Theme')); $('rpViewGroup').setAttribute('aria-label', T('Show'));
+  $('rpFontGroup').setAttribute('aria-label', T('Font')); $('rpThemeGroup').setAttribute('aria-label', T('Theme'));
   const names = { serif: T('Serif font'), sans: T('Sans-serif font') };
   document.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-label', names[b.dataset.font]));
   const th = { auto: T('Auto'), light: T('Light'), sepia: T('Sepia'), dark: T('Dark') };
   document.querySelectorAll('button[data-theme]').forEach(b => { b.textContent = th[b.dataset.theme]; });
-  const vw = { both: T('Both'), summary: T('Summary'), content: T('Full text') };
-  document.querySelectorAll('[data-view]').forEach(b => { b.textContent = vw[b.dataset.view]; });
   setText($('rpPrint'), T('Print'));
   setText($('rpPalette'), T('Commands and search'));
   setText($('rpAskItem'), T('Ask about this article'));
-  $('rpAskItem').addEventListener('click', () => { const m = $('rpMoreMenu'); if (m) m.hidden = true; toggleAsk(); });
+  $('rpAskItem').addEventListener('click', () => { const m = $('rpMoreMenu'); if (m) m.hidden = true; openAsk(); });
   setText($('rpListen'), T('Read aloud'));
   setText($('rpApp'), T('Open app'), T('App'));
+  setText($('rpClose'), T('Close'));
   setText($('rpMoreBtn'), T('More'));
   setText($('rpBookmarkBtn'), T('Bookmark'));
   $('rpBmJump').textContent = T('Jump to bookmark'); $('rpBmRemove').textContent = T('Remove place bookmark'); $('rpBmBrowser').textContent = T('Save in browser bookmarks');
@@ -94,9 +93,9 @@ function wireControls() {
   $('rpSmaller').addEventListener('click', () => setPref({ size: prefs.size - 1 }));
   $('rpLarger').addEventListener('click', () => setPref({ size: prefs.size + 1 }));
   $('rpPrint').addEventListener('click', () => window.print());
+  $('rpClose').addEventListener('click', () => window.open(chrome.runtime.getURL('home.html'), '_self'));   // leaving the article leads home, in this tab
   document.querySelectorAll('[data-font]').forEach(b => b.addEventListener('click', () => setPref({ font: b.dataset.font })));
   document.querySelectorAll('button[data-theme]').forEach(b => b.addEventListener('click', () => setPref({ theme: b.dataset.theme })));
-  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setPref({ view: b.dataset.view })));
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
     if (e.key === '+' || e.key === '=') setPref({ size: prefs.size + 1 });
@@ -111,11 +110,9 @@ function wireControls() {
 }
 
 function buildToc(page) {
-  const heads = [...page.querySelectorAll('.rp-content h1, .rp-content h2:not(.rp-sec), .rp-content h3, .rp-content h4')]
+  const heads = [...page.querySelectorAll('.rp-content h1, .rp-content h2, .rp-content h3, .rp-content h4')]
     .filter(h => h.textContent.trim()).slice(0, 60);
   if (heads.length < 3) return null;
-  const det = document.createElement('details'); det.className = 'rp-toc';
-  const sum = document.createElement('summary'); sum.textContent = T('Contents'); det.append(sum);
   const ul = document.createElement('ul');
   heads.forEach((h, i) => {
     h.id = h.id || 'rp-h' + i;
@@ -126,8 +123,13 @@ function buildToc(page) {
     a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
     li.append(a); ul.append(li);
   });
-  det.append(ul);
-  return det;
+  // the third row of the side: the same fold as Summary and Ask
+  const row = document.createElement('section'); row.className = 'rp-toc rp-fold'; row.setAttribute('aria-labelledby', 'rpTocH');
+  // eslint-disable-next-line no-unsanitized/property -- our own markup; the label goes through escapeHtml
+  row.innerHTML = foldHead('rpTocH', 'rpTocBody', 'clipboard-list', T('Contents')) + '<div class="rp-fold-body" id="rpTocBody" hidden></div>';
+  row.querySelector('.rp-fold-body').append(ul);
+  wireFold(row, 'contents', isKeptOpen('contents'));
+  return row;
 }
 
 async function loadArticle(id) {
@@ -162,6 +164,7 @@ function revealQuoteFromHash() {
   const blocks = [...document.querySelectorAll('.rp-content p, .rp-content li, .rp-content blockquote, .rp-content h2, .rp-content h3, .rp-summary p, .rp-summary li')];
   const hit = blocks.find((b) => norm(b.textContent).includes(needle)) || blocks.find((b) => needle.length > 40 && norm(b.textContent).includes(needle.slice(0, 40)));
   if (!hit) return false;
+  showRow(hit);
   hit.classList.add('rp-quote-hit');
   hit.tabIndex = -1;
   hit.scrollIntoView({ block: 'center' });
@@ -326,6 +329,7 @@ async function render() {
   const contentRaw = article.content || article.html || article.text || '';
   const contentHtml = clean(contentRaw);
   const summaryHtml = clean(article.summary);
+  shownSummary = summaryHtml;
 
   const title = article.title || T('Article');
   document.title = title;
@@ -343,17 +347,64 @@ async function render() {
   // eslint-disable-next-line no-unsanitized/property -- reviewed: content and summary went through clean() (cleanUntrustedHtml), meta bits are escaped
   page.innerHTML = `
     <article>
-      <h1 class="rp-title">${escapeHtml(title)}</h1>
-      <p class="rp-meta">${bits.join('')}</p>
-      ${meta.description ? `<p class="rp-desc">${escapeHtml(meta.description)}</p>` : ''}
-      ${summaryHtml ? `<section class="rp-summary" aria-labelledby="rpSumH"><h2 id="rpSumH">${escapeHtml(T('🧙 AI Summary'))}</h2>${summaryHtml}</section>` : ''}
-      <section class="rp-content">${contentHtml ? `<h2 class="rp-sec">${escapeHtml(T('📄 Original Content'))}</h2>${contentHtml}` : `<p class="rp-empty">${escapeHtml(T('No content available.'))}</p>`}</section>
+      <header class="rp-head">
+        <h1 class="rp-title">${escapeHtml(title)}</h1>
+        <p class="rp-meta">${bits.join('')}</p>
+        ${meta.description ? `<p class="rp-desc">${escapeHtml(meta.description)}</p>` : ''}
+      </header>
+      <aside class="rp-side">
+        ${summaryHtml ? summaryMarkup(summaryHtml) : ''}
+      </aside>
+      <section class="rp-content" aria-label="${escapeHtml(T('Article'))}">${contentHtml || `<p class="rp-empty">${escapeHtml(T('No content available.'))}</p>`}</section>
     </article>`;
   paintAll([page.querySelector('.rp-content'), page.querySelector('.rp-summary')], annotations);   // after the page exists: placed by text + context, like on the website
+  const side = page.querySelector('.rp-side');
+  const summary = side.querySelector('.rp-summary');
+  // folded as the reader left it; open where there is room beside the text, and where there is nothing else to show
+  if (summary) wireFold(summary, 'summary', isKeptOpen('summary') || roomBeside() || !contentHtml);
+  if (raw.id && contentHtml) side.append(askRow());
   const toc = buildToc(page);
-  if (toc) page.querySelector('.rp-meta').after(toc);
-  if (!summaryHtml || !contentHtml) { prefs.view = 'both'; root.dataset.rpView = 'both'; $('rpViewGroup').hidden = true; }
+  if (toc) side.append(toc);
+  side.hidden = !side.children.length;
 }
+
+// ── Summary and Ask: rows that fold open, above the text; where there is room, a column beside it ──
+/** The text and its side column fit next to each other (the page's own width: the app docked beside it takes from it). */
+const roomBeside = () => $('rpPage').clientWidth >= bp('split-3');
+const foldHead = (id, body, glyph, label) => `<h2 class="rp-fold-title" id="${id}"><button type="button" class="rp-fold-head" aria-expanded="false" aria-controls="${body}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-${glyph}"/></svg><span>${escapeHtml(label)}</span><svg class="icon rp-fold-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button></h2>`;
+/** Wires a row's head; → show(on). A press is remembered (shared with the article view), opening it from code is not. */
+function wireFold(row, name, open, onOpen) {
+  const head = row.querySelector('.rp-fold-head'), body = row.querySelector('.rp-fold-body');
+  const show = (on) => { head.setAttribute('aria-expanded', String(on)); body.hidden = !on; row.classList.toggle('is-open', on); if (on && onOpen) onOpen(); };
+  head.addEventListener('click', () => { const on = body.hidden; show(on); keepOpen(name, on); });
+  show(open);
+  row.rpShow = show;
+  return show;
+}
+const summaryMarkup = (html) => `<section class="rp-summary rp-fold" aria-labelledby="rpSumH">${foldHead('rpSumH', 'rpSumBody', 'sparkles', T('Summary'))}<div class="rp-fold-body" id="rpSumBody" hidden>${html}</div></section>`;   // html: cleaned by the caller
+let shownSummary = '';
+/** After a question: a pinned answer belongs to the summary. Only that text is swapped; the page, its open rows and every scroll place stay. */
+async function refreshSummary() {
+  const article = await loadArticle(raw.id);   // reads the record again (raw too, for sending and sharing)
+  const html = article ? clean(article.summary) : shownSummary;
+  if (html === shownSummary) return;
+  shownSummary = html;
+  const page = $('rpPage'), side = page.querySelector('.rp-side');
+  let row = side.querySelector('.rp-summary');
+  if (!row) {
+    if (!html) return;
+    // eslint-disable-next-line no-unsanitized/method -- reviewed: html went through clean() above
+    side.insertAdjacentHTML('afterbegin', summaryMarkup(''));
+    row = side.querySelector('.rp-summary'); side.hidden = false;
+    wireFold(row, 'summary', isKeptOpen('summary'));
+  }
+  const body = row.querySelector('.rp-fold-body');
+  // eslint-disable-next-line no-unsanitized/property -- reviewed: html went through clean() above
+  body.innerHTML = html;
+  const content = page.querySelector('.rp-content');
+  paintAll([body], hlList.map((a, n) => (content.querySelector(`[data-hl-n="${n}"]`) ? null : a)));   // marks the text does not carry
+}
+const showRow = (el) => { const row = el && el.closest && el.closest('.rp-fold'); if (row && row.rpShow && row.querySelector('.rp-fold-body').hidden) row.rpShow(true); };
 
 // ── Share / send: the same actions as the article's detail view, reusing articleManager ──
 let toastTimer = null;
@@ -424,10 +475,9 @@ async function wireListen() {
   btn.addEventListener('click', async () => {
     const st = reader.state;
     if (st.meta && st.meta.tool === 'reader' && st.meta.id === raw.id && ['playing', 'paused', 'waiting'].includes(st.state)) { reader.toggle(); return; }
-    const view = root.dataset.rpView;
-    const parts = [];
-    if (view !== 'content') parts.push(document.querySelector('.rp-summary'));
-    if (view !== 'summary') parts.push(document.querySelector('.rp-content'));
+    // what is on show: the summary when its row is open (or there is no text), then the text
+    const sum = document.getElementById('rpSumBody'), text = document.querySelector('.rp-content');
+    const parts = [sum && (!sum.hidden || !text.querySelector('p, li')) ? sum : null, text].filter(Boolean);
     units = parts.flatMap(c => speechUnits(c));
     if (!units.length) { toast(T('Nothing to read aloud.')); return; }
     const sample = units.slice(0, 6).map(u => u.text).join(' ');
@@ -445,24 +495,36 @@ function wireApp() {
   createAppDock({ button: $('rpApp'), labels: { open: T('App'), openFull: T('Open app'), close: T('Close'), closeFull: T('Close app') }, getWidth: () => prefs.dock, saveWidth: (w) => { prefs.dock = w; try { chrome.storage.local.set({ [PREFS_KEY]: prefs }); } catch (_) { /* optional */ } } });
 }
 
-// Ask about this article: a panel with the same question box as the article view's Ask tab (modules/articleAsk.js)
-let askPanel = null;
-async function toggleAsk() {
-  if (askPanel) { askPanel.destroy(); askPanel.el.remove(); askPanel = null; return; }
-  if (!raw || !raw.id) return;
-  const { createArticleAsk } = await import('./modules/articleAsk.js');
-  const el = document.createElement('section'); el.className = 'rp-ask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('Ask about this article'));
-  const head = document.createElement('div'); head.className = 'rp-ask-head';
-  const h = document.createElement('strong'); h.textContent = T('Ask about this article');
-  const x = document.createElement('button'); x.type = 'button'; x.className = 'rp-tool'; x.setAttribute('aria-label', T('Close')); x.textContent = '✕'; x.addEventListener('click', toggleAsk);
-  head.append(h, x);
-  const body = document.createElement('div'); body.className = 'rp-ask-body';
-  el.append(head, body); document.body.append(el);
-  const [turns, pool, quick] = await Promise.all([StorageManager.getConversation(raw.id), StorageManager.getSuggested(raw.id), StorageManager.getSuggestedAnswers(raw.id)]);
-  const ctl = createArticleAsk({ mount: body, article: { id: raw.id, title: raw.title }, content: raw.content || raw.html || raw.text || '', summary: raw.summaryBase !== undefined ? raw.summaryBase : (raw.summary || ''),
-    turns, pool, quick, save: (t, p, q) => StorageManager.saveConversation(raw.id, t, p, q), onChange: async () => { const y = window.scrollY; await render(); window.scrollTo(0, y); } });   // the pinned answers belong to the summary: redraw it, but stay where the reader is
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); toggleAsk(); } });
-  askPanel = { el, destroy: ctl.destroy }; ctl.focus();
+// Ask about this article: a row with the same question box as the article view's Ask section (modules/articleAsk.js).
+// It is made once; a new answer only refreshes the summary's text (refreshSummary), the reader stays where they are.
+let ask = null;   // { row, mounting, ctl }
+function askRow() {
+  if (!ask) {
+    const row = document.createElement('section'); row.className = 'rp-ask rp-fold'; row.setAttribute('aria-labelledby', 'rpAskH');
+    // eslint-disable-next-line no-unsanitized/property -- our own markup; the label goes through escapeHtml
+    row.innerHTML = foldHead('rpAskH', 'rpAskBody', 'message-square', T('Ask')) + '<div class="rp-fold-body" id="rpAskBody" hidden></div>';
+    ask = { row, mounting: null, ctl: null };
+    wireFold(row, 'ask', isKeptOpen('ask'), () => { mountAsk(); });
+  }
+  return ask.row;
+}
+function mountAsk() {
+  if (!ask) return Promise.resolve(null);   // the row is being made: it mounts below
+  if (!ask.mounting) ask.mounting = (async () => {
+    const { createArticleAsk } = await import('./modules/articleAsk.js');
+    const [turns, pool, quick] = await Promise.all([StorageManager.getConversation(raw.id), StorageManager.getSuggested(raw.id), StorageManager.getSuggestedAnswers(raw.id)]);
+    ask.ctl = createArticleAsk({ mount: ask.row.querySelector('.rp-fold-body'), article: { id: raw.id, title: raw.title }, content: raw.content || raw.html || raw.text || '', summary: raw.summaryBase !== undefined ? raw.summaryBase : (raw.summary || ''),
+      turns, pool, quick, save: (t, p, q) => StorageManager.saveConversation(raw.id, t, p, q), onChange: refreshSummary });
+    return ask.ctl;
+  })();
+  return ask.mounting;
+}
+/** From the ⋯ menu and the command list: open the row, bring it into view, put the cursor in the field. */
+async function openAsk() {
+  if (!ask) return;
+  ask.row.rpShow(true);
+  if (typeof ask.row.scrollIntoView === 'function') ask.row.scrollIntoView({ block: 'nearest' });
+  const ctl = await mountAsk(); if (ctl) ctl.focus();
 }
 
 // ⌘K / Ctrl+K: this page's own commands first (they press the toolbar's buttons, so they are always in step with it), then the app's
@@ -473,7 +535,7 @@ function wirePalette() {
     { id: 'rp:bm', group: here, title: T('Bookmark this place'), keywords: 'bookmark save position resume', run: press('rpBmMove') },
     { id: 'rp:hl', group: here, title: T('Highlight selection'), keywords: 'mark highlight', run: press('rpHighlight') },
     { id: 'rp:send', group: here, title: T('Send'), keywords: 'kindle localsend share deliver', run: press('rpSendMain') },
-    { id: 'rp:ask', group: here, title: T('Ask about this article'), keywords: 'question chat answer', run: toggleAsk },
+    { id: 'rp:ask', group: here, title: T('Ask about this article'), keywords: 'question chat answer', run: openAsk },
     { id: 'rp:print', group: here, title: T('Print'), keywords: 'pdf', run: press('rpPrint') },
     { id: 'rp:app', group: here, title: T('Open app beside the article'), keywords: 'side panel dock', run: press('rpApp') },
     { id: 'rp:listen', group: here, title: T('Listen'), keywords: 'read aloud tts audio', run: press('rpListen') },
@@ -499,7 +561,6 @@ async function init() {
   wireApp();
   // "#id=…&print=1": the PDF export of the article menu — print dialog (Save as PDF) once the page is laid out
   if (new URLSearchParams(window.location.hash.slice(1)).get('print') === '1' && raw) {
-    setPref({ view: 'both' });
     setTimeout(() => window.print(), 400);
   }
 }
