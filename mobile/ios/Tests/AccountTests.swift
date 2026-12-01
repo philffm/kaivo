@@ -13,6 +13,9 @@ final class FakeByPhil: URLProtocol, @unchecked Sendable {
     static func reset() { lock.withLock { answers = [:]; files = [:]; asked = []; offline = false } }
     static func answer(_ path: String, _ status: Int = 200, _ json: String) { lock.withLock { answers[path] = (status, json) } }
     static var stored: [String: Data] { lock.withLock { files } }
+    static func move(from old: String, to new: String) {
+        lock.withLock { files = Dictionary(uniqueKeysWithValues: files.map { ($0.key.replacingOccurrences(of: old, with: new), $0.value) }) }
+    }
 
     static var session: URLSession {
         let configuration = URLSessionConfiguration.ephemeral
@@ -296,7 +299,7 @@ final class AccountTests: XCTestCase {
         let state = try await first.state()
         XCTAssertEqual(state?.service, "cloud")
         XCTAssertEqual(state?.writesBack, true, "a library made here is written from the start")
-        XCTAssertNotNil(FakeByPhil.stored["aish-sync/meta.json"])
+        XCTAssertNotNil(FakeByPhil.stored["kaivo-sync/meta.json"])
 
         let second = try phone()
         let there = try await second.cloudHasLibrary()
@@ -307,6 +310,15 @@ final class AccountTests: XCTestCase {
         try await second.connectCloud(words: words, account: "abcdefghij12345", new: false)
         let joined = try await second.state()
         XCTAssertEqual(joined?.writesBack, false, "a joined library is only fetched from at first")
+
+        // the same library as a build from before the rename left it: found, joined, and no second one made beside it
+        FakeByPhil.move(from: "kaivo-sync/", to: "aish-sync/")
+        let third = try phone()
+        let old = try await third.cloudHasLibrary()
+        XCTAssertTrue(old)
+        do { try await third.connectCloud(words: try await third.suggestWords(), account: "abcdefghij12345", new: true); XCTFail("a second library") } catch {}
+        try await third.connectCloud(words: words, account: "abcdefghij12345", new: false)
+        XCTAssertFalse(FakeByPhil.stored.keys.contains { $0.hasPrefix("kaivo-sync/") })
 
         let stranger = try phone(session: "")
         do { _ = try await stranger.cloudHasLibrary(); XCTFail("signed out") } catch {
