@@ -254,30 +254,35 @@ fun ExtrasCard(model: AppModel) {
     var result by remember { mutableStateOf<String?>(null) }
     var status by remember { mutableStateOf<String?>(null) }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val session = remember { CloudSession(context) }
+    val signedIn = remember(model.accountEmail) { session.signedIn }
     fun checkLicense(key: String) {
         status = "Checking…"
-        scope.launch { status = Account.describe(withContext(Dispatchers.IO) { Account.check(key) }) }
+        scope.launch {
+            status = withContext(Dispatchers.IO) { val used = session.aiKey(key); Account.describe(Account.check(used), used != key) }
+        }
     }
-    androidx.compose.runtime.LaunchedEffect(saved) { if (saved.isNotBlank()) checkLicense(saved) else status = null }
+    androidx.compose.runtime.LaunchedEffect(saved, signedIn) { if (saved.isNotBlank() || signedIn) checkLicense(saved) else status = null }
 
     SettingsGroup {
         ToggleRow("Extra from the cloud AI", "A fun fact of the day, or anything you ask for, added to the end of your briefing.", a.extraOn, icon = Icons.Filled.AutoAwesome) { model.changeAlarm(a.copy(extraOn = it)) }
             if (a.extraOn) {
-                OutlinedTextField(license, { license = it }, Modifier.fillMaxWidth(), label = { Text("Pro license key (from the extension code or pasted)") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+                OutlinedTextField(license, { license = it }, Modifier.fillMaxWidth(), label = { Text(if (signedIn) "Pro license key (not needed: your account is used)" else "Pro license key (from the extension code or pasted)") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedButton(enabled = license.isNotBlank() && license.trim() != saved, onClick = { model.saveLicense(license) }) { Text("Save key") }
                     status?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f)) }
                 }
-                Text("Only the prompt below, today's date and your language are sent, with your Pro license key, to api.byphil.eu. Your feeds and reading list never leave the phone. The cloud AI cannot look things up, so ask for facts and stories, not live data.", style = MaterialTheme.typography.bodySmall)
+                Text("Only the prompt below, today's date and your language are sent, with your sign-in or Pro license key, to api.byphil.eu. Your feeds and reading list never leave the phone. The cloud AI cannot look things up, so ask for facts and stories, not live data.", style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(prompt, { prompt = it.take(CloudExtra.MAX_PROMPT) }, Modifier.fillMaxWidth(), label = { Text("What should it say? (empty: a fun fact)") }, maxLines = 3)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { model.changeAlarm(a.copy(extraPrompt = prompt.trim())) }) { Text("Save prompt") }
-                    OutlinedButton(enabled = !busy && license.isNotBlank(), onClick = {
+                    OutlinedButton(enabled = !busy && (signedIn || license.isNotBlank()), onClick = {
                         busy = true; model.saveLicense(license)
                         scope.launch {
-                            val text = withContext(Dispatchers.IO) { CloudExtra.fetch(license, prompt, language = SummaryLangs.feedLanguage(model.store.summaryLang)) }
+                            val text = withContext(Dispatchers.IO) { CloudExtra.fetch(session.aiKey(license), prompt, language = SummaryLangs.feedLanguage(model.store.summaryLang)) }
                             if (text != null) model.store.bumpCloud()
-                            result = text ?: "No answer. Check the license key, your monthly allowance and the connection."
+                            result = text ?: "No answer. Check your plan, your monthly allowance and the connection."
                             busy = false
                         }
                     }) { Text(if (busy) "Asking…" else "Try it now") }

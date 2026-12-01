@@ -16,6 +16,10 @@ object SessionRules {
     const val RENEW_WITHIN = 30L * 86_400   // renewed when less than this is left …
     const val RENEW_EVERY = 86_400L         // … at most this often
 
+    /** What to ask byPhil's AI with, as the extension does: the session while it runs, else the license key. */
+    fun aiKey(session: String?, license: String, now: Long): String =
+        session?.takeIf { it.isNotBlank() && (expiresAt(it) ?: Long.MAX_VALUE) > now } ?: license
+
     /** Seconds since 1970, or null when the token does not say. */
     fun expiresAt(token: String?): Long? = runCatching {
         val claims = String(Base64.getUrlDecoder().decode(token!!.split('.')[1]), Charsets.UTF_8)
@@ -52,6 +56,9 @@ class CloudSession(context: Context) {
         prefs.edit().putLong("renewed", now).apply()
         return next ?: current
     }
+
+    /** The account's session where there is one, else the license key (empty when there is neither). Blocking. */
+    fun aiKey(license: String): String = SessionRules.aiKey(runCatching { fresh() }.getOrNull(), license, System.currentTimeMillis() / 1000)
 
     private fun key(): SecretKey {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

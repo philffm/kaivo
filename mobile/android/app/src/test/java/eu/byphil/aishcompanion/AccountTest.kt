@@ -53,4 +53,17 @@ class AccountTest {
         assertEquals("12.3k", Account.tokens(12300)); assertEquals("950", Account.tokens(950)); assertEquals("2.4M", Account.tokens(2_400_000))
         assertEquals(0, Account.parse("""{"quota":{"used_usd":0,"limit_usd":1.5,"percent":0},"account":{}}""")!!.models.size)
     }
+
+    @Test fun theAccountIsAskedBeforeAKeyAndAPassWithoutCountedUseIsStillAPass() {
+        fun token(ends: Long) = "h." + java.util.Base64.getUrlEncoder().withoutPadding().encodeToString("{\"exp\":$ends}".toByteArray()) + ".s"
+        val now = 2_000_000_000L
+        assertEquals(token(now + 60), SessionRules.aiKey(token(now + 60), "key", now))
+        assertEquals("a session that ended", "key", SessionRules.aiKey(token(now - 60), "key", now))
+        assertEquals("key", SessionRules.aiKey(null, "key", now)); assertEquals("", SessionRules.aiKey(null, "", now))
+        val held = Account.parse("""{"quota":null,"account":{"subscription_status":"active"}}""")!!
+        assertEquals("Support Pass active.", Account.describe(held, true))
+        assertEquals("Free plan.", Account.describe(Account.parse("""{"quota":null,"account":{"subscription_status":"free"}}"""), true))
+        assertEquals("This key is not recognised, or has no AI allowance.", Account.describe(Account.parse("""{"quota":null}""")))
+    }
 }
+

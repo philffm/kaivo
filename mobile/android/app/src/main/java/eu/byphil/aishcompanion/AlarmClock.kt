@@ -349,7 +349,7 @@ class BriefingWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         }
         var current = plain
         if (settings.extraOn) {
-            val extra = withContext(Dispatchers.IO) { CloudExtra.fetch(store.license, settings.extraPrompt, language = SummaryLangs.feedLanguage(store.summaryLang)) }
+            val extra = withContext(Dispatchers.IO) { CloudExtra.fetch(CloudSession(applicationContext).aiKey(store.license), settings.extraPrompt, language = SummaryLangs.feedLanguage(store.summaryLang)) }
             if (extra != null) store.bumpCloud()
             if (extra != null) { current = current.copy(extra = extra); store.briefingJson = current.toJson() }
         }

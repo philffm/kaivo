@@ -42,10 +42,14 @@ fun AccountCard(model: AppModel) {
     val context = androidx.compose.ui.platform.LocalContext.current
 
     LaunchedEffect(model.license, signedIn) {
-        if (signedIn && model.license.isNotBlank()) {
-            val info = withContext(Dispatchers.IO) { Account.check(model.license) }
-            plan = Account.describe(info); usage = info?.takeIf { it.active }
-        } else { plan = null; usage = null }
+        if (!signedIn) { plan = null; usage = null; return@LaunchedEffect }
+        // the account first, as in the extension: the pass hangs on it, a license key is the older way
+        val (info, account) = withContext(Dispatchers.IO) {
+            val key = CloudSession(context).aiKey(model.license)
+            if (key.isBlank()) null to false else Account.check(key) to (key != model.license)
+        }
+        plan = if (info == null && !account && model.license.isBlank()) "Free plan." else Account.describe(info, account)
+        usage = info?.takeIf { it.active }
     }
 
     fun send() {
@@ -70,7 +74,7 @@ fun AccountCard(model: AppModel) {
     SettingsGroup {
         if (signedIn) {
             Text("Signed in as ${model.accountEmail}", style = MaterialTheme.typography.titleMedium)
-            Text(plan ?: if (model.license.isBlank()) "Free plan." else "Checking your plan…", style = MaterialTheme.typography.bodyMedium)
+            Text(plan ?: "Checking your plan…", style = MaterialTheme.typography.bodyMedium)
             // signed in before sessions were kept
             if (!remember(model.accountEmail) { CloudSession(context).signedIn }) Text("To use Kaivo Cloud, sign out and sign in again.", style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { model.signOut() }) { Text("Sign out") }

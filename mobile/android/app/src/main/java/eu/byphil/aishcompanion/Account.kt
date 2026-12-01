@@ -12,6 +12,8 @@ data class ModelUse(val model: String, val requests: Int, val costUsd: Double, v
 data class AccountInfo(
     val active: Boolean, val usedUsd: Double = 0.0, val limitUsd: Double = 0.0, val percent: Int = 0,
     val requests: Int = 0, val tokensIn: Long = 0, val tokensOut: Long = 0, val models: List<ModelUse> = emptyList(), val resetAt: String = "", val lastModel: String = "",
+    /** The account holds the Support Pass; true also where no use has been counted yet. */
+    val pass: Boolean = false,
 )
 
 object Account {
@@ -20,7 +22,8 @@ object Account {
     /** A recognised paid license comes with a quota block; without one the key is unknown, revoked or on the free plan. Null: not JSON. */
     fun parse(json: String): AccountInfo? = runCatching {
         val root = JSONObject(json)
-        val q = root.optJSONObject("quota") ?: return@runCatching AccountInfo(false)
+        val pass = root.optJSONObject("account")?.optString("subscription_status") == "active"
+        val q = root.optJSONObject("quota") ?: return@runCatching AccountInfo(false, pass = pass)
         val arr = q.optJSONArray("by_model")
         val models = if (arr == null) emptyList() else (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.map {
             ModelUse(it.optString("model"), it.optInt("requests"), it.optDouble("cost_usd", 0.0), it.optLong("tokens_in"), it.optLong("tokens_out"))
@@ -29,6 +32,7 @@ object Account {
             true, q.optDouble("used_usd", 0.0), q.optDouble("limit_usd", 0.0), q.optInt("percent", 0),
             q.optInt("requests"), q.optLong("tokens_in"), q.optLong("tokens_out"), models, q.optString("reset_at"),
             root.optJSONObject("account")?.optString("last_model").orEmpty().let { if (it == "null") "" else it },
+            pass,
         )
     }.getOrNull()
 
@@ -58,13 +62,16 @@ object Account {
 
     fun usd(v: Double): String = if (v in 0.0..0.005 && v > 0) "<$0.01" else String.format(Locale.US, "$%.2f", v)
 
-    fun describe(info: AccountInfo?): String = when {
-        info == null -> "Could not check the license right now."
+    /** [account]: asked as the signed-in account, not with a typed key. */
+    fun describe(info: AccountInfo?, account: Boolean = false): String = when {
+        info == null -> if (account) "Could not check your plan right now." else "Could not check the license right now."
         info.active -> "Pro active · ${100 - info.percent}% of this month's AI allowance left"
+        info.pass -> "Support Pass active."
+        account -> "Free plan."
         else -> "This key is not recognised, or has no AI allowance."
     }
 
-    /** Blocking; null when the server cannot be reached. */
+    /** [license]: a license key, or the account's session. Blocking; null when the server cannot be reached. */
     fun check(license: String): AccountInfo? {
         if (license.isBlank()) return null
         return try {
