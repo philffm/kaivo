@@ -247594,6 +247594,26 @@
           "model": "Claude Sonnet 5.5"
         }
       }
+    },
+    "cb078eb1ec89ff3e82faf47099eede389acc13106440d7b6fcde69584d7536bf": {
+      "en": "(only when you scan a code): it reads the code of your library on your device. No picture is stored or sent.",
+      "translations": {
+        "de": {
+          "text": "(nur beim Scannen eines Codes): liest den Bibliotheks-Code auf dem Gerät. Es wird kein Bild gespeichert oder gesendet.",
+          "translatedAt": "2026-12-01T12:59:53.961Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
+    },
+    "03494b0d1f803522a3497d751eaaf6f987883cd4fe0b0e66baf67a662ae231b2": {
+      "en": "Camera",
+      "translations": {
+        "de": {
+          "text": "Kamera",
+          "translatedAt": "2026-12-01T12:59:53.961Z",
+          "model": "Claude Sonnet 5.5"
+        }
+      }
     }
   }
 }
