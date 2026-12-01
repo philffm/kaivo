@@ -28749,9 +28749,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wie AI Summary Helper Ihre Daten verarbeitet: Ihre API-Schlüssel und der Artikelverlauf verbleiben stets auf Ihrem Gerät.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wie AI Summary Helper deine Daten verarbeitet: deine API-Schlüssel und der Artikelverlauf verbleiben stets auf deinem Gerät.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Comment AI Summary Helper traite vos données : vos clés d'API et l'historique de vos articles restent sur votre appareil.",
@@ -28989,9 +28989,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Ihre API-Schlüssel, Ihr Artikelverlauf und Ihre Markierungen verbleiben auf Ihrem Gerät. Seiteninhalte werden ausschließlich an den von Ihnen ausgewählten KI-Anbieter übermittelt – einschließlich vollständig lokaler Modelle, falls Sie sich dafür entscheiden.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Deine API-Schlüssel, dein Artikelverlauf und deine Markierungen verbleiben auf deinem Gerät. Seiteninhalte werden ausschließlich an den von dir ausgewählten KI-Anbieter übermittelt – einschließlich vollständig lokaler Modelle, falls du dich dafür entscheidest.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vos clés d'API, votre historique d'articles et vos surlignages restent sur votre appareil. Le contenu de la page n'est envoyé qu'au fournisseur d'IA de votre choix — y compris un modèle entièrement local si vous le souhaitez.",
@@ -29164,9 +29164,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Diese Datenschutzerklärung erläutert, welche Daten AI Summary Helper verarbeitet, wohin diese übertragen werden und warum. Die Kurzfassung: Ihre API-Schlüssel, Ihr Artikelverlauf und Ihre Markierungen bleiben stets lokal auf Ihrem Gerät. Seiteninhalte werden ausschließlich an den KI-Anbieter übermittelt, den Sie selbst anbinden – einschließlich, falls gewünscht, eines vollständig lokalen Modells, bei dem keinerlei Daten Ihren Rechner verlassen. Wir schalten keine Werbung, verkaufen keine Daten und verlangen für keine der Kernfunktionen ein Benutzerkonto.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Diese Datenschutzerklärung erläutert, welche Daten AI Summary Helper verarbeitet, wohin diese übertragen werden und warum. Die Kurzfassung: Deine API-Schlüssel, dein Artikelverlauf und deine Markierungen bleiben stets lokal auf deinem Gerät. Seiteninhalte werden ausschließlich an den KI-Anbieter übermittelt, den du selbst anbindest – einschließlich, falls gewünscht, eines vollständig lokalen Modells, bei dem keinerlei Daten deinen Rechner verlassen. Wir schalten keine Werbung, verkaufen keine Daten und verlangen für keine der Kernfunktionen ein Benutzerkonto.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Cette Politique de confidentialité explique quelles données sont traitées par AI Summary Helper, où elles transitent et pourquoi. En résumé : vos clés d'API, l'historique de vos articles et vos surlignages restent sur votre appareil. Le contenu de la page n'est envoyé qu'au fournisseur d'IA que vous choisissez de connecter — y compris, si vous le souhaitez, un modèle exécuté en local sur votre machine où aucune donnée ne sort. Nous ne diffusons aucune publicité, ne vendons aucune donnée et n'exigeons aucun compte pour l'ensemble des fonctionnalités de base.",
@@ -29634,9 +29634,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Ihre KI-Anbieter-Anbindung",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Deine KI-Anbieter-Anbindung",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Connexion à votre fournisseur d'IA",
@@ -29754,9 +29754,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Sie entscheiden selbst, wie Zusammenfassungen generiert werden:",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Du entscheidest selbst, wie Zusammenfassungen generiert werden:",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous choisissez comment vos résumés sont générés :",
@@ -30114,9 +30114,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "— Wenn Sie ein lokales Modell betreiben, werden Seiteninhalte ausschließlich an Ihren eigenen Rechner übermittelt. Es verlässt nichts Ihr Gerät.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "— Wenn du ein lokales Modell betreibst, werden Seiteninhalte ausschließlich an deinen eigenen Rechner übermittelt. Es verlässt nichts dein Gerät.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "— si vous exécutez un modèle localement, le contenu de la page est envoyé exclusivement à votre propre machine. Rien ne quitte votre appareil.",
@@ -30649,9 +30649,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wenn Sie eine Pro-Lizenz oder ein byphil Cloud-Abonnement aktivieren, wird Ihr Lizenzschlüssel lokal auf Ihrem Gerät gespeichert (wird niemals synchronisiert) und zur Verifizierung des Abonnementstatus mit unserem Backend verwendet. Grundlegende Konto- und Abrechnungsmetadaten werden über unseren Zahlungsdienstleister und unser Backend abgewickelt; wir speichern weder Seiteninhalte noch Ihren Leseverlauf auf unseren Servern.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wenn du eine Pro-Lizenz oder ein byphil Cloud-Abonnement aktivierst, wird dein Lizenzschlüssel lokal auf deinem Gerät gespeichert (wird niemals synchronisiert) und zur Verifizierung des Abonnementstatus mit unserem Backend verwendet. Grundlegende Konto- und Abrechnungsmetadaten werden über unseren Zahlungsdienstleister und unser Backend abgewickelt; wir speichern weder Seiteninhalte noch deinen Leseverlauf auf unseren Servern.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Si vous activez une licence Pro ou un abonnement byphil Cloud, votre clé de licence est stockée localement sur votre appareil (jamais synchronisée) et sert à vérifier le statut de votre abonnement auprès de notre backend. Les métadonnées basiques de compte et de facturation sont gérées par notre prestataire de paiement et notre backend ; nous ne stockons ni le contenu de vos pages ni votre historique de lecture sur nos serveurs.",
@@ -32689,9 +32689,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Ja, über Ihr eigenes Chrome-Konto",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Ja, über dein eigenes Chrome-Konto",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Oui, via votre propre compte Chrome",
@@ -32929,9 +32929,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Mit „Sync“ gekennzeichnete Elemente nutzen die integrierte Synchronisierung von Chrome, die an Ihr Google-Konto gekoppelt ist. Diese Daten laufen über die Infrastruktur von Google, nicht über unsere – genau wie Ihre Lesezeichen. Wir haben darauf keinerlei Zugriff.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Mit „Sync“ gekennzeichnete Elemente nutzen die integrierte Synchronisierung von Chrome, die an dein Google-Konto gekoppelt ist. Diese Daten laufen über die Infrastruktur von Google, nicht über unsere – genau wie deine Lesezeichen. Wir haben darauf keinerlei Zugriff.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Les éléments marqués « Sync » utilisent la synchronisation native de Chrome liée à votre compte Google — ces données transitent par l'infrastructure de Google et non la nôtre, exactement comme vos favoris. Nous n'y avons aucun accès.",
@@ -33804,9 +33804,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Auslesen des Inhalts der Seite, die Sie aktiv zusammenfassen möchten",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Auslesen des Inhalts der Seite, die du aktiv zusammenfassen möchtest",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Lire le contenu de la page que vous choisissez activement de résumer",
@@ -34044,9 +34044,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Lokales Speichern Ihrer Einstellungen, Ihres Artikelverlaufs und Ihrer Markierungen",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Lokales Speichern deiner Einstellungen, deines Artikelverlaufs und deiner Markierungen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Enregistrer localement vos paramètres, votre historique d'articles et vos surlignages",
@@ -34524,9 +34524,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Anzeige zeitgesteuerter Erinnerungen für Artikel, die Sie für später gespeichert haben",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Anzeige zeitgesteuerter Erinnerungen für Artikel, die du für später gespeichert hast",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Afficher des rappels programmés pour les articles enregistrés pour plus tard",
@@ -35844,9 +35844,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wir verwenden diese Berechtigungen weder zur Nachverfolgung Ihres Surfverhaltens noch zur Erstellung von Werbeprofilen oder zur Datenerfassung über die oben beschriebenen Funktionen hinaus.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir verwenden diese Berechtigungen weder zur Nachverfolgung deines Surfverhaltens noch zur Erstellung von Werbeprofilen oder zur Datenerfassung über die oben beschriebenen Funktionen hinaus.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous n'utilisons pas ces autorisations pour suivre votre navigation, créer un profil publicitaire ou collecter des données au-delà de la fourniture stricte des fonctionnalités décrites ci-dessus.",
@@ -36084,9 +36084,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wir schalten keine Werbung und verkaufen, vermieten oder handeln Ihre Daten nicht an Werbetreibende oder Datenhändler.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir schalten keine Werbung und verkaufen, vermieten oder handeln deine Daten nicht an Werbetreibende oder Datenhändler.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous ne diffusons aucune publicité et nous ne vendons, ne louons ni n'échangeons vos données avec des annonceurs ou des courtiers en données (data brokers).",
@@ -36914,9 +36914,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Ihre eigene lokale Ollama-Instanz – kein Drittanbieter; die Daten verbleiben vollständig auf Ihrem Rechner.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Deine eigene lokale Ollama-Instanz – kein Drittanbieter; die Daten verbleiben vollständig auf deinem Rechner.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Votre propre instance locale Ollama — ce n'est pas un tiers ; tout reste localement sur votre machine.",
@@ -37034,9 +37034,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wir sind nicht für die Datenschutzpraktiken der von Ihnen angebundenen KI-Drittanbieter verantwortlich. Wir empfehlen Ihnen, deren Richtlinien vor der Anbindung zu prüfen.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir sind nicht für die Datenschutzpraktiken der von dir angebundenen KI-Drittanbieter verantwortlich. Wir empfehlen dir, deren Richtlinien vor der Anbindung zu prüfen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous ne sommes pas responsables des pratiques de confidentialité des fournisseurs d'IA tiers que vous choisissez de connecter. Nous vous invitons à consulter leurs politiques respectives avant de configurer vos accès.",
@@ -37274,9 +37274,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Wir setzen angemessene technische Maßnahmen ein, die den verarbeiteten Daten entsprechen – von denen der Großteil unsere Server ohnehin nie erreicht, da er lokal in Ihrem Browser verbleibt. Die Kommunikation mit unserem Backend (für byphil Cloud und die Lizenzvalidierung) erfolgt verschlüsselt (in transit). Keine Übertragungs- oder Speichermethode ist zu 100 % sicher, daher können wir keine absolute Sicherheit garantieren, wir erheben jedoch niemals mehr Daten als für die Bereitstellung der beschriebenen Funktionen erforderlich ist.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir setzen angemessene technische Maßnahmen ein, die den verarbeiteten Daten entsprechen – von denen der Großteil unsere Server ohnehin nie erreicht, da er lokal in deinem Browser verbleibt. Die Kommunikation mit unserem Backend (für byphil Cloud und die Lizenzvalidierung) erfolgt verschlüsselt (in transit). Keine Übertragungs- oder Speichermethode ist zu 100 % sicher, daher können wir keine absolute Sicherheit garantieren, wir erheben jedoch niemals mehr Daten als für die Bereitstellung der beschriebenen Funktionen erforderlich ist.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous mettons en œuvre des mesures techniques raisonnables et adaptées aux données traitées — dont la très grande majorité ne parvient jamais à nos serveurs puisqu'elle reste stockée localement dans votre navigateur. Les communications avec notre backend (pour byphil Cloud et la vérification de licence) sont chiffrées en transit. Aucune méthode de transmission ou de stockage n'étant sûre à 100 %, nous ne pouvons garantir une sécurité absolue, mais nous veillons à ne collecter que le strict nécessaire au bon fonctionnement des services décrits.",
@@ -37514,9 +37514,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "AI Summary Helper richtet sich nicht an Kinder unter 13 Jahren (bzw. das in Ihrer Gerichtsbarkeit geltende Mindestalter), und wir erfassen wissentlich keine personenbezogenen Daten von Minderjährigen.",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "AI Summary Helper richtet sich nicht an Kinder unter 13 Jahren (bzw. das in deiner Gerichtsbarkeit geltende Mindestalter), und wir erfassen wissentlich keine personenbezogenen Daten von Minderjährigen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "AI Summary Helper ne s'adresse pas aux enfants de moins de 13 ans (ou l'âge minimum légal en vigueur dans votre pays), et nous ne collectons sciemment aucune donnée personnelle auprès de mineurs.",
@@ -37634,9 +37634,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Ihre Rechte (DSGVO / DSG etc.)",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Deine Rechte (DSGVO / DSG etc.)",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vos droits (RGPD, CCPA et réglementations assimilées)",
@@ -38169,9 +38169,9 @@
           "model": "google/gemini-3.7-flash"
         },
         "de": {
-          "text": "Fragen zu dieser Datenschutzerklärung? Kontaktieren Sie uns unter",
-          "translatedAt": "2026-08-31T22:03:55.994Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Fragen zu dieser Datenschutzerklärung? Kontaktiere uns unter",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous avez des questions concernant cette Politique de confidentialité ? Écrivez-nous à",
@@ -50274,9 +50274,9 @@
       "en": "and uses no advertising or cross-site trackers. We count anonymous visits with a self-hosted Matomo instance, and you can switch that off at any time.",
       "translations": {
         "de": {
-          "text": "und nutzt keinerlei Werbe- oder Cross-Site-Tracker. Wir erfassen anonyme Seitenaufrufe mit einer selbst gehosteten Matomo-Instanz, die Sie jederzeit deaktivieren können.",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "und nutzt keinerlei Werbe- oder Cross-Site-Tracker. Wir erfassen anonyme Seitenaufrufe mit einer selbst gehosteten Matomo-Instanz, die du jederzeit deaktivieren kannst.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "et n'utilise aucun traceur publicitaire ou intersite. Nous comptabilisons les visites de manière anonyme à l'aide d'une instance Matomo auto-hébergée, et vous pouvez désactiver ce suivi à tout moment.",
@@ -50754,9 +50754,9 @@
       "en": "Page views, the page language, referrer, approximate country/browser/device class, and which parts of the site you interact with (for example clicks on \"Add to Chrome\", the pricing toggle, FAQ items, sections you scroll to, and steps of the bookmarklet generator). Events never contain e-mail addresses, API keys, one-time codes, page content or article data.",
       "translations": {
         "de": {
-          "text": "Seitenaufrufe, die Seitensprache, den Referrer, das ungefähre Land bzw. die Browser- und Geräteklasse sowie die Bereiche der Website, mit denen Sie interagieren (beispielsweise Klicks auf „Zu Chrome hinzufügen“, die Preisumschaltung, FAQ-Einträge, gescrollte Abschnitte und Schritte des Bookmarklet-Generators). Ereignisse enthalten zu keinem Zeitpunkt E-Mail-Adressen, API-Schlüssel, Einmalcodes, Seiteninhalte oder Artikeldaten.",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Seitenaufrufe, die Seitensprache, den Referrer, das ungefähre Land bzw. die Browser- und Geräteklasse sowie die Bereiche der Website, mit denen du interagierst (beispielsweise Klicks auf „Zu Chrome hinzufügen“, die Preisumschaltung, FAQ-Einträge, gescrollte Abschnitte und Schritte des Bookmarklet-Generators). Ereignisse enthalten zu keinem Zeitpunkt E-Mail-Adressen, API-Schlüssel, Einmalcodes, Seiteninhalte oder Artikeldaten.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Les pages vues, la langue de la page, le site référent, le pays approximatif/le navigateur/le type d'appareil, ainsi que les éléments du site avec lesquels vous interagissez (par exemple les clics sur « Ajouter à Chrome », le sélecteur de tarifs, les éléments de la FAQ, les sections que vous faites défiler et les étapes du générateur de bookmarklet). Les événements ne contiennent jamais d'adresse e-mail, de clé d'API, de code à usage unique, de contenu de page ou de données d'articles.",
@@ -51114,9 +51114,9 @@
       "en": "Because nothing is stored on or read from your device for tracking purposes, this measurement is based on our legitimate interest in understanding how the site is used (Art. 6(1)(f) GDPR) and does not require a cookie consent banner under § 25 TDDDG / the ePrivacy Directive. You have the right to object (Art. 21 GDPR) at any time.",
       "translations": {
         "de": {
-          "text": "Da auf Ihrem Endgerät zu Tracking-Zwecken weder Daten gespeichert noch ausgelesen werden, stützt sich diese Messung auf unser berechtigtes Interesse, die Nutzung der Website zu verstehen (Art. 6 Abs. 1 lit. f DSGVO), und erfordert kein Cookie-Einwilligungsbanner gemäß § 25 TDDDG / der ePrivacy-Richtlinie. Sie haben jederzeit das Recht auf Widerspruch (Art. 21 DSGVO).",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Da auf deinem Endgerät zu Tracking-Zwecken weder Daten gespeichert noch ausgelesen werden, stützt sich diese Messung auf unser berechtigtes Interesse, die Nutzung der Website zu verstehen (Art. 6 Abs. 1 lit. f DSGVO), und erfordert kein Cookie-Einwilligungsbanner gemäß § 25 TDDDG / der ePrivacy-Richtlinie. Du hast jederzeit das Recht auf Widerspruch (Art. 21 DSGVO).",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Puisque rien n'est stocké sur votre appareil ni lu à des fins de suivi, cette mesure repose sur notre intérêt légitime à comprendre l'utilisation du site (art. 6, par. 1, point f du RGPD) et ne requiert aucun bandeau de consentement aux cookies au titre du § 25 de la TDDDG / de la directive ePrivacy. Vous disposez d'un droit d'opposition (art. 21 du RGPD) à tout moment.",
@@ -51234,9 +51234,9 @@
       "en": "Your choices",
       "translations": {
         "de": {
-          "text": "Ihre Optionen",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Deine Optionen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vos choix",
@@ -51354,9 +51354,9 @@
       "en": "Analytics is switched off automatically if your browser sends",
       "translations": {
         "de": {
-          "text": "Die Analyse wird automatisch deaktiviert, wenn Ihr Browser",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Die Analyse wird automatisch deaktiviert, wenn dein Browser",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "La mesure d'audience est automatiquement désactivée si votre navigateur transmet le signal",
@@ -51594,9 +51594,9 @@
       "en": ". You can also opt out manually via",
       "translations": {
         "de": {
-          "text": "sendet. Sie können die Erfassung auch manuell deaktivieren über",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "sendet. Du kannst die Erfassung auch manuell deaktivieren über",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": ". Vous pouvez également vous y opposer manuellement via",
@@ -52074,9 +52074,9 @@
       "en": "What is stored in your browser",
       "translations": {
         "de": {
-          "text": "Was in Ihrem Browser gespeichert wird",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Was in deinem Browser gespeichert wird",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Ce qui est stocké dans votre navigateur",
@@ -52314,9 +52314,9 @@
       "en": "(your opt-out choice),",
       "translations": {
         "de": {
-          "text": "(Ihre Opt-out-Entscheidung),",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "(deine Opt-out-Entscheidung),",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "(votre choix d'opposition),",
@@ -52434,9 +52434,9 @@
       "en": "(that you dismissed the info notice), and, if used, the theme choice, the language-suggestion dismissal and the bookmarklet generator settings. These stay on your device and are not sent to us.",
       "translations": {
         "de": {
-          "text": "(dass Sie den Hinweistext ausgeblendet haben) sowie, falls genutzt, die Theme-Auswahl, das Ausblenden des Sprachvorschlags und die Einstellungen des Bookmarklet-Generators. Diese verbleiben lokal auf Ihrem Gerät und werden nicht an uns übermittelt.",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "(dass du den Hinweistext ausgeblendet hast) sowie, falls genutzt, die Theme-Auswahl, das Ausblenden des Sprachvorschlags und die Einstellungen des Bookmarklet-Generators. Diese verbleiben lokal auf deinem Gerät und werden nicht an uns übermittelt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "(indiquant que vous avez fermé la bannière d'information), ainsi que, le cas échéant, le choix du thème, le rejet de la suggestion de langue et les paramètres du générateur de bookmarklet. Ces données restent sur votre appareil et ne nous sont jamais transmises.",
@@ -52914,9 +52914,9 @@
       "en": "Fonts (Inter, Space Grotesk, JetBrains Mono; SIL Open Font License) are served from this site itself, so your IP address is not passed to Google or any font provider just by visiting. The only external requests are links you click, and the optional byPhil account / Stripe checkout pages you choose to open.",
       "translations": {
         "de": {
-          "text": "Schriftarten (Inter, Space Grotesk, JetBrains Mono; SIL Open Font License) werden direkt von dieser Website selbst bereitgestellt, sodass Ihre IP-Adresse beim reinen Besuch nicht an Google oder andere Schriftanbieter übertragen wird. Die einzigen externen Anfragen entstehen durch Links, die Sie anklicken, sowie die optionalen byPhil-Konto- bzw. Stripe-Checkout-Seiten, wenn Sie diese aufrufen.",
-          "translatedAt": "2026-10-07T22:17:04.439Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Schriftarten (Inter, Space Grotesk, JetBrains Mono; SIL Open Font License) werden direkt von dieser Website selbst bereitgestellt, sodass deine IP-Adresse beim reinen Besuch nicht an Google oder andere Schriftanbieter übertragen wird. Die einzigen externen Anfragen entstehen durch Links, die du anklickst, sowie die optionalen byPhil-Konto- bzw. Stripe-Checkout-Seiten, wenn du diese aufrufst.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Les polices (Inter, Space Grotesk, JetBrains Mono ; licence SIL Open Font) sont hébergées et servies directement depuis ce site web : votre adresse IP n'est donc pas transmise à Google ni à un autre fournisseur de polices lors de votre visite. Les seules requêtes externes proviennent des liens sur lesquels vous cliquez, ainsi que des pages facultatives de compte byPhil ou de paiement Stripe que vous choisissez d'ouvrir.",
@@ -53154,9 +53154,9 @@
       "en": "Your key. Your model. Your data.",
       "translations": {
         "de": {
-          "text": "Ihr Key. Ihr Modell. Ihre Daten.",
-          "translatedAt": "2026-10-08T18:01:41.589Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Dein Key. Dein Modell. Deine Daten.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Votre clé. Votre modèle. Vos données.",
@@ -56394,9 +56394,9 @@
       "en": "AI Summary Helper does not require you to create an account, sign in, or provide any personal information to summarize pages, highlight, follow feeds, or keep your archive. Your API key (if you use your own) and your entire article history live in your browser's local storage.",
       "translations": {
         "de": {
-          "text": "AI Summary Helper erfordert weder ein Konto, eine Anmeldung noch persönliche Angaben, um Webseiten zusammenzufassen, Textstellen hervorzuheben, Feeds zu abonnieren oder Ihr Archiv zu pflegen. Ihr API-Schlüssel (sofern Sie einen eigenen nutzen) und Ihr gesamter Artikelverlauf verbleiben vollständig im lokalen Speicher Ihres Browsers.",
-          "translatedAt": "2026-10-09T13:13:30.682Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "AI Summary Helper erfordert weder ein Konto, eine Anmeldung noch persönliche Angaben, um Webseiten zusammenzufassen, Textstellen hervorzuheben, Feeds zu abonnieren oder dein Archiv zu pflegen. Dein API-Schlüssel (sofern du einen eigenen nutzt) und dein gesamter Artikelverlauf verbleiben vollständig im lokalen Speicher deines Browsers.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "AI Summary Helper ne vous demande pas de créer un compte, de vous connecter ou de fournir des données personnelles pour résumer des pages, surligner du texte, suivre des flux ou conserver vos archives. Votre clé API (si vous utilisez la vôtre) ainsi que l'ensemble de votre historique d'articles restent stockés localement dans votre navigateur.",
@@ -56874,9 +56874,9 @@
       "en": "Amazon only accepts documents by email from approved senders, so the extension sends the article (title, summary, text, highlights and source address) to the byphil backend, which emails it to the Kindle address you entered. You add our sender address (kindle@byphil.eu) to your approved senders list in your Amazon account. The content is used only to create and send that email. Kindle delivery requires being signed in or having a license; the free tier includes 3 sends.",
       "translations": {
         "de": {
-          "text": "Amazon akzeptiert Dokumente per E-Mail nur von freigegebenen Absendern. Daher überträgt die Erweiterung den Artikel (Titel, Zusammenfassung, Text, Hervorhebungen und Quelladresse) an das byphil-Backend, welches ihn an Ihre hinterlegte Kindle-Adresse mailt. Dazu fügen Sie unsere Absenderadresse (kindle@byphil.eu) zur Liste zugelassener E-Mail-Adressen in Ihrem Amazon-Konto hinzu. Die Inhalte werden ausschließlich zur Erstellung und Zustellung dieser E-Mail verwendet. Der Kindle-Versand setzt eine Anmeldung oder eine Lizenz voraus; der kostenlose Tarif enthält 3 Übertragungen.",
-          "translatedAt": "2026-10-09T13:13:30.682Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Amazon akzeptiert Dokumente per E-Mail nur von freigegebenen Absendern. Daher überträgt die Erweiterung den Artikel (Titel, Zusammenfassung, Text, Hervorhebungen und Quelladresse) an das byphil-Backend, welches ihn an deine hinterlegte Kindle-Adresse mailt. Dazu fügst du unsere Absenderadresse (kindle@byphil.eu) zur Liste zugelassener E-Mail-Adressen in deinem Amazon-Konto hinzu. Die Inhalte werden ausschließlich zur Erstellung und Zustellung dieser E-Mail verwendet. Der Kindle-Versand setzt eine Anmeldung oder eine Lizenz voraus; der kostenlose Tarif enthält 3 Übertragungen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Amazon n'accepte les documents par e-mail que de la part d'expéditeurs autorisés. L'extension transmet donc l'article (titre, résumé, texte, surlignages et adresse source) au backend byphil, qui l'envoie par e-mail à l'adresse Kindle indiquée. Vous devez ajouter notre adresse d'expédition (kindle@byphil.eu) à votre liste d'expéditeurs approuvés sur votre compte Amazon. Le contenu est utilisé uniquement pour générer et envoyer cet e-mail. L'envoi vers Kindle nécessite d'être connecté ou de disposer d'une licence ; l'offre gratuite inclut 3 envois.",
@@ -57114,9 +57114,9 @@
       "en": "The file goes from your browser straight to the device you picked on your local network, or to the app you chose in the share sheet. We are not involved and do not see or store this content. LocalSend works with phones, tablets, computers and e-readers that run a compatible app.",
       "translations": {
         "de": {
-          "text": "Die Datei wird direkt von Ihrem Browser an das ausgewählte Gerät im lokalen Netzwerk oder an die gewünschte App im Teilen-Menü übertragen. Wir sind daran nicht beteiligt und können diese Inhalte weder einsehen noch speichern. LocalSend funktioniert mit Smartphones, Tablets, Computern und E-Readern, auf denen eine kompatible App installiert ist.",
-          "translatedAt": "2026-10-09T13:13:30.682Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Die Datei wird direkt von deinem Browser an das ausgewählte Gerät im lokalen Netzwerk oder an die gewünschte App im Teilen-Menü übertragen. Wir sind daran nicht beteiligt und können diese Inhalte weder einsehen noch speichern. LocalSend funktioniert mit Smartphones, Tablets, Computern und E-Readern, auf denen eine kompatible App installiert ist.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Le fichier est transféré directement de votre navigateur vers l'appareil sélectionné sur votre réseau local, ou vers l'application choisie dans le menu de partage du système. Nous n'intervenons pas et ne pouvons ni voir ni stocker ce contenu. LocalSend fonctionne avec les smartphones, tablettes, ordinateurs et liseuses exécutant une application compatible.",
@@ -58314,9 +58314,9 @@
       "en": "We don't log or retain the content of pages you summarize via your own API key or a local model, and we never see what you send over LocalSend or the share sheet.",
       "translations": {
         "de": {
-          "text": "Wir protokollieren oder speichern zu keinem Zeitpunkt Inhalte von Seiten, die Sie über Ihren eigenen API-Schlüssel oder ein lokales Modell zusammenfassen, und haben keinerlei Einblick in Daten, die Sie über LocalSend oder das Teilen-Menü übertragen.",
-          "translatedAt": "2026-10-09T13:13:30.682Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir protokollieren oder speichern zu keinem Zeitpunkt Inhalte von Seiten, die du über deinen eigenen API-Schlüssel oder ein lokales Modell zusammenfasst, und haben keinerlei Einblick in Daten, die du über LocalSend oder das Teilen-Menü überträgst.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous n'enregistrons ni ne conservons le contenu des pages résumées avec votre propre clé API ou un modèle local, et nous n'avons aucun accès à ce que vous envoyez via LocalSend ou le menu de partage.",
@@ -58489,9 +58489,9 @@
       "en": "Amazon — if you send an article to your Kindle, Amazon delivers it under its own privacy terms.",
       "translations": {
         "de": {
-          "text": "Amazon – wenn Sie einen Artikel an Ihren Kindle senden, stellt Amazon diesen gemäß den eigenen Datenschutzbestimmungen zu.",
-          "translatedAt": "2026-10-09T13:13:30.682Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Amazon – wenn du einen Artikel an deinen Kindle sendest, stellt Amazon diesen gemäß den eigenen Datenschutzbestimmungen zu.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Amazon — si vous envoyez un article vers votre Kindle, Amazon assure la distribution selon ses propres règles de confidentialité.",
@@ -60879,9 +60879,9 @@
       "en": "The controller within the meaning of Art. 4(7) GDPR is Phil Wornath. The full name and address for service are in the",
       "translations": {
         "de": {
-          "text": "Verantwortlicher im Sinne von Art. 4 Abs. 7 DSGVO ist Phil Wornath. Den vollständigen Namen und die ladungsfähige Anschrift finden Sie im",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Verantwortlicher im Sinne von Art. 4 Abs. 7 DSGVO ist Phil Wornath. Den vollständigen Namen und die ladungsfähige Anschrift findest du im",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Le responsable du traitement au sens de l'art. 4, point 7 du RGPD est Phil Wornath. Le nom complet et l'adresse de signification sont indiqués dans les",
@@ -60999,9 +60999,9 @@
       "en": "; you can reach us at the contact details at the end of this policy.",
       "translations": {
         "de": {
-          "text": "; Sie erreichen uns über die Kontaktdaten am Ende dieser Erklärung.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "; du erreichst uns über die Kontaktdaten am Ende dieser Erklärung.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": " ; vous pouvez nous joindre aux coordonnées figurant à la fin de cette politique.",
@@ -61359,9 +61359,9 @@
       "en": "When you uninstall the extension, Chrome opens a short feedback page on this website. The address contains only the extension version and the number of days it was installed — no identifiers, no page content, no history. What you choose or type in the form (a reason, an optional comment) is recorded as an event in our self-hosted, cookieless analytics, together with the extension version and the days installed, and is only used to improve the extension. If your browser sends Do Not Track or you opted out of analytics, nothing is sent. There is no email field; for a reply, open a GitHub issue. You can close the page without answering.",
       "translations": {
         "de": {
-          "text": "Wenn Sie die Erweiterung deinstallieren, öffnet Chrome eine kurze Feedback-Seite auf dieser Website. Die Adresse enthält lediglich die Versionsnummer der Erweiterung sowie die Anzahl der Tage seit der Installation – keinerlei Identifikatoren, keine Seiteninhalte und keinen Verlauf. Was Sie im Formular auswählen oder eingeben (ein Grund, ein optionaler Kommentar), wird zusammen mit der Versionsnummer und der Installationsdauer als Ereignis in unserer selbst gehosteten, cookielosen Webanalyse erfasst und ausschließlich zur Verbesserung der Erweiterung verwendet. Falls Ihr Browser „Do Not Track“ sendet oder Sie der Analyse widersprochen haben, wird nichts übermittelt. Es gibt kein E-Mail-Feld; für eine Rückmeldung eröffnen Sie bitte ein GitHub-Issue. Sie können die Seite jederzeit schließen, ohne Angaben zu machen.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wenn du die Erweiterung deinstallierst, öffnet Chrome eine kurze Feedback-Seite auf dieser Website. Die Adresse enthält lediglich die Versionsnummer der Erweiterung sowie die Anzahl der Tage seit der Installation – keinerlei Identifikatoren, keine Seiteninhalte und keinen Verlauf. Was du im Formular auswählst oder eingibst (ein Grund, ein optionaler Kommentar), wird zusammen mit der Versionsnummer und der Installationsdauer als Ereignis in unserer selbst gehosteten, cookielosen Webanalyse erfasst und ausschließlich zur Verbesserung der Erweiterung verwendet. Falls dein Browser „Do Not Track“ sendet oder du der Analyse widersprochen hast, wird nichts übermittelt. Es gibt kein E-Mail-Feld; für eine Rückmeldung eröffne bitte ein GitHub-Issue. Du kannst die Seite jederzeit schließen, ohne Angaben zu machen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Lorsque vous désinstallez l'extension, Chrome ouvre une courte page d'évaluation sur ce site web. L'adresse contient uniquement la version de l'extension et le nombre de jours d'installation — aucun identifiant, aucun contenu de page, aucun historique. Ce que vous sélectionnez ou saisissez dans le formulaire (une raison, un commentaire facultatif) est enregistré en tant qu'événement dans nos outils de mesure d'audience auto-hébergés et sans cookies, avec la version de l'extension et le nombre de jours d'installation, et est uniquement utilisé pour améliorer l'extension. Si votre navigateur envoie le signal Do Not Track ou si vous avez désactivé les mesures d'audience, rien n'est envoyé. Il n'y a aucun champ d'e-mail ; pour obtenir une réponse, ouvrez un ticket sur GitHub. Vous pouvez fermer la page sans répondre.",
@@ -61479,9 +61479,9 @@
       "en": "removes everything the extension stores on the device and starts it fresh. Removing the extension also removes its data. These actions delete local data only. Your account and the records we hold on our server (see below) you manage at",
       "translations": {
         "de": {
-          "text": "löscht alle von der Erweiterung auf dem Gerät gespeicherten Daten und setzt sie zurück. Auch das Entfernen der Erweiterung löscht deren lokale Daten. Diese Schritte löschen ausschließlich lokale Daten. Ihr Konto und die auf unserem Server gespeicherten Daten (siehe unten) verwalten Sie unter",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "löscht alle von der Erweiterung auf dem Gerät gespeicherten Daten und setzt sie zurück. Auch das Entfernen der Erweiterung löscht deren lokale Daten. Diese Schritte löschen ausschließlich lokale Daten. Dein Konto und die auf unserem Server gespeicherten Daten (siehe unten) verwaltest du unter",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "supprime tout ce que l'extension stocke sur l'appareil et la réinitialise. Désinstaller l'extension supprime également ses données. Ces actions ne suppriment que les données locales. Votre compte et les données que nous conservons sur notre serveur (voir ci-dessous) sont gérés sur",
@@ -61599,9 +61599,9 @@
       "en": ": there you can export your data and delete your account. The extension and the Android app link to it from the account settings.",
       "translations": {
         "de": {
-          "text": ": Dort können Sie Ihre Daten exportieren und Ihr Konto löschen. Die Erweiterung und die Android-App verlinken in den Kontoeinstellungen direkt dorthin.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": ": Dort kannst du deine Daten exportieren und dein Konto löschen. Die Erweiterung und die Android-App verlinken in den Kontoeinstellungen direkt dorthin.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": " : vous pouvez y exporter vos données et supprimer votre compte. L'extension et l'application Android y renvoient depuis les paramètres du compte.",
@@ -61959,9 +61959,9 @@
       "en": "Almost everything is processed on your device and never reaches us. Where we do process data, this is the basis and how long we keep it:",
       "translations": {
         "de": {
-          "text": "Nahezu alles wird lokal auf Ihrem Gerät verarbeitet und erreicht uns zu keinem Zeitpunkt. Soweit wir dennoch Daten verarbeiten, geschieht dies auf folgenden Rechtsgrundlagen und für folgende Dauer:",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Nahezu alles wird lokal auf deinem Gerät verarbeitet und erreicht uns zu keinem Zeitpunkt. Soweit wir dennoch Daten verarbeiten, geschieht dies auf folgenden Rechtsgrundlagen und für folgende Dauer:",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "La quasi-totalité des données est traitée localement sur votre appareil et ne nous parvient jamais. Lorsque nous traitons des données, voici la base juridique et la durée de conservation applicables :",
@@ -62079,9 +62079,9 @@
       "en": "(email address, one-time code, license key, plan status) — to provide the account you asked for, Art. 6(1)(b) GDPR. Kept as long as the account exists; when you delete the account it is deleted.",
       "translations": {
         "de": {
-          "text": "(E-Mail-Adresse, Einmalcode, Lizenzschlüssel, Tarifstatus) – zur Bereitstellung des von Ihnen angeforderten Kontos, Art. 6 Abs. 1 lit. b DSGVO. Gespeichert, solange das Konto besteht; bei Löschung des Kontos werden die Daten entfernt.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "(E-Mail-Adresse, Einmalcode, Lizenzschlüssel, Tarifstatus) – zur Bereitstellung des von dir angeforderten Kontos, Art. 6 Abs. 1 lit. b DSGVO. Gespeichert, solange das Konto besteht; bei Löschung des Kontos werden die Daten entfernt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "(adresse e-mail, code à usage unique, clé de licence, statut de l'abonnement) — pour fournir le compte demandé, art. 6, par. 1, point b du RGPD. Conservées tant que le compte existe ; supprimées lors de la suppression du compte.",
@@ -62559,9 +62559,9 @@
       "en": "(the article you send, your Kindle address) — to perform the sending you trigger, Art. 6(1)(b). Used only to create and send that email.",
       "translations": {
         "de": {
-          "text": "(der gesendete Artikel, Ihre Kindle-Adresse) – zur Ausführung des von Ihnen ausgelösten Versands, Art. 6 Abs. 1 lit. b DSGVO. Wird ausschließlich zum Erstellen und Versenden dieser E-Mail verwendet.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "(der gesendete Artikel, deine Kindle-Adresse) – zur Ausführung des von dir ausgelösten Versands, Art. 6 Abs. 1 lit. b DSGVO. Wird ausschließlich zum Erstellen und Versenden dieser E-Mail verwendet.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "(l'article envoyé, votre adresse Kindle) — pour exécuter l'envoi que vous déclenchez, art. 6, par. 1, point b. Utilisé uniquement pour créer et envoyer cet e-mail.",
@@ -63159,9 +63159,9 @@
       "en": "You can export your account data and delete your account at any time at",
       "translations": {
         "de": {
-          "text": "Sie können Ihre Kontodaten jederzeit exportieren und Ihr Konto löschen unter",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Du kannst deine Kontodaten jederzeit exportieren und dein Konto löschen unter",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous pouvez à tout moment exporter les données de votre compte et supprimer ce dernier sur",
@@ -63759,9 +63759,9 @@
       "en": "Whether you use your own key or byphil Cloud, you choose the provider and model in the settings, and you are responsible for checking that provider's terms and where it processes data. OpenRouter, the model providers behind it and Amazon may process data outside the EU/EEA under their own safeguards (for example standard contractual clauses); we do not transfer your data to third countries ourselves.",
       "translations": {
         "de": {
-          "text": "Ob Sie einen eigenen Schlüssel oder byphil Cloud nutzen: Sie wählen Anbieter und Modell selbst in den Einstellungen und sind dafür verantwortlich, die Bedingungen des Anbieters sowie den Verarbeitungsort zu prüfen. OpenRouter, die nachgelagerten Modell-Anbieter und Amazon verarbeiten Daten gegebenenfalls außerhalb der EU/des EWR unter eigenen Garantien (z. B. Standardvertragsklauseln); wir selbst übermitteln Ihre Daten nicht in Drittländer.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Ob du einen eigenen Schlüssel oder byphil Cloud nutzt: Du wählst Anbieter und Modell selbst in den Einstellungen und bist dafür verantwortlich, die Bedingungen des Anbieters sowie den Verarbeitungsort zu prüfen. OpenRouter, die nachgelagerten Modell-Anbieter und Amazon verarbeiten Daten gegebenenfalls außerhalb der EU/des EWR unter eigenen Garantien (z. B. Standardvertragsklauseln); wir selbst übermitteln deine Daten nicht in Drittländer.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Que vous utilisiez votre propre clé API ou byphil Cloud, vous choisissez le fournisseur et le modèle dans les paramètres, et il vous appartient de vérifier les conditions de ce fournisseur ainsi que le lieu de traitement des données. OpenRouter, les fournisseurs de modèles sous-jacents et Amazon peuvent traiter des données en dehors de l'UE/EEE sous leurs propres garanties appropriées (par exemple, des clauses contractuelles types) ; nous ne transférons pas nous-mêmes vos données vers des pays tiers.",
@@ -63879,9 +63879,9 @@
       "en": "You decide which model processes your text.",
       "translations": {
         "de": {
-          "text": "Sie entscheiden, welches Modell Ihren Text verarbeitet.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Du entscheidest, welches Modell deinen Text verarbeitet.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous choisissez quel modèle traite votre texte.",
@@ -64239,9 +64239,9 @@
       "en": "You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21), and to withdraw consent at any time. You also have the right to lodge a complaint with a supervisory authority (Art. 77), in particular in the member state of your residence. We do not use your data for automated decisions with legal effect or for profiling.",
       "translations": {
         "de": {
-          "text": "Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht, Einwilligungen jederzeit zu widerrufen. Zudem haben Sie das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77), insbesondere in dem Mitgliedstaat Ihres Wohnsitzes. Wir nutzen Ihre Daten nicht für automatisierte Entscheidungsfindungen mit rechtlicher Wirkung oder für Profiling.",
-          "translatedAt": "2026-10-14T09:13:08.923Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht, Einwilligungen jederzeit zu widerrufen. Zudem hast du das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77), insbesondere in dem Mitgliedstaat deines Wohnsitzes. Wir nutzen deine Daten nicht für automatisierte Entscheidungsfindungen mit rechtlicher Wirkung oder für Profiling.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous disposez d'un droit d'accès (art. 15), de rectification (art. 16), d'effacement (art. 17), de limitation du traitement (art. 18), de portabilité (art. 20) et d'opposition (art. 21), ainsi que du droit de retirer votre consentement à tout moment. Vous avez également le droit d'introduire une réclamation auprès d'une autorité de contrôle (art. 77), notamment dans l'État membre de votre résidence. Nous n'utilisons pas vos données pour des décisions automatisées produisant des effets juridiques ou pour du profilage.",
@@ -67459,9 +67459,9 @@
       "en": "How AI Summary Helper handles data: API keys and history stay on your device, and page text goes only to the AI provider you choose.",
       "translations": {
         "de": {
-          "text": "So geht AI Summary Helper mit Daten um: API-Schlüssel und Verlauf verbleiben lokal auf Ihrem Gerät, und Webseitentexte werden ausschließlich an den von Ihnen gewählten KI-Anbieter übermittelt.",
-          "translatedAt": "2026-10-18T01:11:24.179Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "So geht AI Summary Helper mit Daten um: API-Schlüssel und Verlauf verbleiben lokal auf deinem Gerät, und Webseitentexte werden ausschließlich an den von dir gewählten KI-Anbieter übermittelt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Comment AI Summary Helper traite vos données : vos clés API et votre historique restent stockés sur votre appareil, et le texte de la page est uniquement transmis au fournisseur d'IA de votre choix.",
@@ -83779,9 +83779,9 @@
       "en": "Ask about your highlights",
       "translations": {
         "de": {
-          "text": "Fragen an Ihre Markierungen stellen",
-          "translatedAt": "2026-10-18T18:55:14.420Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Fragen an deine Markierungen stellen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Interrogez vos surlignages",
@@ -84139,9 +84139,9 @@
       "en": "Switching read-later tools without losing your archive",
       "translations": {
         "de": {
-          "text": "Read-Later-Tools wechseln, ohne Ihr Archiv zu verlieren",
-          "translatedAt": "2026-10-18T18:55:14.420Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Read-Later-Tools wechseln, ohne dein Archiv zu verlieren",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Changer d'outil de lecture différée sans perdre vos archives",
@@ -84739,9 +84739,9 @@
       "en": "Turn what you marked into answers",
       "translations": {
         "de": {
-          "text": "Aus Ihren Markierungen fundierte Antworten gewinnen",
-          "translatedAt": "2026-10-18T18:55:14.420Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Aus deinen Markierungen fundierte Antworten gewinnen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Transformez vos passages surlignés en réponses",
@@ -84979,9 +84979,9 @@
       "en": "A daily digest of everything you follow",
       "translations": {
         "de": {
-          "text": "Ein täglicher Digest aller Quellen, denen Sie folgen",
-          "translatedAt": "2026-10-18T18:55:14.420Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Ein täglicher Digest aller Quellen, denen du folgst",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Un récapitulatif quotidien de tous vos abonnements",
@@ -85339,9 +85339,9 @@
       "en": "How it all stays on your device",
       "translations": {
         "de": {
-          "text": "Wie alles vollständig auf Ihrem Gerät bleibt",
-          "translatedAt": "2026-10-18T18:55:14.420Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wie alles vollständig auf deinem Gerät bleibt",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Comment tout reste 100 % sur votre appareil",
@@ -102979,9 +102979,9 @@
       "en": "AI apps on your computer (MCP)",
       "translations": {
         "de": {
-          "text": "KI-Apps auf Ihrem Computer (MCP)",
-          "translatedAt": "2026-10-26T11:14:55.378Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "KI-Apps auf deinem Computer (MCP)",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Applications IA sur votre ordinateur (MCP)",
@@ -103099,9 +103099,9 @@
       "en": "Off by default. When you turn on Settings → AI apps (MCP), AI apps on your computer that you connect (for example Claude Desktop, LM Studio, Cursor or VS Code) can read the parts of your library you allow: your saved articles with their summaries and highlights, and, only if you turn them on, the full article text, your feed items, and saving links to your inbox. The data goes from your browser through a small helper program on your computer (",
       "translations": {
         "de": {
-          "text": "Standardmäßig deaktiviert. Wenn Sie Einstellungen → KI-Apps (MCP) aktivieren, können von Ihnen verbundene KI-Apps auf Ihrem Computer (wie z. B. Claude Desktop, LM Studio, Cursor oder VS Code) die von Ihnen freigegebenen Bereiche Ihrer Bibliothek lesen: Ihre gespeicherten Artikel samt Zusammenfassungen und Markierungen sowie – ausschließlich nach expliziter Freigabe – den vollständigen Artikeltext, Ihre Feed-Einträge und das Speichern von Links in Ihrem Posteingang. Die Datenübertragung erfolgt direkt aus Ihrem Browser über ein kleines lokales Hilfsprogramm auf Ihrem Rechner (",
-          "translatedAt": "2026-10-26T11:14:55.378Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Standardmäßig deaktiviert. Wenn du Einstellungen → KI-Apps (MCP) aktivierst, können von dir verbundene KI-Apps auf deinem Computer (wie z. B. Claude Desktop, LM Studio, Cursor oder VS Code) die von dir freigegebenen Bereiche deiner Bibliothek lesen: deine gespeicherten Artikel samt Zusammenfassungen und Markierungen sowie – ausschließlich nach expliziter Freigabe – den vollständigen Artikeltext, deine Feed-Einträge und das Speichern von Links in deinem Posteingang. Die Datenübertragung erfolgt direkt aus deinem Browser über ein kleines lokales Hilfsprogramm auf deinem Rechner (",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Désactivé par défaut. Lorsque vous activez Paramètres → Applications IA (MCP), les applications d'IA connectées sur votre ordinateur (par exemple Claude Desktop, LM Studio, Cursor ou VS Code) peuvent lire les parties de votre bibliothèque que vous autorisez : vos articles enregistrés avec leurs résumés et surlignages, et, uniquement si vous l'activez, le texte intégral des articles, les éléments de vos flux et l'enregistrement de liens dans votre boîte de réception. Les données transitent directement depuis votre navigateur via un petit programme utilitaire sur votre ordinateur (",
@@ -103219,9 +103219,9 @@
       "en": ") to that app. It never passes through our server, and we never see it. The helper accepts connections from your own computer only and needs a pairing code; it stores no articles and keeps no record of what it forwards. Articles with the tag you exclude (",
       "translations": {
         "de": {
-          "text": ") an die jeweilige App. Sie werden zu keinem Zeitpunkt über unsere Server geleitet und sind für uns nicht einsehbar. Das Hilfsprogramm akzeptiert ausschließlich lokale Verbindungen von Ihrem eigenen Rechner, erfordert einen Kopplungscode, speichert keine Artikel und legt keine Protokolle über weitergeleitete Inhalte an. Artikel mit dem von Ihnen ausgeschlossenen Tag (",
-          "translatedAt": "2026-10-26T11:14:55.378Z",
-          "model": "google/gemini-3.7-flash"
+          "text": ") an die jeweilige App. Sie werden zu keinem Zeitpunkt über unsere Server geleitet und sind für uns nicht einsehbar. Das Hilfsprogramm akzeptiert ausschließlich lokale Verbindungen von deinem eigenen Rechner, erfordert einen Kopplungscode, speichert keine Artikel und legt keine Protokolle über weitergeleitete Inhalte an. Artikel mit dem von dir ausgeschlossenen Tag (",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": ") vers cette application. Elles ne passent jamais par nos serveurs et nous n'y avons aucunement accès. Cet utilitaire n'accepte que les connexions provenant de votre propre ordinateur et requiert un code de jumelage ; il ne stocke aucun article et ne conserve aucun historique de ce qu'il transmet. Les articles portant l'étiquette que vous excluez (",
@@ -103339,9 +103339,9 @@
       "en": "by default) are never shared. The extension keeps a list of the last 50 calls (tool name, time and number of results, no content) on your device, which you can see in the same settings panel. What the AI app then sends to its model depends on the app and the model you choose: with a local model, nothing leaves your computer. Turn the setting off or select Disconnect at any time.",
       "translations": {
         "de": {
-          "text": "standardmäßig) werden niemals geteilt. Die Erweiterung führt lokal auf Ihrem Gerät eine Liste der letzten 50 Aufrufe (Tool-Name, Zeitstempel und Anzahl der Ergebnisse, keinerlei Inhalte), die Sie im selben Einstellungsbereich einsehen können. Welche Daten die KI-App an ihr Modell weiterleitet, hängt von der gewählten App und dem Modell ab: Bei einem lokalen Modell verlässt nichts Ihren Computer. Sie können diese Einstellung jederzeit deaktivieren oder die Verbindung trennen.",
-          "translatedAt": "2026-10-26T11:14:55.378Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "standardmäßig) werden niemals geteilt. Die Erweiterung führt lokal auf deinem Gerät eine Liste der letzten 50 Aufrufe (Tool-Name, Zeitstempel und Anzahl der Ergebnisse, keinerlei Inhalte), die du im selben Einstellungsbereich einsehen kannst. Welche Daten die KI-App an ihr Modell weiterleitet, hängt von der gewählten App und dem Modell ab: Bei einem lokalen Modell verlässt nichts deinen Computer. Du kannst diese Einstellung jederzeit deaktivieren oder die Verbindung trennen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "par défaut) ne sont jamais partagés. L'extension conserve localement sur votre appareil la liste des 50 derniers appels (nom de l'outil, horodatage et nombre de résultats, aucun contenu), que vous pouvez consulter dans ce même panneau de paramètres. Ce que l'application d'IA envoie ensuite à son modèle dépend de l'application et du modèle choisis : avec un modèle local (on-device), aucune donnée ne quitte votre ordinateur. Vous pouvez désactiver ce paramètre ou cliquer sur Déconnecter à tout moment.",
@@ -107299,9 +107299,9 @@
       "en": "publish plain files (and, if you want, a small viewer page) for your own website or tools. Only the articles that match the tag filter you set go out. Notes, reminders and full article text are never published unless you switch them on yourself in the danger zone, and then anyone who can open that folder can read them.",
       "translations": {
         "de": {
-          "text": "Veröffentlichen Sie reine Textdateien (und auf Wunsch eine kompakte Viewer-Seite) für Ihre eigene Website oder externe Tools. Es werden ausschließlich Artikel übertragen, die dem von Ihnen festgelegten Tag-Filter entsprechen. Notizen, Erinnerungen und vollständige Artikeltexte werden niemals veröffentlicht, es sei denn, Sie aktivieren dies ausdrücklich in den erweiterten Sicherheitseinstellungen („Danger Zone“) – in diesem Fall kann jeder mit Zugriff auf diesen Ordner die Inhalte einsehen.",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Veröffentliche reine Textdateien (und auf Wunsch eine kompakte Viewer-Seite) für deine eigene Website oder externe Tools. Es werden ausschließlich Artikel übertragen, die dem von dir festgelegten Tag-Filter entsprechen. Notizen, Erinnerungen und vollständige Artikeltexte werden niemals veröffentlicht, es sei denn, du aktivierst dies ausdrücklich in den erweiterten Sicherheitseinstellungen („Danger Zone“) – in diesem Fall kann jeder mit Zugriff auf diesen Ordner die Inhalte einsehen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "publiez des fichiers bruts (et, si vous le souhaitez, une page de visualisation légère) pour votre propre site web ou vos outils. Seuls les articles correspondant au filtre de tags défini sont exportés. Les notes, rappels et textes intégraux d'articles ne sont jamais publiés, sauf si vous les activez vous-même dans la zone de danger — auquel cas toute personne ayant accès à ce dossier pourra les consulter.",
@@ -107539,9 +107539,9 @@
       "en": "Requests go from your browser straight to the address you entered, over HTTPS, using the login or access key you gave. That login is stored locally, never synced, and left out of backups unless you opt in. The operator of the server can see your IP address and when you sync.",
       "translations": {
         "de": {
-          "text": "Anfragen werden direkt von Ihrem Browser über HTTPS an die von Ihnen eingegebene Adresse gesendet, unter Verwendung der hinterlegten Anmelde- oder Zugriffsschlüssel. Diese Zugangsdaten werden nur lokal gespeichert, niemals synchronisiert und von Backups ausgeschlossen (sofern nicht explizit aktiviert). Der Serverbetreiber kann Ihre IP-Adresse und den Zeitpunkt der Synchronisierung einsehen.",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Anfragen werden direkt von deinem Browser über HTTPS an die von dir eingegebene Adresse gesendet, unter Verwendung der hinterlegten Anmelde- oder Zugriffsschlüssel. Diese Zugangsdaten werden nur lokal gespeichert, niemals synchronisiert und von Backups ausgeschlossen (sofern nicht explizit aktiviert). Der Serverbetreiber kann deine IP-Adresse und den Zeitpunkt der Synchronisierung einsehen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Les requêtes partent directement de votre navigateur vers l'adresse indiquée, en HTTPS, à l'aide de l'identifiant ou de la clé d'accès fournie. Cet identifiant est stocké localement, jamais synchronisé et exclu des sauvegardes sauf accord explicite de votre part. L'hébergeur du serveur peut voir votre adresse IP et les moments où vous synchronisez.",
@@ -107779,9 +107779,9 @@
       "en": "uses the browser's folder access. You choose the folder and the browser asks for your permission, which it may ask for again after a restart. We keep only the browser's handle to that folder. Whatever you use to carry that folder to other devices (Syncthing, iCloud Drive, Dropbox) has its own privacy terms.",
       "translations": {
         "de": {
-          "text": "Nutzt den Dateisystemzugriff des Browsers. Sie wählen den Ordner aus und der Browser bittet um Ihre Erlaubnis, die nach einem Neustart möglicherweise erneut bestätigt werden muss. Wir speichern lediglich das Browser-Handle für diesen Ordner. Für Dienste, die Sie zur geräteübergreifenden Synchronisierung dieses Ordners nutzen (z. B. Syncthing, iCloud Drive, Dropbox), gelten deren jeweilige Datenschutzbestimmungen.",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Nutzt den Dateisystemzugriff des Browsers. Du wählst den Ordner aus und der Browser bittet um deine Erlaubnis, die nach einem Neustart möglicherweise erneut bestätigt werden muss. Wir speichern lediglich das Browser-Handle für diesen Ordner. Für Dienste, die du zur geräteübergreifenden Synchronisierung dieses Ordners nutzt (z. B. Syncthing, iCloud Drive, Dropbox), gelten deren jeweilige Datenschutzbestimmungen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "utilise l'accès aux dossiers du navigateur. Vous choisissez le dossier et le navigateur vous demande l'autorisation, qu'il est susceptible de redemander après un redémarrage. Nous ne conservons que le descripteur d'accès du navigateur pour ce dossier. Tout service utilisé pour transférer ce dossier vers d'autres appareils (Syncthing, iCloud Drive, Dropbox) applique ses propres règles de confidentialité.",
@@ -108259,9 +108259,9 @@
       "en": "Only when you pick a folder on your computer as a sync or backup place; the browser asks for your permission and only that folder is reachable",
       "translations": {
         "de": {
-          "text": "Nur aktiv, wenn Sie einen Ordner auf Ihrem Computer als Sync- oder Backup-Speicherort auswählen; der Browser fordert Ihre ausdrückliche Zustimmung an und nur dieser spezifische Ordner ist zugänglich",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Nur aktiv, wenn du einen Ordner auf deinem Computer als Sync- oder Backup-Speicherort auswählst; der Browser fordert deine ausdrückliche Zustimmung an und nur dieser spezifische Ordner ist zugänglich",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Uniquement lorsque vous choisissez un dossier sur votre ordinateur comme emplacement de synchronisation ou de sauvegarde ; le navigateur sollicite votre autorisation et seul ce dossier est accessible",
@@ -108379,9 +108379,9 @@
       "en": "Let you summarize any page you visit — content is only read and transmitted when you actively trigger a summary, never passively. Also lets the extension reach the sync server or bucket you enter, which can be on any address",
       "translations": {
         "de": {
-          "text": "Ermöglicht das Zusammenfassen beliebiger besuchter Seiten – Inhalte werden nur ausgelesen und übertragen, wenn Sie eine Zusammenfassung aktiv anstoßen, niemals passiv im Hintergrund. Ermöglicht der Erweiterung zudem den Zugriff auf den von Ihnen hinterlegten Sync-Server oder Bucket unter beliebigen Adressen",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Ermöglicht das Zusammenfassen beliebiger besuchter Seiten – Inhalte werden nur ausgelesen und übertragen, wenn du eine Zusammenfassung aktiv anstößt, niemals passiv im Hintergrund. Ermöglicht der Erweiterung zudem den Zugriff auf den von dir hinterlegten Sync-Server oder Bucket unter beliebigen Adressen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Vous permet de résumer n'importe quelle page consultée — le contenu n'est lu et transmis que lorsque vous déclenchez activement un résumé, jamais de manière passive. Permet également à l'extension de joindre le serveur de synchronisation ou le bucket renseigné, quelle que soit son adresse",
@@ -108499,9 +108499,9 @@
       "en": "We don't have access to your locally stored article history, highlights, or API keys — they never leave your device unless you explicitly export them or set up a sync, backup or publishing place, and then they go only where you point them.",
       "translations": {
         "de": {
-          "text": "Wir haben keinen Zugriff auf Ihren lokal gespeicherten Artikelverlauf, Ihre Markierungen oder Ihre API-Schlüssel – diese Daten verlassen Ihr Gerät niemals, es sei denn, Sie exportieren sie ausdrücklich oder richten einen Sync-, Backup- oder Veröffentlichungs-Speicherort ein. Und selbst dann werden sie ausschließlich an das von Ihnen definierte Ziel übertragen.",
-          "translatedAt": "2026-10-31T20:22:40.384Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Wir haben keinen Zugriff auf deinen lokal gespeicherten Artikelverlauf, deine Markierungen oder deine API-Schlüssel – diese Daten verlassen dein Gerät niemals, es sei denn, du exportierst sie ausdrücklich oder richtest einen Sync-, Backup- oder Veröffentlichungs-Speicherort ein. Und selbst dann werden sie ausschließlich an das von dir definierte Ziel übertragen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Nous n'avons aucun accès à votre historique d'articles, à vos surlignages ou à vos clés API stockés localement : ils ne quittent jamais votre appareil, sauf si vous les exportez explicitement ou configurez un emplacement de synchronisation, de sauvegarde ou de publication — et ils ne sont alors transmis qu'à la destination que vous avez choisie.",
@@ -109219,9 +109219,9 @@
       "en": "— a hosted option for people who'd rather not manage an API key. If you choose this tier, the text you ask to summarize passes through our backend, which relays the request via OpenRouter to an underlying model provider on your behalf and returns the summary. It is only relayed: we do not store page content, URLs or summaries. What we record per account is usage metadata: the number of completed requests, token usage, the time of the last request and the model used. The account itself is optional; all other features work without one. With the setting “Prefer EU servers” on, models that have an endpoint in Europe are run only on those endpoints, and the app marks which models do and which do not. This limits where the model runs. It does not remove anyone from the path: your text still passes through our service (which runs on a server in Germany) and then through OpenRouter, a US company, on its way to the model, and read-aloud and speech-to-text have no EU option.",
       "translations": {
         "de": {
-          "text": "– eine gehostete Option für alle, die keinen eigenen API-Schlüssel verwalten möchten. Wenn Sie diesen Tarif wählen, wird der zu zusammenfassende Text über unser Backend geleitet. Dieses leitet die Anfrage über OpenRouter in Ihrem Namen an einen zugrunde liegenden Modellanbieter weiter und gibt die Zusammenfassung zurück. Die Daten werden ausschließlich durchgeleitet: Wir speichern weder Seiteninhalte noch URLs oder Zusammenfassungen. Pro Konto erfassen wir lediglich Nutzungsmetadaten: die Anzahl der abgeschlossenen Anfragen, den Token-Verbrauch, den Zeitpunkt der letzten Anfrage sowie das verwendete Modell. Das Konto selbst ist optional; alle anderen Funktionen können Sie auch ohne Konto nutzen. Mit der Einstellung „EU-Server bevorzugen“ werden Modelle, die über einen Endpunkt in Europa verfügen, ausschließlich über diese Endpunkte ausgeführt. Die App kennzeichnet entsprechend, bei welchen Modellen dies der Fall ist. Dadurch wird der Ausführungsort des Modells eingegrenzt. Die Verarbeitungsroute ändert sich dadurch jedoch nicht: Ihr Text wird weiterhin über unseren Dienst (der auf einem Server in Deutschland betrieben wird) und anschließend über das US-Unternehmen OpenRouter an das Modell weitergeleitet. Für die Vorlesefunktion („Read-Aloud“) sowie Speech-to-Text steht keine EU-Option zur Verfügung.",
-          "translatedAt": "2026-10-31T21:15:23.126Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "– eine gehostete Option für alle, die keinen eigenen API-Schlüssel verwalten möchten. Wenn du diesen Tarif wählst, wird der zu zusammenfassende Text über unser Backend geleitet. Dieses leitet die Anfrage über OpenRouter in deinem Namen an einen zugrunde liegenden Modellanbieter weiter und gibt die Zusammenfassung zurück. Die Daten werden ausschließlich durchgeleitet: Wir speichern weder Seiteninhalte noch URLs oder Zusammenfassungen. Pro Konto erfassen wir lediglich Nutzungsmetadaten: die Anzahl der abgeschlossenen Anfragen, den Token-Verbrauch, den Zeitpunkt der letzten Anfrage sowie das verwendete Modell. Das Konto selbst ist optional; alle anderen Funktionen kannst du auch ohne Konto nutzen. Mit der Einstellung „EU-Server bevorzugen“ werden Modelle, die über einen Endpunkt in Europa verfügen, ausschließlich über diese Endpunkte ausgeführt. Die App kennzeichnet entsprechend, bei welchen Modellen dies der Fall ist. Dadurch wird der Ausführungsort des Modells eingegrenzt. Die Verarbeitungsroute ändert sich dadurch jedoch nicht: Dein Text wird weiterhin über unseren Dienst (der auf einem Server in Deutschland betrieben wird) und anschließend über das US-Unternehmen OpenRouter an das Modell weitergeleitet. Für die Vorlesefunktion („Read-Aloud“) sowie Speech-to-Text steht keine EU-Option zur Verfügung.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "— une option hébergée pour les personnes préférant ne pas avoir à gérer de clé API. Si vous choisissez cette formule, le texte que vous souhaitez résumer transite par notre backend, qui relaie la requête via OpenRouter auprès d'un fournisseur de modèle en votre nom, puis vous renvoie le résumé. Il ne s'agit que d'un simple relais : nous ne conservons ni le contenu des pages, ni les URL, ni les résumés. Ce que nous enregistrons par compte correspond uniquement aux métadonnées d'utilisation : le nombre de requêtes traitées, la consommation de jetons (tokens), l'horodatage de la dernière requête et le modèle utilisé. La création d'un compte reste facultative ; toutes les autres fonctionnalités sont accessibles sans compte. Avec l'option « Préférer les serveurs de l'UE » activée, les modèles disposant d'un point de terminaison en Europe sont exécutés exclusivement sur ces serveurs, et l'application indique clairement quels modèles sont concernés. Cela restreint la localisation de l'exécution du modèle, sans pour autant modifier le circuit de traitement : votre texte transite toujours par notre service (hébergé sur un serveur en Allemagne), puis par OpenRouter (une entreprise américaine) pour parvenir au modèle. Enfin, la lecture à voix haute et la transcription vocale (speech-to-text) ne disposent pas d'option d'hébergement dans l'UE.",
@@ -110899,9 +110899,9 @@
       "en": "keep your whole library in step between your devices or hold a backup: articles, summaries, full texts, highlights, notes, collections and tags. Everything is encrypted in your browser (AES-256-GCM, with a key derived from your passphrase) before it leaves the device, and file names are scrambled. The server or folder only sees encrypted files, their sizes and when they changed. The key derived from your passphrase stays in this browser's local storage, so syncing can run in the background. If you use the suggested random words, the words are kept there too, so you can look them up in the place's settings; a passphrase you chose yourself is not stored. None of this is ever synced or part of a backup. If you lose the passphrase, nobody can read the files, including us.",
       "translations": {
         "de": {
-          "text": "Halten Sie Ihre gesamte Bibliothek geräteübergreifend synchron oder erstellen Sie ein Backup: Artikel, Zusammenfassungen, Volltexte, Markierungen, Notizen, Sammlungen und Tags. Alles wird direkt in Ihrem Browser verschlüsselt (AES-256-GCM mit einem aus Ihrer Passphrase abgeleiteten Schlüssel), bevor es das Gerät verlässt; auch Dateinamen werden unkenntlich gemacht. Der Server oder Ordner sieht ausschließlich verschlüsselte Dateien, deren Dateigrößen und Änderungszeitpunkte. Der aus Ihrer Passphrase abgeleitete Schlüssel verbleibt im lokalen Speicher dieses Browsers, damit die Synchronisierung im Hintergrund laufen kann. Wenn Sie die vorgeschlagenen Zufallswörter verwenden, werden diese ebenfalls dort gespeichert, damit Sie sie in den Einstellungen des Speicherorts einsehen können; eine selbst gewählte Passphrase wird nicht gespeichert. Nichts davon wird jemals synchronisiert oder Teil eines Backups. Wenn Sie die Passphrase verlieren, kann niemand die Dateien lesen – auch wir nicht.",
-          "translatedAt": "2026-10-31T23:30:49.739Z",
-          "model": "google/gemini-3.7-flash"
+          "text": "Halte deine gesamte Bibliothek geräteübergreifend synchron oder erstelle ein Backup: Artikel, Zusammenfassungen, Volltexte, Markierungen, Notizen, Sammlungen und Tags. Alles wird direkt in deinem Browser verschlüsselt (AES-256-GCM mit einem aus deiner Passphrase abgeleiteten Schlüssel), bevor es das Gerät verlässt; auch Dateinamen werden unkenntlich gemacht. Der Server oder Ordner sieht ausschließlich verschlüsselte Dateien, deren Dateigrößen und Änderungszeitpunkte. Der aus deiner Passphrase abgeleitete Schlüssel verbleibt im lokalen Speicher dieses Browsers, damit die Synchronisierung im Hintergrund laufen kann. Wenn du die vorgeschlagenen Zufallswörter verwendest, werden diese ebenfalls dort gespeichert, damit du sie in den Einstellungen des Speicherorts einsehen kannst; eine selbst gewählte Passphrase wird nicht gespeichert. Nichts davon wird jemals synchronisiert oder Teil eines Backups. Wenn du die Passphrase verlierst, kann niemand die Dateien lesen – auch wir nicht.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Gardez toute votre bibliothèque synchronisée entre vos appareils ou conservez une sauvegarde : articles, résumés, textes intégraux, surlignages, notes, collections et tags. Tout est chiffré dans votre navigateur (AES-256-GCM, avec une clé dérivée de votre phrase de passe) avant de quitter votre appareil, et les noms de fichiers sont brouillés. Le serveur ou le dossier ne voit que des fichiers chiffrés, leur taille et leur date de modification. La clé dérivée de votre phrase de passe reste dans le stockage local de ce navigateur afin que la synchronisation puisse s'exécuter en arrière-plan. Si vous utilisez les mots aléatoires suggérés, ils y sont également conservés pour vous permettre de les consulter dans les paramètres de l'espace ; une phrase de passe choisie par vos soins n'est pas stockée. Aucun de ces éléments n'est synchronisé ni inclus dans une sauvegarde. Si vous perdez votre phrase de passe, personne ne pourra lire vos fichiers, pas même nous.",
@@ -243499,9 +243499,9 @@
       "en": "The built-in Feeds reader stores your subscriptions and the fetched feed items locally in your browser — never synced, never sent to us. When you add or refresh a feed, the extension requests that feed's address directly from the publisher's server, just like your browser would when visiting the site, so the publisher can see the request. We do not proxy, log, or see your subscriptions or reading list. OPML import is processed entirely on your device. Background checks are on by default and can be turned off in the Feeds settings: while the browser is open, the extension re-requests your feeds on the interval you choose, only to show a count on the toolbar icon. Summarizing a feed item works like summarizing any other page: its content is only sent to the AI provider you chose, and only when you trigger a summary. The optional AI day recap and AI tone scoring work the same way: only when you click them, the extension sends item titles, source names and short snippets (not full articles) to the AI provider you chose, and the resulting recap is cached on your device. Podcast episodes in a feed are streamed directly from the publisher's server when you press Play.",
       "translations": {
         "de": {
-          "text": "Der integrierte Feeds-Reader speichert Ihre Abonnements und die abgerufenen Feed-Einträge lokal in Ihrem Browser – niemals synchronisiert, niemals an uns gesendet. Wenn Sie einen Feed hinzufügen oder aktualisieren, ruft die Erweiterung die Adresse dieses Feeds direkt vom Server des Herausgebers ab, so wie Ihr Browser es beim Besuch der Website tun würde, sodass der Herausgeber die Anfrage sehen kann. Wir stellen keinen Proxy bereit, protokollieren Ihre Abonnements oder Leseliste nicht und sehen sie auch nicht ein. Der OPML-Import erfolgt vollständig auf Ihrem Gerät. Die Hintergrundprüfungen sind standardmäßig aktiviert und können in den Feeds-Einstellungen deaktiviert werden: Solange der Browser geöffnet ist, ruft die Erweiterung Ihre Feeds in dem von Ihnen gewählten Intervall erneut ab, nur um eine Anzahl auf dem Symbol in der Symbolleiste anzuzeigen. Das Zusammenfassen eines Feed-Eintrags funktioniert wie das Zusammenfassen jeder anderen Seite: Der Inhalt wird nur an den von Ihnen gewählten KI-Anbieter gesendet, und zwar nur, wenn Sie eine Zusammenfassung auslösen. Der optionale KI-Tagesrückblick und die optionale KI-Tonbewertung funktionieren auf dieselbe Weise: Nur wenn Sie darauf klicken, sendet die Erweiterung Eintragstitel, Quellennamen und kurze Ausschnitte (keine vollständigen Artikel) an den von Ihnen gewählten KI-Anbieter, und der daraus entstehende Rückblick wird auf Ihrem Gerät zwischengespeichert. Podcast-Episoden in einem Feed werden direkt vom Server des Herausgebers gestreamt, wenn Sie auf Wiedergabe klicken.",
-          "translatedAt": "2026-11-09T22:16:16.440Z",
-          "model": "deepseek/deepseek-v4.1-flash"
+          "text": "Der integrierte Feeds-Reader speichert deine Abonnements und die abgerufenen Feed-Einträge lokal in deinem Browser – niemals synchronisiert, niemals an uns gesendet. Wenn du einen Feed hinzufügst oder aktualisierst, ruft die Erweiterung die Adresse dieses Feeds direkt vom Server des Herausgebers ab, so wie dein Browser es beim Besuch der Website tun würde, sodass der Herausgeber die Anfrage sehen kann. Wir stellen keinen Proxy bereit, protokollieren deine Abonnements oder Leseliste nicht und sehen sie auch nicht ein. Der OPML-Import erfolgt vollständig auf deinem Gerät. Die Hintergrundprüfungen sind standardmäßig aktiviert und können in den Feeds-Einstellungen deaktiviert werden: Solange der Browser geöffnet ist, ruft die Erweiterung deine Feeds in dem von dir gewählten Intervall erneut ab, nur um eine Anzahl auf dem Symbol in der Symbolleiste anzuzeigen. Das Zusammenfassen eines Feed-Eintrags funktioniert wie das Zusammenfassen jeder anderen Seite: Der Inhalt wird nur an den von dir gewählten KI-Anbieter gesendet, und zwar nur, wenn du eine Zusammenfassung auslöst. Der optionale KI-Tagesrückblick und die optionale KI-Tonbewertung funktionieren auf dieselbe Weise: Nur wenn du darauf klickst, sendet die Erweiterung Eintragstitel, Quellennamen und kurze Ausschnitte (keine vollständigen Artikel) an den von dir gewählten KI-Anbieter, und der daraus entstehende Rückblick wird auf deinem Gerät zwischengespeichert. Podcast-Episoden in einem Feed werden direkt vom Server des Herausgebers gestreamt, wenn du auf Wiedergabe klickst.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Le lecteur de flux intégré stocke vos abonnements et les articles récupérés localement dans votre navigateur ; ils ne sont jamais synchronisés ni envoyés à nous. Lorsque vous ajoutez ou actualisez un flux, l’extension demande l’adresse de ce flux directement au serveur de l’éditeur, comme le ferait votre navigateur en visitant le site : l’éditeur peut donc voir la requête. Nous ne relayons, ne journalisons et ne voyons ni vos abonnements ni votre liste de lecture. L’import OPML est traité entièrement sur votre appareil. Les vérifications en arrière-plan sont activées par défaut et peuvent être désactivées dans les paramètres des flux : tant que le navigateur est ouvert, l’extension redemande vos flux à l’intervalle que vous choisissez, uniquement pour afficher un compteur sur l’icône de la barre d’outils. Résumer un article de flux fonctionne comme le résumé de n’importe quelle page : son contenu n’est envoyé qu’au fournisseur d’IA que vous avez choisi, et seulement lorsque vous déclenchez un résumé. Le récapitulatif quotidien et l’analyse de tonalité par IA, tous deux facultatifs, fonctionnent de la même façon : uniquement lorsque vous cliquez dessus, l’extension envoie les titres des articles, les noms des sources et de courts extraits (pas les articles complets) au fournisseur d’IA choisi, et le récapitulatif obtenu est mis en cache sur votre appareil. Les épisodes de podcast d’un flux sont diffusés directement depuis le serveur de l’éditeur lorsque vous appuyez sur Lecture.",
@@ -243949,9 +243949,9 @@
       "en": "— OpenAI, Anthropic (Claude), Google Gemini, Mistral AI, DeepSeek, OpenRouter, or a custom endpoint. Your API key is stored locally on your device only (never synced, never sent to us). Page content you choose to summarize is sent directly from your browser to the provider you selected, using your own key and subject to that provider's own privacy policy. We do not see, log, or store this content.",
       "translations": {
         "de": {
-          "text": "— OpenAI, Anthropic (Claude), Google Gemini, Mistral AI, DeepSeek, OpenRouter oder ein benutzerdefinierter Endpunkt. Ihr API-Schlüssel wird ausschließlich lokal auf Ihrem Gerät gespeichert (niemals synchronisiert, niemals an uns gesendet). Seiteninhalte, die Sie zum Zusammenfassen auswählen, werden direkt von Ihrem Browser an den von Ihnen ausgewählten Anbieter gesendet – mit Ihrem eigenen Schlüssel und gemäß der Datenschutzrichtlinie des jeweiligen Anbieters. Wir sehen diese Inhalte nicht, protokollieren sie nicht und speichern sie nicht.",
-          "translatedAt": "2026-11-23T09:43:06.972Z",
-          "model": "deepseek/deepseek-v4.1-flash"
+          "text": "— OpenAI, Anthropic (Claude), Google Gemini, Mistral AI, DeepSeek, OpenRouter oder ein benutzerdefinierter Endpunkt. Dein API-Schlüssel wird ausschließlich lokal auf deinem Gerät gespeichert (niemals synchronisiert, niemals an uns gesendet). Seiteninhalte, die du zum Zusammenfassen auswählst, werden direkt von deinem Browser an den von dir ausgewählten Anbieter gesendet – mit deinem eigenen Schlüssel und gemäß der Datenschutzrichtlinie des jeweiligen Anbieters. Wir sehen diese Inhalte nicht, protokollieren sie nicht und speichern sie nicht.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "— OpenAI, Anthropic (Claude), Google Gemini, Mistral AI, DeepSeek, OpenRouter ou un point de terminaison personnalisé. Votre clé API est stockée localement sur votre appareil uniquement (jamais synchronisée, jamais envoyée à nous). Le contenu des pages que vous choisissez de résumer est envoyé directement de votre navigateur au fournisseur que vous avez sélectionné, avec votre propre clé et selon la politique de confidentialité de ce fournisseur. Nous ne voyons pas, ne journalisons pas et ne stockons pas ce contenu.",
@@ -244309,9 +244309,9 @@
       "en": "Only if you choose “Save in browser bookmarks” in the reading view; the browser asks first. We add or update one bookmark for that article in a folder “AI Summary Helper”; we only look for and change our own folder, not the rest of your bookmarks",
       "translations": {
         "de": {
-          "text": "Nur wenn Sie in der Leseansicht „In Browser-Lesezeichen speichern“ auswählen; der Browser fragt zuerst nach. Wir fügen für diesen Artikel ein Lesezeichen in einem Ordner „AI Summary Helper“ hinzu oder aktualisieren es; wir suchen und ändern nur unseren eigenen Ordner, nicht den Rest Ihrer Lesezeichen",
-          "translatedAt": "2026-11-23T09:43:06.972Z",
-          "model": "deepseek/deepseek-v4.1-flash"
+          "text": "Nur wenn du in der Leseansicht „In Browser-Lesezeichen speichern“ auswählst; der Browser fragt zuerst nach. Wir fügen für diesen Artikel ein Lesezeichen in einem Ordner „AI Summary Helper“ hinzu oder aktualisieren es; wir suchen und ändern nur unseren eigenen Ordner, nicht den Rest deiner Lesezeichen",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Uniquement si vous choisissez « Enregistrer dans les signets du navigateur » dans la vue de lecture ; le navigateur demande d’abord votre accord. Nous ajoutons ou mettons à jour un signet pour cet article dans un dossier « AI Summary Helper » ; nous ne consultons et ne modifions que notre propre dossier, pas le reste de vos signets",
@@ -244549,9 +244549,9 @@
       "en": "Only if you choose “Search the web” in the search box of the home page or the command palette; the browser asks first. It hands the words you typed to your browser’s own default search engine, exactly as if you had typed them in the address bar. We do not see, store or send them anywhere else",
       "translations": {
         "de": {
-          "text": "Nur wenn Sie im Suchfeld der Startseite oder in der Befehlspalette „Im Web suchen“ auswählen; der Browser fragt zuerst nach. Er übergibt die von Ihnen eingegebenen Wörter an die Standard-Suchmaschine Ihres Browsers, genau so, als hätten Sie sie in die Adressleiste eingegeben. Wir sehen sie nicht, speichern sie nicht und senden sie nirgendwo anders hin.",
-          "translatedAt": "2026-11-23T09:43:06.972Z",
-          "model": "deepseek/deepseek-v4.1-flash"
+          "text": "Nur wenn du im Suchfeld der Startseite oder in der Befehlspalette „Im Web suchen“ auswählst; der Browser fragt zuerst nach. Er übergibt die von dir eingegebenen Wörter an die Standard-Suchmaschine deines Browsers, genau so, als hättest du sie in die Adressleiste eingegeben. Wir sehen sie nicht, speichern sie nicht und senden sie nirgendwo anders hin.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "Uniquement si vous choisissez « Rechercher sur le web » dans le champ de recherche de la page d’accueil ou dans la palette de commandes ; le navigateur demande d’abord votre accord. Les mots saisis sont transmis au moteur de recherche par défaut de votre navigateur, exactement comme si vous les aviez tapés dans la barre d’adresse. Nous ne les voyons pas, ne les stockons pas et ne les envoyons nulle part ailleurs",
@@ -244669,9 +244669,9 @@
       "en": "OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek, or OpenRouter (which forwards to the model you pick there) — only if you've entered your own API key for that provider, and only for the page you actively summarize.",
       "translations": {
         "de": {
-          "text": "OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek oder OpenRouter (das an das Modell weiterleitet, das Sie dort auswählen) — nur wenn Sie Ihren eigenen API-Schlüssel für diesen Anbieter eingegeben haben, und nur für die Seite, die Sie aktiv zusammenfassen.",
-          "translatedAt": "2026-11-23T09:43:06.972Z",
-          "model": "deepseek/deepseek-v4.1-flash"
+          "text": "OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek oder OpenRouter (das an das Modell weiterleitet, das du dort auswählst) — nur wenn du deinen eigenen API-Schlüssel für diesen Anbieter eingegeben hast, und nur für die Seite, die du aktiv zusammenfasst.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         },
         "fr": {
           "text": "OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek ou OpenRouter (qui transmet au modèle que vous y choisissez) : uniquement si vous avez saisi votre propre clé API pour ce fournisseur, et uniquement pour la page que vous résumez activement.",
@@ -246829,8 +246829,8 @@
       "en": "You can export your data at any time via Settings → Backup & sync. Backups omit API keys, sign-in details, license keys, and install identifiers by default; including them is an explicit opt-in with a warning because anyone with that file can use them. Keep exported files private, and remember that older backups may contain secrets. In the same place, the Danger zone lets you delete, by category and with a count of what will go: summaries and archive, highlights, feeds, podcasts, API keys / sign-in / license, send targets (Kindle, LocalSend) and preferences.",
       "translations": {
         "de": {
-          "text": "Sie können Ihre Daten jederzeit unter Einstellungen → Sichern & Synchronisieren exportieren. Backups lassen API-Schlüssel, Anmeldedaten, Lizenzschlüssel und Installations-IDs standardmäßig weg; sie einzubeziehen ist ein ausdrückliches Opt-in mit Warnhinweis, denn jede Person, die diese Datei hat, kann sie nutzen. Bewahren Sie exportierte Dateien vertraulich auf und bedenken Sie, dass ältere Backups geheime Zugangsdaten enthalten können. An derselben Stelle können Sie im Gefahrenbereich nach Kategorien löschen, jeweils mit Angabe der Anzahl, die entfernt wird: Zusammenfassungen und Archiv, Markierungen, Feeds, Podcasts, API-Schlüssel / Anmeldung / Lizenz, Sendeziele (Kindle, LocalSend) und Einstellungen.",
-          "translatedAt": "2026-11-26T17:44:03.543Z",
+          "text": "Du kannst deine Daten jederzeit unter Einstellungen → Sichern & Synchronisieren exportieren. Backups lassen API-Schlüssel, Anmeldedaten, Lizenzschlüssel und Installations-IDs standardmäßig weg; sie einzubeziehen ist ein ausdrückliches Opt-in mit Warnhinweis, denn jede Person, die diese Datei hat, kann sie nutzen. Bewahre exportierte Dateien vertraulich auf und bedenke, dass ältere Backups geheime Zugangsdaten enthalten können. An derselben Stelle kannst du im Gefahrenbereich nach Kategorien löschen, jeweils mit Angabe der Anzahl, die entfernt wird: Zusammenfassungen und Archiv, Markierungen, Feeds, Podcasts, API-Schlüssel / Anmeldung / Lizenz, Sendeziele (Kindle, LocalSend) und Einstellungen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
           "model": "claude-sonnet-5-5"
         },
         "fr": {
@@ -247129,9 +247129,9 @@
       "en": "If you disagree with any part of this policy, please do not install or use the extension or the app.",
       "translations": {
         "de": {
-          "text": "Wenn Sie einem Teil dieser Erklärung nicht zustimmen, installieren oder nutzen Sie die Erweiterung oder die App bitte nicht.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Wenn du einem Teil dieser Erklärung nicht zustimmst, installiere oder nutze die Erweiterung oder die App bitte nicht.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247139,9 +247139,9 @@
       "en": "An account is only needed for the hosted services: byphil Cloud (summaries without your own key), Kaivo Cloud (encrypted storage for your library) and Send to Kindle. Signing in works with your email address and a one-time code, or in the app with Sign in with Apple. We store that email address, your plan or license status and basic usage counters (for example the number of requests and Kindle sends) so we can apply plan limits. Asking for a code creates an account entry for the address; one that is never confirmed may be removed.",
       "translations": {
         "de": {
-          "text": "Ein Konto ist nur für die gehosteten Dienste nötig: byphil Cloud (Zusammenfassungen ohne eigenen Schlüssel), Kaivo Cloud (verschlüsselter Speicher für Ihre Bibliothek) und An Kindle senden. Die Anmeldung erfolgt mit Ihrer E-Mail-Adresse und einem Einmalcode oder in der App mit „Mit Apple anmelden“. Wir speichern diese E-Mail-Adresse, Ihren Tarif- oder Lizenzstatus und grundlegende Nutzungszähler (zum Beispiel die Zahl der Anfragen und Kindle-Sendungen), um Tarifgrenzen anwenden zu können. Wird ein Code angefordert, entsteht ein Kontoeintrag für die Adresse; ein nie bestätigter Eintrag kann entfernt werden.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Ein Konto ist nur für die gehosteten Dienste nötig: byphil Cloud (Zusammenfassungen ohne eigenen Schlüssel), Kaivo Cloud (verschlüsselter Speicher für deine Bibliothek) und An Kindle senden. Die Anmeldung erfolgt mit deiner E-Mail-Adresse und einem Einmalcode oder in der App mit „Mit Apple anmelden“. Wir speichern diese E-Mail-Adresse, deinen Tarif- oder Lizenzstatus und grundlegende Nutzungszähler (zum Beispiel die Zahl der Anfragen und Kindle-Sendungen), um Tarifgrenzen anwenden zu können. Wird ein Code angefordert, entsteht ein Kontoeintrag für die Adresse; ein nie bestätigter Eintrag kann entfernt werden.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247149,9 +247149,9 @@
       "en": "Everything you save is stored locally in your browser, using Chrome's built-in storage APIs. It reaches our servers only if you switch on",
       "translations": {
         "de": {
-          "text": "Alles, was Sie speichern, liegt lokal in Ihrem Browser, über die eingebauten Speicher-Schnittstellen von Chrome. Auf unsere Server gelangt es nur über die",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Alles, was du speicherst, liegt lokal in deinem Browser, über die eingebauten Speicher-Schnittstellen von Chrome. Auf unsere Server gelangt es nur über die",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247159,9 +247159,9 @@
       "en": ", and then only encrypted:",
       "translations": {
         "de": {
-          "text": ", falls Sie sie einschalten, und dann nur verschlüsselt:",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": ", falls du sie einschaltest, und dann nur verschlüsselt:",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247169,9 +247169,9 @@
       "en": "Off until you add a place in Settings → Backup & sync. A place is a folder on a server you choose (Nextcloud or another WebDAV server, or an S3-compatible bucket such as AWS S3, Cloudflare R2 or Backblaze B2) or a folder on your own computer. We do not run these servers, we are not involved, and we never see what you put there. The one exception is Kaivo Cloud, described next, which we run.",
       "translations": {
         "de": {
-          "text": "Aus, bis Sie unter Einstellungen → Sichern & Synchronisieren einen Ort hinzufügen. Ein Ort ist ein Ordner auf einem Server Ihrer Wahl (Nextcloud oder ein anderer WebDAV-Server oder ein S3-kompatibler Bucket wie AWS S3, Cloudflare R2 oder Backblaze B2) oder ein Ordner auf Ihrem eigenen Computer. Wir betreiben diese Server nicht, sind nicht beteiligt und sehen nie, was Sie dort ablegen. Die einzige Ausnahme ist die im Folgenden beschriebene Kaivo Cloud, die wir betreiben.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Aus, bis du unter Einstellungen → Sichern & Synchronisieren einen Ort hinzufügst. Ein Ort ist ein Ordner auf einem Server deiner Wahl (Nextcloud oder ein anderer WebDAV-Server oder ein S3-kompatibler Bucket wie AWS S3, Cloudflare R2 oder Backblaze B2) oder ein Ordner auf deinem eigenen Computer. Wir betreiben diese Server nicht, sind nicht beteiligt und sehen nie, was du dort ablegst. Die einzige Ausnahme ist die im Folgenden beschriebene Kaivo Cloud, die wir betreiben.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247189,9 +247189,9 @@
       "en": "Off until you add it as a place. Kaivo Cloud is an encrypted place that we keep for you, so that you need no server of your own. It holds the same library as any encrypted place: articles, summaries, full texts, highlights, notes, collections, tags and your feed list.",
       "translations": {
         "de": {
-          "text": "Aus, bis Sie sie als Ort hinzufügen. Die Kaivo Cloud ist ein verschlüsselter Ort, den wir für Sie vorhalten, sodass Sie keinen eigenen Server brauchen. Sie enthält dieselbe Bibliothek wie jeder verschlüsselte Ort: Artikel, Zusammenfassungen, Volltexte, Markierungen, Notizen, Sammlungen, Tags und Ihre Feedliste.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Aus, bis du sie als Ort hinzufügst. Die Kaivo Cloud ist ein verschlüsselter Ort, den wir für dich vorhalten, sodass du keinen eigenen Server brauchst. Sie enthält dieselbe Bibliothek wie jeder verschlüsselte Ort: Artikel, Zusammenfassungen, Volltexte, Markierungen, Notizen, Sammlungen, Tags und deine Feedliste.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247199,9 +247199,9 @@
       "en": "Everything is encrypted on your device (AES-256-GCM, with a key derived from your six words) before it is uploaded, and file names are scrambled. The words and the key never reach us. If you lose the words, nobody can restore the library, including us.",
       "translations": {
         "de": {
-          "text": "Alles wird auf Ihrem Gerät verschlüsselt (AES-256-GCM, mit einem aus Ihren sechs Wörtern abgeleiteten Schlüssel), bevor es hochgeladen wird, und Dateinamen werden unkenntlich gemacht. Die Wörter und der Schlüssel erreichen uns nie. Verlieren Sie die Wörter, kann niemand die Bibliothek wiederherstellen, auch wir nicht.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Alles wird auf deinem Gerät verschlüsselt (AES-256-GCM, mit einem aus deinen sechs Wörtern abgeleiteten Schlüssel), bevor es hochgeladen wird, und Dateinamen werden unkenntlich gemacht. Die Wörter und der Schlüssel erreichen uns nie. Verlierst du die Wörter, kann niemand die Bibliothek wiederherstellen, auch wir nicht.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247259,9 +247259,9 @@
       "en": "as long as your pass runs. After it ends the stored library stays readable and can be deleted by you, but nothing new is written; 90 days after the end we may delete it.",
       "translations": {
         "de": {
-          "text": "solange Ihr Pass läuft. Nach seinem Ende bleibt die gespeicherte Bibliothek lesbar und kann von Ihnen gelöscht werden, es wird aber nichts Neues geschrieben; 90 Tage nach dem Ende dürfen wir sie löschen.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "solange dein Pass läuft. Nach seinem Ende bleibt die gespeicherte Bibliothek lesbar und kann von dir gelöscht werden, es wird aber nichts Neues geschrieben; 90 Tage nach dem Ende dürfen wir sie löschen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247279,9 +247279,9 @@
       "en": "deleting your account deletes your cloud storage. Removing the place on a device only disconnects that device; to have the stored files deleted while keeping the account, write to us.",
       "translations": {
         "de": {
-          "text": "Mit dem Löschen Ihres Kontos wird Ihr Cloud-Speicher gelöscht. Den Ort auf einem Gerät zu entfernen, trennt nur dieses Gerät; sollen die gespeicherten Dateien gelöscht werden und das Konto bestehen bleiben, schreiben Sie uns.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Mit dem Löschen deines Kontos wird dein Cloud-Speicher gelöscht. Den Ort auf einem Gerät zu entfernen, trennt nur dieses Gerät; sollen die gespeicherten Dateien gelöscht werden und das Konto bestehen bleiben, schreib uns.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247309,9 +247309,9 @@
       "en": "Your library, notes, highlights, feeds and settings are stored on your device; the widgets and the share extension read and add to it there. Logins and keys are kept in the system keychain. The app contains no analytics, advertising or tracking code.",
       "translations": {
         "de": {
-          "text": "Ihre Bibliothek, Notizen, Markierungen, Feeds und Einstellungen liegen auf Ihrem Gerät; die Widgets und die Teilen-Erweiterung lesen sie dort und ergänzen sie. Anmeldedaten und Schlüssel liegen im Schlüsselbund des Systems. Die App enthält keinen Analyse-, Werbe- oder Tracking-Code.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Deine Bibliothek, Notizen, Markierungen, Feeds und Einstellungen liegen auf deinem Gerät; die Widgets und die Teilen-Erweiterung lesen sie dort und ergänzen sie. Anmeldedaten und Schlüssel liegen im Schlüsselbund des Systems. Die App enthält keinen Analyse-, Werbe- oder Tracking-Code.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247339,9 +247339,9 @@
       "en": "use the model you chose: the one set in Kaivo in Safari, a model server in your own network, the model on your device where the system offers one, or byphil Cloud with the Support Pass. Before the first text goes to a service on the internet, the app names the recipient and asks you.",
       "translations": {
         "de": {
-          "text": "nutzen das von Ihnen gewählte Modell: das in Kaivo in Safari eingestellte, einen Modellserver in Ihrem eigenen Netzwerk, das Modell auf Ihrem Gerät, wo das System eines anbietet, oder byphil Cloud mit dem Support Pass. Bevor der erste Text an einen Dienst im Internet geht, nennt die App den Empfänger und fragt Sie.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "nutzen das von dir gewählte Modell: das in Kaivo in Safari eingestellte, einen Modellserver in deinem eigenen Netzwerk, das Modell auf deinem Gerät, wo das System eines anbietet, oder byphil Cloud mit dem Support Pass. Bevor der erste Text an einen Dienst im Internet geht, nennt die App den Empfänger und fragt dich.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247359,9 +247359,9 @@
       "en": "uses the voices of your device, and the",
       "translations": {
         "de": {
-          "text": "nutzt die Stimmen Ihres Geräts, und der",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "nutzt die Stimmen deines Geräts, und der",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247369,9 +247369,9 @@
       "en": "is set on your device.",
       "translations": {
         "de": {
-          "text": "wird auf Ihrem Gerät gestellt.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "wird auf deinem Gerät gestellt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247399,9 +247399,9 @@
       "en": "reaches only the place you connect: your own server, S3-compatible storage, a folder in Files or iCloud Drive (read only), or Kaivo Cloud. If you let the app remember the six words of your cloud library, they are stored in your iCloud Keychain, which Apple encrypts end to end.",
       "translations": {
         "de": {
-          "text": "erreicht nur den Ort, den Sie verbinden: Ihren eigenen Server, S3-kompatiblen Speicher, einen Ordner in „Dateien“ oder iCloud Drive (nur lesend) oder die Kaivo Cloud. Lassen Sie die App die sechs Wörter Ihrer Cloud-Bibliothek merken, werden sie in Ihrem iCloud-Schlüsselbund gespeichert, den Apple Ende-zu-Ende verschlüsselt.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "erreicht nur den Ort, den du verbindest: deinen eigenen Server, S3-kompatiblen Speicher, einen Ordner in „Dateien“ oder iCloud Drive (nur lesend) oder die Kaivo Cloud. Lässt du die App die sechs Wörter deiner Cloud-Bibliothek merken, werden sie in deinem iCloud-Schlüsselbund gespeichert, den Apple Ende-zu-Ende verschlüsselt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247419,9 +247419,9 @@
       "en": "we receive an identifier for you from Apple and the email address you choose to share, which can be a relay address from “Hide My Email”. We ask for no name. When you delete an account that signs in this way, the app asks you to confirm with Apple, and we ask Apple to revoke the access.",
       "translations": {
         "de": {
-          "text": "Wir erhalten von Apple eine Kennung für Sie und die E-Mail-Adresse, die Sie teilen möchten; das kann eine Weiterleitungsadresse aus „E-Mail verbergen“ sein. Einen Namen fragen wir nicht ab. Löschen Sie ein Konto, das sich so anmeldet, bittet die App Sie um eine Bestätigung bei Apple, und wir lassen den Zugriff bei Apple widerrufen.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Wir erhalten von Apple eine Kennung für dich und die E-Mail-Adresse, die du teilen möchtest; das kann eine Weiterleitungsadresse aus „E-Mail verbergen“ sein. Einen Namen fragen wir nicht ab. Löschst du ein Konto, das sich so anmeldet, bittet die App dich um eine Bestätigung bei Apple, und wir lassen den Zugriff bei Apple widerrufen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247439,9 +247439,9 @@
       "en": "Apple takes the payment; we never see your card or bank details. We receive Apple's signed record of the purchase and later notices about it (for example renewal, expiry or refund) and store the transaction number, the product, the end date, whether it renews or was refunded, and whether it was a test purchase. A number derived from your account identifies it to us. You manage and cancel the subscription in your Apple Account settings.",
       "translations": {
         "de": {
-          "text": "Die Zahlung wickelt Apple ab; Ihre Karten- oder Bankdaten sehen wir nie. Wir erhalten Apples signierten Kaufbeleg und spätere Mitteilungen dazu (zum Beispiel Verlängerung, Ablauf oder Erstattung) und speichern die Transaktionsnummer, das Produkt, das Enddatum, ob verlängert oder erstattet wird und ob es ein Testkauf war. Eine aus Ihrem Konto abgeleitete Nummer ordnet den Kauf zu. Verwalten und kündigen können Sie das Abonnement in den Einstellungen Ihres Apple Accounts.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Die Zahlung wickelt Apple ab; deine Karten- oder Bankdaten sehen wir nie. Wir erhalten Apples signierten Kaufbeleg und spätere Mitteilungen dazu (zum Beispiel Verlängerung, Ablauf oder Erstattung) und speichern die Transaktionsnummer, das Produkt, das Enddatum, ob verlängert oder erstattet wird und ob es ein Testkauf war. Eine aus deinem Konto abgeleitete Nummer ordnet den Kauf zu. Verwalten und kündigen kannst du das Abonnement in den Einstellungen deines Apple Accounts.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247459,9 +247459,9 @@
       "en": "Its only network requests go to the AI provider you configured, the feeds you subscribed to, the pages you ask it to fetch, the servers you set up for library sync, backup or publishing, and (if you use them) the byphil backend for byphil Cloud, Kaivo Cloud, sign-in, license checks and Send to Kindle. The feedback form, if you open it, is hosted by Formbricks.",
       "translations": {
         "de": {
-          "text": "Ihre einzigen Netzwerkanfragen gehen an den von Ihnen eingerichteten KI-Anbieter, die abonnierten Feeds, die Seiten, die Sie abrufen lassen, die Server, die Sie für Bibliotheks-Sync, Sicherung oder Veröffentlichung eingerichtet haben, und (falls genutzt) das byphil-Backend für byphil Cloud, Kaivo Cloud, Anmeldung, Lizenzprüfung und An Kindle senden. Das Feedback-Formular wird, wenn Sie es öffnen, von Formbricks bereitgestellt.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Ihre einzigen Netzwerkanfragen gehen an den von dir eingerichteten KI-Anbieter, die abonnierten Feeds, die Seiten, die du abrufen lässt, die Server, die du für Bibliotheks-Sync, Sicherung oder Veröffentlichung eingerichtet hast, und (falls genutzt) das byphil-Backend für byphil Cloud, Kaivo Cloud, Anmeldung, Lizenzprüfung und An Kindle senden. Das Feedback-Formular wird, wenn du es öffnest, von Formbricks bereitgestellt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247469,9 +247469,9 @@
       "en": "(your encrypted files, their sizes and times) — to provide the storage you switch on, Art. 6(1)(b). Retention as described above.",
       "translations": {
         "de": {
-          "text": "(Ihre verschlüsselten Dateien, ihre Größen und Zeitpunkte) — um den Speicher bereitzustellen, den Sie einschalten, Art. 6 Abs. 1 lit. b DSGVO. Speicherdauer wie oben beschrieben.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "(deine verschlüsselten Dateien, ihre Größen und Zeitpunkte) — um den Speicher bereitzustellen, den du einschaltest, Art. 6 Abs. 1 lit. b DSGVO. Speicherdauer wie oben beschrieben.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247519,9 +247519,9 @@
       "en": "Our byphil backend, its database and the Kaivo Cloud storage, hosted by IONOS SE in Germany — only if you sign in, use byphil Cloud, Kaivo Cloud or Send to Kindle.",
       "translations": {
         "de": {
-          "text": "Unser byphil-Backend, seine Datenbank und der Speicher der Kaivo Cloud, gehostet von der IONOS SE in Deutschland — nur wenn Sie sich anmelden oder byphil Cloud, Kaivo Cloud oder An Kindle senden nutzen.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Unser byphil-Backend, seine Datenbank und der Speicher der Kaivo Cloud, gehostet von der IONOS SE in Deutschland — nur wenn du dich anmeldest oder byphil Cloud, Kaivo Cloud oder An Kindle senden nutzt.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247529,9 +247529,9 @@
       "en": "Apple — for Sign in with Apple, for purchases in the app and, if you choose it, for keeping your six words in iCloud Keychain, under Apple's own privacy terms.",
       "translations": {
         "de": {
-          "text": "Apple — für „Mit Apple anmelden“, für Käufe in der App und, wenn Sie es wählen, zum Aufbewahren Ihrer sechs Wörter im iCloud-Schlüsselbund, nach Apples eigenen Datenschutzbestimmungen.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Apple — für „Mit Apple anmelden“, für Käufe in der App und, wenn du es wählst, zum Aufbewahren deiner sechs Wörter im iCloud-Schlüsselbund, nach Apples eigenen Datenschutzbestimmungen.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247539,9 +247539,9 @@
       "en": "Formbricks — only if you open the feedback form.",
       "translations": {
         "de": {
-          "text": "Formbricks — nur wenn Sie das Feedback-Formular öffnen.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Formbricks — nur wenn du das Feedback-Formular öffnest.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247559,9 +247559,9 @@
       "en": "Since almost all of your data is stored locally on your own device, you already have direct control over it — you can view, export, or delete it at any time via the extension's Settings, or by uninstalling the extension. For any data we do hold on our servers (account and subscription data, usage counters and your encrypted Kaivo Cloud files), you can manage and export your account data, and delete your account (in the app under Settings, or at",
       "translations": {
         "de": {
-          "text": "Da fast alle Ihre Daten lokal auf Ihrem Gerät liegen, haben Sie unmittelbar die Kontrolle darüber — Sie können sie jederzeit über die Einstellungen der Erweiterung ansehen, exportieren oder löschen oder die Erweiterung deinstallieren. Die Daten, die auf unseren Servern liegen (Konto- und Abonnementdaten, Nutzungszähler und Ihre verschlüsselten Dateien in der Kaivo Cloud): Ihre Kontodaten können Sie verwalten und exportieren und Ihr Konto löschen (in der App unter Einstellungen oder unter",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "Da fast alle deine Daten lokal auf deinem Gerät liegen, hast du unmittelbar die Kontrolle darüber — du kannst sie jederzeit über die Einstellungen der Erweiterung ansehen, exportieren oder löschen oder die Erweiterung deinstallieren. Die Daten, die auf unseren Servern liegen (Konto- und Abonnementdaten, Nutzungszähler und deine verschlüsselten Dateien in der Kaivo Cloud): Deine Kontodaten kannst du verwalten und exportieren und dein Konto löschen (in der App unter Einstellungen oder unter",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },
@@ -247569,9 +247569,9 @@
       "en": "), or contact us below.",
       "translations": {
         "de": {
-          "text": "), oder Sie kontaktieren uns unten.",
-          "translatedAt": "2026-11-30T23:31:21.452Z",
-          "model": "Claude Sonnet 5.5"
+          "text": "), oder du kontaktierst uns unten.",
+          "translatedAt": "2026-12-01T14:08:54.201Z",
+          "model": "claude-sonnet-5-5"
         }
       }
     },

@@ -20,6 +20,7 @@
 - [Private RSS reader and local AI news digest | AI Summary Helper](https://kaivo.byphil.eu/rss-news/): Curate your own RSS news sources locally, build source-linked digests and connect current reading to MCP tools for research and analysis.
 - [Source checking with AI for teaching and libraries](https://kaivo.byphil.eu/education/): Evidence for every answer, a source check, your choice of model, also local. Open source. Free pilot for educators and universities.
 - [Privacy Policy](https://kaivo.byphil.eu/privacy.html): How AI Summary Helper handles data: API keys and history stay on your device, and page text goes only to the AI provider you choose.
+- [Support](https://kaivo.byphil.eu/support.html): Help with AI Summary Helper: how to reach us, switch on the Safari extension, manage or restore the Support Pass and delete your account.
 - [PDF summarizer with source-linked answers | AI Summary Helper](https://kaivo.byphil.eu/pdf-summarizer/): Read PDFs faster with a private AI PDF summarizer. Ask questions, verify answers against passages and keep your research searchable.
 - [Create your bookmarklet](https://kaivo.byphil.eu/bookmarklet.html): One-click AI summary bookmarklet for any browser, including iOS. Use byPhil Cloud without a key, or bring OpenAI, Gemini, Mistral, DeepSeek or Ollama.
 - [Personal knowledge graph for your reading | AI Summary Helper](https://kaivo.byphil.eu/knowledge-graph/): Connect saved articles by topic with a local personal knowledge graph, search and reusable notes.

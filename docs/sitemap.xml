@@ -974,7 +974,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/privacy.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kaivo.byphil.eu/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/privacy.html"/>
@@ -1043,6 +1043,13 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/rss-news/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kaivo.byphil.eu/ru/rss-news/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/support.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaivo.byphil.eu/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/support.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/sv/e-reader/</loc>
@@ -1635,7 +1642,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/datenschutz.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/datenschutz.html"/>
