@@ -5,6 +5,100 @@ Commit history has the details: <https://github.com/philffm/ai-summary-helper/co
 
 ## Unreleased
 
+## 2.2.59 (2026-12-01)
+
+### All changes
+
+#### Changed
+
+- feat(koreader): a first sync from Kaivo Cloud fetches small bundles of files
+- feat(sync): a first sync from Kaivo Cloud fetches several files per request
+- i18n(de): address the reader with du
+- feat(plugin): connecting a library shows the next step
+- feat(plugin): a spinner while the cloud is deleted and while a place is connected
+- test(koreader): the menu has the Kaivo Cloud entry now
+- feat: delete the cloud storage to start over; scan a library code inside the iPhone app
+- test(ios): a cloud library from before the rename is joined, not doubled
+- feat(sync): new libraries live in kaivo-sync, one from before the rename is still joined
+- feat(koreader): new libraries live in kaivo-sync, one from before the rename is still found
+- feat: a pairing code for Kaivo Cloud, which the iPhone app understands
+- feat(ios): offer the account Kaivo in Safari is signed in to
+- feat(koreader): connect to Kaivo Cloud, signed in with a code by e-mail
+- feat(koreader): comments on book highlights come back from Kaivo
+- docs(privacy): storage in Berlin, server logs for 90 days at most
+- docs(privacy): the iPhone app, Kaivo Cloud, Apple sign-in and purchases
+- feat(ios): Sign in with Apple beside the e-mail code
+- feat(ios): account, Support Pass and Kaivo Cloud in the app
+- feat(ios): the app's sync reaches Kaivo Cloud
+- feat(plugin): Kaivo Cloud, a sync place that needs no server
+- feat(plugin): links from the phone line up like feed cards
+- docs(ios): the review account never goes into the repository
+- docs(ios): release drafts (review notes, privacy answers), state of the checklist; declare file timestamps
+- style(tabs): the open tab is not set heavier, so the row no longer shifts
+- style(bottom): the Summarize field sits like the other three
+- feat(feeds,history,notes): search at the bottom; in Notes one field searches and writes
+  - Feeds and History: the search field with Graph and Analytics sits above the bottom navigation (modules/searchDock.js); in the split layout it stays above its list, and the iPhone layout is unchanged.
+  - Notes: typing in the field searches. Without a match the list stays whole and the field says so; ⌘/Ctrl+Enter saves, Escape clears, a second line is writing.
+- style(lists): the hover frame of a joined row goes all around
+- feat(home): the floating window can be resized
+- feat(feeds): compact rows, a day's items as one list
+- feat(inbox): links from the phone are one list, a row per link
+- style(inbox): a gap between icon and word on the card's buttons; a larger target for the cross
+- style(inbox): tidier cards for links from the phone
+- feat(reader,article): one pill for asking, Source as a row of its own, and a question leaves you where you are
+  - The question field and its button are one pill, like the composers of Summarize and Notes.
+  - Article view: the source card moved from a box above into a Source row; all rows look alike.
+  - Reading view: an answer no longer rebuilds the page (the summary opened again and the reader had to scroll back). Only the summary's text is swapped, and what a pinned answer adds above the question box no longer pushes it away.
+- style(feeds): no coloured stripe down the side of a feed card
+- feat(notes): By source is a list; a press goes into the source's own page
+- feat(reader): on wide pages the summary and ask stand to the right of the text
+- feat(reader): summary and ask fold open; beside the text where the page is wide
+- feat: article view with folding sections instead of tabs, as in the iOS reader
+- feat(home): dock the window to the left or right side
+- feat(home): one dock and one title bar for the dock window; it can be detached and moved
+- feat(koreader): book highlights, stop a sync with a tap, download rules, closable errors
+  - Highlights from the reader's books go to Kaivo (books.lua); less memory for large records.
+  - A tap on the progress message stops a sync; the next one goes on. In the background a download runs for 30 seconds at most.
+  - Articles on the reader: the newest 20, 50, 100 or 250, or all, plus the favourites.
+  - Every error opens a window with a Close button; no automatic sync for five minutes after it.
+  - The log says how many files are new or changed, and why downloaded records are sent back.
+- feat: highlights and notes from your books in Notes (extension, iOS, Android)
+- feat(home): test of a dock that grows into the app
+
+#### Fixed
+
+- fix: highlights stay on their own page when pages differ only behind the "?"
+  - the hand-over matches by pageKeyForUrl, the key the browser files highlights under, and says so (marksByPage)
+  - the app leaves out the marks of a waiting file without that note when its address has a query
+  - the same shortcut gave titles of other pages to highlights in Notes and to links waiting from the phone
+- fix(plugin): a library started over goes where new ones go; tidier join and device screens
+- fix(koreader): new highlights are sent first, and a sync from the menu sends until done
+- fix(ios): a sign-in that ran out keeps the cloud library
+- fix(plugin): everything speaks the chosen language; Ask stays at the card's right edge
+- fix(ios): no request for money on web pages in the App Store build; no file:// access
+  - While a summary was being written into a page, the store build still asked for support and linked to the donation page (App Review 3.1.1).
+  - The iPhone manifest no longer asks for file:///* (4.4.2): Safari offers no local files.
+- fix(ios): no header gap with the light theme; test builds are told apart in Safari
+  - The iPhone sheet has no header, but with the light theme chosen the token block set its height again: the row sat 62 px low and the list scrolled through above it.
+  - The Safari extension of a Dev or Beta build is called "Kaivo Dev" or "Kaivo Beta" and wears that build's app icon.
+- fix(feeds,history): back in the Feed lands at the top; the bar never leaves a hole
+- fix(home): no empty header over the content of the home window
+- fix(lists): even spacing at the bottom and top, the feed field keeps its ✕, tidy similar items
+  - The three fields at the bottom (History, Feeds, Notes) sit equally high and end at the same right edge; the tabs no longer keep room for the search row that moved down.
+  - Moving the feed search left its ✕ behind: field and ✕ now move as one.
+  - Similar items belong to the list row above them: no side stripe, plain lines.
+  - No key hint in the narrow Notes field.
+- fix(ask): a long suggested question is cut short with an ellipsis
+- fix(command palette): the field's focus ring follows the panel's rounded corners
+- fix(reader): one kind of row for summary, ask and contents; question chips at their size; a Close button home
+- fix(home): the dock window keeps no empty room for the app's hidden dock
+- fix: apply the saved look before the first paint (no flash of the default theme)
+- fix(home): Escape inside the app closes the dock sheet when the app has no use for it
+
+#### Developer experience
+
+- chore: notes on rendering videos, and two iOS helper scripts
+
 ## 2.2.58 (2026-11-28)
 
 ### All changes
