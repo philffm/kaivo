@@ -182,8 +182,8 @@ class AppModel(context: Context) {
     var onboarded by mutableStateOf(store.onboarded)
     fun finishOnboarding() { store.onboarded = true; onboarded = true }
     var accountEmail by mutableStateOf(store.accountEmail)
-    fun signIn(s: Signed) { store.accountEmail = s.email; accountEmail = store.accountEmail; if (s.license.isNotBlank()) saveLicense(s.license) }
-    fun signOut() { store.accountEmail = ""; accountEmail = ""; saveLicense("") }
+    fun signIn(s: Signed) { runCatching { CloudSession(app).token = s.token }; store.accountEmail = s.email; accountEmail = store.accountEmail; if (s.license.isNotBlank()) saveLicense(s.license) }
+    fun signOut() { runCatching { CloudSession(app).token = null }; store.accountEmail = ""; accountEmail = ""; saveLicense("") }
     fun saveLicense(key: String) { store.license = key; license = store.license }
 
     /** Saves the alarm settings and sets the system alarm to match. */

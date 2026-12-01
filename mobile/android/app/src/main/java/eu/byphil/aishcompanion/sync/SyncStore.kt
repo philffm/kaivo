@@ -7,7 +7,7 @@ data class StoredFile(val path: String, val etag: String, val size: Long, val mo
 class Fetched(val bytes: ByteArray, val etag: String)
 
 /**
- * Where a place keeps its files: the same four operations on WebDAV and on S3, like the extension's stores. Paths are relative to the place's
+ * Where a place keeps its files: the same operations on WebDAV, S3 and Kaivo Cloud, like the extension's stores. Paths are relative to the place's
  * root folder, with no leading slash. A failed condition (If-Match, If-None-Match) throws StoreError with status 412.
  */
 interface SyncStore {
@@ -16,6 +16,10 @@ interface SyncStore {
     fun get(path: String): Fetched?
     fun remove(path: String): Boolean
     fun list(prefix: String = ""): List<StoredFile>
+    /** Whether [getMany] is worth asking. */
+    val bundles: Boolean get() = false
+    /** Several files in one request: by path, null for one that is not there; one the answer left out is not in it. null: this place cannot. */
+    fun getMany(paths: List<String>): Map<String, Fetched?>? = null
 }
 
 internal fun segs(p: String) = p.split('/').filter { it.isNotEmpty() }

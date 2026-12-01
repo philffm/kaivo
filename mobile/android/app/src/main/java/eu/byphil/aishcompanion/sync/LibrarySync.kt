@@ -34,7 +34,7 @@ class LibrarySync(
         fun toJson(): String = JSONObject().put("kind", kind).put("url", url).put("username", username).put("password", password).put("root", root)
             .put("region", region).put("bucket", bucket).put("accessKeyId", accessKeyId).put("secretKey", secretKey).toString()
         /** What the screen may show: never the login. */
-        fun label(): String = if (kind == "s3") "S3 · $bucket" else runCatching { java.net.URI(url).host }.getOrNull().orEmpty().ifEmpty { url }
+        fun label(): String = if (kind == "cloud") "Kaivo Cloud" else if (kind == "s3") "S3 · $bucket" else runCatching { java.net.URI(url).host }.getOrNull().orEmpty().ifEmpty { url }
         companion object {
             fun parse(json: String) = JSONObject(json).let {
                 Config(it.optString("kind", "webdav"), it.optString("url"), it.optString("username"), it.optString("password"), it.optString("root", OLD_ROOT),
@@ -51,8 +51,12 @@ class LibrarySync(
         private const val CFG = "cfg"; private const val MASTER = "master"; private const val WORDS = "words"; private const val LAST = "last"
         const val FEED_LIST = "feeds.bin"
         private const val ERR = "err"; private const val PLACE = "place"; private const val CLOCK = "clock"; private const val DEVICE = "device"
-        fun defaultStore(c: Config): SyncStore = if (c.kind == "s3") S3Store(c.url, c.region, c.bucket, c.accessKeyId, c.secretKey, c.root, SyncHttp())
-        else WebdavStore(c.url, c.root, c.username, c.password, SyncHttp())
+        /** [session]: the account's session, which only Kaivo Cloud uses. */
+        fun defaultStore(c: Config, session: () -> String? = { null }): SyncStore = when (c.kind) {
+            "cloud" -> CloudStore(c.root, session, SyncHttp())
+            "s3" -> S3Store(c.url, c.region, c.bucket, c.accessKeyId, c.secretKey, c.root, SyncHttp())
+            else -> WebdavStore(c.url, c.root, c.username, c.password, SyncHttp())
+        }
     }
 
     fun config(): Config? = kv.get(CFG)?.let { runCatching { Config.parse(it) }.getOrNull() }

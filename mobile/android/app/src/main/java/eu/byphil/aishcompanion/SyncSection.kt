@@ -52,7 +52,8 @@ fun libraryOf(context: Context): LibrarySync {
     }
     val records = FileRecordStore(File(app.filesDir, "sync"))
     val uploaded = File(app.filesDir, "sync/uploaded.json")
-    return LibrarySync(kv, records, joinFeeds = { place, list -> FeedStore(File(app.filesDir, "feeds")).takeLibrary(place, list, System.currentTimeMillis()) }, afterPull = { clock ->
+    val session = CloudSession(app)
+    return LibrarySync(kv, records, storeFactory = { c -> val bearer = lazy { session.fresh() }; LibrarySync.defaultStore(c) { bearer.value } }, joinFeeds = { place, list -> FeedStore(File(app.filesDir, "feeds")).takeLibrary(place, list, System.currentTimeMillis()) }, afterPull = { clock ->
         val up = PhoneUploader(records, { System.currentTimeMillis() }, uploaded)
         up.run(StorePhoneArticles(ArticleStore(app)), clock)
         up.ownKeys()
@@ -92,7 +93,7 @@ class LibrarySyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
     }
 }
 
-/** Joins the encrypted library the browser made, in a Nextcloud/WebDAV folder or an S3 bucket, and syncs it. */
+/** Joins the encrypted library the browser made, in Kaivo Cloud, a Nextcloud/WebDAV folder or an S3 bucket, and syncs it. */
 @Composable
 fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -109,6 +110,7 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
     var region by remember { mutableStateOf("us-east-1") }; var bucket by remember { mutableStateOf("") }
     var keyId by remember { mutableStateOf("") }; var secret by remember { mutableStateOf("") }
     var passphrase by remember { mutableStateOf("") }
+    val session = remember { CloudSession(context) }
     @Suppress("UNUSED_EXPRESSION") tick
     val connected = lib.isConnected()
 
@@ -137,19 +139,25 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
         val c = p.config
         kind = c.kind; url = c.url; user = c.username; pass = c.password; root = c.root; region = c.region; bucket = c.bucket; keyId = c.accessKeyId; secret = c.secretKey
         failed = false
-        if (p.words != null) { passphrase = p.words; join(c, p.words) } else message = "Code read. Type your passphrase to finish."
+        if (p.words != null) passphrase = p.words
+        if (c.kind == "cloud" && !session.signedIn) message = "Code read. Sign in under Settings → Account with the account you use on your computer, then scan the code again."
+        else if (p.words != null) join(c, p.words) else message = "Code read. Type your passphrase to finish."
     }
 
     if (!connected) {
-        InfoCard("Join your library", "Set up sync in the browser first (Settings → Sync & backup → Add a place). Then enter the same server and passphrase here. Your library is encrypted before it leaves the browser, and this phone opens it with the passphrase.")
+        InfoCard("Join your library", "Set up sync in the browser first (Settings → Sync & backup → Add a place). Then choose the same place here and enter its passphrase. Your library is encrypted before it leaves the browser, and this phone opens it with the passphrase.")
         SettingsGroup {
             Button(onClick = { onScan { readCode(it) } }, Modifier.fillMaxWidth(), enabled = !busy) { Text("Scan code from the browser") }
             Text("In the browser: Settings → Sync & backup → your place → Show code for the phone. Or fill in the details below.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = kind == "cloud", onClick = { kind = "cloud"; root = LibrarySync.ROOT }, label = { Text("Kaivo Cloud") }, shape = PillShape)
                 FilterChip(selected = kind == "webdav", onClick = { kind = "webdav" }, label = { Text("Nextcloud / WebDAV") }, shape = PillShape)
                 FilterChip(selected = kind == "s3", onClick = { kind = "s3" }, label = { Text("S3") }, shape = PillShape)
             }
-            if (kind == "webdav") {
+            if (kind == "cloud") {
+                Text(if (session.signedIn) "The library you keep in Kaivo Cloud. It needs the Support Pass." else "Sign in under Settings → Account with the account you use on your computer, then come back here.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if (kind == "webdav") {
                 OutlinedTextField(url, { url = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("WebDAV address") }, placeholder = { Text("https://cloud.example.com/remote.php/dav/files/you/") }, singleLine = true)
                 OutlinedTextField(user, { user = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Username") }, singleLine = true)
                 OutlinedTextField(pass, { pass = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("App password") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
@@ -161,9 +169,9 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
                 OutlinedTextField(keyId, { keyId = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Access key ID") }, singleLine = true)
                 OutlinedTextField(secret, { secret = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Secret access key") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
             }
-            OutlinedTextField(root, { root = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Folder on the server") }, singleLine = true)
+            if (kind != "cloud") OutlinedTextField(root, { root = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Folder on the server") }, singleLine = true)
             OutlinedTextField(passphrase, { passphrase = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Passphrase") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
-            val ready = !busy && passphrase.isNotBlank() && url.isNotBlank() && (if (kind == "s3") bucket.isNotBlank() && keyId.isNotBlank() && secret.isNotBlank() else user.isNotBlank() && pass.isNotBlank())
+            val ready = !busy && passphrase.isNotBlank() && if (kind == "cloud") session.signedIn else url.isNotBlank() && (if (kind == "s3") bucket.isNotBlank() && keyId.isNotBlank() && secret.isNotBlank() else user.isNotBlank() && pass.isNotBlank())
             Button(onClick = {
                 val cfg = LibrarySync.Config(kind, url.trim(), user.trim(), pass, root.trim().ifEmpty { LibrarySync.ROOT }, region.trim().ifEmpty { "us-east-1" }, bucket.trim(), keyId.trim(), secret)
                 join(cfg, passphrase)

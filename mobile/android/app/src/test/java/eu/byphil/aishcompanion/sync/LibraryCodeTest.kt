@@ -33,6 +33,13 @@ class LibraryCodeTest {
         assertNull(LibraryCode.parse(null))
     }
 
+    @Test fun aKaivoCloudCodeNamesTheFolderAndHoldsNoLogin() {
+        val p = LibraryCode.parse("aish-library://v1?k=cloud&r=kaivo-sync&w=orbit%20lemon%20tunnel")!!
+        assertEquals("cloud", p.config.kind); assertEquals("kaivo-sync", p.config.root); assertEquals("orbit lemon tunnel", p.words)
+        assertEquals("", p.config.url + p.config.password + p.config.secretKey); assertEquals("Kaivo Cloud", p.config.label())
+        assertEquals("the folder, when none is named", LibrarySync.ROOT, LibraryCode.parse("aish-library://v1?k=cloud")!!.config.root)
+    }
+
     @Test fun aPlusInASecretIsNotASpace() {
         val p = LibraryCode.parse("aish-library://v1?k=webdav&u=https%3A%2F%2Fx.test%2Fdav%2F&n=phil&p=a%2Bb+c&r=aish-sync")!!
         assertEquals("a+b+c", p.config.password)   // the browser percent-encodes a plus as %2B; a bare + from a hand-made code is kept as it is

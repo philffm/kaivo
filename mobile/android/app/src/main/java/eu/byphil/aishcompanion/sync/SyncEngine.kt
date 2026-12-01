@@ -29,6 +29,19 @@ class SyncEngine(
 
     companion object {
         const val DIR = "r"; const val TTL_MS = 90L * 24 * 3600 * 1000; const val GUARD_MIN = 10; const val GUARD_SHARE = 0.25
+        const val BUNDLE_FILES = 40; const val BUNDLE_BYTES = 2L * 1024 * 1024
+
+        /** The names in requests of that size, in their order; one larger than a request goes alone. */
+        fun bundlesOf(names: List<String>, size: (String) -> Long): List<List<String>> {
+            val out = ArrayList<List<String>>(); var part = ArrayList<String>(); var total = 0L
+            for (name in names) {
+                val n = size(name)
+                if (part.isNotEmpty() && (part.size >= BUNDLE_FILES || total + n > BUNDLE_BYTES)) { out.add(part); part = ArrayList(); total = 0 }
+                part.add(name); total += n
+            }
+            if (part.isNotEmpty()) out.add(part)
+            return out
+        }
         private val KEY = Regex("^(article|hl|coll|note):[A-Za-z0-9_.:-]{1,200}$")
         private val TYPES = setOf("article", "hl", "coll", "note")
     }
@@ -55,8 +68,8 @@ class SyncEngine(
         for (k in items.keys()) known[items.getJSONObject(k).optString("n")] = k
 
         class Got(val name: String, val etag: String, val rec: JSONObject)
-        fun read(name: String): Got? {
-            val f = store.get(path(name)) ?: return null
+        fun read(name: String, held: Map<String, Fetched?>? = null): Got? {
+            val f = (if (held != null && held.containsKey(path(name))) held[path(name)] else store.get(path(name))) ?: return null
             val rec = try { JSONObject(SyncCrypto.decrypt(keys, f.bytes)) } catch (e: Exception) { throw IllegalStateException("${name.take(8)}…: ${e.message}") }
             val key = rec.optString("key")
             if (rec.optString("aish") != "rec/1" || !KEY.matches(key) || type(key) !in TYPES || !rec.has("rev") || rec.optJSONObject("f") == null) throw IllegalStateException("${name.take(8)}…: not a record")
@@ -89,11 +102,15 @@ class SyncEngine(
             .sortedByDescending { it.value.modified }.map { it.key }
         val pool = Executors.newFixedThreadPool(threads)
         try {
-            var i = 0
-            while (i < toPull.size) {
+            var bundled = store.bundles
+            for (part in if (bundled) bundlesOf(toPull) { remote[it]?.size ?: 0 } else toPull.chunked(chunk)) {
                 if (overBudget()) { out.more = true; break }
-                val part = toPull.subList(i, minOf(i + chunk, toPull.size)); i += chunk
-                val futures: List<Future<Pair<Got?, String?>>> = part.map { name -> pool.submit<Pair<Got?, String?>> { try { read(name) to null } catch (e: Exception) { null to (e.message ?: "unreadable") } } }
+                var held: Map<String, Fetched?>? = null   // what one request brought for this part
+                if (bundled && part.size > 1) try {
+                    held = store.getMany(part.map { path(it) })
+                    if (held == null) bundled = false   // an older server: file by file from here
+                } catch (_: Exception) { }   // read one by one below, where each says what went wrong
+                val futures: List<Future<Pair<Got?, String?>>> = part.map { name -> pool.submit<Pair<Got?, String?>> { try { read(name, held) to null } catch (e: Exception) { null to (e.message ?: "unreadable") } } }
                 val got = ArrayList<Got>()
                 for (f in futures) { val (g, err) = f.get(); if (g != null) got.add(g); if (err != null) out.errors.add(err) }
                 ingest(got); out.pulled += got.size; save()
