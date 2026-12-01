@@ -17,6 +17,7 @@ M.ROOT = require("aishlib.code").ROOT   -- the folder the extension and the app 
 M.RENEW_WITHIN = 30 * 86400       -- renewed when less than this is left …
 M.RENEW_EVERY = 86400             -- … at most this often
 M.USER_AGENT = "Kaivo KOReader"
+M.ANSWER_MAX = 6 * 1024 * 1024    -- of several files at once; the reader asks for about 1 MB
 
 M.SIGN_IN = "The Kaivo sign-in on this reader has ended. Sign in again: Kaivo library → Connect with Kaivo Cloud."
 M.NO_PASS = "Kaivo Cloud needs the Support Pass. What is stored stays readable for a while."
@@ -161,6 +162,36 @@ function M.new(cfg)
             return nil, failure(404), 404
         end
         return nil, text, h
+    end
+
+    --[[--
+    Several files in one request → { [path] = { bytes, etag }, or false when it is not there }; a file the answer left
+    out is not in the table. Or nil, reason, status (404: a server that cannot do this yet).
+    The answer: 4 bytes (length of the list, big-endian), the list as JSON, then the bytes of every file, in its order.
+    ]]
+    function self.getMany(paths)
+        local asked, back = json.array(), {}
+        for i, p in ipairs(paths) do local f = full(p); asked[i] = f; back[f] = p end
+        local code, text, status = call("POST", "/v1/cloud/files", { body = json.encode(json.object({ paths = asked })),
+            headers = { ["Content-Type"] = "application/json" }, maxBytes = M.ANSWER_MAX })
+        if not code then return nil, text, status end
+        if code ~= 200 then return nil, failure(code), code end
+        local a, b, c, d = text:byte(1, 4)
+        local length = d and a * 16777216 + b * 65536 + c * 256 + d
+        local list = length and answer(text:sub(5, 4 + length))
+        if not list then return nil, "Kaivo Cloud sent an answer that cannot be read.", code end
+        local out, at = {}, 5 + length
+        for _, f in ipairs(list) do
+            local path = type(f) == "table" and back[f.path]
+            if type(f) == "table" and f.status == "ok" then
+                local size = tonumber(f.size) or -1
+                local bytes = size >= 0 and text:sub(at, at + size - 1)
+                if not bytes or #bytes ~= size then return nil, "Kaivo Cloud sent an answer that was cut off.", code end
+                at = at + size
+                if path then out[path] = { bytes, bare(f.etag) } end
+            elseif path and f.status == "gone" then out[path] = false end
+        end
+        return out
     end
 
     --- As webdav.lua: opts.ifMatch = ETag, or opts.ifNoneMatch = "*". → etag, or nil, reason, status.

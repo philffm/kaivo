@@ -91,6 +91,48 @@ assert(Cloud.renewDue(jwt(now + 6 * 86400), now - 2 * 86400, now))
 assert(not Cloud.renewDue(jwt(now + 80 * 86400), nil, now), "plenty left")
 assert(Cloud.renewDue(jwt(now + 86400), now + 40 * 86400, now), "a clock that jumped back")
 
+-- several files at once: the framing keeps every byte, also line ends and zeros
+local many = Cloud.new({ token = "TOKEN", http = http, base = "https://api.test" })
+local function frame(list, ...)
+    local head = json.encode(json.array(list))
+    local n = #head
+    return string.char(math.floor(n / 16777216) % 256, math.floor(n / 65536) % 256, math.floor(n / 256) % 256, n % 256) .. head .. table.concat({ ... })
+end
+local one, two = "\1\0\n\13bytes", "\1\255\0\0end"
+reply({ code = 200, body = frame({ { path = "kaivo-sync/r/a", status = "ok", etag = "e1", size = #one }, { path = "kaivo-sync/r/b", status = "gone" },
+    { path = "kaivo-sync/r/c", status = "ok", etag = "e3", size = #two }, { path = "kaivo-sync/r/d", status = "left" } }, one, two) })
+local got = assert(many.getMany({ "r/a", "r/b", "r/c", "r/d" }))
+assert(got["r/a"][1] == one and got["r/a"][2] == "e1" and got["r/b"] == false and got["r/c"][1] == two and got["r/d"] == nil)
+c = calls[#calls]
+assert(c.method == "POST" and c.url == "https://api.test/v1/cloud/files" and c.headers.Authorization == "Bearer TOKEN")
+assert(json.decode(c.body).paths[1] == "kaivo-sync/r/a")
+reply({ code = 200, body = frame({ { path = "kaivo-sync/r/a", status = "ok", etag = "e1", size = 99 } }, "short") })
+assert(many.getMany({ "r/a" }) == nil, "a cut answer is not taken")
+reply({ code = 404, body = "404 Not Found" })
+assert(select(3, many.getMany({ "r/a" })) == 404)
+
+-- the library asks in requests that stay small: by number and by size, a large file on its own
+do
+    local fsu = require("fsutil")
+    local Library = require("aishlib.library")
+    local files = {}
+    local function file(size) files[#files + 1] = { name = string.format("%064x", #files + 1), etag = "e" .. #files, size = size } end
+    for _ = 1, 60 do file(100) end
+    file(Library.BATCH_BYTES + 1)
+    for _ = 1, 3 do file(400 * 1024) end
+    local asked, single, can = {}, 0, true
+    local store = { list = function() return files end, get = function() single = single + 1; return false end,
+        getMany = function(paths) if not can then return nil, "no", 404 end; asked[#asked + 1] = #paths; local out = {}; for _, p in ipairs(paths) do out[p] = false end; return out end }
+    local dir = os.tmpname() .. ".d"; fsu.mkdirp(dir)
+    local function pull() return assert(Library.new({ store = store, fs = fsu, dataDir = dir, outDir = dir .. "/out", labels = {} }).pull({})) end
+    pull()
+    assert(table.concat(asked, ",") == "50,10,2" and single == 2, table.concat(asked, ",") .. " " .. single)   -- the large one and the third big one alone
+    asked, single, can = {}, 0, false
+    pull()
+    assert(#asked == 0 and single == #files, "an older server is asked file by file: " .. single)
+    os.execute("rm -rf '" .. dir .. "'")
+end
+
 -- never over plain http, except to this machine
 assert(not pcall(Cloud.new, { http = http, base = "http://api.test" }))
 assert(pcall(Cloud.new, { http = http, base = "http://127.0.0.1:1" }))

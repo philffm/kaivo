@@ -714,7 +714,7 @@ function AISH:connectWithCloud(touchmenu, given)
     local waiting = self:davConn() and self:isConnected() and tonumber(self.settings:readSetting("pending")) or 0
     if waiting > 0 and not given.anyway then
         UIManager:show(ConfirmBox:new{
-            text = T(_("%1 changes made on this reader are not sent to the library connected now. Choose “Sync now” first, then connect Kaivo Cloud. If you connect now, they may be lost."), waiting),
+            text = T(_("%1 changes made on this reader are not sent yet. Highlights stay on the reader and are sent to Kaivo Cloud; marks such as “read” may be lost. To send everything to the library connected now first, choose “Sync now”."), waiting),
             ok_text = _("Connect anyway"),
             ok_callback = function() self:connectWithCloud(touchmenu, { root = given.root, words = given.words, anyway = true }) end,
         })

@@ -32,6 +32,10 @@ M.RECORD_DIR = "r"
 M.RENDER_VERSION = "6"   -- 2: no marks in the text (KOReader's highlights keep their place); 3: chapters, key points, images; 4: made covers; 5: one-line cover band, title without the publication; 6: HTML files get their cover as KOReader's custom cover
 M.LARGE = 200 * 1024                    -- a record above this: memory is freed right after it
 M.OFFLINE_AFTER = 3                     -- so many files in a row without reaching the server: the connection is gone
+-- a store that gives several files in one request (Kaivo Cloud) is asked for so many, and for so many bytes: what an
+-- e-reader holds at once stays small, whatever the library's size
+M.BATCH_FILES = 50
+M.BATCH_BYTES = 1024 * 1024
 M.IMAGE_MAX = 3 * 1024 * 1024          -- one image (bytes); larger ones keep only their description
 M.IMAGES_PER_ARTICLE = 12 * 1024 * 1024
 M.IMAGE_DIR = ".images"                 -- hidden in KOReader's file browser
@@ -240,8 +244,35 @@ function M.new(o)
         local start, seconds = self.now(), opts and opts.seconds
         local res = { fetched = 0, failed = {}, changed = {}, total = #list }
         local large
+        local held = {}          -- name → { bytes, etag } or false, fetched ahead in one request
+        local batches = self.store.getMany ~= nil
+        local planned = 0        -- the last file of todo that belongs to the request made
+        --- Asks for the files from `i` on that fit into one request. → nil, or why nothing came.
+        local function fetchAhead(i)
+            local paths, names, size = {}, {}, 0
+            for j = i, #todo do
+                local s = tonumber(todo[j].size) or 0
+                if #paths >= M.BATCH_FILES or s <= 0 or size + s > M.BATCH_BYTES then break end   -- a large one goes on its own
+                size = size + s
+                paths[#paths + 1], names[#paths + 1] = M.RECORD_DIR .. "/" .. todo[j].name, todo[j].name
+            end
+            if #paths < 2 then planned = i; return nil end
+            planned = i + #paths - 1
+            local got, why, status = self.store.getMany(paths)
+            if not got then
+                if status == 404 then batches = false; return nil end   -- an older server: one by one from here
+                return why
+            end
+            for k, path in ipairs(paths) do held[names[k]] = got[path] end
+            return nil
+        end
         local function take(e)   -- → nil, or why the file was not taken
-            local bytes, gerr = self.store.get(M.RECORD_DIR .. "/" .. e.name)
+            local ahead = held[e.name]
+            held[e.name] = nil
+            local bytes, gerr, etag
+            if ahead == false then bytes = false
+            elseif ahead then bytes, etag = ahead[1], ahead[2]
+            else bytes, gerr = self.store.get(M.RECORD_DIR .. "/" .. e.name) end
             if bytes == false then return "gone" end
             if not bytes then return gerr end
             local text, derr = crypto.decryptFile(keys, bytes)
@@ -252,7 +283,7 @@ function M.new(o)
             if not text then return derr
             elseif type(rec) ~= "table" or rec.aish ~= "rec/1" or not typ or not TYPES[typ] or type(rec.rev) ~= "table" then return "not a record"
             elseif crypto.nameOf(keys, typ, id) ~= e.name then return "name does not match its record" end
-            self.ingest(rec, e.name, e.etag, res)
+            self.ingest(rec, e.name, etag ~= "" and etag or e.etag, res)
             res.fetched = res.fetched + 1
         end
         local offline = 0
@@ -260,6 +291,12 @@ function M.new(o)
             if (progress and progress(i - 1, #todo) == false) or (seconds and i > 1 and self.now() - start >= seconds * 1000) then
                 res.stopped, res.waiting = true, #todo - i + 1
                 break
+            end
+            if batches and i > planned then
+                collectgarbage()   -- what the last request brought is done with
+                local ran, why = pcall(fetchAhead, i)
+                if not ran then batches = false   -- too large for the memory after all: one by one
+                elseif why and unreachable(why) then offline = offline + 1 end
             end
             -- one record that fails (damaged, too large for the memory) is skipped: it does not stop the sync
             large = nil
