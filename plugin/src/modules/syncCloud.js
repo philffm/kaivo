@@ -49,6 +49,27 @@ export function createCloudClient({ getToken, apiBase = CLOUD_API, fetchFn, time
     };
 }
 
+/** The answer of POST /v1/cloud/files: 4 bytes (length of the list, big-endian), the list as JSON, then the bytes of
+ *  every 'ok' file in its order. → [{ path, status, etag, bytes }] */
+export function unpackFiles(buffer) {
+    const all = new Uint8Array(buffer);
+    const broken = () => new TargetError({ kind: 'retry', message: 'Kaivo Cloud sent an answer that cannot be read.' });
+    if (all.length < 4) throw broken();
+    const length = ((all[0] << 24) | (all[1] << 16) | (all[2] << 8) | all[3]) >>> 0;
+    let list;
+    try { list = JSON.parse(new TextDecoder().decode(all.subarray(4, 4 + length))); } catch (_) { throw broken(); }
+    if (!Array.isArray(list)) throw broken();
+    let at = 4 + length;
+    return list.map((f) => {
+        if (!f || f.status !== 'ok') return f || {};
+        const size = Number(f.size);
+        if (!(size >= 0) || at + size > all.length) throw broken();
+        const bytes = all.slice(at, at + size);
+        at += size;
+        return { ...f, bytes };
+    });
+}
+
 /** → { available, pass, used_bytes, quota_bytes, files }; { available: false } for a server without the cloud. */
 export async function cloudStatus(opts) {
     const answer = await createCloudClient({ timeoutMs: 8000, ...opts })('GET', '/v1/cloud', { missing: true });
@@ -101,6 +122,21 @@ export function createCloudStore(cfg, opts = {}) {
             return { etag: bare(r.etag) };
         },
         async get(path) { return call('GET', fileUrl(path), { bytes: true, missing: true }); },
+        /** Several files in one request → Map(path → { bytes, etag }, or null when it is not there); one the answer left
+         *  out is not in the map. null: a server that cannot do this yet. */
+        async getMany(paths) {
+            const asked = new Map(paths.map((p) => [full(p), p]));
+            const answer = await call('POST', '/v1/cloud/files', { body: JSON.stringify({ paths: [...asked.keys()] }), headers: { 'content-type': 'application/json' }, bytes: true, missing: true });
+            if (!answer) return null;
+            const out = new Map();
+            for (const f of unpackFiles(answer.bytes)) {
+                const path = asked.get(f.path);
+                if (path === undefined) continue;
+                if (f.status === 'ok') out.set(path, { bytes: f.bytes, etag: bare(f.etag) });
+                else if (f.status === 'gone') out.set(path, null);
+            }
+            return out;
+        },
         async remove(path) { return !!(await call('DELETE', fileUrl(path))).removed; },
         async list(prefix = '') {
             const r = await call('GET', '/v1/cloud/list?prefix=' + encodeURIComponent(full(prefix)));

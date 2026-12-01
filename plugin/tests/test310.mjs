@@ -104,6 +104,24 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   const fresh = await own.add(place({ passphrase: suggest() }));
   assert.ok(fresh.newLibrary && cloudy.files.has('kaivo-sync/meta.json'));
 }
+// several files in one request: planned by number and size, the bytes kept as they are, an older server asked one by one
+{
+  const { batchesOf, BATCH_FILES, BATCH_BYTES } = await imp('modules/syncEngine.js');
+  const sizes = { a: 1, b: 1, c: 9, d: 1, e: 0, f: 4, g: 4 };
+  assert.deepEqual(batchesOf(['a', 'b', 'c', 'd', 'e', 'f', 'g'], (n) => sizes[n], 2, 5), [['a', 'b'], ['c'], ['d'], ['e'], ['f'], ['g']]);
+  assert.deepEqual(batchesOf(Array.from({ length: BATCH_FILES + 2 }, (_, i) => i), () => 10).map((p) => p.length), [BATCH_FILES, 2]);
+  assert.ok(BATCH_BYTES <= 4 * 1024 * 1024, 'within what the server answers');
+  const f = createFakeCloud(), s = createCloudStore({ root: 'kaivo-sync' }, { getToken: async () => 'session', fetchFn: f.fetchFn });
+  const odd = new Uint8Array([1, 0, 10, 13, 255, ...new Array(40).fill(7)]), two = new Uint8Array(30); two[0] = 1;
+  const a = await s.put('r/one', odd), b = await s.put('r/two', two);
+  const got = await s.getMany(['r/one', 'r/none', 'r/two']);
+  assert.deepEqual([...got.get('r/one').bytes], [...odd]);
+  assert.deepEqual([got.get('r/one').etag, got.get('r/two').etag, got.get('r/none')], [a.etag, b.etag, null]);
+  f.state.answerBytes = 50;
+  assert.deepEqual([...(await s.getMany(['r/one', 'r/two'])).keys()], ['r/one'], 'what did not fit is not in the answer');
+  f.state.noBatch = true;
+  assert.equal(await s.getMany(['r/one']), null);
+}
 // the settings screen offers it to a signed-in account only, and asks nothing while signed out
 {
   const { readCloudState } = await imp('modules/syncView.js');

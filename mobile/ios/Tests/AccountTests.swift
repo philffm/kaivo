@@ -81,6 +81,20 @@ final class FakeByPhil: URLProtocol, @unchecked Sendable {
                 .map { ["path": $0.key, "etag": "e\($0.value.hashValue)", "size": $0.value.count] as [String: Any] }
             return json(["success": true, "files": list])
         }
+        if path == "/v1/cloud/files" {
+            let asked = ((try? JSONSerialization.jsonObject(with: body)) as? [String: [String]])?["paths"] ?? []
+            var bytes = Data()
+            let list: [[String: Any]] = asked.map { name in
+                guard let data = files[name] else { return ["path": name, "status": "gone"] }
+                bytes.append(data)
+                return ["path": name, "status": "ok", "etag": "e\(data.hashValue)", "size": data.count]
+            }
+            let head = try! JSONSerialization.data(withJSONObject: list)
+            var answer = Data([24, 16, 8, 0].map { UInt8((head.count >> $0) & 255) })
+            answer.append(head)
+            answer.append(bytes)
+            return (200, answer, [:])
+        }
         switch method {
         case "GET":
             guard let data = files[query] else { return json(["success": false], 404) }
@@ -299,6 +313,13 @@ final class AccountTests: XCTestCase {
         XCTAssertFalse(before)
         let words = try await first.suggestWords()
         XCTAssertEqual(words.split(separator: " ").count, 6)
+        // three articles saved on this phone: enough for the other one to get them in one request
+        _ = try await first.host.run("""
+            const at = '2026-12-01T10:00:00Z', ids = ['p1', 'p2', 'p3'];
+            await storage.set({ 'local:articles:index': ids.map((id) => ({ id, url: 'https://example.org/' + id, title: 'Saved ' + id, timestamp: at })),
+                ...Object.fromEntries(ids.map((id) => ['local:articles:rec:' + id, { id, url: 'https://example.org/' + id, title: 'Saved ' + id, timestamp: at, content: '<p>Words of ' + id + '</p>' }])) });
+            return true;
+            """)
         try await first.connectCloud(words: words, account: "abcdefghij12345", new: true)
         let run = try await first.run()
         XCTAssertEqual(run.errors, [])
@@ -314,6 +335,13 @@ final class AccountTests: XCTestCase {
             XCTAssertEqual(SyncModel.Problem(error), .wrongWords)
         }
         try await second.connectCloud(words: words, account: "abcdefghij12345", new: false)
+        let before2 = FakeByPhil.asked.count
+        let fetched = try await second.run()
+        XCTAssertEqual(fetched.errors, [])
+        let asked = FakeByPhil.asked.dropFirst(before2)
+        XCTAssertTrue(asked.contains { $0.method == "POST" && $0.path == "/v1/cloud/files" }, "records come in bundles")
+        XCTAssertFalse(asked.contains { $0.method == "GET" && $0.path == "/v1/cloud/file" && $0.query.contains("/r/") })
+        XCTAssertEqual(fetched.pulled, 3)
         let joined = try await second.state()
         XCTAssertEqual(joined?.writesBack, false, "a joined library is only fetched from at first")
 

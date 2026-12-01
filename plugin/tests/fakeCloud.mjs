@@ -1,7 +1,7 @@
 // A stand-in for byPhil's cloud routes (byphilapi src/routes/cloud.js): the same addresses, answers and refusals.
-export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, available = true } = {}) {
+export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, available = true, noBatch = !!process.env.AISH_CLOUD_OLD } = {}) {
   const files = new Map(), log = [];
-  const state = { pass, token, quota, available };
+  const state = { pass, token, quota, available, noBatch };
   let n = 0;
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
   const no = (status, code) => json({ success: false, code, error: code }, status);
@@ -24,6 +24,18 @@ export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, a
     if (u.pathname === '/v1/cloud/list') {
       const dir = u.searchParams.get('prefix') ? u.searchParams.get('prefix') + '/' : '';
       return json({ success: true, files: [...files].filter(([k]) => k.startsWith(dir) && !k.slice(dir.length).includes('/')).map(([k, f]) => ({ path: k, etag: f.etag, size: f.body.length, modified: f.mt })) });
+    }
+    if (u.pathname === '/v1/cloud/files' && method === 'POST') {
+      if (state.noBatch) return no(404, 'not_found');
+      const asked = JSON.parse(typeof init.body === 'string' ? init.body : new TextDecoder().decode(init.body)).paths;
+      let total = 0;
+      const list = asked.map((p) => { const f = files.get(p); if (!f) return { path: p, status: 'gone' }; if (total + f.body.length > (state.answerBytes || 4e6)) return { path: p, status: 'left' }; total += f.body.length; return { path: p, status: 'ok', etag: f.etag, size: f.body.length, body: f.body }; });
+      const head = new TextEncoder().encode(JSON.stringify(list.map(({ body, ...rest }) => rest)));
+      const out = new Uint8Array(4 + head.length + total);
+      new DataView(out.buffer).setUint32(0, head.length); out.set(head, 4);
+      let at = 4 + head.length;
+      for (const f of list) if (f.body) { out.set(f.body, at); at += f.body.length; }
+      return new Response(out, { status: 200, headers: { 'content-type': 'application/octet-stream' } });
     }
     const cur = files.get(path);
     if (method === 'GET') return cur ? new Response(cur.body, { status: 200, headers: { etag: `"${cur.etag}"` } }) : no(404, 'not_found');

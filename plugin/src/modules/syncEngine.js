@@ -35,6 +35,25 @@ const set = (storage, obj) => Promise.resolve(storage.set(obj));
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const status = (e) => (e && e.status) || 0;
 
+// a store that answers several files at once (Kaivo Cloud) is asked for so many, and for so many bytes, per request
+export const BATCH_FILES = 40;
+export const BATCH_BYTES = 2 * 1024 * 1024;
+
+/** The names in requests of that size, in their order; one larger than a request, or of unknown size, goes alone. */
+export function batchesOf(names, sizeOf, files = BATCH_FILES, bytes = BATCH_BYTES) {
+    const out = [];
+    let part = [], total = 0;
+    const close = () => { if (part.length) out.push(part); part = []; total = 0; };
+    for (const name of names) {
+        const size = sizeOf(name);
+        if (!(size > 0) || size > bytes) { close(); out.push([name]); continue; }
+        if (part.length >= files || total + size > bytes) close();
+        part.push(name); total += size;
+    }
+    close();
+    return out;
+}
+
 /**
  * @param {{ place, storage, store, keys, meta, stampStore, adapter, backup?, now?, budgetMs?, chunk?, concurrency?, onProgress?, keep?, remove? }} o
  *   keep / remove: answers to deletions that were asked about (record keys). `remove` applies those deletions now, beyond the
@@ -89,8 +108,8 @@ export async function syncEncryptedPlace(o) {
     for (const k of Object.keys(stamps)) known.set(await nameFor(k), k);
     for (const [k, it] of Object.entries(items)) known.set(it.n, k);
 
-    async function readFile(name) {
-        const f = await store.get(path(name));
+    async function readFile(name, held) {
+        const f = held && held.has(path(name)) ? held.get(path(name)) : await store.get(path(name));
         if (!f) return null;
         let rec;
         try { rec = await decryptJson(keys, f.bytes); } catch (e) { throw new Error(`${name.slice(0, 8)}…: ${e.message}`); }
@@ -162,13 +181,25 @@ export async function syncEncryptedPlace(o) {
     const toPull = pushOnly ? [] : [...remote.entries()].filter(([name, f]) => { if (forceFirst) return true;   // a restore looks at every file: the ledger says what was seen, not what is still here
         const k = known.get(name); return !k || !items[k] || items[k].e !== f.etag; })
         .sort(([, a], [, b]) => (b.modified || 0) - (a.modified || 0)).map(([name]) => name);
-    for (let i = 0; i < toPull.length; i += chunk) {
+    let batched = !!store.getMany;
+    const parts = batched ? batchesOf(toPull, (name) => remote.get(name).size) : [];
+    if (!batched) for (let i = 0; i < toPull.length; i += chunk) parts.push(toPull.slice(i, i + chunk));
+    let done = 0;
+    for (const part of parts) {
         if (overBudget()) { out.more = true; break; }
-        onProgress({ phase: 'pulling', done: i, total: toPull.length });
-        const part = toPull.slice(i, i + chunk), got = [];
+        onProgress({ phase: 'pulling', done, total: toPull.length });
+        done += part.length;
+        let held = null;   // what one request brought for this part
+        if (batched && part.length > 1) {
+            try {
+                held = await store.getMany(part.map(path));
+                if (!held) batched = false;   // an older server: file by file from here
+            } catch (_) { held = null; }   // read one by one below, where each says what went wrong
+        }
+        const got = [];
         for (let j = 0; j < part.length; j += pullConcurrency) {
             await Promise.all(part.slice(j, j + pullConcurrency).map(async (name) => {
-                try { const r = await readFile(name); if (r) got.push(r); } catch (e) { out.errors.push(e.message); if (firstRun) unread.add(name); }
+                try { const r = await readFile(name, held); if (r) got.push(r); } catch (e) { out.errors.push(e.message); if (firstRun) unread.add(name); }
             }));
         }
         await ingest(got); out.pulled += got.length;

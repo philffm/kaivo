@@ -158,5 +158,6 @@ let tick = 0; r = await E.sync({ chunk: 2, budgetMs: 3, now: () => (tick += 2) }
 assert.ok(r.more && r.pushed < 6, 'stopped early: ' + JSON.stringify(r));
 r = await E.sync({ chunk: 2 }); assert.ok(!r.more);
 await B.sync(); assert.ok(['e0', 'e5'].every((id) => B.entry(id)), 'everything arrived after the resume');
+if (CLOUD && cloud.log) assert.ok(cloud.log.some((l) => l.startsWith('POST /v1/cloud/files')) || cloud.state.noBatch, 'records came in bundles');
 console.log('TEST 200 OK');
 process.exit(0);
