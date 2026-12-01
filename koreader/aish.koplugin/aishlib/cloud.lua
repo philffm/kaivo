@@ -13,7 +13,7 @@ local json = require("aishlib.json")
 
 local M = {}
 M.API = "https://api.byphil.eu"
-M.ROOT = "aish-sync"              -- the folder the extension and the app use in the cloud
+M.ROOT = require("aishlib.code").ROOT   -- the folder the extension and the app use in the cloud
 M.RENEW_WITHIN = 30 * 86400       -- renewed when less than this is left …
 M.RENEW_EVERY = 86400             -- … at most this often
 M.USER_AGENT = "Kaivo KOReader"

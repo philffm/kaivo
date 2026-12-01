@@ -480,7 +480,7 @@ function AISH:connectManually(touchmenu)
             { text = c.url or "", hint = _("WebDAV address, e.g. https://cloud.example.com/remote.php/dav/files/you/") },
             { text = c.username or "", hint = _("User") },
             { text = self:davConn() and self:secret("password") or "", text_type = "password", hint = _("App password") },
-            { text = c.root or "aish-sync", hint = _("Folder of the Kaivo place") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -488,7 +488,7 @@ function AISH:connectManually(touchmenu)
                 local f = dialog:getFields()
                 UIManager:close(dialog)
                 if not f[1]:match("^https?://") then notify(_("The address must start with https://")); return end
-                self:saveConnection({ url = util.trim(f[1]), username = util.trim(f[2]), root = util.trim(f[4]) ~= "" and util.trim(f[4]) or "aish-sync" }, { password = f[3] })
+                self:saveConnection({ url = util.trim(f[1]), username = util.trim(f[2]), root = util.trim(f[4]) ~= "" and util.trim(f[4]) or require("aishlib.code").ROOT }, { password = f[3] })
                 if touchmenu then touchmenu:updateItems() end
                 self:syncNow()
             end },
@@ -525,7 +525,7 @@ function AISH:connectWithNextcloud(touchmenu)
         title = _("Connect with Nextcloud"),
         fields = {
             { text = c.server or N.serverOf(c.url) or "", hint = _("Address of your Nextcloud, e.g. cloud.example.com") },
-            { text = c.root or "aish-sync", hint = _("Folder of the Kaivo place") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -534,7 +534,7 @@ function AISH:connectWithNextcloud(touchmenu)
                 UIManager:close(dialog)
                 local server = N.normalizeServer(f[1])
                 if not server then notify(_("Enter the address of your Nextcloud.")); return end
-                local root = util.trim(f[2] or "") ~= "" and util.trim(f[2]) or "aish-sync"
+                local root = util.trim(f[2] or "") ~= "" and util.trim(f[2]) or require("aishlib.code").ROOT
                 NetworkMgr:runWhenOnline(function() self:loginFlow(server, root, touchmenu) end)
             end },
         } },
@@ -796,7 +796,7 @@ function AISH:cloudSignedIn(cloud, session, address, touchmenu, given)
     end
     local Cloud = require("aishlib.cloud")
     local c, username, root = self:conn(), session.email or address, given.root or Cloud.ROOT
-    if c and c.kind == "cloud" and c.username == username and c.root == root then
+    if c and c.kind == "cloud" and c.username == username and (c.root == root or not given.root) then
         self:setSecrets({ password = session.token })   -- signed in again: the library and its key stay
     else
         self:saveConnection({ kind = "cloud", url = self.cloud_api or Cloud.API, username = username, root = root }, { password = session.token })
@@ -945,6 +945,20 @@ function AISH:makeStore()
     })
 end
 
+--- No library in the folder every new one gets: one from before the rename lies in the old folder, and the connection
+--- moves there. → store, meta.json (false when there is none either)
+function AISH:findLibrary(store)
+    local raw, err, status = store.get("meta.json")
+    local c, Code = self:conn(), require("aishlib.code")
+    if raw ~= false or c.root ~= Code.ROOT then return store, raw, err, status end
+    c.root = Code.OLD_ROOT
+    local old = self:makeStore()
+    local found, why, code = old.get("meta.json")
+    if not found then c.root = Code.ROOT; return store, found, why, code end
+    self.settings:saveSetting("connection", c); self:save()
+    return old, found
+end
+
 --- A session that ends soon is swapped for a fresh one; when that does not work, the sync says why.
 function AISH:renewCloud(store)
     local Cloud = require("aishlib.cloud")
@@ -1014,7 +1028,8 @@ function AISH:sync(words)
             local store = self:makeStore()
             local cloud = self:conn().kind == "cloud"
             if cloud then self:renewCloud(store) end
-            local raw, gerr, status = store.get("meta.json")
+            local raw, gerr, status
+            store, raw, gerr, status = self:findLibrary(store)
             if cloud and (status == 401 or status == 402) then return self:fail(gerr) end
             if (status == 401 or status == 403) and self:checkWipe() then return end
             if raw == false and cloud then return self:fail(_("There is no Kaivo library in your cloud yet. Switch Kaivo Cloud on in the Kaivo extension first (Settings → Sync & backup → Add a place), then sync again.")) end

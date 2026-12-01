@@ -10,6 +10,9 @@ Same format as plugin/src/modules/syncPhoneCode.js and the Android app (checked 
 ]]
 local M = {}
 
+--- The folder of a library made now, and of one made before the rename: still looked for where no code says which.
+M.ROOT, M.OLD_ROOT = "kaivo-sync", "aish-sync"
+
 local function urlDecode(s)
     return (s:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
 end
@@ -24,7 +27,7 @@ function M.parse(text)
         if k then v[k] = urlDecode(val) end
     end
     if v.k ~= "webdav" and v.k ~= "s3" and v.k ~= "cloud" then return nil end
-    local out = { kind = v.k, url = v.u or "", username = v.n or "", password = v.p or "", root = v.r or "aish-sync" }
+    local out = { kind = v.k, url = v.u or "", username = v.n or "", password = v.p or "", root = v.r or M.OLD_ROOT }
     if v.k == "s3" then out.region = v.g or "us-east-1"; out.bucket = v.b or "" end
     if v.w and v.w ~= "" then out.words = v.w end
     return out

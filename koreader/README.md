@@ -80,6 +80,9 @@ that leaves the house. *Disconnect* forgets it.
 
 **With your own server:**
 
+The folder of a library is `kaivo-sync`; one made before the rename lies in `aish-sync`, which the reader finds by
+itself when nothing is in `kaivo-sync`.
+
 **With Nextcloud (recommended): Tools → Kaivo library → Connect with Nextcloud (QR code).** Enter the address of your
 Nextcloud and the folder of the Kaivo place. The reader shows a QR code: scan it with your phone, log in there and allow
 access. The reader gets **its own login** ("Kaivo KOReader" in Nextcloud → Settings → Security → Devices & sessions);

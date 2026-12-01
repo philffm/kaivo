@@ -48,7 +48,7 @@ function M.new(cfg)
     local self = {}
     local http = cfg.http or require("socket.http")
     local base = tostring(cfg.url or ""):gsub("/+$", "") .. "/"
-    local root = segs(cfg.root or "aish-sync")
+    local root = segs(cfg.root or require("aishlib.code").ROOT)
     local function urlOf(path, dir)
         local parts = {}
         for _, s in ipairs(root) do parts[#parts + 1] = encSeg(s) end

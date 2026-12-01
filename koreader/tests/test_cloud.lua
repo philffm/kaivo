@@ -26,16 +26,16 @@ local function J(code, t, headers) reply({ code = code, body = json.encode(t), h
 local s = Cloud.new({ token = "TOKEN", http = http, base = "https://api.test" })
 
 -- list: the names alone, bare ETags (the ledger compares them with what get and put answer), nothing from deeper folders
-J(200, { success = true, files = json.array({ { path = "aish-sync/r/ab12", etag = '"e1"', size = 40 }, { path = "aish-sync/r/deeper/x", etag = "e2", size = 1 }, { path = "aish-sync/meta.json", etag = "e3", size = 9 } }) })
+J(200, { success = true, files = json.array({ { path = "kaivo-sync/r/ab12", etag = '"e1"', size = 40 }, { path = "kaivo-sync/r/deeper/x", etag = "e2", size = 1 }, { path = "kaivo-sync/meta.json", etag = "e3", size = 9 } }) })
 local list = assert(s.list("r"))
 assert(#list == 1 and list[1].name == "ab12" and list[1].etag == "e1" and list[1].size == 40)
-assert(calls[1].url == "https://api.test/v1/cloud/list?prefix=aish-sync%2Fr", calls[1].url)
+assert(calls[1].url == "https://api.test/v1/cloud/list?prefix=kaivo-sync%2Fr", calls[1].url)
 assert(calls[1].headers.Authorization == "Bearer TOKEN" and calls[1].redirect == false)
 
 reply({ code = 200, body = "\1bytes", headers = { etag = '"e1"' } })
 local bytes, etag = s.get("r/ab12")
 assert(bytes == "\1bytes" and etag == "e1")
-assert(calls[#calls].url == "https://api.test/v1/cloud/file?path=aish-sync%2Fr%2Fab12")
+assert(calls[#calls].url == "https://api.test/v1/cloud/file?path=kaivo-sync%2Fr%2Fab12")
 J(404, { success = false, code = "not_found" })
 assert(s.get("r/gone") == false)
 reply({ code = 404, body = "404 Not Found" })   -- a server without the cloud
@@ -100,4 +100,6 @@ assert(not pcall(Cloud.new, { http = http, base = "http://127.0.0.1:80@evil.test
 local code = assert(Code.parse("aish-library://v1?k=cloud&r=aish-sync&w=orbit-lemon-tunnel-paper-river-cloud"))
 assert(code.kind == "cloud" and code.root == "aish-sync" and code.password == "" and code.words == "orbit-lemon-tunnel-paper-river-cloud")
 assert(Code.parse("aish-library://v1?k=ftp&r=x") == nil)
+-- the folder of a library made now; a code without one can only be an old one
+assert(Code.ROOT == "kaivo-sync" and Cloud.ROOT == Code.ROOT and Code.parse("aish-library://v1?k=webdav&u=https%3A%2F%2Fd.test").root == "aish-sync")
 package.loaded["ltn12"] = had
