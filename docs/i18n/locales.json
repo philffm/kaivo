@@ -59,10 +59,10 @@
       "name": "German",
       "dir": "de",
       "hreflang": "de",
-      "marketNotes": "Germany, Austria, Switzerland. Use the page register supplied by the translation pipeline: 'Du' for public marketing, feature landing pages, education, consumer-facing guides, legal and privacy pages; 'Sie' only for business-facing content. Never mix registers within one page. Emphasize local-first processing and control over your own data ('nothing leaves your machine' with a local Ollama model or your own key). Do not claim EU or German hosting, GDPR/DSGVO compliance or any certification. Keep product terms (e.g. 'Digest', 'LocalSend', 'Kindle', 'Markdown') in their standard technical forms.",
+      "marketNotes": "Germany, Austria, Switzerland. Use the page register supplied by the translation pipeline: 'Du' for public marketing, feature landing pages, education, consumer-facing guides, legal and privacy pages and business-facing content: never 'Sie'. Never mix registers within one page. Emphasize local-first processing and control over your own data ('nothing leaves your machine' with a local Ollama model or your own key). Do not claim EU or German hosting, GDPR/DSGVO compliance or any certification. Keep product terms (e.g. 'Digest', 'LocalSend', 'Kindle', 'Markdown') in their standard technical forms.",
       "registerPolicy": {
         "default": "du",
-        "business": "sie",
+        "business": "du",
         "legal": "du",
         "education": "du",
         "public": "du"

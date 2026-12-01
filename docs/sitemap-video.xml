@@ -632,7 +632,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-de.jpg</video:thumbnail_loc>
       <video:title>Antworten direkt anhand der Quelle prüfen</video:title>
-      <video:description>Stellen Sie Nachfragen und springen Sie direkt zu der Textstelle, aus der die Antwort stammt.</video:description>
+      <video:description>Stelle Nachfragen und springe direkt zu der Textstelle, aus der die Antwort stammt.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -640,7 +640,7 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-de.jpg</video:thumbnail_loc>
-      <video:title>Fragen an Ihre Markierungen stellen</video:title>
+      <video:title>Fragen an deine Markierungen stellen</video:title>
       <video:description>Textstelle markieren, Frage stellen und eine fundierte Antwort mit Quellenzitat erhalten.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -658,7 +658,7 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Leseliste als strukturierter Wissensgraph</video:title>
+      <video:title>Deine Leseliste als strukturierter Wissensgraph</video:title>
       <video:description>Artikel über Themen miteinander verknüpft – inklusive Briefing zu jedem Thema.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -668,7 +668,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-de.jpg</video:thumbnail_loc>
       <video:title>Ein kompakter Digest statt unüberwindbarer Lesestapel</video:title>
-      <video:description>Drei gespeicherte Artikel werden zu einem kuratierten Magazin auf Ihrem Kindle.</video:description>
+      <video:description>Drei gespeicherte Artikel werden zu einem kuratierten Magazin auf deinem Kindle.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-de.mp4</video:content_loc>
       <video:duration>19</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -676,8 +676,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>Ihr Key. Ihr Modell. Ihre Daten.</video:title>
-      <video:description>Ihr eigener API-Schlüssel, ein lokales Modell via Ollama oder die byPhil Cloud.</video:description>
+      <video:title>Dein Key. Dein Modell. Deine Daten.</video:title>
+      <video:description>Dein eigener API-Schlüssel, ein lokales Modell via Ollama oder die byPhil Cloud.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -686,7 +686,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.jpg</video:thumbnail_loc>
       <video:title>Eine Alternative zu Pocket</video:title>
-      <video:description>Speichern, zusammenfassen und direkt an Ihren Kindle senden.</video:description>
+      <video:description>Speichern, zusammenfassen und direkt an deinen Kindle senden.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -713,7 +713,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.jpg</video:thumbnail_loc>
       <video:title>Ein 84-seitiges PDF in Sekundenschnelle</video:title>
-      <video:description>Öffnen Sie beliebige PDFs im Browser und fassen Sie sie direkt auf Deutsch zusammen.</video:description>
+      <video:description>Öffne beliebige PDFs im Browser und fasse sie direkt auf Deutsch zusammen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -731,7 +731,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.jpg</video:thumbnail_loc>
       <video:title>Eine Fragestellung, fünf Quellen</video:title>
-      <video:description>Collections analysieren, worin Ihre Quellen übereinstimmen, wo Widersprüche liegen und was ausgelassen wird.</video:description>
+      <video:description>Collections analysieren, worin deine Quellen übereinstimmen, wo Widersprüche liegen und was ausgelassen wird.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -740,7 +740,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.jpg</video:thumbnail_loc>
       <video:title>Automatische Texthervorhebungen</video:title>
-      <video:description>Die KI markiert zentrale Passagen im Artikel. Behalten Sie relevante Highlights oder verwerfen Sie sie.</video:description>
+      <video:description>Die KI markiert zentrale Passagen im Artikel. Behalte relevante Highlights oder verwirf sie.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -748,8 +748,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.jpg</video:thumbnail_loc>
-      <video:title>Die Stimmung Ihres Medienkonsums im Blick</video:title>
-      <video:description>Positive-News-Filter und eine übersichtliche Trendanalyse Ihres Leseverhaltens über Wochen.</video:description>
+      <video:title>Die Stimmung deines Medienkonsums im Blick</video:title>
+      <video:description>Positive-News-Filter und eine übersichtliche Trendanalyse deines Leseverhaltens über Wochen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -766,8 +766,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek in Ihren KI-Apps</video:title>
-      <video:description>Claude Desktop, LM Studio und Cursor durchsuchen Ihre Bibliothek, zitieren Ihre Markierungen und belegen Ihre Quellen.</video:description>
+      <video:title>Deine Bibliothek in deinen KI-Apps</video:title>
+      <video:description>Claude Desktop, LM Studio und Cursor durchsuchen deine Bibliothek, zitieren deine Markierungen und belegen deine Quellen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -784,7 +784,7 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Ihr Leseverhalten als Bericht</video:title>
+      <video:title>Dein Leseverhalten als Bericht</video:title>
       <video:description>Leseserie, Zeitersparnis, Aktivität und Themen im Zeitverlauf.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -802,8 +802,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.jpg</video:thumbnail_loc>
-      <video:title>Echte Volltextsuche, direkt auf Ihrem Gerät</video:title>
-      <video:description>Durchsuchen Sie Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
+      <video:title>Echte Volltextsuche, direkt auf deinem Gerät</video:title>
+      <video:description>Durchsuche Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -5056,7 +5056,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.jpg</video:thumbnail_loc>
       <video:title>Ein integrierter RSS-Reader</video:title>
-      <video:description>Folgen Sie Blogs und Nachrichtenseiten, filtern Sie nach Quelle, Tag, Datum oder Stimmung, importieren Sie OPML und fassen Sie jeden Eintrag mit einem Klick zusammen. Spielen Sie Podcast-Feeds in der Erweiterung ab und erhalten Sie optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf I…</video:description>
+      <video:description>Folge Blogs und Nachrichtenseiten, filtere nach Quelle, Tag, Datum oder Stimmung, importiere OPML und fasse jeden Eintrag mit einem Klick zusammen. Spiele Podcast-Feeds in der Erweiterung ab und erhalte optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf deinem Gerät.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -5073,8 +5073,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>KI-Zusammenfassungen mit Ihrem Wunschmodell</video:title>
-      <video:description>Wählen Sie OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die Ihr Gerät nie verlassen müssen.</video:description>
+      <video:title>KI-Zusammenfassungen mit deinem Wunschmodell</video:title>
+      <video:description>Wähle OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die dein Gerät nie verlassen müssen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -5082,8 +5082,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.jpg</video:thumbnail_loc>
-      <video:title>Echte Volltextsuche, direkt auf Ihrem Gerät</video:title>
-      <video:description>Durchsuchen Sie Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
+      <video:title>Echte Volltextsuche, direkt auf deinem Gerät</video:title>
+      <video:description>Durchsuche Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -5091,8 +5091,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -6597,7 +6597,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.jpg</video:thumbnail_loc>
       <video:title>Ghost-Highlights direkt auf der Seite</video:title>
-      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass Sie zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren können.</video:description>
+      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass du zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren kannst.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -6606,7 +6606,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.jpg</video:thumbnail_loc>
       <video:title>Instant Read: Zuhören, während der Text entsteht</video:title>
-      <video:description>Hören Sie mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
+      <video:description>Höre mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -6627,7 +6627,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.jpg</video:thumbnail_loc>
       <video:title>Ein integrierter RSS-Reader</video:title>
-      <video:description>Folgen Sie Blogs und Nachrichtenseiten, filtern Sie nach Quelle, Tag, Datum oder Stimmung, importieren Sie OPML und fassen Sie jeden Eintrag mit einem Klick zusammen. Spielen Sie Podcast-Feeds in der Erweiterung ab und erhalten Sie optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf I…</video:description>
+      <video:description>Folge Blogs und Nachrichtenseiten, filtere nach Quelle, Tag, Datum oder Stimmung, importiere OPML und fasse jeden Eintrag mit einem Klick zusammen. Spiele Podcast-Feeds in der Erweiterung ab und erhalte optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf deinem Gerät.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -6644,8 +6644,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>KI-Zusammenfassungen mit Ihrem Wunschmodell</video:title>
-      <video:description>Wählen Sie OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die Ihr Gerät nie verlassen müssen.</video:description>
+      <video:title>KI-Zusammenfassungen mit deinem Wunschmodell</video:title>
+      <video:description>Wähle OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die dein Gerät nie verlassen müssen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -6653,8 +6653,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.jpg</video:thumbnail_loc>
-      <video:title>Echte Volltextsuche, direkt auf Ihrem Gerät</video:title>
-      <video:description>Durchsuchen Sie Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
+      <video:title>Echte Volltextsuche, direkt auf deinem Gerät</video:title>
+      <video:description>Durchsuche Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -6662,8 +6662,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -6675,7 +6675,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.jpg</video:thumbnail_loc>
       <video:title>Ein integrierter RSS-Reader</video:title>
-      <video:description>Folgen Sie Blogs und Nachrichtenseiten, filtern Sie nach Quelle, Tag, Datum oder Stimmung, importieren Sie OPML und fassen Sie jeden Eintrag mit einem Klick zusammen. Spielen Sie Podcast-Feeds in der Erweiterung ab und erhalten Sie optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf I…</video:description>
+      <video:description>Folge Blogs und Nachrichtenseiten, filtere nach Quelle, Tag, Datum oder Stimmung, importiere OPML und fasse jeden Eintrag mit einem Klick zusammen. Spiele Podcast-Feeds in der Erweiterung ab und erhalte optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf deinem Gerät.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -6684,7 +6684,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-de.jpg</video:thumbnail_loc>
       <video:title>YouTube-Videos anhand ihrer Untertitel</video:title>
-      <video:description>Fassen Sie YouTube-Videos anhand ihrer Untertitel zusammen, erhalten Sie Kernpunkte in Ihrer Sprache und stellen Sie Rückfragen mit Quellenangaben.</video:description>
+      <video:description>Fasse YouTube-Videos anhand ihrer Untertitel zusammen, erhalte Kernpunkte in deiner Sprache und stelle Rückfragen mit Quellenangaben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -6702,7 +6702,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.jpg</video:thumbnail_loc>
       <video:title>Instant Read: Zuhören, während der Text entsteht</video:title>
-      <video:description>Hören Sie mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
+      <video:description>Höre mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -6711,7 +6711,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.jpg</video:thumbnail_loc>
       <video:title>Stimmungsfilter und Verlaufsanalyse</video:title>
-      <video:description>Bewerten Sie Schlagzeilen von schwer bis gut, filtern Sie nach guten Nachrichten und verfolgen Sie Ihre Lesestimmung nach Tag, Woche oder Monat.</video:description>
+      <video:description>Bewerte Schlagzeilen von schwer bis gut, filtere nach guten Nachrichten und verfolge deine Lesestimmung nach Tag, Woche oder Monat.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -6719,8 +6719,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Detaillierte Auswertungen Ihres Leseverhaltens</video:title>
-      <video:description>Sehen Sie Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus Ihrer eigenen Bibliothek.</video:description>
+      <video:title>Detaillierte Auswertungen deines Leseverhaltens</video:title>
+      <video:description>Sieh Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus deiner eigenen Bibliothek.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -10394,7 +10394,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.jpg</video:thumbnail_loc>
       <video:title>PDFs analysieren wie jede Webseite</video:title>
-      <video:description>Fassen Sie PDFs im Browser oder Dateien von der Festplatte zusammen wie jede andere Seite. „Was ich verwendet habe“ zeigt die Wörter, Tokens und das Modell, die die KI gelesen hat.</video:description>
+      <video:description>Fasse PDFs im Browser oder Dateien von der Festplatte zusammen wie jede andere Seite. „Was ich verwendet habe“ zeigt die Wörter, Tokens und das Modell, die die KI gelesen hat.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -10411,8 +10411,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>KI-Zusammenfassungen mit Ihrem Wunschmodell</video:title>
-      <video:description>Wählen Sie OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die Ihr Gerät nie verlassen müssen.</video:description>
+      <video:title>KI-Zusammenfassungen mit deinem Wunschmodell</video:title>
+      <video:description>Wähle OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die dein Gerät nie verlassen müssen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -10421,7 +10421,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.jpg</video:thumbnail_loc>
       <video:title>Ghost-Highlights direkt auf der Seite</video:title>
-      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass Sie zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren können.</video:description>
+      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass du zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren kannst.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -10439,7 +10439,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.jpg</video:thumbnail_loc>
       <video:title>Quellenvergleich zu einer zentralen Frage</video:title>
-      <video:description>Bündeln Sie Artikel, kennzeichnen Sie Quellen als peer-reviewed, Preprint, Nachricht oder Meinung, führen Sie eine Lateral-Reading-Prüfung durch und vergleichen Sie, wo Zusammenfassungen übereinstimmen, sich widersprechen oder Kontext auslassen.</video:description>
+      <video:description>Bündle Artikel, kennzeichne Quellen als peer-reviewed, Preprint, Nachricht oder Meinung, führe eine Lateral-Reading-Prüfung durch und vergleiche, wo Zusammenfassungen übereinstimmen, sich widersprechen oder Kontext auslassen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -10448,7 +10448,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
       <video:title>Ein Wissensgraph statt einer simplen Liste</video:title>
-      <video:description>Sehen Sie, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
+      <video:description>Sieh, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -10456,8 +10456,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -10466,7 +10466,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.jpg</video:thumbnail_loc>
       <video:title>Export nach Obsidian, Markdown, Word und PDF</video:title>
-      <video:description>Exportieren Sie Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
+      <video:description>Exportiere Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -12929,7 +12929,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-de.jpg</video:thumbnail_loc>
       <video:title>Antworten direkt anhand der Quelle prüfen</video:title>
-      <video:description>Stellen Sie Nachfragen und springen Sie direkt zu der Textstelle, aus der die Antwort stammt.</video:description>
+      <video:description>Stelle Nachfragen und springe direkt zu der Textstelle, aus der die Antwort stammt.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -12937,7 +12937,7 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-de.jpg</video:thumbnail_loc>
-      <video:title>Fragen an Ihre Markierungen stellen</video:title>
+      <video:title>Fragen an deine Markierungen stellen</video:title>
       <video:description>Textstelle markieren, Frage stellen und eine fundierte Antwort mit Quellenzitat erhalten.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
@@ -12955,8 +12955,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Leseliste als strukturierter Wissensgraph</video:title>
-      <video:description>Thematisch verknüpfte Artikel mit Briefings zu jedem Thema – vollständig lokal auf Ihrem Gerät generiert.</video:description>
+      <video:title>Deine Leseliste als strukturierter Wissensgraph</video:title>
+      <video:description>Thematisch verknüpfte Artikel mit Briefings zu jedem Thema – vollständig lokal auf deinem Gerät generiert.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -12965,7 +12965,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-de.jpg</video:thumbnail_loc>
       <video:title>Ein kompakter Digest statt unüberwindbarer Lesestapel</video:title>
-      <video:description>Drei gespeicherte Artikel werden zu einem kuratierten Magazin auf Ihrem Kindle.</video:description>
+      <video:description>Drei gespeicherte Artikel werden zu einem kuratierten Magazin auf deinem Kindle.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-de.mp4</video:content_loc>
       <video:duration>19</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -12973,8 +12973,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>Ihr Key. Ihr Modell. Ihre Daten.</video:title>
-      <video:description>Wählen Sie flexibel zwischen eigenem API-Schlüssel, lokalen Modellen via Ollama oder der byPhil Cloud.</video:description>
+      <video:title>Dein Key. Dein Modell. Deine Daten.</video:title>
+      <video:description>Wähle flexibel zwischen eigenem API-Schlüssel, lokalen Modellen via Ollama oder der byPhil Cloud.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -12983,7 +12983,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.jpg</video:thumbnail_loc>
       <video:title>Eine Alternative zu Pocket</video:title>
-      <video:description>Speichern, zusammenfassen und direkt an Ihren Kindle senden.</video:description>
+      <video:description>Speichern, zusammenfassen und direkt an deinen Kindle senden.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13010,7 +13010,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.jpg</video:thumbnail_loc>
       <video:title>Ein 84-seitiges PDF in Sekundenschnelle</video:title>
-      <video:description>Öffnen Sie beliebige PDFs im Browser und fassen Sie sie direkt auf Deutsch zusammen.</video:description>
+      <video:description>Öffne beliebige PDFs im Browser und fasse sie direkt auf Deutsch zusammen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13028,7 +13028,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.jpg</video:thumbnail_loc>
       <video:title>Eine Fragestellung, fünf Quellen</video:title>
-      <video:description>Collections analysieren, worin Ihre Quellen übereinstimmen, wo Widersprüche liegen und was ausgelassen wird.</video:description>
+      <video:description>Collections analysieren, worin deine Quellen übereinstimmen, wo Widersprüche liegen und was ausgelassen wird.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13037,7 +13037,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.jpg</video:thumbnail_loc>
       <video:title>Automatische Texthervorhebungen</video:title>
-      <video:description>Die KI markiert zentrale Passagen im Artikel. Behalten Sie relevante Highlights oder verwerfen Sie sie.</video:description>
+      <video:description>Die KI markiert zentrale Passagen im Artikel. Behalte relevante Highlights oder verwirf sie.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13045,8 +13045,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.jpg</video:thumbnail_loc>
-      <video:title>Die Stimmung Ihres Medienkonsums im Blick</video:title>
-      <video:description>Positive-News-Filter und eine übersichtliche Trendanalyse Ihres Leseverhaltens über Wochen.</video:description>
+      <video:title>Die Stimmung deines Medienkonsums im Blick</video:title>
+      <video:description>Positive-News-Filter und eine übersichtliche Trendanalyse deines Leseverhaltens über Wochen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13063,8 +13063,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek in Ihren KI-Apps</video:title>
-      <video:description>Claude Desktop, LM Studio und Cursor durchsuchen Ihre Bibliothek, zitieren Ihre Markierungen und belegen Ihre Quellen.</video:description>
+      <video:title>Deine Bibliothek in deinen KI-Apps</video:title>
+      <video:description>Claude Desktop, LM Studio und Cursor durchsuchen deine Bibliothek, zitieren deine Markierungen und belegen deine Quellen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -13081,7 +13081,7 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Ihr Leseverhalten als Bericht</video:title>
+      <video:title>Dein Leseverhalten als Bericht</video:title>
       <video:description>Leseserie, Zeitersparnis, Aktivität und Themen im Zeitverlauf.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
@@ -13102,8 +13102,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.jpg</video:thumbnail_loc>
-      <video:title>Echte Volltextsuche, direkt auf Ihrem Gerät</video:title>
-      <video:description>Durchsuchen Sie Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
+      <video:title>Echte Volltextsuche, direkt auf deinem Gerät</video:title>
+      <video:description>Durchsuche Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13112,7 +13112,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
       <video:title>Ein Wissensgraph statt einer simplen Liste</video:title>
-      <video:description>Sehen Sie, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
+      <video:description>Sieh, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13121,7 +13121,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.jpg</video:thumbnail_loc>
       <video:title>Gezielt für später merken</video:title>
-      <video:description>Speichern Sie eine Entscheidung mit Begründung und Zeitrahmen und lassen Sie sich erinnern, bevor sie in einem ungelesenen Stapel verschwindet.</video:description>
+      <video:description>Speichere eine Entscheidung mit Begründung und Zeitrahmen und lass dich erinnern, bevor sie in einem ungelesenen Stapel verschwindet.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13138,8 +13138,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -13148,7 +13148,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.jpg</video:thumbnail_loc>
       <video:title>Export nach Obsidian, Markdown, Word und PDF</video:title>
-      <video:description>Exportieren Sie Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
+      <video:description>Exportiere Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -13156,8 +13156,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Detaillierte Auswertungen Ihres Leseverhaltens</video:title>
-      <video:description>Sehen Sie Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus Ihrer eigenen Bibliothek.</video:description>
+      <video:title>Detaillierte Auswertungen deines Leseverhaltens</video:title>
+      <video:description>Sieh Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus deiner eigenen Bibliothek.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -13169,7 +13169,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.jpg</video:thumbnail_loc>
       <video:title>PDFs analysieren wie jede Webseite</video:title>
-      <video:description>Fassen Sie PDFs im Browser oder Dateien von der Festplatte zusammen wie jede andere Seite. „Was ich verwendet habe“ zeigt die Wörter, Tokens und das Modell, die die KI gelesen hat.</video:description>
+      <video:description>Fasse PDFs im Browser oder Dateien von der Festplatte zusammen wie jede andere Seite. „Was ich verwendet habe“ zeigt die Wörter, Tokens und das Modell, die die KI gelesen hat.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13186,8 +13186,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.jpg</video:thumbnail_loc>
-      <video:title>KI-Zusammenfassungen mit Ihrem Wunschmodell</video:title>
-      <video:description>Wählen Sie OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die Ihr Gerät nie verlassen müssen.</video:description>
+      <video:title>KI-Zusammenfassungen mit deinem Wunschmodell</video:title>
+      <video:description>Wähle OpenAI, Gemini, Mistral, DeepSeek, einen eigenen Endpoint oder lokales Ollama für Zusammenfassungen, die dein Gerät nie verlassen müssen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13196,7 +13196,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.jpg</video:thumbnail_loc>
       <video:title>Ghost-Highlights direkt auf der Seite</video:title>
-      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass Sie zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren können.</video:description>
+      <video:description>Die KI hebt wichtige wörtliche Passagen hervor, sodass du zentrale Erkenntnisse überfliegen und zusammen mit der Zusammenfassung nach Kindle, LocalSend oder Markdown exportieren kannst.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13214,7 +13214,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.jpg</video:thumbnail_loc>
       <video:title>Quellenvergleich zu einer zentralen Frage</video:title>
-      <video:description>Bündeln Sie Artikel, kennzeichnen Sie Quellen als peer-reviewed, Preprint, Nachricht oder Meinung, führen Sie eine Lateral-Reading-Prüfung durch und vergleichen Sie, wo Zusammenfassungen übereinstimmen, sich widersprechen oder Kontext auslassen.</video:description>
+      <video:description>Bündle Artikel, kennzeichne Quellen als peer-reviewed, Preprint, Nachricht oder Meinung, führe eine Lateral-Reading-Prüfung durch und vergleiche, wo Zusammenfassungen übereinstimmen, sich widersprechen oder Kontext auslassen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -13223,7 +13223,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
       <video:title>Ein Wissensgraph statt einer simplen Liste</video:title>
-      <video:description>Sehen Sie, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
+      <video:description>Sieh, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -13231,8 +13231,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -13241,7 +13241,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.jpg</video:thumbnail_loc>
       <video:title>Export nach Obsidian, Markdown, Word und PDF</video:title>
-      <video:description>Exportieren Sie Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
+      <video:description>Exportiere Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -20354,7 +20354,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.jpg</video:thumbnail_loc>
       <video:title>Ein integrierter RSS-Reader</video:title>
-      <video:description>Folgen Sie Blogs und Nachrichtenseiten, filtern Sie nach Quelle, Tag, Datum oder Stimmung, importieren Sie OPML und fassen Sie jeden Eintrag mit einem Klick zusammen. Spielen Sie Podcast-Feeds in der Erweiterung ab und erhalten Sie optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf I…</video:description>
+      <video:description>Folge Blogs und Nachrichtenseiten, filtere nach Quelle, Tag, Datum oder Stimmung, importiere OPML und fasse jeden Eintrag mit einem Klick zusammen. Spiele Podcast-Feeds in der Erweiterung ab und erhalte optional eine KI-Zusammenfassung; Feeds und Favoriten bleiben auf deinem Gerät.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-de.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -20363,7 +20363,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-de.jpg</video:thumbnail_loc>
       <video:title>YouTube-Videos anhand ihrer Untertitel</video:title>
-      <video:description>Fassen Sie YouTube-Videos anhand ihrer Untertitel zusammen, erhalten Sie Kernpunkte in Ihrer Sprache und stellen Sie Rückfragen mit Quellenangaben.</video:description>
+      <video:description>Fasse YouTube-Videos anhand ihrer Untertitel zusammen, erhalte Kernpunkte in deiner Sprache und stelle Rückfragen mit Quellenangaben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -20381,7 +20381,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.jpg</video:thumbnail_loc>
       <video:title>Instant Read: Zuhören, während der Text entsteht</video:title>
-      <video:description>Hören Sie mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
+      <video:description>Höre mit, während die Zusammenfassung geschrieben wird: zuerst der Titel, dann Satz für Satz, mit Steuerung für Pause, Stummschaltung und Geschwindigkeit. Von jeder Karte aus erneut abspielen.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -20390,7 +20390,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.jpg</video:thumbnail_loc>
       <video:title>Stimmungsfilter und Verlaufsanalyse</video:title>
-      <video:description>Bewerten Sie Schlagzeilen von schwer bis gut, filtern Sie nach guten Nachrichten und verfolgen Sie Ihre Lesestimmung nach Tag, Woche oder Monat.</video:description>
+      <video:description>Bewerte Schlagzeilen von schwer bis gut, filtere nach guten Nachrichten und verfolge deine Lesestimmung nach Tag, Woche oder Monat.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-de.mp4</video:content_loc>
       <video:duration>20</video:duration>
       <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
@@ -20398,8 +20398,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Detaillierte Auswertungen Ihres Leseverhaltens</video:title>
-      <video:description>Sehen Sie Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus Ihrer eigenen Bibliothek.</video:description>
+      <video:title>Detaillierte Auswertungen deines Leseverhaltens</video:title>
+      <video:description>Sieh Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus deiner eigenen Bibliothek.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -22080,8 +22080,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.jpg</video:thumbnail_loc>
-      <video:title>Echte Volltextsuche, direkt auf Ihrem Gerät</video:title>
-      <video:description>Durchsuchen Sie Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
+      <video:title>Echte Volltextsuche, direkt auf deinem Gerät</video:title>
+      <video:description>Durchsuche Titel, Tags und Artikelinhalte mit einem browserbasierten TF-IDF-Index. Die Volltextsuche bleibt auf dem Gerät, ohne Round-Trip.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-de.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -22090,7 +22090,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.jpg</video:thumbnail_loc>
       <video:title>Ein Wissensgraph statt einer simplen Liste</video:title>
-      <video:description>Sehen Sie, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
+      <video:description>Sieh, wie gespeicherte Artikel über gemeinsame Tags und Themenähnlichkeit verbunden sind – selbst wenn sie kein Tag gemeinsam haben.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -22099,7 +22099,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.jpg</video:thumbnail_loc>
       <video:title>Gezielt für später merken</video:title>
-      <video:description>Speichern Sie eine Entscheidung mit Begründung und Zeitrahmen und lassen Sie sich erinnern, bevor sie in einem ungelesenen Stapel verschwindet.</video:description>
+      <video:description>Speichere eine Entscheidung mit Begründung und Zeitrahmen und lass dich erinnern, bevor sie in einem ungelesenen Stapel verschwindet.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
@@ -22116,8 +22116,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.jpg</video:thumbnail_loc>
-      <video:title>Ihre Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
-      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können Ihre Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Sie kontrollieren den Zugriff; nichts läuft über unseren Server.</video:description>
+      <video:title>Deine Bibliothek direkt in Claude, LM Studio und Cursor</video:title>
+      <video:description>Claude Desktop, LM Studio, Cursor und andere MCP-Apps können deine Bibliothek durchsuchen, Highlights zitieren und auflisten, was ansteht. Du kontrollierst den Zugriff; nichts läuft über unseren Server.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-de.mp4</video:content_loc>
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -22126,7 +22126,7 @@
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.jpg</video:thumbnail_loc>
       <video:title>Export nach Obsidian, Markdown, Word und PDF</video:title>
-      <video:description>Exportieren Sie Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
+      <video:description>Exportiere Zusammenfassungen nach Obsidian, Markdown, Word (DOCX), OpenDocument oder PDF – mit Titel, Quelle, Tags und Highlights in einer Notiz.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-de.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -22134,8 +22134,8 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.jpg</video:thumbnail_loc>
-      <video:title>Detaillierte Auswertungen Ihres Leseverhaltens</video:title>
-      <video:description>Sehen Sie Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus Ihrer eigenen Bibliothek.</video:description>
+      <video:title>Detaillierte Auswertungen deines Leseverhaltens</video:title>
+      <video:description>Sieh Leseserien, durch Zusammenfassungen gesparte Zeit, Aktivität, wöchentliche Themen und eine Wortwolke, berechnet aus deiner eigenen Bibliothek.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-de.mp4</video:content_loc>
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>

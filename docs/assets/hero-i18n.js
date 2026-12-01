@@ -11,7 +11,7 @@ window.AISH_HERO_I18N = {
   "sumLabel": "✨ KI-Zusammenfassung",
   "inart": "📌 Im Artikel",
   "ph2": "Auf „Zusammenfassen“ drücken, um diese Seite in Sekunden zu lesen.",
-  "graphT": "🕸 Ihr Wissensgraph",
+  "graphT": "🕸 Dein Wissensgraph",
   "graphL": "<b>2 Std. 48 Min.</b> gespart · <b>11</b> Tage in Folge 🔥",
   "url": "tagespost.example/arbeit/buero-kaktus",
   "mast": "Die Tagespost",
@@ -46,15 +46,15 @@ window.AISH_HERO_I18N = {
    ],
    [
     "Zusammenfassung neben dem Artikel.",
-    "Ein Klick. Eine kurze Zusammenfassung erscheint im Seitenpanel, während Sie weiterlesen."
+    "Ein Klick. Eine kurze Zusammenfassung erscheint im Seitenpanel, während du weiterliest."
    ],
    [
-    "Fragen Sie die Seite.",
+    "Frag die Seite.",
     "Folgeantworten verweisen auf die exakte Textstelle, aus der sie stammen."
    ],
    [
-    "In Ihrer Sprache.",
-    "Zusammenfassungen in der Sprache Ihrer Wahl – und ein Graph von allem, was Sie gelesen haben."
+    "In deiner Sprache.",
+    "Zusammenfassungen in der Sprache deiner Wahl – und ein Graph von allem, was du gelesen hast."
    ]
   ],
   "codeA": "de",
