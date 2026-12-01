@@ -911,17 +911,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  날짜·기간 선택…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 OPML 내보내기"
+  "f_export_opml_f797": {
+    "message": "📥 OPML 내보내기"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  OPML 가져오기"
+  "f_import_opml_file_2be1": {
+    "message": "📤  OPML 가져오기"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  OPML 가져오기…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  OPML 가져오기…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 OPML 가져오기"
+  "f_import_opml_fdcd": {
+    "message": "📤 OPML 가져오기"
   },
   "f_all_sources_0a6d": {
     "message": "📰  모든 출처"

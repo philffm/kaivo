@@ -923,17 +923,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  选择日期或范围…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 导出 OPML"
+  "f_export_opml_f797": {
+    "message": "📥 导出 OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  导入 OPML 文件"
+  "f_import_opml_file_2be1": {
+    "message": "📤  导入 OPML 文件"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  导入 OPML 文件…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  导入 OPML 文件…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 导入 OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 导入 OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  全部来源"

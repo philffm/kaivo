@@ -951,17 +951,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  Pick a day or range…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 Export OPML"
+  "f_export_opml_f797": {
+    "message": "📥 Export OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  Import OPML file"
+  "f_import_opml_file_2be1": {
+    "message": "📤  Import OPML file"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  Import OPML file…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  Import OPML file…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 Import OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 Import OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  All sources"

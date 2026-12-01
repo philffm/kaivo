@@ -951,17 +951,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  Gün veya aralık seç…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 OPML Dışa Aktar"
+  "f_export_opml_f797": {
+    "message": "📥 OPML Dışa Aktar"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  OPML dosyası içe aktar"
+  "f_import_opml_file_2be1": {
+    "message": "📤  OPML dosyası içe aktar"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  OPML dosyası içe aktar…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  OPML dosyası içe aktar…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 OPML İçe Aktar"
+  "f_import_opml_fdcd": {
+    "message": "📤 OPML İçe Aktar"
   },
   "f_all_sources_0a6d": {
     "message": "📰  Tüm kaynaklar"

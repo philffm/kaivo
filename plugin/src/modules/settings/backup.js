@@ -51,12 +51,12 @@ export function initBackupRestore() {
 
         btnExport.addEventListener('click', () => {
             choicePanel.hidden = !choicePanel.hidden;
-            btnExport.textContent = choicePanel.hidden ? '📤 ' + T('Save to a file') : '📤 ' + T('Save to a file') + ' ▲';
+            setLabel(btnExport, '📥 ' + T('Save to a file') + (choicePanel.hidden ? '' : ' ▲'));
         });
 
         const doExport = async (includeContent) => {
             choicePanel.hidden = true;
-            btnExport.textContent = '📤 ' + T('Save to a file');
+            setLabel(btnExport, '📥 ' + T('Save to a file'));
             try {
                 const includeSecrets = document.getElementById('includeBackupSecrets')?.checked === true;
                 if (includeSecrets && !(await confirmSheet({ title: T('Export with secrets?'), text: T('This backup will contain API keys, sign-in details, license keys, and an install identifier. Anyone with the file could use its keys or identify this install. Continue?'), confirmLabel: T('Export'), danger: false }))) return;

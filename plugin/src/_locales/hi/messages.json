@@ -923,17 +923,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  दिन या रेंज चुनें…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 OPML एक्सपोर्ट"
+  "f_export_opml_f797": {
+    "message": "📥 OPML एक्सपोर्ट"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  OPML फ़ाइल इंपोर्ट"
+  "f_import_opml_file_2be1": {
+    "message": "📤  OPML फ़ाइल इंपोर्ट"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  OPML फ़ाइल इंपोर्ट…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  OPML फ़ाइल इंपोर्ट…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 OPML इंपोर्ट"
+  "f_import_opml_fdcd": {
+    "message": "📤 OPML इंपोर्ट"
   },
   "f_all_sources_0a6d": {
     "message": "📰  सभी स्रोत"

@@ -951,17 +951,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  Valitse päivä tai jakso…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 Vie OPML"
+  "f_export_opml_f797": {
+    "message": "📥 Vie OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  Tuo OPML-tiedosto"
+  "f_import_opml_file_2be1": {
+    "message": "📤  Tuo OPML-tiedosto"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  Tuo OPML-tiedosto…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  Tuo OPML-tiedosto…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 Tuo OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 Tuo OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  Kaikki lähteet"

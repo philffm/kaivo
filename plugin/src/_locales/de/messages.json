@@ -929,17 +929,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  Tag oder Zeitraum wählen…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 OPML exportieren"
+  "f_export_opml_f797": {
+    "message": "📥 OPML exportieren"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  OPML-Datei importieren"
+  "f_import_opml_file_2be1": {
+    "message": "📤  OPML-Datei importieren"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  OPML-Datei importieren…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  OPML-Datei importieren…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 OPML importieren"
+  "f_import_opml_fdcd": {
+    "message": "📤 OPML importieren"
   },
   "f_all_sources_0a6d": {
     "message": "📰  Alle Quellen"

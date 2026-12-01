@@ -929,17 +929,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  日付・期間を選択…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 OPML書き出し"
+  "f_export_opml_f797": {
+    "message": "📥 OPML書き出し"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  OPML取り込み"
+  "f_import_opml_file_2be1": {
+    "message": "📤  OPML取り込み"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  OPML取り込み…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  OPML取り込み…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 OPML取り込み"
+  "f_import_opml_fdcd": {
+    "message": "📤 OPML取り込み"
   },
   "f_all_sources_0a6d": {
     "message": "📰  全ソース"

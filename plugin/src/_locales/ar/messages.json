@@ -836,17 +836,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  اختر يومًا أو نطاقًا…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 تصدير OPML"
+  "f_export_opml_f797": {
+    "message": "📥 تصدير OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  استيراد ملف OPML"
+  "f_import_opml_file_2be1": {
+    "message": "📤  استيراد ملف OPML"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  استيراد ملف OPML…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  استيراد ملف OPML…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 استيراد OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 استيراد OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  كل المصادر"

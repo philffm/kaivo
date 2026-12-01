@@ -1067,7 +1067,7 @@ function renderFirstRun() {
     input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addFeed(uiRef, input.value, input); } });
     row.append(input, add);
     box.append(row, btn('button-secondary feed-wide-btn', T('＋  Use current site'), useCurrentSite),
-        btn('button-secondary feed-wide-btn', T('📥  Import OPML file'), () => els.opmlInput.click()),
+        btn('button-secondary feed-wide-btn', T('📤  Import OPML file'), () => els.opmlInput.click()),
         el('p', 'feed-muted', T('Your feeds stay on this device.')));
     const sg = suggestionsNode();
     if (sg) box.append(sg);
@@ -1712,7 +1712,7 @@ function openAddSheet() {
     row.append(input, add);
     body.append(row, el('p', 'feed-muted', T('Paste any site address. We find its feed for you.')),
         btn('feed-option-card', T('＋  Use current site'), useCurrentSite),
-        btn('feed-option-card', T('📥  Import OPML file…'), () => els.opmlInput.click()));
+        btn('feed-option-card', T('📤  Import OPML file…'), () => els.opmlInput.click()));
     const sg = suggestionsNode();
     if (sg) body.append(sg);
     openSheet(T('Add a feed'), body);
@@ -2320,8 +2320,8 @@ function renderFeedSettings() {
     more.append(el('summary', 'feed-icon-btn', '⋯'));
     const io = el('div', 'sd-more-menu');
     io.id = 'feedOpmlActions';
-    io.append(btn('button-secondary btn-sm', T('📥 Import OPML'), () => { more.open = false; els.opmlInput.click(); }),
-        btn('button-secondary btn-sm', T('📤 Export OPML'), () => { more.open = false; if (!subs.length) return toast(uiRef, T('Nothing to export yet')); exportOpml(); }));
+    io.append(btn('button-secondary btn-sm', T('📤 Import OPML'), () => { more.open = false; els.opmlInput.click(); }),
+        btn('button-secondary btn-sm', T('📥 Export OPML'), () => { more.open = false; if (!subs.length) return toast(uiRef, T('Nothing to export yet')); exportOpml(); }));
     more.append(io);
     addRow.append(input, add, more);
     root.append(addRow);

@@ -836,17 +836,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  День или период…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 Экспорт OPML"
+  "f_export_opml_f797": {
+    "message": "📥 Экспорт OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  Импорт OPML"
+  "f_import_opml_file_2be1": {
+    "message": "📤  Импорт OPML"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  Импорт OPML…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  Импорт OPML…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 Импорт OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 Импорт OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  Все источники"

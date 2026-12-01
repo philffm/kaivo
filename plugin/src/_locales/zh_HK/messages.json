@@ -836,17 +836,17 @@
   "f_pick_a_day_or_range_dd71": {
     "message": "📅  選擇日期或範圍…"
   },
-  "f_export_opml_7dd0": {
-    "message": "📤 匯出 OPML"
+  "f_export_opml_f797": {
+    "message": "📥 匯出 OPML"
   },
-  "f_import_opml_file_911a": {
-    "message": "📥  匯入 OPML 檔案"
+  "f_import_opml_file_2be1": {
+    "message": "📤  匯入 OPML 檔案"
   },
-  "f_import_opml_file_0174": {
-    "message": "📥  匯入 OPML 檔案…"
+  "f_import_opml_file_8a45": {
+    "message": "📤  匯入 OPML 檔案…"
   },
-  "f_import_opml_b3fa": {
-    "message": "📥 匯入 OPML"
+  "f_import_opml_fdcd": {
+    "message": "📤 匯入 OPML"
   },
   "f_all_sources_0a6d": {
     "message": "📰  全部來源"
