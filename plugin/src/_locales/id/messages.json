@@ -8689,5 +8689,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Pindai kode dengan Kaivo di ponsel Anda. Kode ini memuat login server Anda, jadi tunjukkan hanya ke perangkat Anda sendiri. Kode tersembunyi setelah satu menit."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Panel ini boleh ditutup. Sinkronisasi tetap berjalan."
   }
 }

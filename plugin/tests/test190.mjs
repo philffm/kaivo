@@ -184,6 +184,7 @@ assert.ok(byText('button', 'Syncing…').disabled, 'Sync now is off while a run 
 click(root().querySelector('.settings-row')); await wait(100);
 assert.match($('syncHero').textContent, /Uploading 12 of 340/);
 const bar = $('syncHero').querySelector('progress'); assert.equal(bar.max, 340); assert.equal(bar.value, 12);
+assert.match($('syncHero').textContent, /You can close this panel\. Syncing goes on\./, 'a long run does not hold the reader here');
 assert.ok(byText('button', 'Publishing…').disabled);
 type('syncName', 'Typed while syncing');
 store[SK.syncStatus] = { [id]: { at: new Date().toISOString(), ok: true, pushed: 1, running: { phase: 'uploading', done: 200, total: 340, since: Date.now(), at: Date.now() } } };

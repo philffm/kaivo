@@ -8689,5 +8689,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Kodu telefonunuzdaki Kaivo ile tarayın. Sunucu giriş bilgilerinizi içerir; yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Bu paneli kapatabilirsiniz. Eşitleme sürer."
   }
 }

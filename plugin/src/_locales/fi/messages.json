@@ -8689,5 +8689,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Skannaa koodi puhelimesi Kaivolla. Se sisältää palvelimesi kirjautumistiedot, joten näytä se vain omille laitteillesi. Se piiloutuu minuutin kuluttua."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Voit sulkea tämän paneelin. Synkronointi jatkuu."
   }
 }

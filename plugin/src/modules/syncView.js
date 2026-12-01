@@ -515,6 +515,8 @@ function heroNode(place, st, count) {
         if (run.total > 0) { bar.max = run.total; bar.value = Math.min(run.done, run.total); }
         bar.setAttribute('aria-label', phaseText(run));
         hero.append(bar);
+        // the run is the background's: it goes on without this page. Not so for a folder, nor on iPhone, which puts the background to sleep
+        if (!run.local && !document.documentElement.hasAttribute('data-compact')) hero.append(hint(T('You can close this panel. Syncing goes on.')));
     }
     if (st && st.at && !run) hero.append(hint(T('Last run: {t} ago', { t: timeAgo(Date.parse(st.at)) }) + (st.ok ? '' : ' · ' + T('did not finish'))));
     if (st && !run && (st.repaired || st.orphans)) hero.append(hint(T('Checked the folder: {r} restored, {o} leftovers found.', { r: st.repaired || 0, o: st.orphans || 0 })));

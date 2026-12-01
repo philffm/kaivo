@@ -8488,5 +8488,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Scanne den Code mit Kaivo auf deinem Handy. Er enthält deine Server-Zugangsdaten, zeig ihn also nur deinen eigenen Geräten. Er blendet sich nach einer Minute aus."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Du kannst dieses Panel schließen. Der Sync läuft weiter."
   }
 }

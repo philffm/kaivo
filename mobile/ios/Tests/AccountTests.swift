@@ -81,6 +81,20 @@ final class FakeByPhil: URLProtocol, @unchecked Sendable {
                 .map { ["path": $0.key, "etag": "e\($0.value.hashValue)", "size": $0.value.count] as [String: Any] }
             return json(["success": true, "files": list])
         }
+        if path == "/v1/cloud/files" && method == "PUT" {
+            // several files in one request: 4 bytes (length of the list) | the list as JSON | the bytes in its order
+            let all = [UInt8](body), length = all.prefix(4).reduce(0) { $0 << 8 | Int($1) }
+            guard all.count >= 4 + length, let list = (try? JSONSerialization.jsonObject(with: Data(all[4..<4 + length]))) as? [[String: Any]] else { return json(["success": false], 400) }
+            var at = 4 + length
+            let done: [[String: Any]] = list.map { file in
+                let name = file["path"] as? String ?? "", size = file["size"] as? Int ?? 0
+                let data = Data(all[at..<at + size])
+                at += size
+                files[name] = data
+                return ["path": name, "status": "ok", "etag": "e\(data.hashValue)"]
+            }
+            return json(["success": true, "files": done])
+        }
         if path == "/v1/cloud/files" {
             let asked = ((try? JSONSerialization.jsonObject(with: body)) as? [String: [String]])?["paths"] ?? []
             var bytes = Data()
@@ -323,6 +337,8 @@ final class AccountTests: XCTestCase {
         try await first.connectCloud(words: words, account: "abcdefghij12345", new: true)
         let run = try await first.run()
         XCTAssertEqual(run.errors, [])
+        XCTAssertTrue(FakeByPhil.asked.contains { $0.method == "PUT" && $0.path == "/v1/cloud/files" }, "records go out in bundles")
+        XCTAssertFalse(FakeByPhil.asked.contains { $0.method == "PUT" && $0.path == "/v1/cloud/file" && $0.query.contains("/r/") })
         let state = try await first.state()
         XCTAssertEqual(state?.service, "cloud")
         XCTAssertEqual(state?.writesBack, true, "a library made here is written from the start")

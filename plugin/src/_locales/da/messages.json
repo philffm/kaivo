@@ -8689,5 +8689,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Skan koden med Kaivo på din telefon. Den indeholder dit serverlogin, så vis den kun til dine egne enheder. Den skjuler sig efter et minut."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Du kan lukke dette panel. Synkroniseringen fortsætter."
   }
 }

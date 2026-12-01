@@ -8407,5 +8407,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Leia o código com o Kaivo no celular. Ele contém o login do seu servidor, então mostre-o apenas aos seus próprios dispositivos. Ele se oculta depois de um minuto."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Você pode fechar este painel. A sincronização continua."
   }
 }

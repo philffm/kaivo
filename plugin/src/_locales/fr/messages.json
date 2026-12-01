@@ -8407,5 +8407,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Scannez le code avec Kaivo sur votre téléphone. Il contient les identifiants de votre serveur : ne le montrez qu’à vos propres appareils. Il se masque au bout d’une minute."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Vous pouvez fermer ce panneau. La synchronisation continue."
   }
 }

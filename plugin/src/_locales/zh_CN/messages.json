@@ -8407,5 +8407,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "用手机上的 Kaivo 扫描此码。它包含你的服务器登录信息，请只向你自己的设备展示。一分钟后自动隐藏。"
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "可以关闭此面板，同步会继续进行。"
   }
 }

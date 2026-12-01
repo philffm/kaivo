@@ -58,12 +58,12 @@ export function batchesOf(names, sizeOf, files = BATCH_FILES, bytes = BATCH_BYTE
  * @param {{ place, storage, store, keys, meta, stampStore, adapter, backup?, now?, budgetMs?, chunk?, concurrency?, onProgress?, keep?, remove? }} o
  *   keep / remove: answers to deletions that were asked about (record keys). `remove` applies those deletions now, beyond the
  *   guard; `keep` refuses them: the record is stamped again here, so it wins over the marker and comes back on the other devices.
- * @returns {Promise<{ pulled, applied, pushed, removed, errors: string[], more: boolean, joined: boolean, needsConfirm: number, pending: { key, at }[] }>}
+ * @returns {Promise<{ pulled, applied, pushed, removed, remaining: number, errors: string[], more: boolean, joined: boolean, needsConfirm: number, pending: { key, at }[] }>}
  */
 export async function syncEncryptedPlace(o) {
     const { place, storage, store, keys, meta, stampStore, adapter, backup, now = Date.now, budgetMs = 150000, chunk = 50, concurrency = 4, pullConcurrency = o.concurrency || 8, onProgress = () => {}, pullOnly = false, pushOnly = false, forceFirst = false, confirmDeletes = false, tombstoneTtlMs = TOMBSTONE_TTL_MS } = o;
     const started = now();
-    const out = { pulled: 0, applied: 0, pushed: 0, removed: 0, merged: 0, purged: 0, needsConfirm: 0, pending: [], kept: 0, stale: false, errors: [], more: false, joined: false };
+    const out = { pulled: 0, applied: 0, pushed: 0, removed: 0, remaining: 0, merged: 0, purged: 0, needsConfirm: 0, pending: [], kept: 0, stale: false, errors: [], more: false, joined: false };
     const keepSet = new Set(Array.isArray(o.keep) ? o.keep : []), removeSet = new Set(Array.isArray(o.remove) ? o.remove : []);
     const toKeep = new Map();   // key → the time of the marker it must beat
     const became = new Set();   // articles that got live data in this run (new here, or brought back): the only ones that can have a twin from another device
@@ -83,7 +83,10 @@ export async function syncEncryptedPlace(o) {
     const unread = new Set(L.unread || []);   // files a join could not read: still to be joined, and nothing is pushed over them
     let questions = L.questions || firstRun ? 1 : 0;   // prepared questions from before they synced have gone out (a join reads every record anyway)
     let clean = 0;   // 1 once a run of a join stopped on purpose (time budget): everything it took over is written
-    const save = () => set(storage, { [lk]: { v: 2, joined, clean, salt: (meta && meta.salt) || L.salt || '', items, dirty: [...dirty], unread: [...unread], lastSync, blocked: out.needsConfirm, questions } });
+    // A sync stopped by its time budget goes on in the next run: what there was to do in all is kept, so the count goes on too
+    let span = L.span ? { ...L.span } : null;
+    const counted = (phase, left) => { const total = Math.max((span && span[phase]) || 0, left); if (total) span = { ...(span || {}), [phase]: total }; return { total, before: total - left }; };
+    const save = () => set(storage, { [lk]: { v: 2, joined, clean, salt: (meta && meta.salt) || L.salt || '', items, dirty: [...dirty], unread: [...unread], lastSync, blocked: out.needsConfirm, questions, ...(span ? { span } : {}) } });
     const overBudget = () => now() - started > budgetMs;
     const names = new Map();
     const nameFor = async (key) => { let n = names.get(key); if (!n) { n = await nameOf(keys, typeOf(key), idOf(key)); names.set(key, n); } return n; };
@@ -185,9 +188,10 @@ export async function syncEncryptedPlace(o) {
     const parts = batched ? batchesOf(toPull, (name) => remote.get(name).size) : [];
     if (!batched) for (let i = 0; i < toPull.length; i += chunk) parts.push(toPull.slice(i, i + chunk));
     let done = 0;
+    const pulling = counted('pull', toPull.length);
     for (const part of parts) {
-        if (overBudget()) { out.more = true; break; }
-        onProgress({ phase: 'pulling', done, total: toPull.length });
+        if (overBudget()) { out.more = true; out.remaining = toPull.length - done; break; }
+        onProgress({ phase: 'pulling', done: pulling.before + done, total: pulling.total });
         done += part.length;
         let held = null;   // what one request brought for this part
         if (batched && part.length > 1) {
@@ -207,7 +211,7 @@ export async function syncEncryptedPlace(o) {
     }
     if (!out.more) joined = 1;
     else clean = 1;
-    if (out.more || pullOnly) { out.joined = !out.more; await save(); return out; }
+    if (out.more || pullOnly) { out.joined = !out.more; if (!out.more) span = null; await save(); return out; }
     // kept despite a deletion elsewhere: a newer stamp here wins over the marker, so the push below brings it back everywhere
     if (toKeep.size && stampStore.keep) {
         out.kept = await stampStore.keep([...toKeep].map(([key, above]) => ({ key, above })));
@@ -279,17 +283,57 @@ export async function syncEncryptedPlace(o) {
     const pending = Object.entries(stamps).filter(([key, st]) => st && st.rev && (dirty.has(key) || !items[key] || items[key].t < st.rev.t) && (!stale || st.rev.t > L.lastSync)).map(([key]) => key)   // after a long absence only what changed since is pushed
         .sort((a, b) => savedAt(a) - savedAt(b));
     for (const name of unread) { const key = known.get(name), at = pending.indexOf(key); if (at >= 0) pending.splice(at, 1); }
-    for (let i = 0; i < pending.length; i += chunk) {
-        if (overBudget()) { out.more = true; break; }
-        onProgress({ phase: 'uploading', done: i, total: pending.length });
-        const part = pending.slice(i, i + chunk);
+    const pushing = counted('push', pending.length);
+    let bundling = !!store.putMany;
+    // in steps of whole bundles, so that none goes out part empty (a small device keeps its smaller steps: they bound the memory)
+    const step = bundling && chunk >= BATCH_FILES ? chunk - (chunk % BATCH_FILES) : chunk;
+    for (let i = 0; i < pending.length; i += step) {
+        if (overBudget()) { out.more = true; out.remaining = pending.length - i; break; }
+        onProgress({ phase: 'uploading', done: pushing.before + i, total: pushing.total });
+        const part = pending.slice(i, i + step);
         const data = await adapter.readMany(part.filter((k) => !stamps[k].deleted));
-        for (let j = 0; j < part.length; j += concurrency) {
-            await Promise.all(part.slice(j, j + concurrency).map(async (key) => {
+        const alone = bundling && part.length > 1 ? await pushBundles(part, data) : part;
+        for (let j = 0; j < alone.length; j += concurrency) {
+            await Promise.all(alone.slice(j, j + concurrency).map(async (key) => {
                 try { await pushOne(key, data.get(key)); } catch (e) { out.errors.push(`${key}: ${e.message}`); }
             }));
         }
         await save();
+    }
+
+    /**
+     * Writes small records several to a request, where the place can take that. → the keys still to be written one by
+     * one: large ones, those whose server copy has to be read first, and every one a bundle did not take (changed
+     * meanwhile, no answer): writing it alone merges it, or says what is wrong.
+     */
+    async function pushBundles(part, data) {
+        const ready = [], alone = [];
+        for (const key of part) {
+            try {
+                const d = data.get(key);
+                if (needsServerCopy(key, d)) { alone.push(key); continue; }
+                const rec = await build(key, d, null);
+                if (!rec) continue;
+                const name = await nameFor(key), body = await encryptJson(keys, rec);
+                if (body.length > BATCH_BYTES / 2) alone.push(key);
+                else ready.push({ key, name, path: path(name), body, t: stamps[key].rev.t, ...conditionFor(key) });
+            } catch (e) { out.errors.push(`${key}: ${e.message}`); }
+        }
+        for (const bundle of batchesOf(ready, (f) => f.body.length)) {
+            let answer;
+            if (bundling && bundle.length > 1) {
+                try {
+                    answer = await store.putMany(bundle);
+                    if (!answer) bundling = false;   // an older server: file by file from here
+                } catch (_) { answer = null; }
+            }
+            for (const f of bundle) {
+                const done = answer && answer.get(f.path);
+                if (!done || done.status !== 'ok') { alone.push(f.key); continue; }
+                items[f.key] = { n: f.name, e: done.etag || '', t: f.t }; dirty.delete(f.key); out.pushed++;
+            }
+        }
+        return alone;
     }
 
     async function build(key, d, remoteRec) {
@@ -306,14 +350,21 @@ export async function syncEncryptedPlace(o) {
         return { aish: 'rec/1', key, rev: st.rev, f, values };
     }
 
+    /** A field this device does not hold travels on as the server has it. */
+    function needsServerCopy(key, d) {
+        const st = stamps[key];
+        return !!(!st.deleted && d && Object.keys(st.f).some((n) => !(n in d.fields) && d.unknown.includes(n)));
+    }
+    /** A write only takes the place of what was read: nothing, or the file as it was seen. */
+    function conditionFor(key) { return items[key] && items[key].e ? { ifMatch: items[key].e } : { ifNoneMatch: '*' }; }
+
     async function pushOne(key, d, retry = true) {
         const st = stamps[key], name = await nameFor(key);
         let remoteRec = null;
-        const needsRemote = !st.deleted && d && Object.keys(st.f).some((n) => !(n in d.fields) && d.unknown.includes(n));
-        if (needsRemote && remote.has(name)) { try { const r = await readFile(name); remoteRec = r && r.rec; } catch (_) { throw new Error('the server copy cannot be read, not overwriting it'); } }
+        if (needsServerCopy(key, d) && remote.has(name)) { try { const r = await readFile(name); remoteRec = r && r.rec; } catch (_) { throw new Error('the server copy cannot be read, not overwriting it'); } }
         const rec = await build(key, d, remoteRec);
         if (!rec) return;
-        const cond = items[key] && items[key].e ? { ifMatch: items[key].e } : { ifNoneMatch: '*' };
+        const cond = conditionFor(key);
         try {
             const r = await store.put(path(name), await encryptJson(keys, rec), { contentType: 'application/octet-stream', ...cond });
             items[key] = { n: name, e: r.etag || '', t: st.rev.t }; dirty.delete(key); out.pushed++;
@@ -339,6 +390,7 @@ export async function syncEncryptedPlace(o) {
     }
     out.joined = true;
     if (!out.errors.length) lastSync = now();
+    if (!out.more) span = null;
     await save();
     return out;
 }

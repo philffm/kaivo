@@ -8689,5 +8689,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Zeskanuj kod aplikacją Kaivo w telefonie. Zawiera dane logowania do serwera, więc pokazuj go tylko własnym urządzeniom. Znika po minucie."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Możesz zamknąć ten panel. Synchronizacja trwa dalej."
   }
 }

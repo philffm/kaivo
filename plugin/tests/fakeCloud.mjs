@@ -1,7 +1,7 @@
 // A stand-in for byPhil's cloud routes (byphilapi src/routes/cloud.js): the same addresses, answers and refusals.
-export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, available = true, noBatch = !!process.env.AISH_CLOUD_OLD } = {}) {
+export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, available = true, noBatch = !!process.env.AISH_CLOUD_OLD, noUpload = false } = {}) {
   const files = new Map(), log = [];
-  const state = { pass, token, quota, available, noBatch };
+  const state = { pass, token, quota, available, noBatch, noUpload };   // noUpload: bundles come, but are not taken
   let n = 0;
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
   const no = (status, code) => json({ success: false, code, error: code }, status);
@@ -37,17 +37,35 @@ export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, a
       for (const f of list) if (f.body) { out.set(f.body, at); at += f.body.length; }
       return new Response(out, { status: 200, headers: { 'content-type': 'application/octet-stream' } });
     }
+    if (u.pathname === '/v1/cloud/files' && method === 'PUT') {
+      if (state.noBatch || state.noUpload) return no(404, 'not_found');
+      const body = new Uint8Array(init.body), length = new DataView(body.buffer, body.byteOffset).getUint32(0);
+      let at = 4 + length;
+      const out = JSON.parse(new TextDecoder().decode(body.subarray(4, at))).map((f) => {
+        const bytes = body.slice(at, at + f.size); at += f.size;
+        const status = write(f.path, bytes, f.ifNoneMatch, f.ifMatch && `"${f.ifMatch}"`);
+        if (status.etag) log.push(`WRITE ${f.path}`);
+        return status.etag ? { path: f.path, status: 'ok', etag: status.etag } : { path: f.path, status: status.code === 'not_encrypted' ? 'refused' : status.code };
+      });
+      if (at !== body.length) return no(400, 'bad_batch');
+      return json({ success: true, files: out });
+    }
     const cur = files.get(path);
     if (method === 'GET') return cur ? new Response(cur.body, { status: 200, headers: { etag: `"${cur.etag}"` } }) : no(404, 'not_found');
     if (method === 'DELETE') { files.delete(path); return json({ success: true, removed: !!cur }); }
-    const body = new Uint8Array(init.body);
-    if (!(path.endsWith('meta.json') || (body[0] === 1 && body.length >= 29))) return no(415, 'not_encrypted');
-    if (h['if-none-match'] === '*' && cur) return no(412, 'conflict');
-    if (h['if-match'] && (!cur || `"${cur.etag}"` !== h['if-match'])) return no(412, 'conflict');
-    if (body.length > state.quota) return no(507, 'full');
+    const done = write(path, new Uint8Array(init.body), h['if-none-match'], h['if-match']);
+    return done.etag ? json({ success: true, etag: done.etag }) : no(done.http, done.code);
+  }
+  /** One file, as the server takes it → { etag }, or why not. */
+  function write(path, body, ifNoneMatch, ifMatch) {
+    const cur = files.get(path);
+    if (!(path.endsWith('meta.json') || (body[0] === 1 && body.length >= 29))) return { http: 415, code: 'not_encrypted' };
+    if (ifNoneMatch === '*' && cur) return { http: 412, code: 'conflict' };
+    if (ifMatch && (!cur || `"${cur.etag}"` !== ifMatch)) return { http: 412, code: 'conflict' };
+    if (body.length > state.quota) return { http: 507, code: 'full' };
     const etag = 'e' + (++n);
     files.set(path, { body, etag, mt: Date.now() + n });
-    return json({ success: true, etag });
+    return { etag };
   }
   return { files, log, state, fetchFn };
 }

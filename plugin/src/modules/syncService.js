@@ -368,7 +368,7 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
                         const answers = decide && id ? { keep: decide.keep || [], remove: decide.remove || [] } : {};   // per-article answers only for the one place asked about
                         const r = await runEncrypted(place, connection, st, { onProgress, confirmDeletes: confirmRemovals, ...answers });
                         await writing; results[place.id] = r;
-                        await setStatus(place.id, { at, ok: true, pushed: r.pushed, pulled: r.pulled, applied: r.applied, merged: r.merged, purged: r.purged, needsConfirm: r.needsConfirm, ...(r.needsConfirm && r.pending && r.pending.length ? { pending: r.pending } : {}), stale: r.stale, errors: r.errors.length, ...(r.errors.length ? { firstError: r.errors[0] } : {}), more: r.more });
+                        await setStatus(place.id, { at, ok: true, pushed: r.pushed, pulled: r.pulled, applied: r.applied, merged: r.merged, purged: r.purged, needsConfirm: r.needsConfirm, ...(r.needsConfirm && r.pending && r.pending.length ? { pending: r.pending } : {}), stale: r.stale, errors: r.errors.length, ...(r.errors.length ? { firstError: r.errors[0] } : {}), more: r.more, remaining: r.remaining });
                         if (r.more) scheduleSoon(0.5);   // the rest follows after the shortest pause the browser allows
                         continue;
                     }

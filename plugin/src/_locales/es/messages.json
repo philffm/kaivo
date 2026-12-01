@@ -8407,5 +8407,8 @@
   },
   "f_scan_the_code_with_kaivo_on__7e53": {
     "message": "Escanea el código con Kaivo en tu teléfono. Contiene el acceso a tu servidor, así que muéstralo solo a tus propios dispositivos. Se oculta al cabo de un minuto."
+  },
+  "f_you_can_close_this_panel_syn_53e6": {
+    "message": "Puedes cerrar este panel. La sincronización continúa."
   }
 }

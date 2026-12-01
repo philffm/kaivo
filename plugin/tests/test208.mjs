@@ -15,4 +15,5 @@ const opened = await C.openMeta(crypto.meta, { passphrase: crypto.passphrase });
 assert.equal(C.toHex(opened.master), crypto.masterHex, 'the committed meta.json opens with the passphrase');
 assert.deepEqual(await C.decryptJson(opened.keys, C.fromB64(crypto.recordFile)), crypto.record, 'the committed record file decrypts to the record');
 assert.equal(fs.readFileSync(path.join(here, 'fixtures/sync-vector.json'), 'utf8'), fs.readFileSync(path.join(here, '../../mobile/android/app/src/test/resources/sync-vector.json'), 'utf8'), 'the Android copy is identical');
+assert.equal(fs.readFileSync(path.join(here, 'fixtures/cloud-bundle-vector.json'), 'utf8'), fs.readFileSync(path.join(here, '../../mobile/android/app/src/test/resources/cloud-bundle-vector.json'), 'utf8'), 'the Android copy of the cloud answer is identical');
 console.log('TEST 208 OK'); process.exit(0);

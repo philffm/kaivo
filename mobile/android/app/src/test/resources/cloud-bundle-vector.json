@@ -1,0 +1,26 @@
+{
+ "about": "One answer of POST /v1/cloud/files, made by byphilapi's own route; read by the extension and the Android app.",
+ "answer": "AAAA31t7InBhdGgiOiJrYWl2by1zeW5jL3Ivb25lIiwic3RhdHVzIjoib2siLCJldGFnIjoiZTEiLCJzaXplIjo4fSx7InBhdGgiOiJrYWl2by1zeW5jL3Ivbm9uZSIsInN0YXR1cyI6ImdvbmUifSx7InBhdGgiOiJrYWl2by1zeW5jL3Ivw7wgdHdvIiwic3RhdHVzIjoib2siLCJldGFnIjoiZTIiLCJzaXplIjozMDB9LHsicGF0aCI6ImthaXZvLXN5bmMvci9sYXRlciIsInN0YXR1cyI6ImxlZnQifV0BAAoN/4AHKgAHDhUcIyoxOD9GTVRbYmlwd36FjJOaoaivtr3Ey9LZ4Ofu9fwDChEYHyYtNDtCSVBXXmVsc3qBiI+WnaSrsrnAx87V3OPq8fj/Bg0UGyIpMDc+RUxTWmFob3Z9hIuSmaCnrrW8w8rR2N/m7fT7AgkQFx4lLDM6QUhPVl1ka3J5gIeOlZyjqrG4v8bN1Nvi6fD3/gUMExohKC82PURLUllgZ251fIOKkZifpq20u8LJ0Nfe5ezz+gEIDxYdJCsyOUBHTlVcY2pxeH+GjZSboqmwt77FzNPa4ejv9v0ECxIZICcuNTxDSlFYX2ZtdHuCiZCXnqWss7rByM/W3eTr8vkABw4VHCMqMTg/Rk1UW2JpcHd+hYyTmqGor7a9xMvS2eDn7vX8AwoRGB8mLQ==",
+ "files": [
+  {
+   "path": "kaivo-sync/r/one",
+   "status": "ok",
+   "etag": "e1",
+   "bytes": "AQAKDf+AByo="
+  },
+  {
+   "path": "kaivo-sync/r/none",
+   "status": "gone"
+  },
+  {
+   "path": "kaivo-sync/r/ü two",
+   "status": "ok",
+   "etag": "e2",
+   "bytes": "AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWxzeoGIj5adpKuyucDHztXc4+rx+P8GDRQbIikwNz5FTFNaYWhvdn2Ei5KZoKeutbzDytHY3+bt9PsCCRAXHiUsMzpBSE9WXWRrcnmAh46VnKOqsbi/xs3U2+Lp8Pf+BQwTGiEoLzY9REtSWWBnbnV8g4qRmJ+mrbS7wsnQ197l7PP6AQgPFh0kKzI5QEdOVVxjanF4f4aNlJuiqbC3vsXM09rh6O/2/QQLEhkgJy41PENKUVhfZm10e4KJkJeepayzusHIz9bd5Ovy+QAHDhUcIyoxOD9GTVRbYmlwd36FjJOaoaivtr3Ey9LZ4Ofu9fwDChEYHyYt"
+  },
+  {
+   "path": "kaivo-sync/r/later",
+   "status": "left"
+  }
+ ]
+}

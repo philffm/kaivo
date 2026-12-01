@@ -158,6 +158,58 @@ let tick = 0; r = await E.sync({ chunk: 2, budgetMs: 3, now: () => (tick += 2) }
 assert.ok(r.more && r.pushed < 6, 'stopped early: ' + JSON.stringify(r));
 r = await E.sync({ chunk: 2 }); assert.ok(!r.more);
 await B.sync(); assert.ok(['e0', 'e5'].every((id) => B.entry(id)), 'everything arrived after the resume');
+// ── a sync done in several parts says how much is left, and counts on where it stopped ──
+{
+  const G = device('G'); await G.sync(); for (let i = 0; i < 45; i++) await G.addArticle('g' + i);   // G has everything there is, then more of its own than one bundle holds
+  for (const dev of [G, device('H')]) {
+    const phase = dev === G ? 'uploading' : 'pulling';
+    const part = async (extra) => { const seen = []; const res = await dev.sync({ chunk: 20, ...extra, onProgress: (p) => { if (p.phase === phase) { seen.push(p); if (extra.tick) extra.tick(); } } }); return { res, seen }; };
+    let t = Date.now(); const one = await part({ budgetMs: 5, now: () => t, tick: () => { t += 10; } });   // the time is up after one part
+    assert.ok(one.res.more && one.seen.length, phase + ': stopped early');
+    const total = one.seen[0].total;
+    assert.ok(one.res.remaining > 0 && one.res.remaining <= total, phase + ': says how many are left, got ' + one.res.remaining);
+    const two = await part({});
+    assert.ok(!two.res.more && two.res.remaining === 0);
+    assert.deepStrictEqual([two.seen[0].total, two.seen[0].done], [total, total - one.res.remaining], phase + ': the count goes on, it does not start again');
+    // the next change counts for itself
+    await dev.addArticle(phase + '_new'); const after = []; await dev.sync({ onProgress: (p) => { if (p.phase === 'uploading') after.push(p); } });
+    assert.ok(after[0].total < total && after[0].done === 0, 'a finished sync is forgotten: ' + JSON.stringify(after[0]));
+  }
+}
 if (CLOUD && cloud.log) assert.ok(cloud.log.some((l) => l.startsWith('POST /v1/cloud/files')) || cloud.state.noBatch, 'records came in bundles');
+if (CLOUD && cloud.log) assert.ok(cloud.log.some((l) => l.startsWith('PUT /v1/cloud/files')) || cloud.state.noBatch, 'records went out in bundles');
+// ── a bundle in which one file changed meanwhile, and one that never arrives ──
+{
+  const I = device('I'), J = device('J'); await I.sync(); await J.sync();
+  for (let i = 0; i < 5; i++) await I.addArticle('i' + i); await I.sync(); await J.sync();
+  for (let i = 0; i < 5; i++) await I.editEntry('i' + i, { title: 'from I ' + i });
+  await J.editEntry('i2', { tags: ['from J'] }); await J.sync();
+  const base = mkStore(); let broke = false;
+  const flaky = base.putMany ? { ...base, putMany: async (list) => { const done = await base.putMany(list); if (!broke) { broke = true; throw new Error('the answer was lost'); } return done; } } : base;
+  const sent = await syncEncryptedPlace({ place: { id: 'p1' }, storage: I.area, store: flaky, keys: K.keys, meta: K.meta, stampStore: I.st, adapter: I.adapter }); await I.idle();
+  assert.deepStrictEqual(sent.errors, [], 'a conflict or a lost answer is sorted out file by file');
+  assert.ok(!base.putMany || cloud.state.noBatch || broke, 'the lost answer was tried');
+  await J.sync();
+  for (let i = 0; i < 5; i++) assert.equal(J.entry('i' + i).title, 'from I ' + i);
+  assert.deepStrictEqual([I.entry('i2').tags, J.entry('i2').tags], [['from J'], ['from J']], 'both edits are kept');
+}
+// bundles are full ones: 90 records in steps of 50 go out in three requests, not in four with a rest of ten
+// and a server that gives bundles but does not take them yet gets every file on its own
+for (const noUpload of [false, true]) {
+  const other = createFakeCloud({ noUpload, noBatch: false });
+  const store = createCloudStore({ root: 'sync' }, { getToken: async () => 'session', fetchFn: other.fetchFn });
+  const made = await loadOrCreateMeta(store, { createMeta, passphrase: 'pw', iterations: 1000 });
+  const L = device('L' + noUpload); for (let i = 0; i < 90; i++) await L.addArticle('l' + i);
+  const res = await syncEncryptedPlace({ place: { id: 'p1' }, storage: L.area, store, keys: made.keys, meta: made.meta, stampStore: L.st, adapter: L.adapter, chunk: 50 }); await L.idle();
+  assert.deepStrictEqual([res.errors, res.pushed], [[], 90]);
+  const bundles = other.log.filter((l) => l.startsWith('PUT /v1/cloud/files')).length, single = other.log.filter((l) => /^PUT \/v1\/cloud\/file \S*r\//.test(l)).length;
+  assert.deepStrictEqual([bundles, single], noUpload ? [1, 90] : [3, 0], 'asked once where it is not taken, then file by file');
+}
+// the answer of the server's route as bytes, the same the Android app reads
+{
+  const { unpackFiles } = await imp('modules/syncCloud.js');
+  const vector = JSON.parse((await import('fs')).readFileSync(path.join(process.env.AISH_TESTS, 'fixtures/cloud-bundle-vector.json'), 'utf8'));
+  assert.deepStrictEqual(unpackFiles(Buffer.from(vector.answer, 'base64')).map((f) => ({ path: f.path, status: f.status, ...(f.bytes ? { etag: f.etag, bytes: Buffer.from(f.bytes).toString('base64') } : {}) })), vector.files);
+}
 console.log('TEST 200 OK');
 process.exit(0);

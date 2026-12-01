@@ -70,6 +70,18 @@ export function unpackFiles(buffer) {
     });
 }
 
+/** The request of PUT /v1/cloud/files, framed like the answer above: 4 bytes | [{ path, size, ifMatch?, ifNoneMatch? }]
+ *  as JSON | the bytes of every file, in the order of the list. */
+export function packFiles(files) {
+    const head = new TextEncoder().encode(JSON.stringify(files.map((f) => ({ path: f.path, size: f.body.length, ...(f.ifMatch ? { ifMatch: f.ifMatch } : {}), ...(f.ifNoneMatch ? { ifNoneMatch: f.ifNoneMatch } : {}) }))));
+    const out = new Uint8Array(4 + head.length + files.reduce((sum, f) => sum + f.body.length, 0));
+    new DataView(out.buffer).setUint32(0, head.length);
+    out.set(head, 4);
+    let at = 4 + head.length;
+    for (const f of files) { out.set(f.body, at); at += f.body.length; }
+    return out;
+}
+
 /** → { available, pass, used_bytes, quota_bytes, files }; { available: false } for a server without the cloud. */
 export async function cloudStatus(opts) {
     const answer = await createCloudClient({ timeoutMs: 8000, ...opts })('GET', '/v1/cloud', { missing: true });
@@ -135,6 +147,16 @@ export function createCloudStore(cfg, opts = {}) {
                 if (f.status === 'ok') out.set(path, { bytes: f.bytes, etag: bare(f.etag) });
                 else if (f.status === 'gone') out.set(path, null);
             }
+            return out;
+        },
+        /** Several files written in one request: [{ path, body, ifMatch?, ifNoneMatch? }] → Map(path → { status, etag }),
+         *  status 'ok', 'conflict', 'full', 'refused' or 'failed' for each on its own. null: a server that cannot do this yet. */
+        async putMany(list) {
+            const asked = new Map(list.map((f) => [full(f.path), f.path]));
+            const answer = await call('PUT', '/v1/cloud/files', { body: packFiles(list.map((f) => ({ ...f, path: full(f.path) }))), headers: { 'content-type': 'application/octet-stream' }, missing: true });
+            if (!answer) return null;
+            const out = new Map();
+            for (const f of answer.files || []) if (asked.has(f.path)) out.set(asked.get(f.path), { status: f.status, etag: bare(f.etag) });
             return out;
         },
         async remove(path) { return !!(await call('DELETE', fileUrl(path))).removed; },
