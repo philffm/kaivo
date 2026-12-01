@@ -8653,5 +8653,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "Bağlanıyor ve eşitleniyor. Büyük bir kitaplık birkaç dakika sürer: bu paneli açık tutun."
+  },
+  "f_easiest_afbd": {
+    "message": "En kolayı"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "Kullanmak için oturum açın."
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "Şu anda ulaşılamıyor. Yeniden denemek için basın."
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "Henüz kullanılamıyor."
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "Her şey bu cihazda şifrelenir. Kendi depolamanızla ne hesaba ne de geçişe ihtiyacınız var."
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "Burada zaten bir kitaplık var"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "Katılmak için altı sözcüğünü (veya parolanızı) girin."
+  },
+  "f_where_are_the_words_491d": {
+    "message": "Sözcükler nerede?"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "Bağlı bir cihazda: Yedekleme ve eşitleme → konumunuz → Parolayı göster."
+  },
+  "f_use_another_folder_48cd": {
+    "message": "Başka klasör kullan"
+  },
+  "f_add_a_device_d713": {
+    "message": "Cihaz ekle"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "Kodu telefonunuzdaki Kaivo ile tarayın. Sunucu giriş bilgilerinizi içerir; yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
   }
 }

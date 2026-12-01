@@ -8371,5 +8371,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "正在連接和同步。資料庫較大時需要幾分鐘：請讓此面板保持開啟。"
+  },
+  "f_easiest_afbd": {
+    "message": "最簡單"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "登入後即可使用。"
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "暫時無法連接。按此重試。"
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "暫未提供。"
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "一切都在這部裝置上加密。使用自己的儲存空間時，無需帳戶，也無需通行證。"
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "這裡已經有一個資料庫"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "輸入它的六個字詞（或你的密碼短語）即可加入。"
+  },
+  "f_where_are_the_words_491d": {
+    "message": "字詞在哪裡？"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "在已連接的裝置上：備份與同步 → 你的位置 → 顯示密碼短語。"
+  },
+  "f_use_another_folder_48cd": {
+    "message": "使用其他資料夾"
+  },
+  "f_add_a_device_d713": {
+    "message": "新增裝置"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "用手機上的 Kaivo 掃描此碼。它包含你的伺服器登入資料，請只向你自己的裝置展示。一分鐘後自動隱藏。"
   }
 }

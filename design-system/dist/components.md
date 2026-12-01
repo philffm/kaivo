@@ -205,12 +205,13 @@ Status: stable · Figma node 1258:149
 
 A row that opens a settings panel or an item (Settings home, Send & Share targets, AI apps).
 
-- CSS: `.settings-row`, `.settings-row-icon`, `.settings-row-title`, `.settings-row-sub`
+- CSS: `.settings-row`, `.settings-row-icon`, `.settings-row-title`, `.settings-row-sub`, `.mcp-chip.is-accent`
 - Source: `plugin/src/popup.html`, `plugin/src/modules/settingsNav.js`, `plugin/src/modules/sendTargets.js`
 - Variants: State (Default / Hover / Focus / Disabled)
 - Properties: Title (text), Subtitle (text), Icon (text), Show subtitle (boolean)
-- Tokens: `--accent`, `--accent-a15`, `--danger-text`, `--fs-2xl`, `--fs-base`, `--fs-sm`, `--fs-xl`, `--glass-card`, `--glass-input`, `--outline`, `--radius-md`, `--radius-sm`, `--text-muted`, `--text-primary`
+- Tokens: `--accent`, `--accent-a08`, `--accent-a15`, `--danger-text`, `--fs-2xl`, `--fs-base`, `--fs-sm`, `--fs-xl`, `--glass-card`, `--glass-input`, `--outline`, `--radius-md`, `--radius-sm`, `--text-muted`, `--text-primary`
 - Accessibility:
+  - A badge (an accent chip before the chevron) names a quality of the row, such as the easiest way; the row looks like its neighbours otherwise
   - One <button> per row, the whole row is the target
   - The subtitle states the current value
 - Do:
@@ -699,7 +700,7 @@ History, Inbox tab: links shared from the phone as one list under one heading; a
 - CSS: `.phone-head`, `.phone-card`, `.phone-row`, `.phone-card-actions`, `.phone-act`, `.row-pct`
 - Source: `plugin/src/modules/inboxView.js`
 - Variants: State (Waiting / Queued / Summarizing)
-- Tokens: `--accent`, `--accent-a12`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-md`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--radius-full`, `--radius-lg`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--tone-new-fg`
+- Tokens: `--accent`, `--accent-a12`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-base`, `--fs-md`, `--fs-sm`, `--fs-xs`, `--glass-input`, `--radius-full`, `--radius-lg`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--tone-new-fg`
 - Accessibility:
   - Each button is named by its words (visually hidden) and shows them as tooltip
   - Progress is announced as a progressbar

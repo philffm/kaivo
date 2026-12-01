@@ -8653,5 +8653,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "Verbinden en synchroniseren. Een grote bibliotheek duurt een paar minuten: houd dit paneel open."
+  },
+  "f_easiest_afbd": {
+    "message": "Het makkelijkst"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "Log in om het te gebruiken."
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "Nu niet bereikbaar. Druk om opnieuw te proberen."
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "Nog niet beschikbaar."
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "Alles wordt op dit apparaat versleuteld. Met eigen opslag heb je geen account en geen pas nodig."
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "Hier staat al een bibliotheek"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "Typ de zes woorden (of je wachtwoordzin) om mee te doen."
+  },
+  "f_where_are_the_words_491d": {
+    "message": "Waar zijn de woorden?"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "Op een verbonden apparaat: Back-up en synchronisatie → je plek → Wachtwoordzin tonen."
+  },
+  "f_use_another_folder_48cd": {
+    "message": "Andere map gebruiken"
+  },
+  "f_add_a_device_d713": {
+    "message": "Apparaat toevoegen"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "Scan de code met Kaivo op je telefoon. Hij bevat je serverlogin, toon hem dus alleen aan je eigen apparaten. Na een minuut verdwijnt hij."
   }
 }

@@ -8653,5 +8653,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "Forbinder og synkroniserer. Et stort bibliotek tager et par minutter: hold dette panel åbent."
+  },
+  "f_easiest_afbd": {
+    "message": "Nemmest"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "Log ind for at bruge den."
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "Kan ikke nås lige nu. Tryk for at prøve igen."
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "Ikke tilgængelig endnu."
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "Alt krypteres på denne enhed. Med dit eget lager behøver du hverken konto eller pas."
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "Der ligger allerede et bibliotek her"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "Skriv dets seks ord (eller din adgangsfrase) for at tilslutte dig."
+  },
+  "f_where_are_the_words_491d": {
+    "message": "Hvor er ordene?"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "På en tilsluttet enhed: Sikkerhedskopi og synk → dit sted → Vis adgangsfrase."
+  },
+  "f_use_another_folder_48cd": {
+    "message": "Brug en anden mappe"
+  },
+  "f_add_a_device_d713": {
+    "message": "Tilføj en enhed"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "Skan koden med Kaivo på din telefon. Den indeholder dit serverlogin, så vis den kun til dine egne enheder. Den skjuler sig efter et minut."
   }
 }

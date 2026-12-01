@@ -8452,5 +8452,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "Verbinden und synchronisieren. Eine große Bibliothek braucht ein paar Minuten: Lass dieses Fenster offen."
+  },
+  "f_easiest_afbd": {
+    "message": "Am einfachsten"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "Zum Nutzen anmelden."
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "Gerade nicht erreichbar. Für einen neuen Versuch drücken."
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "Noch nicht verfügbar."
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "Alles wird auf diesem Gerät verschlüsselt. Mit eigenem Speicher brauchst du weder Konto noch Pass."
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "Hier liegt schon eine Bibliothek"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "Gib ihre sechs Wörter (oder deine Passphrase) ein, um beizutreten."
+  },
+  "f_where_are_the_words_491d": {
+    "message": "Wo sind die Wörter?"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "Auf einem verbundenen Gerät: Sichern & Synchronisieren → dein Ort → Passphrase anzeigen."
+  },
+  "f_use_another_folder_48cd": {
+    "message": "Anderen Ordner verwenden"
+  },
+  "f_add_a_device_d713": {
+    "message": "Gerät hinzufügen"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "Scanne den Code mit Kaivo auf deinem Handy. Er enthält deine Server-Zugangsdaten, zeig ihn also nur deinen eigenen Geräten. Er blendet sich nach einer Minute aus."
   }
 }

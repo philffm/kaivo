@@ -8371,5 +8371,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "正在连接并同步。资料库较大时需要几分钟：请保持此面板打开。"
+  },
+  "f_easiest_afbd": {
+    "message": "最简单"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "登录后即可使用。"
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "暂时无法连接。点按重试。"
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "暂不可用。"
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "一切都在本设备上加密。使用自己的存储时，无需账户，也无需通行证。"
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "这里已经有一个资料库"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "输入它的六个单词（或你的密码短语）即可加入。"
+  },
+  "f_where_are_the_words_491d": {
+    "message": "单词在哪里？"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "在已连接的设备上：备份与同步 → 你的位置 → 显示密码短语。"
+  },
+  "f_use_another_folder_48cd": {
+    "message": "使用其他文件夹"
+  },
+  "f_add_a_device_d713": {
+    "message": "添加设备"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "用手机上的 Kaivo 扫描此码。它包含你的服务器登录信息，请只向你自己的设备展示。一分钟后自动隐藏。"
   }
 }

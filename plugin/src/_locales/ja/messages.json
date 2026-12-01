@@ -8371,5 +8371,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "接続して同期しています。大きなライブラリは数分かかります。このパネルは開いたままにしてください。"
+  },
+  "f_easiest_afbd": {
+    "message": "いちばん簡単"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "使うにはサインインしてください。"
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "現在接続できません。押すと再試行します。"
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "まだ利用できません。"
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "すべてこのデバイス上で暗号化されます。自分の保存先ならアカウントもパスも不要です。"
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "ここにはすでにライブラリがあります"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "参加するには6つの単語（またはパスフレーズ）を入力してください。"
+  },
+  "f_where_are_the_words_491d": {
+    "message": "単語はどこに？"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "接続済みのデバイスで：バックアップと同期 → 保存先 → パスフレーズを表示。"
+  },
+  "f_use_another_folder_48cd": {
+    "message": "別のフォルダーを使う"
+  },
+  "f_add_a_device_d713": {
+    "message": "デバイスを追加"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "スマートフォンのKaivoでコードを読み取ってください。サーバーのログイン情報が含まれるため、自分のデバイスにだけ見せてください。1分後に非表示になります。"
   }
 }

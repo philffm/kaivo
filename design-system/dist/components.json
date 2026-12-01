@@ -622,7 +622,8 @@
         ".settings-row",
         ".settings-row-icon",
         ".settings-row-title",
-        ".settings-row-sub"
+        ".settings-row-sub",
+        ".mcp-chip.is-accent"
       ],
       "source": [
         "plugin/src/popup.html",
@@ -660,6 +661,7 @@
         }
       },
       "a11y": [
+        "A badge (an accent chip before the chevron) names a quality of the row, such as the easiest way; the row looks like its neighbours otherwise",
         "One <button> per row, the whole row is the target",
         "The subtitle states the current value"
       ],
@@ -671,6 +673,7 @@
       ],
       "tokens": [
         "--accent",
+        "--accent-a08",
         "--accent-a15",
         "--danger-text",
         "--fs-2xl",
@@ -2124,6 +2127,7 @@
         "--focus-ring",
         "--focus-ring-inset",
         "--focus-ring-width",
+        "--fs-base",
         "--fs-md",
         "--fs-sm",
         "--fs-xs",

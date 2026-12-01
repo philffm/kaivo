@@ -53,7 +53,7 @@ function qrBox(payload) {
     const svg = box.querySelector('svg'); if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('Code for the phone')); }
     return box;
 }
-const hidePhoneCode = () => { clearTimeout(phoneCodeTimer); phoneCode = null; };
+const hidePhoneCode = () => { clearTimeout(phoneCodeTimer); phoneCode = null; shownWords = ''; };
 let formError = '';
 let fieldErr = null;          // { id, text }: the field a test or save error belongs to (shown at the field, with a summary on top)
 let focusField = '';          // after the next render, move the focus here (the field with the error)
@@ -61,6 +61,9 @@ let goal = null;              // empty state: what the person wants ({ mode, dir
 let nextPlace = '';           // a sync place that was just set up: offer the phone next
 let wiping = false;           // Kaivo Cloud is being emptied: a spinner stands where the button was
 let connecting = false;       // a place is being connected or saved, which ends with its first sync
+let looking = false;          // Kaivo Cloud was chosen: is a library there already? Asked before any words are suggested
+let deviceFromList = false;   // "Add a device" from the list (not the step right after setting a place up)
+let shownWords = '';          // the six words on the "Add a device" screen, gone with the code
 let ask = '';                 // an action waiting for its yes in the page: 'restore' | 'remove' | 'removeAll'
 let review = { placeId: '', choice: {} };   // answers to deletions from other devices: key → 'keep' | 'delete', sent on Apply
 const openFolds = new Set();  // editing: which setting sections are open
@@ -151,15 +154,16 @@ function switchRow(title, hintText, checked, onChange) {
     row.append(text, sw);
     return row;
 }
-function listRow(icon, title, sub, onClick, { chev = true, disabled = false, tag = '' } = {}) {
+function listRow(icon, title, sub, onClick, { chev = true, disabled = false, tag = '', badge = '' } = {}) {
     const b = el('button', 'settings-row'); b.type = 'button';
     if (disabled) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
     const ic = el('span', 'settings-row-icon'); ic.append(iconEl(icon, 'icon--lg'));
     const text = el('span', 'settings-row-text');
     text.append(el('span', 'settings-row-title', title), el('span', 'settings-row-sub', sub));
     b.append(ic, text);
+    if (badge) b.append(chip(badge, 'is-accent'));
     if (tag) b.append(chip(tag));
-    else if (chev) { const c = el('span', 'settings-row-chev'); c.append(iconEl('chevron-right')); b.append(c); }
+    else if (chev && !(disabled && badge)) { const c = el('span', 'settings-row-chev'); c.append(iconEl('chevron-right')); b.append(c); }
     if (onClick) b.addEventListener('click', onClick);
     return b;
 }
@@ -230,11 +234,11 @@ function statusLine(s, { live = false } = {}) {
 // ── screens ──
 let renderToken = 0;
 async function render() {
-    if (view !== 'form' && view !== 'phone' && phoneCode) hidePhoneCode();   // the code never outlives the screen it was shown on
+    if (view !== 'form' && view !== 'phone' && (phoneCode || shownWords)) hidePhoneCode();   // the code never outlives the screen it was shown on
     const root = $('syncSettings');
     if (!root) return;
     const token = ++renderToken;
-    if (view === 'add' && cloudState === null) { cloudState = { available: false }; readCloudState().then((s) => { cloudState = s; if (view === 'add') render(); }).catch(() => { cloudState = null; }); }
+    if (view === 'add' && cloudState === null) { cloudState = { available: false, why: 'checking' }; readCloudState().then((s) => { cloudState = s; if (view === 'add') render(); }).catch(() => { cloudState = { available: false, why: 'unreachable' }; if (view === 'add') render(); }); }
     if (view === 'list') cloudState = null;   // asked afresh the next time the places are offered
     const [places, status, connections, idx] = await Promise.all([svc.placesNow(), svc.statusNow(), svc.connectionsNow(), getL({ [SK.articlesIndex]: [] })]);
     const counts = {};
@@ -243,7 +247,7 @@ async function render() {
     articleTitles = new Map((idx[SK.articlesIndex] || []).map((a) => [a.id, a]));
     const frag = document.createDocumentFragment();
     if (view === 'recovery' && recovery) frag.append(...recoveryScreen());
-    else if (view === 'phone' && places.some((p) => p.id === nextPlace)) frag.append(...phoneScreen(places.find((p) => p.id === nextPlace), status[nextPlace], connections));
+    else if (view === 'phone' && places.some((p) => p.id === nextPlace)) frag.append(...phoneScreen(places.find((p) => p.id === nextPlace), status[nextPlace], connections, places));
     else if (view === 'add') frag.append(...addScreen());
     else if (view === 'form') frag.append(...formScreen(places.find((p) => p.id === editId), status[editId], counts[editId], connections, places));
     else { view = 'list'; frag.append(...listScreen(places, status, counts, connections)); }
@@ -290,6 +294,12 @@ function lapsedCard(lapsed) {   // the browser asks for a folder again after a r
     return card;
 }
 
+/** A place another device can join: the library itself (not a backup), somewhere a phone or reader can reach. */
+function forAnotherDevice(p, connections) {
+    const c = connections.find((x) => x.id === p.connectionId);
+    return p.mode === 'encrypted' && p.direction === 'twoway' && !!c && c.service !== 'folder';
+}
+
 function listScreen(places, status, counts, connections) {
     const out = [];
     if (!places.length) return out.concat(emptyScreen());
@@ -309,7 +319,10 @@ function listScreen(places, status, counts, connections) {
     now.disabled = running;
     const add = button('', 'button-secondary btn-sm', () => { goal = null; view = 'add'; render(); });
     add.append(iconEl('plus'), document.createTextNode(' ' + T('Add a place')));
-    actions.append(now, add);
+    const reachable = places.filter((p) => forAnotherDevice(p, connections));
+    actions.append(now);
+    if (reachable.length) actions.append(button(T('Add a device'), 'button-secondary btn-sm', () => { deviceFromList = true; nextPlace = reachable[0].id; hidePhoneCode(); testMsg = null; view = 'phone'; render(); }));
+    actions.append(add);
     sum.append(actions);
     out.push(sum);
     out.push(caption(TU('Places')));
@@ -360,25 +373,45 @@ function emptyScreen() {
 const ownServer = (c) => c.service !== 'folder' && c.service !== 'cloud';
 
 /**
- * Kaivo Cloud, offered to a signed-in account where the service has it: { available, pass }. Signed out, nothing is
- * asked: until a place is added, nothing leaves this device.
+ * Kaivo Cloud as it stands for this account: { available, pass, why? }, why = 'signedOut' | 'off' | 'unreachable'.
+ * Signed out, nothing is asked: until a place is added, nothing leaves this device.
  */
 let cloudState = null;
 export async function readCloudState(opts = {}) {
     const token = (await getL([SK.token]))[SK.token] || '';
-    if (!token) return { available: false, pass: false };
+    if (!token) return { available: false, pass: false, why: 'signedOut' };
     try {
         const s = await cloudStatus({ getToken: async () => token, ...opts });
-        return { available: !!s.available, pass: !!(s.pass || s.files) };
-    } catch (_) { return { available: false, pass: false }; }
+        if (!s.available) return { available: false, pass: false, why: 'off' };
+        return { available: true, pass: !!(s.pass || s.files) };
+    } catch (e) { return { available: false, pass: false, why: e && e.status === 401 ? 'signedOut' : 'unreachable' }; }
 }
 function cloudRow() {
-    if (!cloudState || !cloudState.available || (goal && goal.mode === 'readable')) return null;
-    const open = () => { openForm('', { service: 'cloud' }); };
-    const account = () => { import('./settingsNav.js').then((m) => m.openSettingsPanel('account')).catch(() => {}); };
-    if (cloudState.pass) return listRow('cloud', 'Kaivo Cloud', T('No server to set up. Encrypted before it leaves this device.'), open);
+    if (goal && goal.mode === 'readable') return null;
+    const state = cloudState || { why: 'checking' };
+    const row = (sub, onClick, extra = {}) => listRow('cloud', 'Kaivo Cloud', sub, onClick, { badge: T('Easiest'), ...extra });
+    if (state.available && state.pass) return row(T('No server to set up. Encrypted before it leaves this device.'), () => { openForm('', { service: 'cloud' }).then(lookAtCloud); });
     if (storeBuild()) return null;   // the phone's store build names nothing it does not sell in place
-    return listRow('cloud', 'Kaivo Cloud', T('Part of the Support Pass.'), account);
+    const account = () => { import('./settingsNav.js').then((m) => m.openSettingsPanel('account')).catch(() => {}); };
+    if (state.available) return row(T('Part of the Support Pass.'), account);
+    if (state.why === 'signedOut') return row(T('Sign in to use it.'), account);
+    if (state.why === 'unreachable') return row(T('Not reachable right now. Press to try again.'), () => { cloudState = null; render(); });
+    return row(state.why === 'checking' ? T('Checking…') : T('Not available yet.'), null, { disabled: true });
+}
+
+/** Kaivo Cloud was chosen: a library that is there is joined with its words, so none are suggested before this is known. */
+async function lookAtCloud() {
+    const mine = draft;
+    looking = true; render();
+    const r = await svc.test({ connectionId: mine.connectionId, connection: mine.connectionId ? undefined : { service: 'cloud' }, place: { ...mine }, secret: {} });
+    looking = false;
+    if (draft !== mine || view !== 'form') return;   // the reader went elsewhere meanwhile
+    if (r.ok) {
+        existingFlag = !!r.existing;
+        if (r.root) mine.root = r.root;
+        if (r.existing) { mine.passphrase = ''; mine.passphrase2 = ''; focusField = 'syncPassphrase'; }
+    } else setFormError(r.error.message);
+    render();
 }
 
 function addScreen() {
@@ -394,6 +427,8 @@ function addScreen() {
     out.push(folderSupported()
         ? listRow('folders', T('A folder on this computer'), T('iCloud Drive, Dropbox or a USB drive keep it in step.'), () => chooseFolder())
         : listRow('folders', T('A folder on this computer'), T('Works in Chrome and Edge on a computer.'), null, { disabled: true, tag: T('Not here') }));
+    // said only where nothing is sold: with a server of one's own, nobody needs us
+    if (!storeBuild() && !(goal && goal.mode === 'readable')) out.push(el('p', 'setting-note', T('Everything is encrypted on this device. With your own storage you need no account and no pass.')));
     return out;
 }
 
@@ -445,9 +480,10 @@ async function ensureFolderAccess(connId) {
 }
 
 function openForm(id, folder, { fix = '' } = {}) {
+    looking = !!(folder && folder.service === 'cloud');
     editId = id; view = 'form'; conflictMsg = ''; testMsg = null; formError = ''; fieldErr = null; ask = ''; draftSecret = ''; editServer = false; serverDraft = blankServer(folder && folder.service); existingFlag = null; folderName = (folder && folder.folderName) || '';
     openFolds.clear();
-    Promise.all([getL({ [SK.syncPlaces]: [] }), svc.connectionsNow()]).then(([d, conns]) => {
+    return Promise.all([getL({ [SK.syncPlaces]: [] }), svc.connectionsNow()]).then(([d, conns]) => {
         const p = id ? (d[SK.syncPlaces] || []).find((x) => x.id === id) : null;
         // Kaivo Cloud has one entry; chosen again, the same one is used. Other new places start from the reader's last own server.
         const cloud = !!(folder && folder.service === 'cloud');
@@ -463,7 +499,7 @@ function openForm(id, folder, { fix = '' } = {}) {
             openFolds.add('server');
             if (f && c && c.service !== 'folder') { editServer = true; fieldErr = { id: f, text: fix }; focusField = f; }
         }
-        render().then(refreshPreview);
+        return render().then(refreshPreview);
     });
 }
 
@@ -602,11 +638,22 @@ async function refreshHero() {
 }
 
 const cloudCodeHow = () => T('Scan the code with the camera of your iPhone: Kaivo opens there. Sign in with the same account. Show the code only to your own devices. It hides itself after a minute.');
+const serverCodeHow = () => T('Scan the code with Kaivo on your phone. It holds your server login, so show it only to your own devices. It hides itself after a minute.');
 const noWords = (cloud) => (cloud ? T('The words of this library are not kept in this browser. Type them on the other device.') : T('This place uses your own passphrase. It is not in the code: type it on the phone.'));
 
 /** Right after a sync place was set up: the next useful thing is the phone (Figma B5). The code holds the login, so it is shown on request, for a minute. */
-function phoneScreen(place, st, connections) {
-    const out = [head(T('“{name}” is set up', { name: place.name }), null)];
+function phoneScreen(place, st, connections, places = []) {
+    const leave = () => { hidePhoneCode(); nextPlace = ''; deviceFromList = false; testMsg = null; view = 'list'; render(); };
+    const out = [deviceFromList ? head(T('Add a device'), { label: '‹ ' + T('Backup & sync'), fn: leave }) : head(T('“{name}” is set up', { name: place.name }), null)];
+    const others = deviceFromList ? places.filter((p) => forAnotherDevice(p, connections)) : [];
+    if (others.length > 1) {   // several libraries: which one the other device gets
+        const pick = el('div', 'mcp-apps'); pick.setAttribute('role', 'radiogroup'); pick.setAttribute('aria-label', T('Places'));
+        for (const p of others) {
+            const b = button(p.name, 'mcp-chip' + (p.id === place.id ? ' is-selected' : ''), () => { hidePhoneCode(); testMsg = null; nextPlace = p.id; render(); });
+            b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(p.id === place.id)); pick.append(b);
+        }
+        out.push(pick);
+    }
     const s = placeStatus(place, st);
     const card = el('section', 'mcp-card');
     card.append(statusLine(s, { live: true }));
@@ -615,7 +662,7 @@ function phoneScreen(place, st, connections) {
     out.push(card);
     out.push(caption(TU('Add your phone')));
     const cloudPlace = !!(c && c.service === 'cloud');
-    out.push(el('p', 'setting-note', cloudPlace ? cloudCodeHow() : T('Scan the code in AI Summary Helper on Android: Settings → Library sync → Scan code. It holds your server login, so show it only to your own phone. It hides itself after a minute.')));
+    out.push(el('p', 'setting-note', cloudPlace ? cloudCodeHow() : serverCodeHow()));
     if (phoneCode) {
         out.push(qrBox(phoneCode.code));
         if (!phoneCode.withWords) out.push(hint(noWords(cloudPlace)));
@@ -632,9 +679,17 @@ function phoneScreen(place, st, connections) {
         }));
     }
     if (testMsg && !testMsg.ok) out.push(callout('danger', testMsg.text, { alert: true }));
+    if (shownWords) { const w = el('pre', 'sync-recovery', shownWords); w.tabIndex = 0; out.push(w); }
+    else out.push(button(T('Show passphrase'), 'mcp-link-button', async () => {
+        try {
+            const words = await svc.passphrase(place.id);
+            shownWords = words || ''; testMsg = words ? null : { ok: false, text: T('This place uses your own passphrase. It is not kept on this device, so it cannot be shown.') };
+        } catch (e) { testMsg = { ok: false, text: e.message }; }
+        render();
+    }));
     const row = el('div', 'mcp-actions');
-    row.append(button(T('Done'), 'button-primary btn-sm', () => { hidePhoneCode(); nextPlace = ''; testMsg = null; view = 'list'; render(); }),
-        button(T('Not now'), 'mcp-link-button', () => { hidePhoneCode(); nextPlace = ''; testMsg = null; view = 'list'; render(); }));
+    row.append(button(T('Done'), 'button-primary btn-sm', leave));
+    if (!deviceFromList) row.append(button(T('Not now'), 'mcp-link-button', leave));
     out.push(row);
     return out;
 }
@@ -673,6 +728,9 @@ function formScreen(place, st, count, connections = [], places = []) {
     const encrypted = draft.mode === 'encrypted';
     const isS3 = (connNow ? connNow.service : serverDraft.service) === 's3';
     const isCloud = (connNow ? connNow.service : serverDraft.service) === 'cloud';
+    const joining = !editing && encrypted && !!existingFlag;
+    if (looking && isCloud && !editing) return [head('Kaivo Cloud', { label: '‹ ' + T('Backup & sync'), fn: () => { looking = false; view = 'list'; render(); } }), busyCallout(T('Checking…'))];
+    let passStart = 0;   // where the passphrase begins: all that is above it is settled once a library was found
     const out = [head(editing ? draft.name : isCloud ? 'Kaivo Cloud' : isFolder ? T('A folder on this computer') : isS3 ? T('S3-compatible') : T('Nextcloud / WebDAV'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
     if (editing) out.push(heroNode(place, st, count));
     // editing: the settings fold into sections (title + current value), so the place leads with its status and stays short
@@ -765,15 +823,11 @@ function formScreen(place, st, count, connections = [], places = []) {
         }
         out.push(hint(draft.direction === 'push' ? T('This device writes everything to the place and never reads it back. Restore from it when you need it.') : T('Your articles, highlights, notes, collections, summaries and full texts, kept in step on every device that joins with the same passphrase.')));
         if (!editing) {
-            out.push(caption(TU('Passphrase')));
-            if (existingFlag) out.push(el('div', 'explanatory-card', T('This folder already holds an encrypted library. Enter its passphrase (the words you saved).')));
+            passStart = out.length;
+            if (!existingFlag) out.push(caption(TU('Passphrase')));
             if (existingFlag) {
+                out.push(el('p', 'setting-note', T('Enter its six words (or your passphrase) to join it.')));
                 out.push(field('syncPassphrase', T('Passphrase'), draft.passphrase, { type: 'password', onInput: (v) => { draft.passphrase = v; } }));
-                // without the words nobody can open what is there: the one way on is to delete it and start over
-                if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivo Cloud…'), () => {
-                    existingFlag = null; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
-                    testMsg = { ok: true, text: T('Deleted. These are new words: save them, then press Connect.') };
-                }));
             } else if (!draft.ownPass) {
                 // a new place: six random words, strong and easy to type on another device
                 if (!draft.passphrase) { draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; }
@@ -827,7 +881,7 @@ function formScreen(place, st, count, connections = [], places = []) {
             }
             if (phoneCode) {
                 out.push(qrBox(phoneCode.code));
-                out.push(el('div', 'explanatory-card sync-warn', isCloud ? cloudCodeHow() : T('Scan it with AI Summary Helper on your phone: Settings → Library sync → Scan code. The code holds your server login, so show it only to your own phone. It hides itself after a minute.')));
+                out.push(el('div', 'explanatory-card sync-warn', isCloud ? cloudCodeHow() : serverCodeHow()));
                 if (!phoneCode.withWords) out.push(hint(noWords(isCloud)));
                 out.push(...readerCodeRow(phoneCode.code, isCloud));
                 out.push(button(T('Hide code'), 'button-secondary btn-sm', () => { hidePhoneCode(); render(); }));
@@ -892,6 +946,9 @@ function formScreen(place, st, count, connections = [], places = []) {
         out.length = 0;
         out.push(...top, caption(TU('Settings')), ...folded);
     }
+    if (joining) {
+        out.splice(0, passStart, head(T('A library is already here'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } }));
+    }
     // an error: a summary on top (role=alert) and, when the form shows it, at the field that caused it
     if (formError) out.splice(editing ? 2 : 1, 0, callout('danger', formError, { alert: true, title: fieldErr ? T('Check the field marked below.') : '' }));
     if (testMsg) { const m = el('p', 'setting-note' + (testMsg.ok ? '' : ' phone-inbox-error'), testMsg.text); m.setAttribute('role', 'status'); out.push(m); }
@@ -923,7 +980,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                     if (!t.ok) throw new Error(t.error.message);
                     existingFlag = !!t.existing;
                     if (t.root) draft.root = t.root;
-                    if (t.existing) { if (!draft.ownPass) { draft.passphrase = ''; draft.passphrase2 = ''; } busy = false; connecting = false; testMsg = { ok: true, text: T('This folder already holds an encrypted library. Enter its passphrase below, then press Connect again.') }; render(); return; }
+                    if (t.existing) { if (!draft.ownPass) { draft.passphrase = ''; draft.passphrase2 = ''; } busy = false; connecting = false; testMsg = null; focusField = 'syncPassphrase'; render(); return; }
                 }
                 if (!existingFlag && draft.passphrase !== draft.passphrase2) throw new Error(T('The two passphrases are not the same.'));
             }
@@ -934,7 +991,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 const p = await svc.add(request()); await sendToWorker({ action: 'syncNow', placeId: p.id });
                 // a new sync library on a server, or any connection to Kaivo Cloud: the phone is the next useful thing
                 nextPlace = p.mode === 'encrypted' && p.direction === 'twoway' && (isCloud || (p.newLibrary && !isFolder)) ? p.id : '';
-                goal = null;
+                goal = null; deviceFromList = false;
                 if (p.newLibrary && !draft.ownPass) { recovery = { name: p.name, words: draft.passphrase }; view = 'recovery'; } else view = nextPlace ? 'phone' : 'list';   // the suggested words are the one key to save; an own passphrase is already known to the person who typed it
             }
             if (view === 'form') view = 'list';
@@ -943,8 +1000,23 @@ function formScreen(place, st, count, connections = [], places = []) {
         busy = false; connecting = false; render();
     });
     if (connecting) { save.disabled = true; test.disabled = true; out.push(busyCallout(T('Connecting and syncing. A large library takes a few minutes: keep this panel open.'))); }
-    actions.append(test, save);
+    // trying the address first helps with a server of one's own; the cloud has nothing to try
+    if (!joining && !isCloud) actions.append(test);
+    actions.append(save);
     out.push(actions);
+    if (joining) {
+        out.push(caption(TU('Where are the words?')));
+        out.push(el('p', 'setting-note', T('On a connected device: Backup & sync → your place → Show passphrase.')));
+        // without the words nobody can open what is there: start over beside it, or (our storage) delete it
+        if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivo Cloud…'), () => {
+            existingFlag = null; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
+            testMsg = { ok: true, text: T('Deleted. These are new words: save them, then press Connect.') };
+        }));
+        else out.push(button(T('Use another folder'), 'mcp-link-button', () => {
+            if (isFolder && !connNow) { chooseFolder(serverDraft.flavor || ''); return; }
+            existingFlag = null; testMsg = null; formError = ''; fieldErr = null; draft.passphrase = ''; focusField = 'syncRoot'; render();
+        }));
+    }
 
     if (editing) {
         out.push(el('h3', 'settings-caption', TU('Danger zone')));

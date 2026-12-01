@@ -8653,5 +8653,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "กำลังเชื่อมต่อและซิงก์ คลังขนาดใหญ่ใช้เวลาสองสามนาที: เปิดแผงนี้ค้างไว้"
+  },
+  "f_easiest_afbd": {
+    "message": "ง่ายที่สุด"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "ลงชื่อเข้าใช้เพื่อใช้งาน"
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "ติดต่อไม่ได้ในขณะนี้ กดเพื่อลองอีกครั้ง"
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "ยังไม่พร้อมใช้งาน"
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "ทุกอย่างเข้ารหัสบนอุปกรณ์นี้ หากใช้ที่เก็บของคุณเอง ไม่ต้องมีบัญชีหรือพาส"
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "ที่นี่มีคลังอยู่แล้ว"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "ป้อนคำหกคำ (หรือวลีรหัสผ่านของคุณ) เพื่อเข้าร่วม"
+  },
+  "f_where_are_the_words_491d": {
+    "message": "คำอยู่ที่ไหน"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "บนอุปกรณ์ที่เชื่อมต่อแล้ว: สำรองและซิงก์ → ที่ของคุณ → แสดงวลีรหัสผ่าน"
+  },
+  "f_use_another_folder_48cd": {
+    "message": "ใช้โฟลเดอร์อื่น"
+  },
+  "f_add_a_device_d713": {
+    "message": "เพิ่มอุปกรณ์"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "สแกนรหัสด้วย Kaivo บนโทรศัพท์ของคุณ รหัสมีข้อมูลเข้าสู่ระบบเซิร์ฟเวอร์ จึงแสดงให้อุปกรณ์ของคุณเองเท่านั้น รหัสจะซ่อนหลังหนึ่งนาที"
   }
 }

@@ -109,11 +109,13 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   const { readCloudState } = await imp('modules/syncView.js');
   const asked = createFakeCloud();
   globalThis.chrome = { storage: { local: { get: (k, cb) => cb({}) } } };
-  assert.deepEqual(await readCloudState({ fetchFn: asked.fetchFn }), { available: false, pass: false });
+  assert.deepEqual(await readCloudState({ fetchFn: asked.fetchFn }), { available: false, pass: false, why: 'signedOut' });
   assert.equal(asked.log.length, 0);
   globalThis.chrome = { storage: { local: { get: (k, cb) => cb({ [SK.token]: 'session' }) } } };
   assert.deepEqual(await readCloudState({ fetchFn: asked.fetchFn }), { available: true, pass: true });
-  assert.deepEqual(await readCloudState({ fetchFn: createFakeCloud({ available: false }).fetchFn }), { available: false, pass: false });
+  assert.deepEqual(await readCloudState({ fetchFn: createFakeCloud({ available: false }).fetchFn }), { available: false, pass: false, why: 'off' });
+  assert.deepEqual(await readCloudState({ fetchFn: async () => { throw new Error('offline'); } }), { available: false, pass: false, why: 'unreachable' });
+  assert.equal((await readCloudState({ fetchFn: createFakeCloud({ token: 'another' }).fetchFn })).why, 'signedOut');
 }
 console.log('TEST 310 OK');
 process.exit(0);

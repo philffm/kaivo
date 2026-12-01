@@ -44,14 +44,19 @@ click(byText('button', 'Sync my devices')); await wait();
 assert.match(text(), /Where should your library live/);
 assert.ok(document.querySelector('#settingsPanel-sync .settings-panel-head').hidden, 'one header per screen: the add screen brings its own');
 let rows = [...root().querySelectorAll('.settings-row')];
-assert.equal(rows.length, 4);
+assert.equal(rows.length, 5);
+// Kaivo Cloud stands among the others, marked as the easiest and saying what it needs; signed out nothing is asked
+assert.match(rows[0].textContent, /Kaivo Cloud.*Sign in to use it\..*Easiest|Kaivo Cloud.*Easiest.*Sign in to use it\./);
+assert.ok(!rows[0].disabled && rows[0].className === rows[1].className, 'drawn like its neighbours');
+assert.match(text(), /With your own storage you need no account and no pass/);
+rows = rows.slice(1);
 assert.ok(!rows[0].disabled && !rows[1].disabled && rows[2].disabled && rows[3].disabled, 'WebDAV and S3 are available; Syncthing and the folder need a browser that can pick one');
 assert.match(rows[2].textContent, /Syncthing/);
 assert.match(rows[1].textContent, /S3-compatible/);
 // the S3 row opens a form with bucket, region and access key (not a folder form)
 click(rows[1]); await wait(100);
 assert.ok($('syncBucket') && $('syncRegion') && $('syncUser') && $('syncUrl'), 'S3 fields'); assert.match(root().textContent, /Access key ID/); assert.match(root().textContent, /Secret access key/);
-click(byText('button', 'Backup & sync')); await wait(60); click(byText('button', 'Sync my devices')); await wait(60); rows = [...root().querySelectorAll('.settings-row')];
+click(byText('button', 'Backup & sync')); await wait(60); click(byText('button', 'Sync my devices')); await wait(60); rows = [...root().querySelectorAll('.settings-row')].slice(1);
 click(rows[0]); await wait(80);
 
 // form: a new place starts encrypted (the safe choice) and asks for a passphrase twice; Readable is one tap away
@@ -145,7 +150,7 @@ assert.equal(store[SK.syncSecrets][connId].password, 'secret', 'an empty passwor
 
 // a second folder on the same server: pick the server, no login typed, everything for a backup
 click(byText('button', 'Add a place')); await wait(80);
-click(root().querySelectorAll('.settings-row')[0]); await wait(120);
+click(byText('.settings-row', 'Nextcloud / WebDAV')); await wait(120);
 assert.ok(root().querySelector('.mcp-chip.is-selected').textContent.includes('My site'), 'the server you already have is preselected');
 assert.ok(!$('syncPass'), 'no login fields for an existing server');
 click(root().querySelectorAll('.mcp-tile')[1]); await wait(80);   // Readable

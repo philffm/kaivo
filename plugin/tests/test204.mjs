@@ -19,7 +19,7 @@ store[SK.articlesIndex] = [{ id: 'a1', url: 'https://x.test/a1', title: 'One', t
 store[articleRecKey('a1')] = { content: 'c', summary: 's' };
 document.getElementById('settingsPanel-sync').hidden = false;   // shown, as when it is open (focus moves only inside what is shown)
 V.initSyncView(); await until(() => byText('button', 'Sync my devices'));
-click(byText('button', 'Sync my devices')); await until(() => /Where should your library live/.test(text())); click(root().querySelectorAll('.settings-row')[0]); await until(() => $('syncServerName'));
+click(byText('button', 'Sync my devices')); await until(() => /Where should your library live/.test(text())); click(byText('.settings-row', 'Nextcloud / WebDAV')); await until(() => $('syncServerName'));
 
 // the server, then the choices: encrypted is on, "Sync my devices" is the default
 type('syncServerName', 'Cloud'); type('syncUrl', 'https://cloud.test/dav/'); type('syncUser', 'phil'); type('syncPass', 'secret');
@@ -69,7 +69,17 @@ assert.ok(!JSON.stringify(store[SK.syncPlaces]).includes(words), 'the passphrase
 assert.ok(root().querySelector('.settings-row'), 'back at the list');
 
 // a second place in the same folder name: the folder already holds a library, so it is joined, not created
-click(byText('button', 'Add a place')); await until(() => root().querySelectorAll('.settings-row').length === 3); click(root().querySelectorAll('.settings-row')[0]); await until(() => $('syncName') && $('syncPassphrase'));
+click(byText('button', 'Add a place')); await until(() => byText('.settings-row', 'Nextcloud / WebDAV')); click(byText('.settings-row', 'Nextcloud / WebDAV')); await until(() => $('syncName') && $('syncWords'));
+// one Connect is enough: the folder already holds a library, so its own screen asks for the words
+type('syncName', 'Again'); type('syncRoot', 'sync');
+click(byText('button', 'Connect')); await until(() => /A library is already here/.test(text()));
+assert.ok($('syncPassphrase') && !$('syncName') && !$('syncRoot') && !$('syncWords') && !byText('button', 'Test connection'), 'the words, and nothing that is settled');
+assert.ok(!/press Connect again/.test(text()));
+assert.match(text(), /Where are the words\?/i); assert.match(text(), /Backup & sync → your place → Show passphrase/);
+assert.ok(!byText('button', 'Delete everything in Kaivo Cloud'), 'a server of one’s own is not emptied from here');
+// another folder instead: back to the form, nothing saved
+click(byText('button', 'Use another folder')); await until(() => $('syncRoot') && $('syncWords'));
+assert.equal(store[SK.syncPlaces].length, 1);
 type('syncName', 'Again'); type('syncRoot', 'sync');
 click(byText('button', 'Test connection')); await until(() => /already holds/.test(text()));
 assert.match(text(), /already holds an encrypted library/);
@@ -92,4 +102,16 @@ assert.equal(root().querySelectorAll('.settings-row').length, 2);
 click(root().querySelector('.settings-row')); await until(() => byText('button', 'Show passphrase'));
 click(byText('button', 'Show passphrase')); await until(() => /Passphrase: /.test(text()));
 assert.ok(text().includes(words), 'the suggested words are shown again'); assert.ok(!/recovery key/i.test(text()));
+// "Add a device" from the list: the code on request, the words on request, and both gone on the way back
+click(byText('button', 'Backup & sync')); await until(() => byText('button', 'Add a device'));
+click(byText('button', 'Add a device')); await until(() => /Add a device/.test(text()) && byText('button', 'Show code for the phone'));
+assert.ok(!/is set up/.test(text()) && !byText('button', 'Not now') && !root().querySelector('.phone-inbox-qr'));
+assert.equal(root().querySelectorAll('[role="radiogroup"] .mcp-chip').length, 2, 'two libraries: which one');
+assert.match(text(), /Scan the code with Kaivo on your phone/);
+click(byText('button', 'Show passphrase')); await until(() => root().querySelector('.sync-recovery'));
+assert.equal(root().querySelector('.sync-recovery').textContent, words);
+click(byText('button', 'Show code for the phone')); await until(() => root().querySelector('.phone-inbox-qr'));
+click(byText('button', 'Done')); await until(() => byText('button', 'Add a device'));
+click(byText('button', 'Add a device')); await until(() => byText('button', 'Show code for the phone'));
+assert.ok(!root().querySelector('.phone-inbox-qr') && !root().querySelector('.sync-recovery'), 'nothing kept on the screen');
 console.log('TEST 204 OK'); process.exit(0);

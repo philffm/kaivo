@@ -8371,5 +8371,41 @@
   },
   "f_connecting_and_syncing_a_lar_563d": {
     "message": "جارٍ الاتصال والمزامنة. تستغرق المكتبة الكبيرة بضع دقائق: أبقِ هذه اللوحة مفتوحة."
+  },
+  "f_easiest_afbd": {
+    "message": "الأسهل"
+  },
+  "f_sign_in_to_use_it_8cee": {
+    "message": "سجّل الدخول لاستخدامه."
+  },
+  "f_not_reachable_right_now_pres_6c96": {
+    "message": "يتعذر الوصول الآن. اضغط للمحاولة مجددًا."
+  },
+  "f_not_available_yet_bbd7": {
+    "message": "غير متاح بعد."
+  },
+  "f_everything_is_encrypted_on_t_756b": {
+    "message": "يُشفَّر كل شيء على هذا الجهاز. مع تخزينك الخاص لا تحتاج إلى حساب ولا إلى بطاقة الدعم."
+  },
+  "f_a_library_is_already_here_9c2d": {
+    "message": "توجد مكتبة هنا بالفعل"
+  },
+  "f_enter_its_six_words_or_your__8c83": {
+    "message": "أدخل كلماتها الست (أو عبارة المرور) للانضمام إليها."
+  },
+  "f_where_are_the_words_491d": {
+    "message": "أين الكلمات؟"
+  },
+  "f_on_a_connected_device_backup_6078": {
+    "message": "على جهاز متصل: النسخ والمزامنة ← موقعك ← إظهار عبارة المرور."
+  },
+  "f_use_another_folder_48cd": {
+    "message": "استخدام مجلد آخر"
+  },
+  "f_add_a_device_d713": {
+    "message": "إضافة جهاز"
+  },
+  "f_scan_the_code_with_kaivo_on__7e53": {
+    "message": "امسح الرمز بتطبيق Kaivo على هاتفك. يحتوي على بيانات دخول خادمك، فلا تعرضه إلا على أجهزتك. يختفي بعد دقيقة."
   }
 }
