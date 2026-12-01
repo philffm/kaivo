@@ -8018,8 +8018,17 @@
   "f_look_0bb6": {
     "message": "风格"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "用于装有 KOReader 的电子阅读器：将 kaivo-library.txt 复制到其主文件夹，然后选择 Tools → AISH library → Connect with a code。该文件包含你的登录信息：之后请从这台电脑上删除。"
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "用于装有 KOReader 的电子阅读器：将 kaivo-library.txt 复制到其主文件夹，然后选择 Tools → Kaivo library → Connect with a code。该文件包含你的登录信息：之后请从这台电脑上删除。"
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "用 iPhone 相机扫描此码：Kaivo 会在手机上打开。使用同一账户登录。请只向你自己的设备展示此码。一分钟后自动隐藏。"
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "此浏览器没有保存该资料库的单词。请在另一台设备上输入。"
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "用于装有 KOReader 的电子阅读器：将 kaivo-library.txt 复制到其主文件夹，然后选择 Tools → Kaivo library → Connect with a code。阅读器会要求你登录。之后请从这台电脑上删除该文件。"
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "配对 kaivo-mcp"

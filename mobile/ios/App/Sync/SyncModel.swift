@@ -108,7 +108,7 @@ final class SyncModel {
         problem = nil
     }
 
-    func connect() async {
+    func connect(account: String? = nil) async {
         guard let sync, let offer, !fetching else { return }
         problem = nil
         joining = true
@@ -119,7 +119,7 @@ final class SyncModel {
             if offer.info.service == "folder", let chosen {
                 try await sync.joinFolder(bookmark: chosen, root: offer.info.folder, name: offer.info.server, passphrase: passphrase)
             } else {
-                try await sync.join(code: offer.code, passphrase: passphrase)
+                try await sync.join(code: offer.code, passphrase: passphrase, account: account)
             }
         } catch {
             problem = Problem(error)

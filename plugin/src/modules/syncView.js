@@ -71,12 +71,15 @@ const serverOf = (c) => ({ name: c.name, url: c.url || '', username: c.username 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function button(label, cls, onClick) { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', onClick); return b; }
 /** An e-reader cannot scan the code: KOReader's AISH plugin reads it from a file named kaivo-library.txt in its home folder. */
-function readerCodeRow(code) {
+/** `cloud`: the code of a Kaivo Cloud place holds no login. */
+function readerCodeRow(code, cloud = false) {
     const save = button(T('Save code as file (KOReader)'), 'button-secondary btn-sm', () => {
         const a = el('a'); a.href = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/plain' })); a.download = 'kaivo-library.txt';
         document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     });
-    return [save, hint(T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → AISH library → Connect with a code. The file holds your login: delete it from this computer afterwards.'))];
+    return [save, hint(cloud
+        ? T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The reader asks you to sign in. Delete the file from this computer afterwards.')
+        : T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The file holds your login: delete it from this computer afterwards.'))];
 }
 function chip(label, cls = '') { return el('span', 'mcp-chip ' + cls, label); }
 function hint(text) { return el('p', 'mcp-row-hint', text); }
@@ -595,6 +598,9 @@ async function refreshHero() {
     if (focused) { const b = [...$('syncHero').querySelectorAll('button')].find((x) => (x.getAttribute('aria-label') || x.textContent) === focused); if (b) b.focus(); }   // a choice in the review keeps the focus where it was
 }
 
+const cloudCodeHow = () => T('Scan the code with the camera of your iPhone: Kaivo opens there. Sign in with the same account. Show the code only to your own devices. It hides itself after a minute.');
+const noWords = (cloud) => (cloud ? T('The words of this library are not kept in this browser. Type them on the other device.') : T('This place uses your own passphrase. It is not in the code: type it on the phone.'));
+
 /** Right after a sync place was set up: the next useful thing is the phone (Figma B5). The code holds the login, so it is shown on request, for a minute. */
 function phoneScreen(place, st, connections) {
     const out = [head(T('“{name}” is set up', { name: place.name }), null)];
@@ -605,11 +611,12 @@ function phoneScreen(place, st, connections) {
     card.append(hint([c && c.name, place.root, T('encrypted'), place.direction === 'push' ? T('backup only') : T('two-way')].filter(Boolean).join(' · ')));
     out.push(card);
     out.push(caption(TU('Add your phone')));
-    out.push(el('p', 'setting-note', T('Scan the code in AI Summary Helper on Android: Settings → Library sync → Scan code. It holds your server login, so show it only to your own phone. It hides itself after a minute.')));
+    const cloudPlace = !!(c && c.service === 'cloud');
+    out.push(el('p', 'setting-note', cloudPlace ? cloudCodeHow() : T('Scan the code in AI Summary Helper on Android: Settings → Library sync → Scan code. It holds your server login, so show it only to your own phone. It hides itself after a minute.')));
     if (phoneCode) {
         out.push(qrBox(phoneCode.code));
-        if (!phoneCode.withWords) out.push(hint(T('This place uses your own passphrase. It is not in the code: type it on the phone.')));
-        out.push(...readerCodeRow(phoneCode.code));
+        if (!phoneCode.withWords) out.push(hint(noWords(cloudPlace)));
+        out.push(...readerCodeRow(phoneCode.code, cloudPlace));
         out.push(button(T('Hide code'), 'button-secondary btn-sm', () => { hidePhoneCode(); render(); }));
     } else {
         out.push(button(T('Show code for the phone'), 'button-secondary btn-sm', async () => {
@@ -764,14 +771,14 @@ function formScreen(place, st, count, connections = [], places = []) {
             sec('keys', 'Passphrase, phone and restore', T('Show the words · code for the phone · restore'));
             const row = el('div', 'mcp-actions');
             row.append(button(T('Show passphrase'), 'button-secondary btn-sm', async () => { try { const words = await svc.passphrase(editId); testMsg = words ? { ok: true, text: T('Passphrase: {k}. Keep it somewhere safe.', { k: words }) } : { ok: false, text: T('This place uses your own passphrase. It is not kept on this device, so it cannot be shown.') }; } catch (e) { testMsg = { ok: false, text: e.message }; } render(); }),
-                ...(isCloud ? [] : [button(T('Show code for the phone'), 'button-secondary btn-sm', async () => {
+                button(T('Show code for the phone'), 'button-secondary btn-sm', async () => {
                     try {
                         const code = await svc.phoneCode(editId);
                         phoneCode = { code, withWords: /[?&]w=/.test(code) }; testMsg = null;
                         clearTimeout(phoneCodeTimer); phoneCodeTimer = setTimeout(() => { hidePhoneCode(); render(); }, 60000);
                     } catch (e) { hidePhoneCode(); testMsg = { ok: false, text: e.message }; }
                     render();
-                })]),
+                }),
                 button(T('Restore from here…'), 'button-secondary btn-sm', () => { ask = ask === 'restore' ? '' : 'restore'; openFolds.add('keys'); render(); }));
             out.push(row);
             if (ask === 'restore') {   // asked in the page, with what it does, instead of a browser dialog (WCAG 3.3.4)
@@ -786,9 +793,9 @@ function formScreen(place, st, count, connections = [], places = []) {
             }
             if (phoneCode) {
                 out.push(qrBox(phoneCode.code));
-                out.push(el('div', 'explanatory-card sync-warn', T('Scan it with AI Summary Helper on your phone: Settings → Library sync → Scan code. The code holds your server login, so show it only to your own phone. It hides itself after a minute.')));
-                if (!phoneCode.withWords) out.push(hint(T('This place uses your own passphrase. It is not in the code: type it on the phone.')));
-                out.push(...readerCodeRow(phoneCode.code));
+                out.push(el('div', 'explanatory-card sync-warn', isCloud ? cloudCodeHow() : T('Scan it with AI Summary Helper on your phone: Settings → Library sync → Scan code. The code holds your server login, so show it only to your own phone. It hides itself after a minute.')));
+                if (!phoneCode.withWords) out.push(hint(noWords(isCloud)));
+                out.push(...readerCodeRow(phoneCode.code, isCloud));
                 out.push(button(T('Hide code'), 'button-secondary btn-sm', () => { hidePhoneCode(); render(); }));
             }
         }
@@ -889,7 +896,8 @@ function formScreen(place, st, count, connections = [], places = []) {
                 await svc.update(editId, draft); await sendToWorker({ action: 'syncNow', placeId: editId });
             } else {
                 const p = await svc.add(request()); await sendToWorker({ action: 'syncNow', placeId: p.id });
-                nextPlace = p.newLibrary && p.mode === 'encrypted' && p.direction === 'twoway' && !isFolder && !isCloud ? p.id : '';   // a new sync library on a server: the phone is the next useful thing
+                // a new sync library on a server, or any connection to Kaivo Cloud: the phone is the next useful thing
+                nextPlace = p.mode === 'encrypted' && p.direction === 'twoway' && (isCloud || (p.newLibrary && !isFolder)) ? p.id : '';
                 goal = null;
                 if (p.newLibrary && !draft.ownPass) { recovery = { name: p.name, words: draft.passphrase }; view = 'recovery'; } else view = nextPlace ? 'phone' : 'list';   // the suggested words are the one key to save; an own passphrase is already known to the person who typed it
             }

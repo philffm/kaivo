@@ -57,6 +57,13 @@ assert.ok(made.newLibrary && fresh.files.has('aish-sync/meta.json'));
 await svc.add({ connectionId: CLOUD_CONNECTION.id, place: { name: 'Backup', root: 'backup', mode: 'encrypted', direction: 'push', passphrase: suggest() }, secret: {} });
 await add({ passphrase: words, ackBackup: true, root: 'aish-sync' });   // chosen again: joins, and there is still one entry
 assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').length, 1);
+// the code for a phone or an e-reader: the words and the folder, never the session
+{
+  const { parsePhoneCode } = await imp('modules/syncPhoneCode.js');
+  const code = await svc.phoneCode(made.id);
+  assert.ok(code.startsWith('aish-library://v1?k=cloud&r=aish-sync&w=') && !code.includes('session') && !/[?&][unp]=/.test(code), code);
+  assert.deepEqual(parsePhoneCode(code), { kind: 'cloud', url: '', username: '', password: '', root: 'aish-sync', words });
+}
 // the settings screen offers it to a signed-in account only, and asks nothing while signed out
 {
   const { readCloudState } = await imp('modules/syncView.js');

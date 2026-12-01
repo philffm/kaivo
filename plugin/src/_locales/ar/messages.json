@@ -8018,8 +8018,17 @@
   "f_look_0bb6": {
     "message": "النمط"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → AISH library → Connect with a code. يحتوي الملف على بيانات دخولك: احذفه من هذا الحاسوب بعد ذلك."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivo library → Connect with a code. يحتوي الملف على بيانات دخولك: احذفه من هذا الحاسوب بعد ذلك."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "امسح الرمز بكاميرا iPhone: يُفتح Kaivo هناك. سجّل الدخول بالحساب نفسه. لا تعرض الرمز إلا على أجهزتك. يختفي بعد دقيقة."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "كلمات هذه المكتبة غير محفوظة في هذا المتصفح. اكتبها على الجهاز الآخر."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivo library → Connect with a code. سيطلب منك القارئ تسجيل الدخول. احذف الملف من هذا الحاسوب بعد ذلك."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "اقرن kaivo-mcp"

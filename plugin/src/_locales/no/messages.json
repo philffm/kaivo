@@ -8300,8 +8300,17 @@
   "f_look_0bb6": {
     "message": "Stil"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "For en lesebrett med KOReader: kopier kaivo-library.txt til hjemmemappen, og velg deretter Tools → AISH library → Connect with a code. Filen inneholder påloggingen din: slett den fra denne datamaskinen etterpå."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "For en lesebrett med KOReader: kopier kaivo-library.txt til hjemmemappen, og velg deretter Tools → Kaivo library → Connect with a code. Filen inneholder påloggingen din: slett den fra denne datamaskinen etterpå."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "Skann koden med kameraet på iPhonen din: Kaivo åpnes der. Logg på med samme konto. Vis koden bare til dine egne enheter. Den skjules etter et minutt."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "Ordene til dette biblioteket lagres ikke i denne nettleseren. Skriv dem inn på den andre enheten."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "For en lesebrett med KOReader: kopier kaivo-library.txt til hjemmemappen, og velg deretter Tools → Kaivo library → Connect with a code. Lesebrettet ber deg logge på. Slett filen fra denne datamaskinen etterpå."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Koble til kaivo-mcp"

@@ -8300,8 +8300,17 @@
   "f_look_0bb6": {
     "message": "สไตล์"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "สำหรับเครื่องอ่านที่มี KOReader: คัดลอก kaivo-library.txt ไปยังโฟลเดอร์หลัก แล้วเลือก Tools → AISH library → Connect with a code ไฟล์นี้มีข้อมูลเข้าสู่ระบบของคุณ: ลบออกจากคอมพิวเตอร์นี้ภายหลัง"
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "สำหรับเครื่องอ่านที่มี KOReader: คัดลอก kaivo-library.txt ไปยังโฟลเดอร์หลัก แล้วเลือก Tools → Kaivo library → Connect with a code ไฟล์นี้มีข้อมูลเข้าสู่ระบบของคุณ: ลบออกจากคอมพิวเตอร์นี้ภายหลัง"
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "สแกนรหัสด้วยกล้อง iPhone ของคุณ แล้ว Kaivo จะเปิดขึ้น ลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน แสดงรหัสให้อุปกรณ์ของคุณเองเท่านั้น รหัสจะซ่อนหลังหนึ่งนาที"
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "คำของคลังนี้ไม่ได้เก็บไว้ในเบราว์เซอร์นี้ พิมพ์คำเหล่านั้นบนอุปกรณ์อีกเครื่อง"
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "สำหรับเครื่องอ่านที่มี KOReader: คัดลอก kaivo-library.txt ไปยังโฟลเดอร์หลัก แล้วเลือก Tools → Kaivo library → Connect with a code เครื่องอ่านจะขอให้คุณลงชื่อเข้าใช้ จากนั้นลบไฟล์ออกจากคอมพิวเตอร์นี้"
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "จับคู่ kaivo-mcp"

@@ -114,10 +114,13 @@ struct LibrarySync {
     var backupBeforeJoin: URL { folder.appending(path: "library.before-join.sqlite") }
 
     /// `code`: what the browser shows for a phone (aish-library://…). The passphrase may be part of it.
-    func join(code: String, passphrase: String = "") async throws {
+    /// `account`: the signed-in account, which a code of Kaivo Cloud needs.
+    func join(code: String, passphrase: String = "", account: String? = nil) async throws {
         let target = backupBeforeJoin, storage = storage
         try await host.read { _ in try storage.backup(to: target) }
-        _ = try await host.run("return sync.join(input);", input: ["code": code, "passphrase": passphrase])
+        var input = ["code": code, "passphrase": passphrase]
+        if let account { input["account"] = account }
+        _ = try await host.run("return sync.join(input);", input: input)
     }
 
     /// Ends a run that has a time limit after its current step.

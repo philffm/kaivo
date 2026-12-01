@@ -60,11 +60,13 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
      * Joins the library the browser made, from the code it shows for a phone. The app never makes one: a folder without a
      * library is refused before anything is written there. One library at a time: a new one takes the place of the old.
      */
-    async function join({ code, passphrase }) {
+    async function join({ code, passphrase, account }) {
         const given = parsePhoneCode(code);
         if (!given) throw new Error('This is not a Kaivo library code.');
         const words = passphrase || given.words || '';
         if (!words) throw new Error('Enter the passphrase of the library.');
+        // a code of Kaivo Cloud holds no login: the account signed in here is the login
+        if (given.kind === 'cloud') return joinCloud({ passphrase: words, account, root: given.root });
         const connection = cleanConnection({
             service: given.kind, url: given.url, username: given.username,
             ...(given.kind === 's3' ? { bucket: given.bucket, region: given.region } : {}),
@@ -102,23 +104,23 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     }
 
     const CLOUD_ROOT = 'aish-sync';
-    const cloudStore = () => stores(CLOUD_CONNECTION, { root: CLOUD_ROOT });
+    const cloudStore = (root = CLOUD_ROOT) => stores(CLOUD_CONNECTION, { root });
     /** Whether the account's cloud already holds a library. */
-    async function cloudLibrary() {
-        return { exists: !!(await cloudStore().get('meta.json')) };
+    async function cloudLibrary(root) {
+        return { exists: !!(await cloudStore(root).get('meta.json')) };
     }
-    async function connectCloud(passphrase, account) {
+    async function connectCloud(passphrase, account, root = CLOUD_ROOT) {
         const before = await service.placesNow();
-        const place = await service.add({ connection: { service: 'cloud' }, secret: {}, place: { name: CLOUD_CONNECTION.name, mode: 'encrypted', direction: 'twoway', root: CLOUD_ROOT, passphrase, ackBackup: true } });
+        const place = await service.add({ connection: { service: 'cloud' }, secret: {}, place: { name: CLOUD_CONNECTION.name, mode: 'encrypted', direction: 'twoway', root, passphrase, ackBackup: true } });
         for (const old of before) await service.remove(old.id);
         return place;
     }
     /** Joins the library in the account's Kaivo Cloud with its words. Like any joined library it is only fetched from at first. */
-    async function joinCloud({ passphrase, account }) {
+    async function joinCloud({ passphrase, account, root }) {
         if (!passphrase) throw new Error('Enter the passphrase of the library.');
         if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
-        if (!(await cloudLibrary()).exists) throw new Error('There is no Kaivo library in your cloud yet.');
-        const place = await connectCloud(passphrase, account);
+        if (!(await cloudLibrary(root)).exists) throw new Error('There is no Kaivo library in your cloud yet.');
+        const place = await connectCloud(passphrase, account, root);
         await setWriteBack({ on: false });
         await library.enter(['cloud', account, place.root].join('|'));
         return { id: place.id, root: place.root };
@@ -214,7 +216,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     function look(code) {
         const given = parsePhoneCode(code);
         if (!given) return null;
-        let host = given.url;
+        let host = given.kind === 'cloud' ? 'Kaivo Cloud' : given.url;
         try { host = new URL(given.url).host; } catch (_) { /* shown as written */ }
         return { service: given.kind, server: host, folder: given.kind === 's3' ? `${given.bucket}/${given.root}` : given.root, words: !!given.words, plain: /^http:/i.test(given.url) };
     }

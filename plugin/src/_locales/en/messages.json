@@ -8457,8 +8457,17 @@
   "f_look_0bb6": {
     "message": "Look"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → AISH library → Connect with a code. The file holds your login: delete it from this computer afterwards."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The file holds your login: delete it from this computer afterwards."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "Scan the code with the camera of your iPhone: Kaivo opens there. Sign in with the same account. Show the code only to your own devices. It hides itself after a minute."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "The words of this library are not kept in this browser. Type them on the other device."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The reader asks you to sign in. Delete the file from this computer afterwards."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Pair kaivo-mcp"

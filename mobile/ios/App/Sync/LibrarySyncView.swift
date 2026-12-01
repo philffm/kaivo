@@ -99,8 +99,18 @@ struct LibrarySyncView: View {
 
     private func found(_ offer: SyncModel.Offer) -> some View {
         @Bindable var sync = sync
+        // a code of Kaivo Cloud holds no login: the account signed in here is the login
+        let cloudCode = offer.info.service == "cloud"
         return List {
-            if offer.info.service == "folder" {
+            if cloudCode {
+                Section("From the code") {
+                    LabeledContent("Type") { Text(verbatim: "Kaivo Cloud") }
+                }
+                if !account.signedIn {
+                    Section { Text("Sign in with the account you use on your computer.") }
+                    SignInSections()
+                }
+            } else if offer.info.service == "folder" {
                 Section("From Files") {
                     LabeledContent("Folder") { Text(verbatim: offer.info.folder == "." ? offer.info.server : offer.info.server + "/" + offer.info.folder) }
                 }
@@ -120,7 +130,7 @@ struct LibrarySyncView: View {
                         .autocorrectionDisabled()
                         .accessibilityLabel("Passphrase")
                         .accessibilityIdentifier("passphrase")
-                        .onSubmit { Task { await sync.connect() } }
+                        .onSubmit { Task { await sync.connect(account: account.user?.id) } }
                 } header: {
                     Text("Passphrase")
                 } footer: {
@@ -139,8 +149,8 @@ struct LibrarySyncView: View {
             VStack(spacing: 8) {
                 Text(offer.info.service == "folder" ? "This iPhone only reads this folder." : "Connecting only fetches. Writing back stays off until you switch it on.")
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                primary("Connect") { Task { await sync.connect() } }
-                    .disabled(!offer.info.words && sync.passphrase.trimmingCharacters(in: .whitespaces).isEmpty)
+                primary("Connect") { Task { await sync.connect(account: account.user?.id) } }
+                    .disabled((!offer.info.words && sync.passphrase.trimmingCharacters(in: .whitespaces).isEmpty) || (cloudCode && !account.signedIn))
                 Button("Cancel") { sync.back() }.frame(minHeight: 44)
             }
             .padding([.horizontal, .bottom], 16)

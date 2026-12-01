@@ -8018,8 +8018,17 @@
   "f_look_0bb6": {
     "message": "Стиль"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "Для электронной книги с KOReader: скопируйте kaivo-library.txt в её домашнюю папку, затем Tools → AISH library → Connect with a code. Файл содержит ваши данные для входа: потом удалите его с этого компьютера."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "Для электронной книги с KOReader: скопируйте kaivo-library.txt в её домашнюю папку, затем Tools → Kaivo library → Connect with a code. Файл содержит ваши данные для входа: потом удалите его с этого компьютера."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "Отсканируйте код камерой iPhone: там откроется Kaivo. Войдите в тот же аккаунт. Показывайте код только своим устройствам. Через минуту он скроется."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "Слова этой библиотеки не сохранены в этом браузере. Введите их на другом устройстве."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "Для электронной книги с KOReader: скопируйте kaivo-library.txt в её домашнюю папку, затем Tools → Kaivo library → Connect with a code. Книга попросит вас войти. Потом удалите файл с этого компьютера."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Подключите kaivo-mcp"

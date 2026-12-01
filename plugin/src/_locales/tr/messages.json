@@ -8300,8 +8300,17 @@
   "f_look_0bb6": {
     "message": "Stil"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → AISH library → Connect with a code. Dosya giriş bilgilerinizi içerir: sonra bu bilgisayardan silin."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivo library → Connect with a code. Dosya giriş bilgilerinizi içerir: sonra bu bilgisayardan silin."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "Kodu iPhone kameranızla tarayın: Kaivo orada açılır. Aynı hesapla oturum açın. Kodu yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "Bu kitaplığın sözcükleri bu tarayıcıda saklanmıyor. Onları diğer cihazda yazın."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivo library → Connect with a code. Okuyucu oturum açmanızı ister. Sonra dosyayı bu bilgisayardan silin."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp'yi eşle"

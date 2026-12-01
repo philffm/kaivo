@@ -8018,8 +8018,17 @@
   "f_look_0bb6": {
     "message": "スタイル"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → AISH library → Connect with a code を選びます。ファイルにはログイン情報が含まれるため、後でこのコンピューターから削除してください。"
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivo library → Connect with a code を選びます。ファイルにはログイン情報が含まれるため、後でこのコンピューターから削除してください。"
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "iPhone のカメラでコードを読み取ると、Kaivo が開きます。同じアカウントでサインインしてください。コードは自分のデバイスにだけ見せてください。1 分後に非表示になります。"
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "このライブラリの単語はこのブラウザーに保存されていません。もう一方のデバイスで入力してください。"
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivo library → Connect with a code を選びます。リーダーでサインインを求められます。後でこのコンピューターからファイルを削除してください。"
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp をペアリング"

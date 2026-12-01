@@ -8018,8 +8018,17 @@
   "f_look_0bb6": {
     "message": "Stile"
   },
-  "f_for_an_e_reader_with_koreade_f036": {
-    "message": "Per un e-reader con KOReader: copia kaivo-library.txt nella sua cartella home, poi Tools → AISH library → Connect with a code. Il file contiene i tuoi dati di accesso: eliminalo da questo computer dopo."
+  "f_for_an_e_reader_with_koreade_b64f": {
+    "message": "Per un e-reader con KOReader: copia kaivo-library.txt nella sua cartella home, poi Tools → Kaivo library → Connect with a code. Il file contiene i tuoi dati di accesso: eliminalo da questo computer dopo."
+  },
+  "f_scan_the_code_with_the_camer_c3f6": {
+    "message": "Scansiona il codice con la fotocamera del tuo iPhone: lì si apre Kaivo. Accedi con lo stesso account. Mostra il codice solo ai tuoi dispositivi. Si nasconde dopo un minuto."
+  },
+  "f_the_words_of_this_library_ar_21e3": {
+    "message": "Le parole di questa libreria non sono conservate in questo browser. Digitale sull’altro dispositivo."
+  },
+  "f_for_an_e_reader_with_koreade_8fd4": {
+    "message": "Per un e-reader con KOReader: copia kaivo-library.txt nella sua cartella home, poi Tools → Kaivo library → Connect with a code. Il lettore ti chiede di accedere. Poi elimina il file da questo computer."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Abbina kaivo-mcp"
