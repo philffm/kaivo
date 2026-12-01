@@ -6532,7 +6532,9 @@ body[data-host='sheet']:not([data-own-dock='true']) #bottomNav { display: none; 
 /* ── Feeds and History: search, Graph and Analytics at the bottom, above the dock (modules/searchDock.js) ── */
 /* one place for the field at the bottom of every screen: as high above the navigation and as wide as the Notes field */
 #historyScreen, #feedsScreen, #notesScreen { scrollbar-gutter: stable; }
-.search-dock { position: fixed; inset-inline: 0; bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-gap)); z-index: var(--z-bar); display: none; align-items: center; gap: 8px; box-sizing: border-box; max-width: calc(720px + 2 * var(--spacing-s-4)); margin-inline: auto; padding: 18px calc(var(--spacing-s-4) + 6px) 10px var(--spacing-s-4); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-page) 86%, transparent) 14px, var(--bg-page) 26px); pointer-events: none; }
+.search-dock { position: fixed; inset-inline: 0; bottom: calc(var(--bottom-nav-height) + var(--bottom-nav-gap)); z-index: var(--z-bar); display: none; align-items: center; gap: 8px; box-sizing: border-box; max-width: calc(720px + 2 * var(--spacing-s-4)); margin-inline: auto; padding: 18px calc(var(--spacing-s-4) + 6px) 10px var(--spacing-s-4); pointer-events: none; }
+/* the ground under the field runs across the whole width and on to the bottom edge, as under Summarize's field: no card shows beside or around the navigation */
+.search-dock::before { content: ''; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: 0; bottom: calc(-1 * (var(--bottom-nav-height) + var(--bottom-nav-gap))); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-page) 86%, transparent) 14px, var(--bg-page) 26px); }
 .search-dock > * { pointer-events: auto; }
 body[data-screen='history'][data-dock-history]:not(.history-detail) > #historyDock, body[data-screen='feeds'][data-dock-feeds] > #feedDock { display: flex; }
 /* lists, floating buttons and the player keep clear of it */
@@ -6542,6 +6544,8 @@ body[data-screen='feeds'][data-dock-feeds], body[data-screen='history'][data-doc
 .search-dock > .action-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 46px; margin: 0; padding: 0; border-radius: var(--radius-full); }
 .search-dock > .action-btn:not(.active, [aria-pressed='true']) { background: var(--surface-sheet); }
 .search-dock > .action-btn .btn-label { display: none; }
+/* the navigation starts and ends where the fields and cards above it do */
+html:not([data-compact]) .bottom-nav { left: var(--spacing-s-4); right: calc(var(--spacing-s-4) + 6px); }
 /* Summarize's field too: as high above the navigation, and ending where the cards end (beside the scrollbar) */
 html:not([data-compact]) #mainScreen .controls-bar:not(.notes-dock) { bottom: calc(var(--bottom-nav-space) + 10px); padding-right: calc(var(--spacing-s-4) + 6px); }
 /* without the search row above them, the tabs need no room for it */

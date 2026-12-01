@@ -173,7 +173,7 @@ Main navigation: Feeds, Summarize, History, Notes.
 
 - CSS: `.bottom-nav`
 - Source: `plugin/src/popup.html`, `plugin/src/modules/tabbar.js`
-- Tokens: `--bottom-nav-gap`, `--bottom-nav-height`, `--nav-bg`, `--outline`, `--z-nav`
+- Tokens: `--bottom-nav-gap`, `--bottom-nav-height`, `--nav-bg`, `--outline`, `--spacing-s-4`, `--z-nav`
 - Accessibility:
   - <nav aria-label="Main">
   - ≥ 44px targets

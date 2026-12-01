@@ -562,6 +562,7 @@
         "--bottom-nav-height",
         "--nav-bg",
         "--outline",
+        "--spacing-s-4",
         "--z-nav"
       ]
     },
