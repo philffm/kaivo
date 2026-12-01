@@ -5422,6 +5422,9 @@ a.phone-inbox-link:hover strong { text-decoration: underline; }
 .phone-act { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; box-shadow: none; color: var(--text-secondary); cursor: pointer; }
 .phone-act:hover { background: var(--glass-input); color: var(--text-primary); }
 .phone-act.feed-sum-btn { background: var(--accent-a12); color: var(--accent); }
+/* a row with a badge says its state in full, on two lines if it must */
+.settings-row:has(> .mcp-chip.is-accent) .settings-row-sub { white-space: normal; }
+
 /* the same size as the actions of a feed card */
 .phone-card-actions > .phone-act { width: 38px; min-width: 38px; height: 38px; min-height: 38px; font-size: var(--fs-base); }
 html[data-compact] .phone-card-actions > .phone-act { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }

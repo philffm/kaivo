@@ -26,7 +26,8 @@ assert.equal($('syncWords').textContent.split(' ').length, 6);
 assert.ok(byText('button', 'Connect') && !byText('button', 'Test connection') && !$('syncName') && !$('syncRoot'));
 
 // a library is there (made on another device): its own screen, no new words, and the way out for lost ones
-cloud.files.set('kaivo-sync/meta.json', { body: new TextEncoder().encode(JSON.stringify({ aish: 'sync/1', mode: 'encrypted', salt: 'c2FsdA==', check: 'Y2hlY2s=', iterations: 1000 })), etag: 'e1' });
+cloud.files.set('aish-sync/meta.json',   // one from before the rename
+ { body: new TextEncoder().encode(JSON.stringify({ aish: 'sync/1', mode: 'encrypted', salt: 'c2FsdA==', check: 'Y2hlY2s=', iterations: 1000 })), etag: 'e1' });
 click(byText('button', 'Backup & sync')); await until(() => byText('.settings-row', 'Sync my devices'));
 click(byText('.settings-row', 'Sync my devices')); await choose();
 await until(() => /A library is already here/.test(text()));
@@ -40,4 +41,8 @@ await until(() => $('syncWords'));
 assert.equal(cloud.files.size, 0);
 assert.match(text(), /These are new words/);
 assert.ok(!(SK.syncPlaces in store) || !store[SK.syncPlaces].length);
+// started over: the new library goes where new ones go
+click(byText('button', 'Connect')); await until(() => (store[SK.syncPlaces] || []).length === 1);
+assert.equal(store[SK.syncPlaces][0].root, 'kaivo-sync');
+assert.ok(cloud.files.has('kaivo-sync/meta.json') && !cloud.files.has('aish-sync/meta.json'));
 console.log('TEST 311 OK'); process.exit(0);

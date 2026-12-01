@@ -658,9 +658,9 @@ function phoneScreen(place, st, connections, places = []) {
     const card = el('section', 'mcp-card');
     card.append(statusLine(s, { live: true }));
     const c = connections.find((x) => x.id === place.connectionId);
-    card.append(hint([c && c.name, place.root, T('encrypted'), place.direction === 'push' ? T('backup only') : T('two-way')].filter(Boolean).join(' · ')));
+    card.append(hint([c && c.name, c && c.service === 'cloud' ? '' : place.root, T('encrypted'), place.direction === 'push' ? T('backup only') : T('two-way')].filter(Boolean).join(' · ')));
     out.push(card);
-    out.push(caption(TU('Add your phone')));
+    if (!deviceFromList) out.push(caption(TU('Add your phone')));
     const cloudPlace = !!(c && c.service === 'cloud');
     out.push(el('p', 'setting-note', cloudPlace ? cloudCodeHow() : serverCodeHow()));
     if (phoneCode) {
@@ -887,7 +887,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 out.push(button(T('Hide code'), 'button-secondary btn-sm', () => { hidePhoneCode(); render(); }));
             }
         }
-        out.push(el('div', 'explanatory-card', T('Everything is encrypted on this device before it is uploaded. Notes, reminders and full texts are included, because only you can read them.')));
+        const about = el('div', 'explanatory-card', T('Everything is encrypted on this device before it is uploaded. Notes, reminders and full texts are included, because only you can read them.')); about.dataset.about = 'encrypted'; out.push(about);
     } else {
         out.push(el('div', 'explanatory-card sync-warn', T('Anyone who can open this folder can read these files. Use a folder you control, and keep it private unless you want to publish it.')));
         out.push(hint(T('This place publishes only: this device writes the files and never reads them back.')));
@@ -948,6 +948,7 @@ function formScreen(place, st, count, connections = [], places = []) {
     }
     if (joining) {
         out.splice(0, passStart, head(T('A library is already here'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } }));
+        for (let i = out.length - 1; i >= 0; i--) if (out[i].dataset && out[i].dataset.about === 'encrypted') out.splice(i, 1);
     }
     // an error: a summary on top (role=alert) and, when the form shows it, at the field that caused it
     if (formError) out.splice(editing ? 2 : 1, 0, callout('danger', formError, { alert: true, title: fieldErr ? T('Check the field marked below.') : '' }));
@@ -1009,7 +1010,7 @@ function formScreen(place, st, count, connections = [], places = []) {
         out.push(el('p', 'setting-note', T('On a connected device: Backup & sync → your place → Show passphrase.')));
         // without the words nobody can open what is there: start over beside it, or (our storage) delete it
         if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivo Cloud…'), () => {
-            existingFlag = null; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
+            existingFlag = null; draft.root = draft.direction === 'push' ? 'backup' : SYNC_ROOT; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
             testMsg = { ok: true, text: T('Deleted. These are new words: save them, then press Connect.') };
         }));
         else out.push(button(T('Use another folder'), 'mcp-link-button', () => {
