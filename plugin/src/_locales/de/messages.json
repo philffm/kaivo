@@ -8428,5 +8428,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Auf diesem Gerät verschlüsselt und im Speicher von byPhil abgelegt. Kein Server nötig."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Wörter vergessen? Alles in Kaivo Cloud löschen…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Alles in Kaivo Cloud löschen…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Alles in Kaivo Cloud löschen?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivo Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Alles löschen"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Wird gelöscht. Das kann ein paar Minuten dauern: Lass dieses Fenster offen."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Gelöscht. Das sind neue Wörter: Speichere sie und drücke dann Verbinden."
   }
 }

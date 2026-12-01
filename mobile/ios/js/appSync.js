@@ -142,6 +142,17 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return { id: place.id, root: place.root };
     }
 
+    /** Deletes everything in the account's Kaivo Cloud, for good. A library connected from there is left; what was fetched stays. */
+    async function deleteCloud() {
+        const before = await service.placesNow();
+        await service.deleteCloud();
+        if (before.length && !(await service.placesNow()).length) {
+            await library.disown();
+            await setWriteBack({ on: false });
+        }
+        return true;
+    }
+
     /** `until`: no further round after this moment. */
     async function toTheEnd(runs, id, total, until = Infinity) {
         for (let round = 0; round < 1000; round++) {
@@ -230,7 +241,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return place ? library.waiting() : { articles: 0, summaries: 0 };
     }
 
-    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, joinCloud, createCloudLibrary, cloudLibrary, suggestWords: () => suggest(), run, stop, state, leave, look, setWriteBack, waiting, library };
+    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, joinCloud, createCloudLibrary, cloudLibrary, deleteCloud, suggestWords: () => suggest(), run, stop, state, leave, look, setWriteBack, waiting, library };
 }
 
 /** The extension's storage under names of its own, which none of its modules reads. */

@@ -81,6 +81,29 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   assert.ok(!joined.newLibrary && joined.root === 'aish-sync' && ![...before.files.keys()].some((k) => k.startsWith('kaivo-sync/')), 'no second library beside the first');
   assert.equal((await device(before).test(place({ root: 'backup' }))).root, 'backup', 'a folder of one’s own stays');
 }
+// starting over: everything goes (asked again until it is empty), this device forgets its places, a new library has new words
+{
+  const held = new Map(), cloudy = createFakeCloud();
+  const own = createSyncService({ makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: cloudy.fetchFn, getToken: async () => 'session' }), stampStore: null,
+    storage: { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (held.has(x)) out[x] = structuredClone(held.get(x)); } else for (const [x, d] of Object.entries(k)) out[x] = held.has(x) ? structuredClone(held.get(x)) : d; return out; },
+      async set(o) { for (const [x, v] of Object.entries(o)) held.set(x, structuredClone(v)); }, async remove(k) { for (const x of [].concat(k)) held.delete(x); } } });
+  const lost = suggest(), place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'Kaivo Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
+  await own.add(place({ passphrase: lost }));
+  await own.add(place({ passphrase: suggest(), root: 'backup', direction: 'push' }));
+  assert.equal(cloudy.files.size, 2);
+  const refused = await cloudy.fetchFn('https://api.byphil.eu/v1/cloud', { method: 'DELETE', headers: { authorization: 'Bearer session' }, body: '{}' });
+  assert.ok(refused.status === 400 && cloudy.files.size === 2, 'nothing goes without the confirmation');
+  cloudy.state.pass = false; cloudy.state.token = 'other';
+  await assert.rejects(own.deleteCloud());
+  assert.deepEqual((await own.placesNow()).map((p) => p.enabled), [true, true], 'a deletion that did not happen leaves the places as they were');
+  cloudy.state.token = 'session'; cloudy.state.pass = true; cloudy.state.keeps = 1;
+  cloudy.log.length = 0;
+  assert.equal(await own.deleteCloud(), 2);
+  assert.ok(cloudy.files.size === 0 && cloudy.log.filter((l) => l.startsWith('DELETE /v1/cloud ')).length === 2, 'asked again until it was empty');
+  assert.deepEqual(await own.placesNow(), []);
+  const fresh = await own.add(place({ passphrase: suggest() }));
+  assert.ok(fresh.newLibrary && cloudy.files.has('kaivo-sync/meta.json'));
+}
 // the settings screen offers it to a signed-in account only, and asks nothing while signed out
 {
   const { readCloudState } = await imp('modules/syncView.js');

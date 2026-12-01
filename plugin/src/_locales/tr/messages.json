@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Bu cihazda şifrelenir ve byPhil deposunda tutulur. Sunucu kurmak gerekmez."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Sözcükleri mi unuttunuz? Kaivo Cloud’daki her şeyi sil…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Kaivo Cloud’daki her şeyi sil…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Kaivo Cloud’daki her şey silinsin mi?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Bu geri alınamaz. Kaivo Cloud’unuzdaki tüm kitaplıklar ve yedekler silinir. Diğer cihazlarınızın yeni sözcüklerle yeniden bağlanması gerekir ve gönderilmemiş değişiklikler kaybolur. Cihazlarınızdaki yazılar kalır."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Her şeyi sil"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Siliniyor. Birkaç dakika sürebilir: bu paneli açık tutun."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Silindi. Bunlar yeni sözcükler: kaydedin, sonra Bağlan’a basın."
   }
 }

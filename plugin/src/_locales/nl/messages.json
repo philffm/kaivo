@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Versleuteld op dit apparaat en bewaard in de opslag van byPhil. Geen server instellen."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Woorden vergeten? Alles in Kaivo Cloud verwijderen…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Alles in Kaivo Cloud verwijderen…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Alles in Kaivo Cloud verwijderen?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Dit kan niet ongedaan worden gemaakt. Elke bibliotheek en back-up in je Kaivo Cloud wordt verwijderd. Je andere apparaten moeten opnieuw verbinden met nieuwe woorden, en wijzigingen die niet zijn verzonden gaan verloren. Artikelen op je apparaten blijven."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Alles verwijderen"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Bezig met verwijderen. Dit kan enkele minuten duren: houd dit paneel open."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Verwijderd. Dit zijn nieuwe woorden: bewaar ze en druk dan op Verbinden."
   }
 }

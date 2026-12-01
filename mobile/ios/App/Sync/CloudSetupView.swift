@@ -11,11 +11,16 @@ struct CloudSetupView: View {
     @State private var asked = false
     @State private var words = ""
     @State private var remember = true
+    @State private var deleting = false
+    @State private var scanning = false
+    @State private var scanned: String?
 
     var body: some View {
         Form {
             if sync.joining {
                 Section { HStack { ProgressView(); Text("Connecting") } }
+            } else if sync.deleting {
+                Section { HStack { ProgressView(); Text("Deleting") } } footer: { Text("This can take a few minutes. Keep Kaivo open.") }
             } else if exists == true {
                 join
             } else if exists == false {
@@ -25,6 +30,14 @@ struct CloudSetupView: View {
             } else {
                 Section { ProgressView() }
             }
+            if !sync.joining && !sync.deleting { fromComputer }
+        }
+        .sheet(isPresented: $scanning, onDismiss: {
+            guard let code = scanned else { return }
+            scanned = nil
+            take(code)
+        }) {
+            CodeScanner { scanned = $0 }
         }
         .navigationTitle(Text(verbatim: "Kaivo Cloud"))
         .navigationBarTitleDisplayMode(.inline)
@@ -40,11 +53,36 @@ struct CloudSetupView: View {
         if exists == false && words.isEmpty { words = await sync.suggestWords() }
     }
 
+    /// The connection made on the computer, taken over with the code it shows.
+    private var fromComputer: some View {
+        Section {
+            Button { scanning = true } label: { Label("Scan code", systemImage: "qrcode.viewfinder") }
+                .accessibilityIdentifier("cloud-scan")
+            Button { take(UIPasteboard.general.string ?? "") } label: { Label("Paste code", systemImage: "doc.on.clipboard") }
+        } header: {
+            Text("Already set up on your computer?")
+        } footer: {
+            Text("On your computer, in Kaivo: Settings → Backup & sync → your place → Show code for the phone.")
+        }
+    }
+
+    /// A code that is one leads to the screen that asks before it connects.
+    private func take(_ code: String) {
+        Task {
+            await sync.read(code)
+            if sync.offer != nil { dismiss() }
+        }
+    }
+
     private func connect(new: Bool) {
         guard let id = account.user?.id else { return }
         let words = words.trimmingCharacters(in: .whitespacesAndNewlines)
         Task {
-            guard await sync.connectCloud(words: words, account: id, new: new) else { return }
+            guard await sync.connectCloud(words: words, account: id, new: new) else {
+                // words kept from an earlier library do not fit this one
+                if sync.problem == .wrongWords && words == CloudWords.read(account: id) { CloudWords.forget(account: id) }
+                return
+            }
             if remember { CloudWords.save(words, account: id) } else { CloudWords.forget(account: id) }
             dismiss()
         }
@@ -69,6 +107,24 @@ struct CloudSetupView: View {
                 Text("The words Kaivo showed you when the library was made. Spaces or dashes both work.")
             }
         }
+        // without the words nobody can open what is there: the one way on is to delete it and start over
+        Section {
+            Button("Forgot the words? Delete the cloud library…", role: .destructive) { deleting = true }
+                .accessibilityIdentifier("cloud-delete")
+                .confirmationDialog("Delete everything in Kaivo Cloud?", isPresented: $deleting, titleVisibility: .visible) {
+                    Button("Delete everything", role: .destructive) { Task { await deleteCloud() } }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.")
+                }
+        }
+    }
+
+    private func deleteCloud() async {
+        guard let id = account.user?.id, await sync.deleteCloud() else { return }
+        CloudWords.forget(account: id)
+        words = ""
+        await look()
     }
 
     @ViewBuilder
@@ -106,6 +162,7 @@ struct CloudSetupView: View {
                 case .signIn: Text("Sign in under Settings → Account to use Kaivo Cloud.")
                 case .passNeeded: Text("Kaivo Cloud needs the Support Pass.")
                 case .full: Text("Your cloud storage is full.")
+                case .notACode: Text("This is not a Kaivo library code.")
                 case .other(let said): Text(verbatim: said)
                 default: Text("Kaivo Cloud did not answer. Check your connection.")
                 }

@@ -61,6 +61,8 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSAlarmKitUsageDescription: Kaivo sets the wake alarm you switch on, so that it rings even when the phone is silent.
         NSSupportsLiveActivities: true
+        # "Scan code": the code of a sync library on the computer (App/Sync/CodeScanner.swift)
+        NSCameraUsageDescription: Kaivo uses the camera to scan the code of your library that your computer shows.
         UIBackgroundModes: [audio, fetch]
         # feeds and the library now and then without the app being opened (App/BackgroundRefresh.swift)
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]

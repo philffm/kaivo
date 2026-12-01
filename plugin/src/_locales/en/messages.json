@@ -8794,5 +8794,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Encrypted on this device and kept on byPhil’s storage. No server to set up."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Forgot the words? Delete everything in Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Delete everything in Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Delete everything in Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Delete everything"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Deleting. This can take a few minutes: keep this panel open."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Deleted. These are new words: save them, then press Connect."
   }
 }

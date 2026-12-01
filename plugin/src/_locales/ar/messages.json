@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "يُشفَّر على هذا الجهاز ويُحفظ في تخزين byPhil. لا حاجة لإعداد خادم."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "نسيت الكلمات؟ احذف كل شيء في Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "احذف كل شيء في Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "حذف كل شيء في Kaivo Cloud؟"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivo Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+  },
+  "f_delete_everything_6e57": {
+    "message": "احذف كل شيء"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "جارٍ الحذف. قد يستغرق بضع دقائق: أبقِ هذه اللوحة مفتوحة."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "تم الحذف. هذه كلمات جديدة: احفظها ثم اضغط «اتصال»."
   }
 }

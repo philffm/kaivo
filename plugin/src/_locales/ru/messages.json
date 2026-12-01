@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Шифруется на этом устройстве и хранится в хранилище byPhil. Сервер настраивать не нужно."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Забыли слова? Удалить всё в Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Удалить всё в Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Удалить всё в Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем Kaivo Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Удалить всё"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Удаление. Это может занять несколько минут: не закрывайте эту панель."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Удалено. Это новые слова: сохраните их и нажмите «Подключить»."
   }
 }

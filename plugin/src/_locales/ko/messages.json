@@ -8329,5 +8329,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "이 기기에서 암호화해 byPhil 저장소에 보관합니다. 서버 설정이 필요 없습니다."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "단어를 잊으셨나요? Kaivo Cloud의 모든 것 삭제…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Kaivo Cloud의 모든 것 삭제…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Kaivo Cloud의 모든 것을 삭제할까요?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "되돌릴 수 없습니다. Kaivo Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
+  },
+  "f_delete_everything_6e57": {
+    "message": "모두 삭제"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "삭제하는 중입니다. 몇 분 걸릴 수 있으니 이 패널을 열어 두세요."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "삭제했습니다. 새 단어입니다. 저장한 뒤 연결을 누르세요."
   }
 }

@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Chiffré sur cet appareil et conservé sur le stockage de byPhil. Aucun serveur à configurer."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Mots oubliés ? Tout supprimer dans Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Tout supprimer dans Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Tout supprimer dans Kaivo Cloud ?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivo Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Tout supprimer"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Suppression en cours. Cela peut prendre quelques minutes : laissez ce panneau ouvert."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Supprimé. Voici de nouveaux mots : enregistrez-les, puis appuyez sur Connecter."
   }
 }

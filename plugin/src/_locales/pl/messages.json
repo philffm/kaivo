@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Szyfrowane na tym urządzeniu i przechowywane w magazynie byPhil. Bez konfigurowania serwera."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Nie pamiętasz słów? Usuń wszystko w Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Usuń wszystko w Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Usunąć wszystko w Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Tego nie można cofnąć. Zostaną usunięte wszystkie biblioteki i kopie zapasowe w Kaivo Cloud. Pozostałe urządzenia trzeba połączyć ponownie nowymi słowami, a niewysłane zmiany przepadną. Artykuły na urządzeniach zostaną."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Usuń wszystko"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Usuwanie. Może to potrwać kilka minut: nie zamykaj tego panelu."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Usunięto. Oto nowe słowa: zapisz je, a potem naciśnij Połącz."
   }
 }

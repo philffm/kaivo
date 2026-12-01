@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Criptografado neste dispositivo e guardado no armazenamento da byPhil. Sem servidor para configurar."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Esqueceu as palavras? Excluir tudo no Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Excluir tudo no Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Excluir tudo no Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivo Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Excluir tudo"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Excluindo. Pode levar alguns minutos: mantenha este painel aberto."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Excluído. Estas são palavras novas: guarde-as e toque em Conectar."
   }
 }

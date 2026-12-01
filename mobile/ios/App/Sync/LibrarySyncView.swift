@@ -11,6 +11,8 @@ struct LibrarySyncView: View {
     /// Before writing back is switched on, the backup is asked for.
     @State private var backup = false
     @State private var picking = false
+    @State private var scanning = false
+    @State private var scanned: String?
 
     var body: some View {
         Group {
@@ -32,6 +34,13 @@ struct LibrarySyncView: View {
             cloud = try? await account.api.cloud(token: token)
         }
         .sheet(isPresented: $backup) { BackupFirst { Task { await sync.setWriteBack(true) } } }
+        .sheet(isPresented: $scanning, onDismiss: {
+            guard let code = scanned else { return }
+            scanned = nil
+            Task { await sync.read(code) }
+        }) {
+            CodeScanner { scanned = $0 }
+        }
         .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { result in
             if case .success(let folder) = result { Task { await sync.read(folder: folder) } }
         }
@@ -86,7 +95,11 @@ struct LibrarySyncView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                primary("Paste code") { Task { await sync.read(UIPasteboard.general.string ?? "") } }
+                primary("Scan code") { scanning = true }
+                    .disabled(!sync.available)
+                    .accessibilityIdentifier("sync-scan")
+                Button("Paste code") { Task { await sync.read(UIPasteboard.general.string ?? "") } }
+                    .frame(minHeight: 44)
                     .disabled(!sync.available)
                 // with the pass a library can also be started here, in the cloud
                 if !account.hasPass { Text("No place yet? You set it up on your computer.").font(.footnote).foregroundStyle(.secondary) }
@@ -248,6 +261,10 @@ struct LibrarySyncView: View {
                     Text("Deleting articles on this iPhone does not delete them in your library yet.")
                 }
             }
+            }
+            Section {
+                Button { scanning = true } label: { Label("Scan another code", systemImage: "qrcode.viewfinder") }
+                    .disabled(sync.fetching)
             }
             Section {
                 Button("Disconnect…", role: .destructive) { asking = true }

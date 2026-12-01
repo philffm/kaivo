@@ -2813,6 +2813,82 @@
         }
       }
     },
+    "Already set up on your computer?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هل أعددتها على حاسوبك؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schon am Computer eingerichtet?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Ya configurado en tu ordenador?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Onko jo määritetty tietokoneella?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déjà configuré sur votre ordinateur ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "パソコンで設定済みですか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "컴퓨터에서 이미 설정하셨나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Já configurou no computador?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Уже настроено на компьютере?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Вже налаштовано на комп’ютері?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已在电脑上设置好了？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已在電腦上設定好了？"
+          }
+        }
+      }
+    },
     "An article for you": {
       "localizations": {
         "ar": {
@@ -7221,6 +7297,158 @@
         }
       }
     },
+    "Delete everything": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "احذف كل شيء"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Borrar todo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Poista kaikki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout supprimer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべて削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "모두 삭제"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Excluir tudo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Удалить всё"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Видалити все"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "全部删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "全部刪除"
+          }
+        }
+      }
+    },
+    "Delete everything in Kaivo Cloud?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "حذف كل شيء في Kaivo Cloud؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles in Kaivo Cloud löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Borrar todo en Kaivo Cloud?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Poistetaanko kaikki Kaivo Cloudista?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout supprimer dans Kaivo Cloud ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo Cloud のすべてを削除しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo Cloud의 모든 것을 삭제할까요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Excluir tudo no Kaivo Cloud?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Удалить всё в Kaivo Cloud?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Видалити все в Kaivo Cloud?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "删除 Kaivo Cloud 中的所有内容？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "要刪除 Kaivo Cloud 中的所有內容嗎？"
+          }
+        }
+      }
+    },
     "Delete your account in Kaivo in Safari: More → Settings → Account.": {
       "localizations": {
         "ar": {
@@ -7293,6 +7521,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "在 Safari 的 Kaivo 中刪除帳戶：更多 → 設定 → 帳戶。"
+          }
+        }
+      }
+    },
+    "Deleting": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جارٍ الحذف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wird gelöscht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Borrando"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Poistetaan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suppression en cours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "削除中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "삭제 중"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Excluindo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Удаление"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Видалення"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "正在删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "正在刪除"
           }
         }
       }
@@ -8965,6 +9269,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "目前 Kaivo 只拉取內容，伺服器上不會有任何變更。"
+          }
+        }
+      }
+    },
+    "Forgot the words? Delete the cloud library…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نسيت الكلمات؟ احذف مكتبة السحابة…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wörter vergessen? Cloud-Bibliothek löschen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Olvidaste las palabras? Borrar la biblioteca en la nube…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unohditko sanat? Poista pilvikirjasto…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mots oubliés ? Supprimer la bibliothèque cloud…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "単語を忘れましたか？ クラウドのライブラリを削除…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "단어를 잊으셨나요? 클라우드 라이브러리 삭제…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esqueceu as palavras? Excluir a biblioteca na nuvem…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Забыли слова? Удалить облачную библиотеку…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Забули слова? Видалити хмарну бібліотеку…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "忘记了单词？删除云端资料库…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "忘記單詞了嗎？刪除雲端資料庫…"
           }
         }
       }
@@ -11777,6 +12157,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Kaivo 已在 Safari 中開啟"
+          }
+        }
+      }
+    },
+    "Kaivo may not use the camera.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يُسمح لـ Kaivo باستخدام الكاميرا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo darf die Kamera nicht benutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo no puede usar la cámara."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo ei saa käyttää kameraa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo n’est pas autorisé à utiliser l’appareil photo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivoはカメラの使用を許可されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo는 카메라를 사용할 수 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Kaivo não pode usar a câmera."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo не имеет доступа к камере."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo не має доступу до камери."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo 无权使用相机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaivo 無權使用相機。"
           }
         }
       }
@@ -17177,6 +17633,82 @@
         }
       }
     },
+    "On your computer, in Kaivo: Settings → Backup & sync → your place → Show code for the phone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "على حاسوبك، في Kaivo: الإعدادات ← النسخ والمزامنة ← موقعك ← إظهار رمز الهاتف."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Am Computer in Kaivo: Einstellungen → Sichern & Synchronisieren → dein Ort → Code fürs Handy anzeigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En tu ordenador, en Kaivo: Ajustes → Copias y sincronización → tu lugar → Mostrar código para el teléfono."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tietokoneella Kaivossa: Asetukset → Varmuuskopiointi ja synkronointi → paikkasi → Näytä koodi puhelimelle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur votre ordinateur, dans Kaivo : Réglages → Sauvegarde et synchronisation → votre emplacement → Afficher le code pour le téléphone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "パソコンのKaivoで：設定 → バックアップと同期 → 保存先 → スマートフォン用コードを表示。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "컴퓨터의 Kaivo에서: 설정 → 백업 및 동기화 → 내 장소 → 휴대폰용 코드 보기."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No computador, no Kaivo: Ajustes → Backup e sincronização → seu local → Mostrar código para o celular."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "На компьютере в Kaivo: Настройки → Копии и синхронизация → ваше место → Показать код для телефона."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "На комп’ютері в Kaivo: Налаштування → Копії та синхронізація → ваше місце → Показати код для телефону."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在电脑上的 Kaivo 中：设置 → 备份与同步 → 你的位置 → 显示手机二维码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在電腦上的 Kaivo：設定 → 備份與同步 → 你的位置 → 顯示手機條碼。"
+          }
+        }
+      }
+    },
     "Once, as a file → Save to a file, with your articles": {
       "localizations": {
         "ar": {
@@ -17705,6 +18237,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "在電腦上開啟 Kaivo：設定"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فتح الإعدادات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einstellungen öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Ajustes"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avaa Asetukset"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir Réglages"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "설정 열기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir Ajustes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Открыть Настройки"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкрити Параметри"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打开设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "打開設定"
           }
         }
       }
@@ -19377,6 +19985,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Podcast"
+          }
+        }
+      }
+    },
+    "Point the camera at the code on your computer.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "وجّه الكاميرا إلى الرمز على حاسوبك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Richte die Kamera auf den Code am Computer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apunta la cámara al código de tu ordenador."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suuntaa kamera tietokoneen koodiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Visez le code affiché sur votre ordinateur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "パソコンに表示されたコードにカメラを向けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "카메라를 컴퓨터의 코드에 맞추세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aponte a câmera para o código no computador."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Наведите камеру на код на компьютере."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Наведіть камеру на код на комп’ютері."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "将相机对准电脑上的二维码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "將相機對準電腦上的條碼。"
           }
         }
       }
@@ -23329,6 +24013,158 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "將網頁儲存到你的 Kaivo 資料庫。下次開啟 Kaivo 時取得內文。"
+          }
+        }
+      }
+    },
+    "Scan another code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مسح رمز آخر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anderen Code scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escanear otro código"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skannaa toinen koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scanner un autre code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "別のコードをスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "다른 코드 스캔"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ler outro código"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканировать другой код"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканувати інший код"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "扫描其他二维码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "掃描其他條碼"
+          }
+        }
+      }
+    },
+    "Scan code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مسح الرمز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Code scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escanear código"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skannaa koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scanner le code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コードをスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "코드 스캔"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ler código"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканировать код"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканувати код"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "扫描二维码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "掃描條碼"
           }
         }
       }
@@ -31845,6 +32681,158 @@
         }
       }
     },
+    "This can take a few minutes. Keep Kaivo open.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قد يستغرق هذا بضع دقائق. أبقِ Kaivo مفتوحًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das kann ein paar Minuten dauern. Lass Kaivo geöffnet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Puede tardar unos minutos. Mantén Kaivo abierto."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tämä voi kestää muutaman minuutin. Pidä Kaivo auki."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cela peut prendre quelques minutes. Gardez Kaivo ouvert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "数分かかることがあります。Kaivoは開いたままにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "몇 분 걸릴 수 있습니다. Kaivo를 열어 두세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pode levar alguns minutos. Mantenha o Kaivo aberto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Это может занять несколько минут. Не закрывайте Kaivo."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Це може тривати кілька хвилин. Не закривайте Kaivo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "可能需要几分钟。请保持 Kaivo 打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "可能需要幾分鐘。請讓 Kaivo 保持開啟。"
+          }
+        }
+      }
+    },
+    "This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivo Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivo Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivo Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tätä ei voi kumota. Kaikki Kaivo Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivo Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元に戻せません。Kaivo Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "되돌릴 수 없습니다. Kaivo Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivo Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем Kaivo Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому Kaivo Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此操作无法撤销。你 Kaivo Cloud 中的所有资料库和备份都会被删除。其他设备需要用新单词重新连接，尚未发送的更改将丢失。设备上的文章会保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "這個動作無法復原。你 Kaivo Cloud 中的所有資料庫和備份都會刪除。其他裝置需要用新的單詞重新連接，尚未傳送的變更會遺失。裝置上的文章會保留。"
+          }
+        }
+      }
+    },
     "This code does not fit. Check it or ask for a new one.": {
       "localizations": {
         "ar": {
@@ -31993,6 +32981,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "此裝置"
+          }
+        }
+      }
+    },
+    "This device cannot scan codes here.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن لهذا الجهاز مسح الرموز هنا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Gerät kann hier keine Codes scannen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo no puede escanear códigos aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tämä laite ei voi skannata koodeja täällä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet appareil ne peut pas scanner de codes ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このデバイスはここでコードをスキャンできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기기에서는 여기서 코드를 스캔할 수 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo não consegue ler códigos aqui."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Это устройство не может сканировать коды здесь."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Цей пристрій не може сканувати коди тут."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此设备无法在这里扫描二维码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此裝置無法在這裡掃描條碼。"
           }
         }
       }
@@ -33817,6 +34881,82 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "改用我自己的伺服器"
+          }
+        }
+      }
+    },
+    "Use the Camera app, or paste the code.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "استخدم تطبيق الكاميرا أو الصق الرمز."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nimm die Kamera-App oder füge den Code ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usa la app Cámara o pega el código."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Käytä Kamera-appia tai liitä koodi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utilisez l’app Appareil photo ou collez le code."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "カメラアプリを使うか、コードを貼り付けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "카메라 앱을 쓰거나 코드를 붙여 넣으세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Use o app Câmera ou cole o código."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Воспользуйтесь приложением «Камера» или вставьте код."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Скористайтеся програмою «Камера» або вставте код."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "请使用“相机”App，或粘贴代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "請使用「相機」App，或貼上代碼。"
           }
         }
       }

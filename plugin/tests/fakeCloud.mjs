@@ -11,6 +11,14 @@ export function createFakeCloud({ pass = true, token = 'session', quota = 1e9, a
     log.push(`${method} ${u.pathname} ${path || u.searchParams.get('prefix') || ''}`);
     if (!state.available) return no(404, 'not_found');
     if (h.authorization !== 'Bearer ' + state.token) return no(401, 'unauthorized');
+    if (u.pathname === '/v1/cloud' && method === 'DELETE') {
+      if (JSON.parse(init.body ? new TextDecoder().decode(init.body instanceof Uint8Array ? init.body : new TextEncoder().encode(init.body)) : '{}').confirmation !== 'DELETE') return no(400, 'confirm');
+      // `state.keeps`: a deletion that broke off and left that many files behind, once
+      const gone = [...files.keys()].slice(state.keeps || 0);
+      state.keeps = 0;
+      for (const k of gone) files.delete(k);
+      return json({ success: true, removed: gone.length });
+    }
     if (u.pathname === '/v1/cloud') return json({ success: true, available: true, pass: state.pass, files: files.size, used_bytes: 0, quota_bytes: state.quota });
     if (!state.pass && (method === 'PUT' || !files.size)) return no(402, 'pass_required');
     if (u.pathname === '/v1/cloud/list') {

@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Krypteres på denne enhed og gemmes i byPhils lager. Ingen server at opsætte."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Glemt ordene? Slet alt i Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Slet alt i Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Slet alt i Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Det kan ikke fortrydes. Alle biblioteker og sikkerhedskopier i din Kaivo Cloud slettes. Dine andre enheder skal forbinde igen med nye ord, og ændringer, de ikke har sendt, går tabt. Artiklerne på dine enheder bliver."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Slet alt"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Sletter. Det kan tage et par minutter: hold dette panel åbent."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Slettet. Her er nye ord: gem dem, og tryk så på Forbind."
   }
 }

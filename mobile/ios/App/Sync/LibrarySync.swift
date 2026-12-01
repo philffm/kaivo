@@ -93,6 +93,11 @@ struct LibrarySync {
         return try JSONDecoder().decode(Answer.self, from: try await host.run("return sync.cloudLibrary();")).exists
     }
 
+    /// Everything in the account's Kaivo Cloud is deleted, for good; a library connected from there is left.
+    func deleteCloud() async throws {
+        _ = try await host.run("return sync.deleteCloud();")
+    }
+
     /// Six words for a new library in the cloud.
     func suggestWords() async throws -> String {
         try JSONDecoder().decode(String.self, from: try await host.run("return sync.suggestWords();"))

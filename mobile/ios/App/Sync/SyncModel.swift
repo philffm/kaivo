@@ -43,6 +43,8 @@ final class SyncModel {
     @ObservationIgnored private var chosen: Data?
     /// While a library is joined and fetched for the first time.
     private(set) var joining = false
+    /// While the account's cloud is emptied.
+    private(set) var deleting = false
     private(set) var fetching = false
     private(set) var progress: (done: Int, total: Int)?
     /// The run is sending what changed here.
@@ -237,6 +239,20 @@ final class SyncModel {
             problem = Problem(error)
             return nil
         }
+    }
+
+    /// Deletes everything in the account's cloud; true when it is gone.
+    func deleteCloud() async -> Bool {
+        guard let sync, !fetching, !joining, !deleting else { return false }
+        problem = nil
+        deleting = true
+        defer { deleting = false }
+        do { try await sync.deleteCloud() } catch {
+            problem = Problem(error)
+            return false
+        }
+        await refresh()
+        return true
     }
 
     func suggestWords() async -> String { (try? await sync?.suggestWords()) ?? "" }

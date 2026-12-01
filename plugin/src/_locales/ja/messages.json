@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "この端末で暗号化してbyPhilのストレージに保管します。サーバー設定は不要です。"
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "単語を忘れましたか？ Kaivo Cloud のすべてを削除…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Kaivo Cloud のすべてを削除…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Kaivo Cloud のすべてを削除しますか？"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "元に戻せません。Kaivo Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+  },
+  "f_delete_everything_6e57": {
+    "message": "すべて削除"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "削除しています。数分かかることがあります。このパネルは開いたままにしてください。"
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "削除しました。新しい単語です。保存してから「接続」を押してください。"
   }
 }

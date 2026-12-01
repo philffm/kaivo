@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Salataan tällä laitteella ja säilytetään byPhilin tallennustilassa. Palvelinta ei tarvitse määrittää."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Unohditko sanat? Poista kaikki Kaivo Cloudista…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Poista kaikki Kaivo Cloudista…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Poistetaanko kaikki Kaivo Cloudista?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Tätä ei voi kumota. Kaikki Kaivo Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Poista kaikki"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Poistetaan. Tämä voi kestää muutaman minuutin: pidä paneeli auki."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Poistettu. Tässä uudet sanat: tallenna ne ja paina sitten Yhdistä."
   }
 }

@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Dienkripsi di perangkat ini dan disimpan di penyimpanan byPhil. Tanpa menyiapkan server."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Lupa kata-katanya? Hapus semua di Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Hapus semua di Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Hapus semua di Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Ini tidak dapat dibatalkan. Setiap pustaka dan cadangan di Kaivo Cloud Anda dihapus. Perangkat lain harus terhubung lagi dengan kata-kata baru, dan perubahan yang belum terkirim hilang. Artikel di perangkat Anda tetap ada."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Hapus semua"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Menghapus. Ini bisa memakan beberapa menit: biarkan panel ini terbuka."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Terhapus. Ini kata-kata baru: simpan, lalu tekan Hubungkan."
   }
 }

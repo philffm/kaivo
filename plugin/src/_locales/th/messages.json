@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "เข้ารหัสบนอุปกรณ์นี้และเก็บไว้ในพื้นที่จัดเก็บของ byPhil ไม่ต้องตั้งเซิร์ฟเวอร์"
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "ลืมคำใช่ไหม ลบทุกอย่างใน Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "ลบทุกอย่างใน Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "ลบทุกอย่างใน Kaivo Cloud หรือไม่"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "การดำเนินการนี้ย้อนกลับไม่ได้ คลังและข้อมูลสำรองทั้งหมดใน Kaivo Cloud จะถูกลบ อุปกรณ์อื่นต้องเชื่อมต่อใหม่ด้วยคำชุดใหม่ และการเปลี่ยนแปลงที่ยังไม่ได้ส่งจะหายไป บทความในอุปกรณ์ของคุณยังอยู่"
+  },
+  "f_delete_everything_6e57": {
+    "message": "ลบทุกอย่าง"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "กำลังลบ อาจใช้เวลาสองสามนาที: เปิดแผงนี้ค้างไว้"
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "ลบแล้ว นี่คือคำชุดใหม่: บันทึกไว้ แล้วกดเชื่อมต่อ"
   }
 }

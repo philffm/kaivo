@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "在此裝置上加密後存放於 byPhil 的儲存空間。毋須設定伺服器。"
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "忘記了字詞？刪除 Kaivo Cloud 內的所有內容…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "刪除 Kaivo Cloud 內的所有內容…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "刪除 Kaivo Cloud 內的所有內容？"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "此操作無法復原。你 Kaivo Cloud 內的所有資料庫和備份都會刪除。其他裝置需要用新字詞重新連接，尚未傳送的更改會遺失。裝置上的文章會保留。"
+  },
+  "f_delete_everything_6e57": {
+    "message": "全部刪除"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "正在刪除。可能需要幾分鐘：請讓此面板保持開啟。"
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "已刪除。這是新的字詞：請保存，然後按「連接」。"
   }
 }

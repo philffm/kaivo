@@ -288,6 +288,21 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
             await storage.remove([syncLedgerKey(id), feedListKey(id)]);
         },
 
+        /** Deletes everything the account keeps in Kaivo Cloud (every folder, for good) and forgets the cloud places of
+         *  this device: their key opens nothing any more. → how many files went */
+        async deleteCloud() {
+            const mine = (await load()).places.filter((p) => p.connectionId === CLOUD_CONNECTION.id);
+            const was = new Map(mine.map((p) => [p.id, p.enabled]));
+            const enable = async (on) => { const d = await load(); await storage.set({ [SK.syncPlaces]: d.places.map((p) => (was.has(p.id) ? { ...p, enabled: on(p) } : p)) }); };
+            await enable(() => false);   // no run starts while the files go
+            let removed;
+            try {
+                removed = await (await storeOf(CLOUD_CONNECTION, { root: SYNC_ROOT }, {})).wipe();
+            } catch (e) { await enable((p) => was.get(p.id)); throw e; }
+            for (const p of mine) await this.remove(p.id);
+            return removed;
+        },
+
         /** The code a phone scans to join this encrypted place (server login included, so it is made on request and never stored). */
         async phoneCode(id) {
             const st = await load();

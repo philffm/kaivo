@@ -55,12 +55,38 @@ export async function cloudStatus(opts) {
     return answer && answer.available ? answer : { available: false };
 }
 
+const WIPE_TIMEOUT_MS = 10 * 60 * 1000;   // the server deletes file by file
+const WIPE_ROUNDS = 5;
+
+/**
+ * Deletes everything the account keeps in Kaivo Cloud, in every folder; it cannot be undone. Asked again until the cloud
+ * says it is empty, because a request that broke off leaves files behind. → how many files the answers counted
+ */
+export async function wipeCloud(opts) {
+    const call = createCloudClient({ timeoutMs: WIPE_TIMEOUT_MS, ...opts });
+    let removed = 0, problem = null;
+    for (let round = 0; round < WIPE_ROUNDS; round++) {
+        try {
+            const answer = await call('DELETE', '/v1/cloud', { body: JSON.stringify({ confirmation: 'DELETE' }), headers: { 'content-type': 'application/json' } });
+            removed += answer.removed || 0;
+            problem = null;
+        } catch (e) {
+            if (e.kind !== 'retry' || e.status === 503) throw e;
+            problem = e;
+        }
+        if (!(await call('GET', '/v1/cloud')).files) return removed;
+    }
+    throw problem || new TargetError({ kind: 'retry', message: 'Not everything in Kaivo Cloud could be deleted. Try again.' });
+}
+
 export function createCloudStore(cfg, opts = {}) {
     const call = createCloudClient(opts);
     const root = segs(cfg.root);
     const full = (path) => [...root, ...segs(path)].join('/');
     const fileUrl = (path) => '/v1/cloud/file?path=' + encodeURIComponent(full(path));
     return {
+        /** Everything of the account, not only this folder. */
+        wipe: () => wipeCloud(opts),
         async ping() {
             const s = await call('GET', '/v1/cloud', { missing: true });
             if (!s || !s.available) throw failure({ status: 503 });

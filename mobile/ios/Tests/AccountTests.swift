@@ -68,6 +68,12 @@ final class FakeByPhil: URLProtocol, @unchecked Sendable {
         func json(_ object: Any, _ status: Int = 200) -> (Int, Data, [String: String]) { (status, try! JSONSerialization.data(withJSONObject: object), [:]) }
         guard path.hasPrefix("/v1/cloud") else { return json(["success": false], 404) }
         guard headers["authorization"] ?? headers["Authorization"] == "Bearer session" else { return json(["success": false], 401) }
+        if path == "/v1/cloud" && method == "DELETE" {
+            guard String(decoding: body, as: UTF8.self).contains("\"DELETE\"") else { return json(["success": false], 400) }
+            let count = files.count
+            files = [:]
+            return json(["success": true, "removed": count])
+        }
         if path == "/v1/cloud" { return json(["success": true, "available": true, "pass": true, "files": files.count]) }
         if path == "/v1/cloud/list" {
             let prefix = query.isEmpty ? "" : query + "/"
@@ -319,6 +325,14 @@ final class AccountTests: XCTestCase {
         do { try await third.connectCloud(words: try await third.suggestWords(), account: "abcdefghij12345", new: true); XCTFail("a second library") } catch {}
         try await third.connectCloud(words: words, account: "abcdefghij12345", new: false)
         XCTAssertFalse(FakeByPhil.stored.keys.contains { $0.hasPrefix("kaivo-sync/") })
+
+        // starting over: everything in the cloud goes, the library is left, and there is room for a new one
+        try await third.deleteCloud()
+        XCTAssertTrue(FakeByPhil.stored.isEmpty)
+        let left = try await third.state()
+        XCTAssertNil(left)
+        let still = try await third.cloudHasLibrary()
+        XCTAssertFalse(still)
 
         let stranger = try phone(session: "")
         do { _ = try await stranger.cloudHasLibrary(); XCTFail("signed out") } catch {

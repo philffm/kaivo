@@ -8629,5 +8629,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Krypteras på den här enheten och sparas i byPhils lagring. Ingen server att ställa in."
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "Glömt orden? Radera allt i Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Radera allt i Kaivo Cloud…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Radera allt i Kaivo Cloud?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "Det går inte att ångra. Alla bibliotek och säkerhetskopior i din Kaivo Cloud raderas. Dina andra enheter måste ansluta igen med nya ord, och ändringar som inte skickats går förlorade. Artiklarna på dina enheter finns kvar."
+  },
+  "f_delete_everything_6e57": {
+    "message": "Radera allt"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "Raderar. Det kan ta några minuter: håll panelen öppen."
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "Raderat. Här är nya ord: spara dem och tryck sedan på Anslut."
   }
 }

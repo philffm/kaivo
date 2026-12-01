@@ -637,6 +637,23 @@ function phoneScreen(place, st, connections) {
     return out;
 }
 
+/** Kaivo Cloud: deleting what is stored there, asked in the page. `label` opens the question, `after` runs once it is gone. */
+function wipeCloudRows(label, after) {
+    if (ask !== 'wipeCloud') {
+        return [button(label, 'mcp-link-button', () => { ask = 'wipeCloud'; testMsg = null; render().then(() => { const b = [...document.querySelectorAll('#syncSettings button')].find((x) => x.textContent === T('Cancel')); if (b) b.focus(); }); })];
+    }
+    const row = el('div', 'mcp-actions');
+    row.append(button(T('Delete everything'), 'button-danger-outline btn-sm', async () => {
+        if (busy) return;
+        busy = true; ask = ''; formError = ''; fieldErr = null;
+        testMsg = { ok: true, text: T('Deleting. This can take a few minutes: keep this panel open.') };
+        render();
+        try { await svc.deleteCloud(); testMsg = null; after(); } catch (e) { testMsg = { ok: false, text: e.message }; }
+        busy = false; render();
+    }), button(T('Cancel'), 'button-secondary btn-sm', () => { ask = ''; render(); }));
+    return [callout('danger', T('This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.'), { title: T('Delete everything in Kaivo Cloud?') }), row];
+}
+
 function formScreen(place, st, count, connections = [], places = []) {
     if (!draft) draft = blankDraft();
     const editing = !!editId && !!place;
@@ -741,6 +758,11 @@ function formScreen(place, st, count, connections = [], places = []) {
             if (existingFlag) out.push(el('div', 'explanatory-card', T('This folder already holds an encrypted library. Enter its passphrase (the words you saved).')));
             if (existingFlag) {
                 out.push(field('syncPassphrase', T('Passphrase'), draft.passphrase, { type: 'password', onInput: (v) => { draft.passphrase = v; } }));
+                // without the words nobody can open what is there: the one way on is to delete it and start over
+                if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivo Cloud…'), () => {
+                    existingFlag = null; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
+                    testMsg = { ok: true, text: T('Deleted. These are new words: save them, then press Connect.') };
+                }));
             } else if (!draft.ownPass) {
                 // a new place: six random words, strong and easy to type on another device
                 if (!draft.passphrase) { draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; }
@@ -921,6 +943,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 button(T('Cancel'), 'button-secondary btn-sm', () => { ask = ''; render(); }));
         } else rm.append(button(T('Remove this place…'), 'button-danger-outline btn-sm', () => { ask = 'remove'; render().then(() => { const b = [...document.querySelectorAll('#syncSettings button')].find((x) => x.textContent === T('Cancel')); if (b) b.focus(); }); }));
         out.push(rm);
+        if (isCloud) out.push(...wipeCloudRows(T('Delete everything in Kaivo Cloud…'), () => { view = 'list'; draft = null; }));
     }
     return out;
 }

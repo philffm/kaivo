@@ -8347,5 +8347,26 @@
   },
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "इस डिवाइस पर एन्क्रिप्ट होकर byPhil के स्टोरेज में रखा जाता है। कोई सर्वर सेट नहीं करना।"
+  },
+  "f_forgot_the_words_delete_ever_89f5": {
+    "message": "शब्द भूल गए? Kaivo Cloud में सब कुछ हटाएँ…"
+  },
+  "f_delete_everything_in_kaivo_c_b487": {
+    "message": "Kaivo Cloud में सब कुछ हटाएँ…"
+  },
+  "f_delete_everything_in_kaivo_c_2d2c": {
+    "message": "Kaivo Cloud में सब कुछ हटाएँ?"
+  },
+  "f_this_cannot_be_undone_every__ca55": {
+    "message": "इसे वापस नहीं लिया जा सकता। आपके Kaivo Cloud की हर लाइब्रेरी और बैकअप हट जाएगा। आपके दूसरे डिवाइस को नए शब्दों से फिर जुड़ना होगा, और जो बदलाव भेजे नहीं गए वे खो जाएँगे। आपके डिवाइस पर लेख बने रहेंगे।"
+  },
+  "f_delete_everything_6e57": {
+    "message": "सब कुछ हटाएँ"
+  },
+  "f_deleting_this_can_take_a_few_c2fd": {
+    "message": "हटाया जा रहा है। इसमें कुछ मिनट लग सकते हैं: यह पैनल खुला रखें।"
+  },
+  "f_deleted_these_are_new_words__5063": {
+    "message": "हटा दिया गया। ये नए शब्द हैं: इन्हें सहेजें, फिर कनेक्ट दबाएँ।"
   }
 }
