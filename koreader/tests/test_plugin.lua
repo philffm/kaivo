@@ -239,12 +239,17 @@ if phase == "plugin2" then
     print("TEST plugin2 OK")
     os.exit(0)
 end
-assert(menu.aish_library and #menu.aish_library.sub_item_table == 21, "menu")
-assert(menu.aish_library.sub_item_table[5].text_func() == "Not connected")
+local function entries() return menu.aish_library.sub_item_table_func() end
+assert(menu.aish_library and #entries() == 21, "menu")
+assert(entries()[5].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 fsu.write(home .. "/aish-library.txt", "Here is my code:\naish-library://v1?k=webdav&u=" .. enc(os.getenv("AISH_URL")) .. "&n=phil&p=" .. enc("app pass/ü") .. "&r=" .. enc("My Library") .. "&w=" .. enc("orbit lemon tunnel paper river cloud") .. "\n")
-plugin:connectWithCode()
+assert(#entries() == 22 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
+assert(fsu.exists(home .. "/aish-library.txt"), "looking for it removes nothing")
+local offered = entries()
+offered[1].callback()
+assert(#offered == 21 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
 assert(last.kind == "info" and last.text:find("Kaivo library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
@@ -273,7 +278,8 @@ plugin:onAishOpenNewest()
 assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true), "newest unread opened")
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
-assert(menu.aish_library.sub_item_table[5].text_func():find("2 articles"), "status line")
+assert(entries()[5].text_func():find("2 articles"), "status line")
+assert(#entries() == 21, "connected: no offer for a code file")
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}

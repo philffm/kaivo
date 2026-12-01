@@ -193,10 +193,13 @@ end
 
 -- ── menu ────────────────────────────────────────────────────────────────────
 function AISH:addToMainMenu(menu_items)
+    local entries
     menu_items.aish_library = {
         text = _("Kaivo library"),
         sorting_hint = "tools",
-        sub_item_table = {
+        sub_item_table_func = function() return self:menuEntries(entries) end,
+    }
+    entries = {
             {
                 text = _("Sync now"),
                 enabled_func = function() return self:isConnected() end,
@@ -398,7 +401,6 @@ The book files are never changed. A comment you write or change in Kaivo becomes
                 keep_menu_open = true,
                 callback = function(touchmenu) self:disconnect(touchmenu) end,
             },
-        },
     }
 end
 
@@ -431,20 +433,43 @@ function AISH:applyCode(text, touchmenu)
     self:syncNow(c.words)
 end
 
-function AISH:connectWithCode(touchmenu)
-    -- a code file put on the reader over USB wins: typing a long code on an e-ink keyboard is no fun
+--- The code file put on the reader over USB → its path and text, or nil. Nothing is removed here.
+function AISH:findCodeFile()
     local FileManagerUtil = require("apps/filemanager/filemanagerutil")
     local home = G_reader_settings:readSetting("home_dir") or FileManagerUtil.getDefaultDir()
     for __, dir in ipairs({ home, DataStorage:getDataDir(), self:outDir() }) do
-        local path = dir and (dir .. "/" .. CODE_FILE)
-        local text = path and fs.read(path)
-        if not text and dir then path = dir .. "/" .. OLD_CODE_FILE; text = fs.read(path) end
-        if text and text:find("aish%-library://") then
-            os.remove(path)
-            logger.info("Kaivo: read the connection code from", path, "and removed the file")
-            self:applyCode(text:match("aish%-library://%S+"), touchmenu)
-            return
+        for ___, name in ipairs({ CODE_FILE, OLD_CODE_FILE }) do
+            local path = dir .. "/" .. name
+            local text = fs.read(path)
+            if text and text:find("aish%-library://") then return path, text end
         end
+    end
+end
+
+--- The entries of the menu, asked for each time it opens: a reader that is not connected and holds a code file is offered
+--- the way on first.
+function AISH:menuEntries(entries)
+    if self:isConnected() or not self:findCodeFile() then return entries end
+    local list = {}
+    list[1] = {
+        text = _("Code file found: connect"),
+        keep_menu_open = true,
+        separator = true,
+        -- the file is gone once it is read: the entry leaves the menu that is open, too
+        callback = function(touchmenu) table.remove(list, 1); self:connectWithCode(touchmenu) end,
+    }
+    for __, entry in ipairs(entries) do list[#list + 1] = entry end
+    return list
+end
+
+function AISH:connectWithCode(touchmenu)
+    -- a code file put on the reader over USB wins: typing a long code on an e-ink keyboard is no fun
+    local path, text = self:findCodeFile()
+    if path then
+        os.remove(path)
+        logger.info("Kaivo: read the connection code from", path, "and removed the file")
+        self:applyCode(text:match("aish%-library://%S+"), touchmenu)
+        return
     end
     local dialog
     dialog = InputDialog:new{
