@@ -105,7 +105,7 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
     var shown by remember { mutableStateOf<String?>(null) }
     var kind by remember { mutableStateOf("webdav") }
     var url by remember { mutableStateOf("") }; var user by remember { mutableStateOf("") }; var pass by remember { mutableStateOf("") }
-    var root by remember { mutableStateOf("aish-sync") }
+    var root by remember { mutableStateOf(LibrarySync.ROOT) }
     var region by remember { mutableStateOf("us-east-1") }; var bucket by remember { mutableStateOf("") }
     var keyId by remember { mutableStateOf("") }; var secret by remember { mutableStateOf("") }
     var passphrase by remember { mutableStateOf("") }
@@ -165,7 +165,7 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
             OutlinedTextField(passphrase, { passphrase = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("Passphrase") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
             val ready = !busy && passphrase.isNotBlank() && url.isNotBlank() && (if (kind == "s3") bucket.isNotBlank() && keyId.isNotBlank() && secret.isNotBlank() else user.isNotBlank() && pass.isNotBlank())
             Button(onClick = {
-                val cfg = LibrarySync.Config(kind, url.trim(), user.trim(), pass, root.trim().ifEmpty { "aish-sync" }, region.trim().ifEmpty { "us-east-1" }, bucket.trim(), keyId.trim(), secret)
+                val cfg = LibrarySync.Config(kind, url.trim(), user.trim(), pass, root.trim().ifEmpty { LibrarySync.ROOT }, region.trim().ifEmpty { "us-east-1" }, bucket.trim(), keyId.trim(), secret)
                 join(cfg, passphrase)
             }, Modifier.fillMaxWidth(), enabled = ready) { Text(if (busy) "Joining…" else "Join library") }
         }

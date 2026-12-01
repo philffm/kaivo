@@ -28,7 +28,7 @@ class LibrarySync(
 ) {
     /** Where the library lives. kind: "webdav" (Nextcloud, ownCloud, most NAS) or "s3". */
     data class Config(
-        val kind: String, val url: String = "", val username: String = "", val password: String = "", val root: String = "aish-sync",
+        val kind: String, val url: String = "", val username: String = "", val password: String = "", val root: String = ROOT,
         val region: String = "us-east-1", val bucket: String = "", val accessKeyId: String = "", val secretKey: String = "",
     ) {
         fun toJson(): String = JSONObject().put("kind", kind).put("url", url).put("username", username).put("password", password).put("root", root)
@@ -37,7 +37,7 @@ class LibrarySync(
         fun label(): String = if (kind == "s3") "S3 · $bucket" else runCatching { java.net.URI(url).host }.getOrNull().orEmpty().ifEmpty { url }
         companion object {
             fun parse(json: String) = JSONObject(json).let {
-                Config(it.optString("kind", "webdav"), it.optString("url"), it.optString("username"), it.optString("password"), it.optString("root", "aish-sync"),
+                Config(it.optString("kind", "webdav"), it.optString("url"), it.optString("username"), it.optString("password"), it.optString("root", OLD_ROOT),
                     it.optString("region", "us-east-1"), it.optString("bucket"), it.optString("accessKeyId"), it.optString("secretKey"))
             }
         }
@@ -46,6 +46,8 @@ class LibrarySync(
     class Summary(val pulled: Int, val pushed: Int, val applied: Int, val needsConfirm: Int, val more: Boolean, val errors: List<String>)
 
     companion object {
+        /** The folder of a library made now, and of one made before the rename: still looked in when the folder was left as it is. */
+        const val ROOT = "kaivo-sync"; const val OLD_ROOT = "aish-sync"
         private const val CFG = "cfg"; private const val MASTER = "master"; private const val WORDS = "words"; private const val LAST = "last"
         const val FEED_LIST = "feeds.bin"
         private const val ERR = "err"; private const val PLACE = "place"; private const val CLOCK = "clock"; private const val DEVICE = "device"
@@ -63,7 +65,13 @@ class LibrarySync(
     private fun readMeta(store: SyncStore): JSONObject? = store.get("meta.json")?.let { runCatching { JSONObject(String(it.bytes, Charsets.UTF_8)) }.getOrNull() }
 
     /** Joins the library in that place with its passphrase. Throws StoreError (address, login) or SyncCrypto.WrongKey. */
-    fun connect(config: Config, passphrase: String) {
+    fun connect(wanted: Config, passphrase: String) {
+        // a second device must join the library that is there, also when it lies in the folder of before the rename
+        var config = wanted
+        if (config.root == ROOT && readMeta(storeFactory(config)) == null) {
+            val old = config.copy(root = OLD_ROOT)
+            if (readMeta(storeFactory(old)) != null) config = old
+        }
         val store = storeFactory(config)
         store.ping()
         val meta = readMeta(store) ?: throw IllegalStateException("There is no Kaivo library in that folder yet. Set up sync in the browser first, then join it here.")

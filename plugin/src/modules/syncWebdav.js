@@ -9,6 +9,7 @@
 //   remove(path)                      → true, or false when it was already gone
 //   list(prefix)                      → [{ path, etag, size }] of the files directly in that folder (no recursion)
 // Paths are relative to the place's root folder and never start with a slash.
+import { SYNC_ROOT } from './syncRoot.js';
 import { createSafeFetch } from './targets/safeFetch.js';
 import { TargetError } from './targets/targetError.js';
 
@@ -39,7 +40,7 @@ export function parseMultistatus(xml) {
  */
 export function createWebdavStore(cfg, { fetchFn, timeoutMs, log } = {}) {
     const base = String(cfg.url || '').replace(/\/+$/, '') + '/';
-    const rootSegs = segs(cfg.root || 'aish-sync');
+    const rootSegs = segs(cfg.root || SYNC_ROOT);
     const safe = createSafeFetch({ baseUrl: base, allowInsecureLan: !!cfg.allowInsecureLan }, { fetchFn, timeoutMs, log, maxBytes: 20 * 1024 * 1024 });
     const auth = cfg.username || cfg.password ? { authorization: 'Basic ' + b64(`${cfg.username || ''}:${cfg.password || ''}`) } : {};
     const made = new Set();

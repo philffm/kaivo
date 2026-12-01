@@ -64,6 +64,23 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   assert.ok(code.startsWith('aish-library://v1?k=cloud&r=aish-sync&w=') && !code.includes('session') && !/[?&][unp]=/.test(code), code);
   assert.deepEqual(parsePhoneCode(code), { kind: 'cloud', url: '', username: '', password: '', root: 'aish-sync', words });
 }
+// the folder: a new library in kaivo-sync, one from before the rename is joined where it lies
+{
+  const device = (server) => { const held = new Map(); return createSyncService({ makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: server.fetchFn }), stampStore: null,
+    storage: { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (held.has(x)) out[x] = structuredClone(held.get(x)); } else for (const [x, d] of Object.entries(k)) out[x] = held.has(x) ? structuredClone(held.get(x)) : d; return out; },
+      async set(o) { for (const [x, v] of Object.entries(o)) held.set(x, structuredClone(v)); }, async remove(k) { for (const x of [].concat(k)) held.delete(x); } } }); };
+  const place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'Kaivo Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
+  const empty = createFakeCloud(), first = await device(empty).add(place({ passphrase: suggest() }));
+  assert.ok(first.newLibrary && first.root === 'kaivo-sync' && empty.files.has('kaivo-sync/meta.json'));
+  const before = createFakeCloud(), w = suggest();
+  await device(before).add(place({ passphrase: w, root: 'aish-sync' }));
+  const second = device(before);
+  const asked = await second.test(place({ root: 'kaivo-sync' }));
+  assert.ok(asked.ok && asked.existing && asked.root === 'aish-sync', JSON.stringify(asked));
+  const joined = await second.add(place({ passphrase: w, ackBackup: true, root: 'kaivo-sync' }));
+  assert.ok(!joined.newLibrary && joined.root === 'aish-sync' && ![...before.files.keys()].some((k) => k.startsWith('kaivo-sync/')), 'no second library beside the first');
+  assert.equal((await device(before).test(place({ root: 'backup' }))).root, 'backup', 'a folder of one’s own stays');
+}
 // the settings screen offers it to a signed-in account only, and asks nothing while signed out
 {
   const { readCloudState } = await imp('modules/syncView.js');

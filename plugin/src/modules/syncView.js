@@ -22,6 +22,7 @@ import { folderSupported, createFolderStore } from './syncFolder.js';
 import { suggest, strengthOf, inOnePiece } from './syncPassphrase.js';
 import { createHandleVault, queryFolderAccess } from './syncFolderHandles.js';
 import { cloudStatus, CLOUD_CONNECTION } from './syncCloud.js';
+import { SYNC_ROOT } from './syncRoot.js';
 import { storeBuild } from './storeBuild.js';
 
 const $ = (id) => document.getElementById(id);
@@ -63,7 +64,7 @@ let review = { placeId: '', choice: {} };   // answers to deletions from other d
 const openFolds = new Set();  // editing: which setting sections are open
 let previewToken = 0;
 
-const blankDraft = (connectionId = '') => ({ name: '', root: 'aish-sync', connectionId, mode: 'encrypted', direction: 'twoway', passphrase: '', passphrase2: '', recoveryKey: '', ackBackup: false, scope: 'tag', filter: { tag: 'public' }, include: { highlights: true, qa: false, notes: false, reminders: false, fulltext: false }, viewer: false });
+const blankDraft = (connectionId = '') => ({ name: '', root: SYNC_ROOT, connectionId, mode: 'encrypted', direction: 'twoway', passphrase: '', passphrase2: '', recoveryKey: '', ackBackup: false, scope: 'tag', filter: { tag: 'public' }, include: { highlights: true, qa: false, notes: false, reminders: false, fulltext: false }, viewer: false });
 const blankServer = (service = 'webdav') => ({ name: '', url: '', username: '', service, ...(service === 's3' ? { region: 'us-east-1', bucket: '' } : {}) });
 const serverOf = (c) => ({ name: c.name, url: c.url || '', username: c.username || '', service: c.service || 'webdav', ...(c.service === 's3' ? { region: c.region || 'us-east-1', bucket: c.bucket || '' } : {}) });
 
@@ -452,7 +453,7 @@ function openForm(id, folder, { fix = '' } = {}) {
         draft = p ? JSON.parse(JSON.stringify(p)) : blankDraft(start);
         if (cloud) { draft.name = 'Kaivo Cloud'; draft.mode = 'encrypted'; }
         if (!p && goal) { draft.mode = goal.mode; draft.direction = goal.direction; if (goal.mode === 'readable') draft.root = 'public'; else if (goal.direction === 'push') draft.root = 'backup'; }
-        if (folder && folder.folderId) { draft.folderId = folder.folderId; draft.root = 'aish-sync'; serverDraft = { name: folder.folderName, url: '', username: '', service: 'folder', ...(folder.flavor ? { flavor: folder.flavor } : {}) }; }
+        if (folder && folder.folderId) { draft.folderId = folder.folderId; draft.root = SYNC_ROOT; serverDraft = { name: folder.folderName, url: '', username: '', service: 'folder', ...(folder.flavor ? { flavor: folder.flavor } : {}) }; }
         const c = conns.find((x) => x.id === draft.connectionId);
         if (c) serverDraft = serverOf(c);
         if (fix && p) {   // "Fix" from the list: open the server section, with the server's fields when the login or the address is the problem
@@ -719,7 +720,7 @@ function formScreen(place, st, count, connections = [], places = []) {
     if (editing) sec('kind', 'What it is for', (encrypted ? T('Encrypted') : T('Readable')) + ' · ' + (encrypted ? (draft.direction === 'push' ? T('Backup only') : T('Sync my devices')) : T('Publish only')));
     else if (!isCloud) out.push(caption(TU('Who can read it')));
     const tiles = el('div', 'mcp-tiles');
-    const pickMode = (mode) => { if (draft.mode === mode || editing) return; draft.mode = mode; draft.direction = mode === 'encrypted' ? 'twoway' : 'publish'; if (mode === 'readable' && draft.root === 'aish-sync') draft.root = 'public'; if (mode === 'encrypted' && draft.root === 'public') draft.root = 'aish-sync'; existingFlag = null; render().then(refreshPreview); };
+    const pickMode = (mode) => { if (draft.mode === mode || editing) return; draft.mode = mode; draft.direction = mode === 'encrypted' ? 'twoway' : 'publish'; if (mode === 'readable' && draft.root === SYNC_ROOT) draft.root = 'public'; if (mode === 'encrypted' && draft.root === 'public') draft.root = SYNC_ROOT; existingFlag = null; render().then(refreshPreview); };
     tiles.append(tile('lock', T('Encrypted'), T('For syncing and backup. Only you can read it, and so no website can. The provider sees scrambled files.'), encrypted ? 'on' : 'off', { onClick: () => pickMode('encrypted') }),
         tile('globe', T('Readable'), T('To publish on your own website: plain files that anyone with the link can read.'), encrypted ? 'off' : 'on', { onClick: () => pickMode('readable') }));
     if (!editing && !isCloud) out.push(tiles);   // the kind is chosen once; editing shows it as the section above, not as choices that do nothing
@@ -887,6 +888,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                     const t = await svc.test(request());
                     if (!t.ok) throw new Error(t.error.message);
                     existingFlag = !!t.existing;
+                    if (t.root) draft.root = t.root;
                     if (t.existing) { if (!draft.ownPass) { draft.passphrase = ''; draft.passphrase2 = ''; } busy = false; testMsg = { ok: true, text: T('This folder already holds an encrypted library. Enter its passphrase below, then press Connect again.') }; render(); return; }
                 }
                 if (!existingFlag && draft.passphrase !== draft.passphrase2) throw new Error(T('The two passphrases are not the same.'));

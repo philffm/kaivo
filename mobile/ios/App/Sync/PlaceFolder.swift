@@ -44,7 +44,8 @@ final class PlaceFolder: @unchecked Sendable {
         return try url.bookmarkData()
     }
 
-    /// Where the library lies within a chosen folder: in it, in "aish-sync" below it, or in one other folder below it.
+    /// Where the library lies within a chosen folder: in it, in "kaivo-sync" (or, from before the rename, "aish-sync")
+    /// below it, or in one other folder below it.
     static func root(in folder: URL) -> String? {
         let access = folder.startAccessingSecurityScopedResource()
         defer { if access { folder.stopAccessingSecurityScopedResource() } }
@@ -53,7 +54,7 @@ final class PlaceFolder: @unchecked Sendable {
             return files.fileExists(atPath: url.appending(path: "meta.json").path) || files.fileExists(atPath: url.appending(path: ".meta.json.icloud").path)
         }
         if holds(folder) { return "." }
-        if holds(folder.appending(path: "aish-sync")) { return "aish-sync" }
+        for name in ["kaivo-sync", "aish-sync"] where holds(folder.appending(path: name)) { return name }
         let below = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isDirectoryKey], options: .skipsHiddenFiles)) ?? []
         let found = below.filter { holds($0) }
         return found.count == 1 ? found[0].lastPathComponent : nil

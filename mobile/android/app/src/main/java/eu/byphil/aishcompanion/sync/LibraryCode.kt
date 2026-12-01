@@ -21,7 +21,7 @@ object LibraryCode {
         }
         val kind = q["k"]; if (kind != "webdav" && kind != "s3") return null
         val url = q["u"].orEmpty(); if (!url.startsWith("https://")) return null   // the app talks to servers over HTTPS only
-        val config = LibrarySync.Config(kind, url, q["n"].orEmpty(), q["p"].orEmpty(), q["r"].orEmpty().ifEmpty { "aish-sync" },
+        val config = LibrarySync.Config(kind, url, q["n"].orEmpty(), q["p"].orEmpty(), q["r"].orEmpty().ifEmpty { LibrarySync.OLD_ROOT },
             if (kind == "s3") q["g"].orEmpty().ifEmpty { "us-east-1" } else "us-east-1", if (kind == "s3") q["b"].orEmpty() else "",
             if (kind == "s3") q["n"].orEmpty() else "", if (kind == "s3") q["p"].orEmpty() else "")
         return Parsed(if (kind == "s3") config.copy(username = "", password = "") else config, q["w"]?.takeIf { it.isNotBlank() })

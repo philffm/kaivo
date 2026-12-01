@@ -5,7 +5,7 @@ import java.util.Base64
 /** WebDAV (Nextcloud, ownCloud, Synology, most NAS boxes): the Kotlin side of the extension's syncWebdav.js. */
 class WebdavStore(url: String, root: String, private val username: String, private val password: String, private val http: SyncHttp) : SyncStore {
     private val base = url.trimEnd('/') + "/"
-    private val rootSegs = segs(root.ifBlank { "aish-sync" })
+    private val rootSegs = segs(root.ifBlank { LibrarySync.ROOT })
     private val auth = if (username.isNotEmpty() || password.isNotEmpty()) mapOf("Authorization" to "Basic " + Base64.getEncoder().encodeToString("$username:$password".toByteArray())) else emptyMap()
     private val made = HashSet<String>()
     private fun urlOf(path: String) = base + (rootSegs + segs(path)).joinToString("/") { enc(it) }

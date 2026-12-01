@@ -17,6 +17,7 @@ import { mergeRecord } from '../../../plugin/src/modules/syncMerge.js';
 import { deriveMaster, subKeys, nameOf, encryptJson, decryptJson, openMeta, toHex, toB64, fromB64 } from '../../../plugin/src/modules/syncCrypto.js';
 import { canonicalPassphrase } from '../../../plugin/src/modules/syncPassphrase.js';
 import { parsePhoneCode } from '../../../plugin/src/modules/syncPhoneCode.js';
+import { SYNC_ROOT, findRoot } from '../../../plugin/src/modules/syncRoot.js';
 import { SK, articleRecKey, noteRecKey, syncLedgerKey } from '../../../plugin/src/modules/storageKeys.js';
 import { createNotesStore } from '../../../plugin/src/modules/notesStore.js';
 import { splitTags } from '../../../plugin/src/modules/noteText.js';
@@ -103,13 +104,14 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return { id: place.id, root: place.root };
     }
 
-    const CLOUD_ROOT = 'aish-sync';
-    const cloudStore = (root = CLOUD_ROOT) => stores(CLOUD_CONNECTION, { root });
-    /** Whether the account's cloud already holds a library. */
-    async function cloudLibrary(root) {
-        return { exists: !!(await cloudStore(root).get('meta.json')) };
+    const cloudStore = (root) => stores(CLOUD_CONNECTION, { root });
+    /** Whether the account's cloud already holds a library, and in which folder. */
+    async function cloudLibrary(wanted = SYNC_ROOT) {
+        const holds = async (folder) => !!(await cloudStore(folder).get('meta.json'));
+        const root = await findRoot(wanted, holds);
+        return { exists: await holds(root), root };
     }
-    async function connectCloud(passphrase, account, root = CLOUD_ROOT) {
+    async function connectCloud(passphrase, account, root = SYNC_ROOT) {
         const before = await service.placesNow();
         const place = await service.add({ connection: { service: 'cloud' }, secret: {}, place: { name: CLOUD_CONNECTION.name, mode: 'encrypted', direction: 'twoway', root, passphrase, ackBackup: true } });
         for (const old of before) await service.remove(old.id);
@@ -119,8 +121,9 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     async function joinCloud({ passphrase, account, root }) {
         if (!passphrase) throw new Error('Enter the passphrase of the library.');
         if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
-        if (!(await cloudLibrary(root)).exists) throw new Error('There is no Kaivo library in your cloud yet.');
-        const place = await connectCloud(passphrase, account, root);
+        const there = await cloudLibrary(root);
+        if (!there.exists) throw new Error('There is no Kaivo library in your cloud yet.');
+        const place = await connectCloud(passphrase, account, there.root);
         await setWriteBack({ on: false });
         await library.enter(['cloud', account, place.root].join('|'));
         return { id: place.id, root: place.root };

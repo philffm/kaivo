@@ -20,6 +20,7 @@ import { createMeta, openMeta, openWithMaster, toB64, fromB64 } from './syncCryp
 import { placeMatches, INCLUDE_DEFAULT } from './syncReadable.js';
 import { TargetError } from './targets/targetError.js';
 import { CLOUD_CONNECTION } from './syncCloud.js';
+import { SYNC_ROOT, findRoot } from './syncRoot.js';
 
 export const SERVICES = ['webdav', 'folder', 's3', 'cloud'];
 const keyOfPlace = (id) => 'k:' + id;   // the place's key lives in sync:secrets next to the server logins (never backed up)
@@ -58,7 +59,7 @@ export function cleanPlace(input, { id } = {}) {
     const p = input || {};
     if (!p.connectionId) throw new Error('Choose a server.');
     if (p.mode === 'encrypted') {   // everything, encrypted: 'twoway' keeps your devices in step, 'push' is a backup that only this device writes
-        const root = clip(p.root, 120).replace(/^\/+|\/+$/g, '') || 'aish-sync';
+        const root = clip(p.root, 120).replace(/^\/+|\/+$/g, '') || SYNC_ROOT;
         return { id: id || p.id || rid('pl_'), name: clip(p.name, 60) || root, connectionId: p.connectionId, root, mode: 'encrypted', direction: p.direction === 'push' ? 'push' : 'twoway', scope: 'all', include: { ...INCLUDE_DEFAULT }, viewer: false, filter: {}, enabled: p.enabled !== false, created: p.created || new Date().toISOString() };
     }
     if (p.mode && p.mode !== 'readable') throw new Error('This kind of place is not available yet.');
@@ -70,7 +71,7 @@ export function cleanPlace(input, { id } = {}) {
     if (scope === 'tag') { filter.tag = clip(p.filter && p.filter.tag, 40); if (!filter.tag) throw new Error('Enter the tag of the articles to publish.'); }
     if (scope === 'except') { filter.excludeTag = clip(p.filter && p.filter.excludeTag, 40); if (!filter.excludeTag) throw new Error('Enter the tag of the articles to leave out.'); }
     const include = { ...INCLUDE_DEFAULT, ...(p.include || {}) };
-    const root = clip(p.root, 120).replace(/^\/+|\/+$/g, '') || 'aish-sync';
+    const root = clip(p.root, 120).replace(/^\/+|\/+$/g, '') || SYNC_ROOT;
     return {
         id: id || p.id || rid('pl_'),
         name: clip(p.name, 60) || root,
@@ -196,9 +197,11 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
                 const st = await load();
                 const r = await resolveConnection(connectionId, conn, secret, st);
                 const place = cleanPlace({ ...input, connectionId: r.connection.id }, { id: 'test' });
+                // looked for before anything else: testing a folder would make it
+                if (place.mode === 'encrypted') place.root = await findRoot(place.root, async (root) => !!(await (await storeOf(r.connection, { ...place, root }, r.secret)).get('meta.json')));
                 const store = await storeOf(r.connection, place, r.secret);
                 await store.ping();
-                if (place.mode === 'encrypted') return { ok: true, count: await matchingCount(place), existing: !!(await readMeta(store)) };   // existing: join it with its passphrase instead of creating it
+                if (place.mode === 'encrypted') return { ok: true, root: place.root, count: await matchingCount(place), existing: !!(await readMeta(store)) };   // existing: join it with its passphrase instead of creating it
                 return { ok: true, count: await matchingCount(place) };
             } catch (e) { return { ok: false, error: describe(e) }; }
         },
@@ -210,6 +213,7 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
             const place = cleanPlace({ ...input, connectionId: r.connection.id }, {});
             const t = await this.test({ connectionId: r.isNew ? '' : r.connection.id, connection: r.isNew ? r.connection : undefined, place, secret: r.secret });
             if (!t.ok) throw fail(t.error);
+            if (t.root) place.root = t.root;   // a library from before the rename keeps its folder
             const cloud = r.connection.service === 'cloud';
             if (cloud && place.mode !== 'encrypted') throw new Error('Kaivo Cloud keeps encrypted places only.');
             // a new library on our storage gets the suggested words: a made-up passphrase could be guessed if the files ever got out

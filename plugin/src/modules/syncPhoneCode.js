@@ -6,6 +6,8 @@
 // Pure (no chrome.*, no DOM), the same format the Android app reads (LibraryCode.kt, checked against a shared vector).
 // The code holds secrets: it is made on request, shown for a short time and never stored.
 
+import { OLD_SYNC_ROOT } from './syncRoot.js';
+
 const enc = (v) => encodeURIComponent(String(v == null ? '' : v));
 
 /** { connection, secret: { password }, place, words? } → the code, or throws a sentence for the screen. */
@@ -29,5 +31,5 @@ export function parsePhoneCode(text) {
     const m = /^aish-library:\/\/v1\?(.+)$/.exec(String(text || '').trim()); if (!m) return null;
     const q = {}; for (const part of m[1].split('&')) { const i = part.indexOf('='); if (i > 0) { try { q[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1)); } catch (_) { return null; } } }
     if (q.k !== 'webdav' && q.k !== 's3' && q.k !== 'cloud') return null;
-    return { kind: q.k, url: q.u || '', username: q.n || '', password: q.p || '', root: q.r || 'aish-sync', ...(q.k === 's3' ? { region: q.g || 'us-east-1', bucket: q.b || '' } : {}), ...(q.w ? { words: q.w } : {}) };
+    return { kind: q.k, url: q.u || '', username: q.n || '', password: q.p || '', root: q.r || OLD_SYNC_ROOT, ...(q.k === 's3' ? { region: q.g || 'us-east-1', bucket: q.b || '' } : {}), ...(q.w ? { words: q.w } : {}) };
 }
