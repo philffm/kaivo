@@ -35,6 +35,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -90,6 +93,9 @@ class MainActivity : ComponentActivity() {
         runCatching { AlarmScheduler.reschedule(this) }   // keeps the alarm right after updates, restarts and clock changes
         setContent {
             AishTheme(highContrast = model.highContrast, reduceMotion = model.reduceMotion, themeMode = model.themeMode, dynamicColor = model.dynamicColor) {
+                // what a library sync brings in the background shows at once, on whatever screen is open
+                val arrived by androidx.compose.runtime.remember { LibraryRun.state.map { it.revision }.distinctUntilChanged() }.collectAsState(0)
+                androidx.compose.runtime.LaunchedEffect(arrived) { if (arrived > 0) model.libraryChanged() }
                 androidx.compose.runtime.SideEffect {
                     // Status and navigation bar icons follow the app's own light/dark choice, not only the system's.
                     val t = android.graphics.Color.TRANSPARENT

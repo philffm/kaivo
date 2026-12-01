@@ -139,6 +139,34 @@ class CloudStoreTest {
         assertEquals("Kaivo Cloud", library.config()!!.label())
     }
 
+    /** A library larger than one short run: it goes on by itself, and the count never starts again. */
+    @Test fun aSyncInSeveralPartsGoesOnToTheEndAndKeepsCounting() {
+        val computer = store(); val words = SyncWordlist.WORDS.take(6).joinToString(" ")
+        val (meta, opened) = SyncCrypto.createMeta(SyncPassphrase.canonical(words), 1000)
+        computer.put("meta.json", meta.toString().toByteArray(), "application/json")
+        val written = MemoryRecordStore(); val clock = SyncClock(device = "d_computer"); var now = 1_700_000_000_000L
+        for (i in 0 until 90) written.put("note:n$i", SyncFields.stampRecord(null, SyncFields.noteFields(JSONObject().put("id", "n$i").put("kind", "note").put("text", "x").put("created", now)), clock, ++now).record)
+        SyncEngine(computer, opened.keys, meta, written, clock, "p1", now = { now }).run()
+        var time = now; val phone = MemoryRecordStore()
+        val kv = object : KeyValue { val m = HashMap<String, String>(); override fun get(key: String) = m[key]; override fun put(key: String, value: String?) { if (value == null) m.remove(key) else m[key] = value } }
+        val library = LibrarySync(kv, phone, storeFactory = { store() }, now = { time })
+        library.connect(LibraryCode.parse("aish-library://v1?k=cloud&r=kaivo-sync")!!.config, words)
+        val counts = ArrayList<Pair<Int, Int>>(); var parts = 0
+        // the time of a part is up after one bundle
+        val done = library.syncAll(until = time + 3_600_000, part = 5, onProgress = { phase, n, total -> if (phase == "pulling") { counts.add(n to total); if (n % 40 == 0) time += 10 } }, afterPart = { parts++ })
+        assertEquals(false, done.more); assertEquals(90, done.pulled); assertEquals(90, phone.keys("note:").size)
+        assertTrue("more than one part: $parts", parts >= 3)
+        assertEquals("the same total all the way", setOf(90), counts.map { it.second }.toSet())
+        assertEquals("never backwards", counts.map { it.first }, counts.map { it.first }.sorted())
+        assertEquals(90, counts.last().first)
+        assertTrue("finished", library.lastSyncAt() > 0); assertNull(library.lastError())
+        // asked to stop, it stops and says there is more
+        for (i in 90 until 200) written.put("note:n$i", SyncFields.stampRecord(null, SyncFields.noteFields(JSONObject().put("id", "n$i").put("kind", "note").put("text", "x").put("created", time)), clock, ++time).record)
+        SyncEngine(computer, opened.keys, meta, written, clock, "p1", now = { time }).run()
+        val stopped = library.syncAll(until = time + 3_600_000, shouldStop = { true })
+        assertTrue(stopped.more); assertEquals(0, stopped.pulled)
+    }
+
     @Test fun anOlderServerIsFetchedFileByFile() {
         val computer = store(); val words = SyncWordlist.WORDS.take(6).joinToString(" ")
         val (meta, opened) = SyncCrypto.createMeta(SyncPassphrase.canonical(words), 1000)

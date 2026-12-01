@@ -50,6 +50,7 @@ class LibrarySync(
         const val ROOT = "kaivo-sync"; const val OLD_ROOT = "aish-sync"
         private const val CFG = "cfg"; private const val MASTER = "master"; private const val WORDS = "words"; private const val LAST = "last"
         const val FEED_LIST = "feeds.bin"
+        private val RUNS = Any()
         private const val ERR = "err"; private const val PLACE = "place"; private const val CLOCK = "clock"; private const val DEVICE = "device"
         /** [session]: the account's session, which only Kaivo Cloud uses. */
         fun defaultStore(c: Config, session: () -> String? = { null }): SyncStore = when (c.kind) {
@@ -86,8 +87,22 @@ class LibrarySync(
         kv.put(LAST, null); kv.put(ERR, null); kv.put(CLOCK, null)
     }
 
-    /** One run with the key kept on this device. [confirmDeletes]: apply a flood of deletions the engine held back. */
-    fun syncNow(confirmDeletes: Boolean = false): Summary {
+    /**
+     * Runs until nothing is left, the time is up or a run gets nowhere. Each run is a short one of [part] milliseconds, and [afterPart] hears
+     * of it, so that what arrived can be shown while the rest is on its way.
+     */
+    fun syncAll(until: Long, part: Long = 45_000, shouldStop: () -> Boolean = { false }, onProgress: (String, Int, Int) -> Unit = { _, _, _ -> }, afterPart: (Summary) -> Unit = {}): Summary {
+        var pulled = 0; var pushed = 0; var applied = 0
+        while (true) {
+            val s = syncNow(budgetMs = part, shouldStop = shouldStop, onProgress = onProgress)
+            pulled += s.pulled; pushed += s.pushed; applied += s.applied
+            afterPart(s)
+            if (!s.more || shouldStop() || now() >= until || (s.pulled == 0 && s.pushed == 0)) return Summary(pulled, pushed, applied, s.needsConfirm, s.more, s.errors)
+        }
+    }
+
+    /** One run with the key kept on this device. [confirmDeletes]: apply a flood of deletions the engine held back. Runs wait for each other. */
+    fun syncNow(confirmDeletes: Boolean = false, budgetMs: Long = 150_000, shouldStop: () -> Boolean = { false }, onProgress: (String, Int, Int) -> Unit = { _, _, _ -> }): Summary = synchronized(RUNS) {
         val config = config() ?: throw IllegalStateException("No library is connected.")
         val master = kv.get(MASTER)?.let { Base64.getDecoder().decode(it) } ?: throw IllegalStateException("The key for this library is not on this device. Remove it and join again.")
         val placeId = kv.get(PLACE) ?: "p_phone"
@@ -96,20 +111,22 @@ class LibrarySync(
             val store = storeFactory(config)
             val meta = readMeta(store) ?: throw IllegalStateException("The library has no meta.json on the server any more. It was removed or set up again.")
             val keys = SyncCrypto.openWithMaster(meta, master)
-            val r = SyncEngine(store, keys, meta, records, clock, placeId, now = now).run(confirmDeletes = confirmDeletes)
+            val r = SyncEngine(store, keys, meta, records, clock, placeId, now = now).run(budgetMs = budgetMs, confirmDeletes = confirmDeletes, onProgress = onProgress, shouldStop = shouldStop)
             // only after a complete, clean pull does this phone know what the library already holds; then what it saved itself goes up
             if (r.errors.isEmpty() && !r.more) {
                 val mine = afterPull(clock)
                 if (mine.isNotEmpty()) {
-                    val second = SyncEngine(store, keys, meta, records, clock, placeId, now = now, extraKeys = mine).run()
+                    val second = SyncEngine(store, keys, meta, records, clock, placeId, now = now, extraKeys = mine).run(budgetMs = budgetMs, onProgress = onProgress, shouldStop = shouldStop)
                     r.pushed += second.pushed; r.pulled += second.pulled; r.applied += second.applied; r.errors.addAll(second.errors); r.more = r.more || second.more
                 }
             }
             // the feed list lies beside the records; where it cannot be read or written, the rest stands
             runCatching { syncFeeds(store, keys, placeId) }
+            // disconnected while it ran: nothing about the place is noted any more
+            if (!isConnected() || (kv.get(PLACE) ?: "p_phone") != placeId) return@synchronized Summary(r.pulled, r.pushed, r.applied, r.needsConfirm, false, r.errors.toList())
             kv.put(CLOCK, clock.t.toString())
             if (r.errors.isEmpty() && !r.more) { kv.put(LAST, now().toString()); kv.put(ERR, null) } else kv.put(ERR, r.errors.firstOrNull() ?: "Not finished yet, it continues next time.")
-            return Summary(r.pulled, r.pushed, r.applied, r.needsConfirm, r.more, r.errors.toList())
+            Summary(r.pulled, r.pushed, r.applied, r.needsConfirm, r.more, r.errors.toList())
         } catch (e: Exception) { kv.put(ERR, e.message ?: e.javaClass.simpleName); throw e }
     }
 

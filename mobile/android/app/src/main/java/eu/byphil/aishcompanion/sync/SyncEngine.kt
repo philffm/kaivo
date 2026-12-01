@@ -25,7 +25,7 @@ class SyncEngine(
     /** Record keys besides the owned types that this phone made and may upload (articles and highlights it saved itself). Received records are never in here. */
     private val extraKeys: Set<String> = emptySet(),
 ) {
-    class Result { var pulled = 0; var pushed = 0; var applied = 0; var needsConfirm = 0; var more = false; var stale = false; val errors = ArrayList<String>(); val changed = LinkedHashSet<String>() }
+    class Result { var pulled = 0; var pushed = 0; var applied = 0; var needsConfirm = 0; var remaining = 0; var more = false; var stale = false; val errors = ArrayList<String>(); val changed = LinkedHashSet<String>() }
 
     companion object {
         const val DIR = "r"; const val TTL_MS = 90L * 24 * 3600 * 1000; const val GUARD_MIN = 10; const val GUARD_SHARE = 0.25
@@ -48,7 +48,9 @@ class SyncEngine(
     private fun type(key: String) = key.substringBefore(':')
     private fun status(e: Exception) = (e as? StoreError)?.status ?: 0
 
-    fun run(budgetMs: Long = 150_000, confirmDeletes: Boolean = false, ttlMs: Long = TTL_MS, chunk: Int = 25, threads: Int = 4): Result {
+    /** [onProgress]: what is going on ("pulling" or "uploading"), how much is done and how much it is in all. [shouldStop]: ends the run early, like its budget. */
+    fun run(budgetMs: Long = 150_000, confirmDeletes: Boolean = false, ttlMs: Long = TTL_MS, chunk: Int = 25, threads: Int = 4,
+            onProgress: (String, Int, Int) -> Unit = { _, _, _ -> }, shouldStop: () -> Boolean = { false }): Result {
         val out = Result(); val started = now()
         val ledger = records.ledger(placeId)
         if (ledger.optString("salt").isNotEmpty() && ledger.optString("salt") != meta.optString("salt")) throw StoreError(0, "This place was set up again on the server (a different key). Nothing was changed. Remove the place here and add it again to join it.", StoreError.Kind.PERMANENT)
@@ -56,10 +58,19 @@ class SyncEngine(
         val dirty = HashSet<String>().apply { ledger.optJSONArray("dirty")?.let { a -> for (i in 0 until a.length()) add(a.getString(i)) } }
         val lastSync = ledger.optLong("lastSync", 0)
         val stale = lastSync > 0 && now() - lastSync > ttlMs; out.stale = stale
-        val overBudget = { now() - started > budgetMs }
+        val overBudget = { now() - started > budgetMs || shouldStop() }
         val names = HashMap<String, String>()
         fun nameFor(key: String) = names.getOrPut(key) { SyncCrypto.nameOf(keys, type(key), key.substringAfter(':')) }
-        fun save(last: Long = lastSync, blocked: Int = out.needsConfirm) = records.saveLedger(placeId, JSONObject().put("joined", 1).put("salt", meta.optString("salt")).put("items", items).put("dirty", JSONArray(dirty.toList())).put("lastSync", last).put("blocked", blocked))
+        // A sync stopped by its time budget goes on in the next run: what there was to do in all is kept, so the count goes on too
+        val span = ledger.optJSONObject("span") ?: JSONObject()
+        /** → how much of this phase is done already, and how much it is in all. */
+        fun counted(phase: String, left: Int): Pair<Int, Int> {
+            val total = maxOf(span.optInt(phase), left)
+            if (total > 0) span.put(phase, total)
+            return (total - left) to total
+        }
+        fun save(last: Long = lastSync, blocked: Int = out.needsConfirm) = records.saveLedger(placeId, JSONObject().put("joined", 1).put("salt", meta.optString("salt")).put("items", items).put("dirty", JSONArray(dirty.toList())).put("lastSync", last).put("blocked", blocked)
+            .apply { if (span.length() > 0) put("span", span) })
         fun path(name: String) = "$DIR/$name"
 
         val remote = store.list(DIR).associateBy { it.path.removePrefix("$DIR/") }
@@ -103,8 +114,11 @@ class SyncEngine(
         val pool = Executors.newFixedThreadPool(threads)
         try {
             var bundled = store.bundles
+            val (before, total) = counted("pull", toPull.size)
+            var done = 0
             for (part in if (bundled) bundlesOf(toPull) { remote[it]?.size ?: 0 } else toPull.chunked(chunk)) {
-                if (overBudget()) { out.more = true; break }
+                if (overBudget()) { out.more = true; out.remaining = toPull.size - done; break }
+                onProgress("pulling", before + done, total)
                 var held: Map<String, Fetched?>? = null   // what one request brought for this part
                 if (bundled && part.size > 1) try {
                     held = store.getMany(part.map { path(it) })
@@ -112,7 +126,7 @@ class SyncEngine(
                 } catch (_: Exception) { }   // read one by one below, where each says what went wrong
                 val futures: List<Future<Pair<Got?, String?>>> = part.map { name -> pool.submit<Pair<Got?, String?>> { try { read(name, held) to null } catch (e: Exception) { null to (e.message ?: "unreadable") } } }
                 val got = ArrayList<Got>()
-                for (f in futures) { val (g, err) = f.get(); if (g != null) got.add(g); if (err != null) out.errors.add(err) }
+                for (f in futures) { val (g, err) = f.get(); if (g != null) got.add(g); if (err != null) out.errors.add(err); done++; onProgress("pulling", before + done, total) }
                 ingest(got); out.pulled += got.size; save()
             }
         } finally { pool.shutdown() }
@@ -145,11 +159,14 @@ class SyncEngine(
                 push(key, false)
             }
         }
+        val (sent, all) = counted("push", ordered.size)
         for ((n, key) in ordered.withIndex()) {
-            if (overBudget()) { out.more = true; break }
+            if (overBudget()) { out.more = true; out.remaining = ordered.size - n; break }
+            onProgress("uploading", sent + n, all)
             try { push(key) } catch (e: Exception) { out.errors.add("$key: ${e.message}") }
             if (n % chunk == chunk - 1) save()
         }
+        if (!out.more) { span.remove("pull"); span.remove("push") }
         save(if (out.errors.isEmpty() && !out.more) now() else lastSync)
         return out
     }

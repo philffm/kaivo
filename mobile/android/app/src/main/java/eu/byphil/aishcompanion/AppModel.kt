@@ -43,7 +43,7 @@ class AppModel(context: Context) {
 
     /** Turns what the library synced into reading-list articles (and removes what the browser deleted); the list on screen follows. Call off the main thread. */
     fun materialize(): Int {
-        val r = ArticleMaterializer(library.records, ArticleStoreSink(articles), File(app.filesDir, "sync/materialized.json"), own = { PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).ownKeys() }).run()
+        val r = synchronized(materializing) { ArticleMaterializer(library.records, ArticleStoreSink(articles), File(app.filesDir, "sync/materialized.json"), own = { PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).ownKeys() }).run() }
         if (r.saved + r.removed > 0) articleList = articles.list()
         // the sync may have brought the library's feed list
         feedStore.feeds().let { if (it != feeds) { feeds = it; entries = feedStore.everything() } }
@@ -107,6 +107,14 @@ class AppModel(context: Context) {
         ghostMarks = store.ghostMarks
         runCatching { AlarmScheduler.reschedule(app) }
         readTick++
+    }
+
+    /** A sync run brought something: the lists are read again, away from the screen. */
+    suspend fun libraryChanged() = withContext(Dispatchers.IO) {
+        val list = articles.list()
+        val subscribed = feedStore.feeds()
+        articleList = list
+        if (subscribed != feeds) { feeds = subscribed; entries = feedStore.everything() }
     }
 
     fun reload() {
