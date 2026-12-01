@@ -105,6 +105,9 @@ struct LibrarySyncView: View {
                 if !account.hasPass { Text("No place yet? You set it up on your computer.").font(.footnote).foregroundStyle(.secondary) }
             }
             .padding([.horizontal, .bottom], 16)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
         }
     }
 
@@ -116,8 +119,16 @@ struct LibrarySyncView: View {
         let cloudCode = offer.info.service == "cloud"
         return List {
             if cloudCode {
-                Section("From the code") {
+                // what the code brought, and what is still missing
+                Section {
                     LabeledContent("Type") { Text(verbatim: "Kaivo Cloud") }
+                    step("Code read", Text("Done"))
+                    if offer.info.words { step("Passphrase", Text("In the code")) }
+                    step("Sign in", account.signedIn ? Text("Done") : Text("Missing"), done: account.signedIn)
+                } header: {
+                    Text("From the code")
+                } footer: {
+                    if offer.info.words { problem }
                 }
                 if !account.signedIn {
                     Section { Text("Sign in with the account you use on your computer.") }
@@ -135,7 +146,7 @@ struct LibrarySyncView: View {
                 }
             }
             if offer.info.words {
-                Section { Label("The passphrase is part of the code.", systemImage: "key") } footer: { problem }
+                if !cloudCode { Section { Label("The passphrase is part of the code.", systemImage: "key") } footer: { problem } }
             } else {
                 Section {
                     SecureField("Six words", text: $sync.passphrase)
@@ -167,6 +178,20 @@ struct LibrarySyncView: View {
                 Button("Cancel") { sync.back() }.frame(minHeight: 44)
             }
             .padding([.horizontal, .bottom], 16)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
+        }
+    }
+
+    /// One thing a connection needs, with a mark and words for whether it is there.
+    private func step(_ name: LocalizedStringKey, _ value: Text, done: Bool = true) -> some View {
+        LabeledContent(name) {
+            HStack(spacing: 6) {
+                Image(systemName: done ? "checkmark.circle.fill" : "exclamationmark.circle").accessibilityHidden(true)
+                value
+            }
+            .foregroundStyle(done ? KaivoTokens.accent : Color.primary)
         }
     }
 
@@ -226,6 +251,10 @@ struct LibrarySyncView: View {
                 .listRowBackground(Color.clear)
             }
             Section {
+                Button { scanning = true } label: { Label("Scan another code", systemImage: "qrcode.viewfinder") }
+                    .disabled(sync.fetching)
+            }
+            Section {
                 LabeledContent("Articles") { Text(verbatim: state.articles.formatted()) }
                 if state.service == "cloud" {
                     LabeledContent("Server") { Text(verbatim: "Kaivo Cloud") }
@@ -261,10 +290,6 @@ struct LibrarySyncView: View {
                     Text("Deleting articles on this iPhone does not delete them in your library yet.")
                 }
             }
-            }
-            Section {
-                Button { scanning = true } label: { Label("Scan another code", systemImage: "qrcode.viewfinder") }
-                    .disabled(sync.fetching)
             }
             Section {
                 Button("Disconnect…", role: .destructive) { asking = true }
