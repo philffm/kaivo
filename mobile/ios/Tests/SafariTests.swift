@@ -7,6 +7,7 @@ final class SafariTests: XCTestCase {
         "savedAt": "2026-11-25T10:00:00.123Z", "progress": 0.5, "summary": "<h2>Head</h2><p>Point.</p>",
         "content": "<div><p>First sentence. Marked words here. The end.</p><p>Second.</p></div>",
         "highlights": [["text": "Marked words here.", "ai": false], ["text": "Second.", "ai": true]],
+        "marksByPage": true,
     ] as [String: Any]]
 
     override func tearDown() {
@@ -77,5 +78,20 @@ final class SafariTests: XCTestCase {
         XCTAssertEqual(articles.count, 1)
         XCTAssertEqual(articles[0].progress, 0.9)
         XCTAssertEqual(articles[0].passages.flatMap(\.marks).map(\.ai), [false, false])
+    }
+
+    /// A hand-over of an older extension carries, for an address with a query, the marks of every page on that path.
+    func testDoubtfulMarksOfAnOlderExtensionAreLeftOut() throws {
+        func marks(_ url: String, _ byPage: Bool?) throws -> Int {
+            let inbox = InboxArticle(id: "test_q", url: url, title: "Video", tags: [], words: 0, savedAt: "2026-11-28T10:00:00.000Z", progress: 0, summary: "",
+                                     content: "<p>Words.</p>", highlights: [.init(text: "Words.", ai: true)], marksByPage: byPage)
+            return try XCTUnwrap(SafariImport.package(inbox)["highlights"] as? [[String: Any]]).count
+        }
+        XCTAssertEqual(try marks("https://www.youtube.com/watch?v=AAAAAAAAAAA", nil), 0)
+        XCTAssertEqual(try marks("https://www.youtube.com/watch?v=AAAAAAAAAAA", true), 1)
+        XCTAssertEqual(try marks("https://example.org/post", nil), 1, "an address without a query was never mixed up")
+        // the field as the extension sends it
+        let sent = #"{"id":"a","url":"https://e.org/?id=1","title":"t","tags":[],"words":0,"savedAt":"","progress":0,"summary":"","content":"","highlights":[],"marksByPage":true}"#
+        XCTAssertEqual(try JSONDecoder().decode(InboxArticle.self, from: Data(sent.utf8)).marksByPage, true)
     }
 }

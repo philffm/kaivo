@@ -12,6 +12,7 @@
 //   fetch after the stored cursor → decrypt → drop handled/duplicate links → save pending + cursor → acknowledge on the server.
 
 import { SK } from './storageKeys.js';
+import { pageKeyForUrl } from './pageKey.js';
 import { newInboxSecrets, newVaultSecrets, tokenHash, pairingPayload, decryptMessage, encryptArticle, encryptVault, decryptVault, toB64u } from './inboxCrypto.js';
 import { localEntries, mergeEntries, planChanges, sameEntries, cleanEntries } from './feedSync.js';
 
@@ -28,7 +29,6 @@ export const PENDING_MAX = 200;    // links waiting for the user; when full, pol
 const EMPTY_STATE = () => ({ cursor: '', ackedCursor: '', seen: [], toDelete: [], lastPollAt: 0, lastError: '' });
 export const TODELETE_MAX = 500;
 
-const pageKey = (u) => { try { const x = new URL(u); return x.origin + x.pathname; } catch (_) { return String(u).split('#')[0].split('?')[0]; } };
 const clipText = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 /**
@@ -38,13 +38,13 @@ const clipText = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 
  */
 export function applyLinkMeta(list, tabUrl, meta) {
     if (!Array.isArray(list) || !meta || typeof meta.url !== 'string' || typeof tabUrl !== 'string') return false;
-    const here = pageKey(meta.url);
-    if (pageKey(tabUrl) !== here) return false;
+    const here = pageKeyForUrl(meta.url);
+    if (pageKeyForUrl(tabUrl) !== here) return false;
     const title = clipText(meta.title, 200), description = clipText(meta.description, 300);
     if (!title && !description) return false;
     let changed = false;
     for (const e of list) {
-        if (!e || typeof e.url !== 'string' || pageKey(e.url) !== here) continue;
+        if (!e || typeof e.url !== 'string' || pageKeyForUrl(e.url) !== here) continue;
         if (title && e.title !== title) { e.title = title; changed = true; }
         if (description && e.description !== description) { e.description = description; changed = true; }
     }

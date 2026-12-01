@@ -16,8 +16,6 @@
     const LANGUAGE_MARK = '\u{1F310}';
     const APP = 'application.id';   // Safari ignores the name: the message goes to the app that carries the extension
 
-    /** An article's page without query and fragment: what an article and its highlights have in common. */
-    const pageOf = (url) => { try { const u = new URL(url); return u.origin + u.pathname; } catch (_) { return String(url || ''); } };
     const hash = (text) => { let h = 5381; for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
     const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
 
@@ -53,6 +51,8 @@
             tags: (Array.isArray(entry.tags) ? entry.tags : []).filter((t) => typeof t === 'string' && !t.startsWith(LANGUAGE_MARK)).slice(0, 12),   // without the language mark
             words: Math.max(0, Math.round(Number(entry.contentWordCount) || 0)),
             savedAt: str(entry.timestamp, 40),
+            // highlights were matched by page key; the app does not trust a hand-over without this for an address with a query
+            marksByPage: true,
             progress: Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0,
             summary: str(record && record.summary, MAX_SUMMARY),
             content: str(body.text, MAX_CONTENT),
@@ -107,7 +107,7 @@
      * Sends what changed since the last run. `send(message)` resolves with the handler's answer. The app answers every
      * "hello" with an id of its shared folder; a different id (the app was installed anew) sends everything again.
      */
-    function createSender({ storage, send, connection }) {
+    function createSender({ storage, send, connection, pageKey = self.AISH_SYNC && self.AISH_SYNC.pageKeyForUrl }) {
         const get = (keys) => new Promise((resolve) => storage.get(keys, resolve));
         const set = (values) => new Promise((resolve) => storage.set(values, () => resolve()));
         let running = null, again = false;
@@ -138,12 +138,15 @@
                 const reply = await send({ type: 'feeds', feeds });
                 if (reply && reply.ok) { feedMark = hash(JSON.stringify(feeds)); await remember(); }
             }
+            // highlights belong to a page by the same key the browser files them under (modules/pageKey.js, from sync-worker.js):
+            // it keeps what tells one video or thread from another behind the "?". Without that rule none is handed over.
             const byPage = new Map();
             const pages = (Array.isArray(base[KEY_HL_INDEX]) ? base[KEY_HL_INDEX] : []).map((p) => p && p.k).filter(Boolean);
             for (const k of pages) {
                 const list = (await get([KEY_HL_PAGE + k]))[KEY_HL_PAGE + k];
                 for (const h of Array.isArray(list) ? list : []) {
-                    const page = pageOf(h && (h.url || k));
+                    if (!pageKey) continue;
+                    const page = pageKey((h && h.url) || k);
                     if (!byPage.has(page)) byPage.set(page, []);
                     byPage.get(page).push(h);
                 }
@@ -151,7 +154,7 @@
             let sent = 0, ok = true, noted = false;
             for (const entry of index) {
                 if (!entry || typeof entry.id !== 'string') continue;
-                const marks = byPage.get(pageOf(entry.url)) || [];
+                const marks = (pageKey && byPage.get(pageKey(entry.url))) || [];
                 // the list entry and the highlights say whether anything moved: a library's texts are not read again for nothing
                 const light = hash(JSON.stringify([entry, marks]));
                 const seen = ledger[entry.id];

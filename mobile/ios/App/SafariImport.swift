@@ -15,7 +15,9 @@ enum SafariImport {
             guard let picture = LibraryRecords.inline(folder.appending(path: String(number))) else { continue }
             content = content.replacingOccurrences(of: "kaivo-image:\(number)", with: picture)
         }
-        let marks = inbox.highlights.map { highlight in
+        // a file an older extension left behind: of an address with a query nobody knows whose highlights it carries
+        let own = inbox.marksByPage == true || !inbox.url.contains("?")
+        let marks = (own ? inbox.highlights : []).map { highlight in
             ["id": LibraryRecords.newHighlightID(), "text": highlight.text, "ai": highlight.ai, "timestamp": inbox.savedAt] as [String: Any]
         }
         var record: [String: Any] = ["content": content, "summary": inbox.summary]

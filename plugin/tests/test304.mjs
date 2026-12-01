@@ -72,5 +72,14 @@ V.onNotesScreenShown(); await wait();
 assert.ok(chip('Books').hidden, 'no book, no view for books');
 assert.equal(chip('Everything').getAttribute('aria-selected'), 'true'); assert.ok(chip('Everything').classList.contains('on')); assert.equal(chip('Everything').tabIndex, 0);
 assert.equal(root().querySelectorAll('.st').length, 1, 'the note on its own');
+
+// a video that is not saved does not borrow the name of another one
+{
+  const items = V.buildStream({ articles: [{ id: 'v1', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', title: 'First video' }], highlights: [
+    { id: 'a', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', text: 'mine', type: 'ghost', timestamp: '2026-11-01T10:00:00Z' },
+    { id: 'b', url: 'https://www.youtube.com/watch?v=BBBBBBBBBBB', text: 'other', type: 'ghost', timestamp: '2026-11-01T09:00:00Z' },
+    { id: 'c', url: 'https://www.youtube.com/watch', text: 'unknown video', type: 'ghost', timestamp: '2026-11-01T08:00:00Z' }] });
+  assert.deepStrictEqual(items.map((i) => i.source && i.source.title), ['First video', null, null]);
+}
 console.log('ok: highlights from books');
 process.exit(0);

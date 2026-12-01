@@ -21,6 +21,9 @@ struct InboxArticle: Codable, Equatable {
     var summary: String
     var content: String
     var highlights: [Highlight]
+    /// The highlights are this page's own. Extensions before this field gave every address with the same path all of
+    /// them (every video the marks of all videos).
+    var marksByPage: Bool?
     /// The questions prepared with the summary.
     var questions: [Question]?
 }

@@ -13,6 +13,13 @@ assert.equal(list[0].description.length, 300);
 assert.equal(list[1].title, undefined, 'another page is untouched');
 assert.equal(M.applyLinkMeta(list, 'https://evil.example/', { url: 'https://example.com/post', title: 'spoof' }), false, 'a page may only describe itself');
 assert.equal(M.applyLinkMeta(list, 'https://example.com/post', { url: 'https://example.com/post', title: 'A real title' }), false, 'no change, no write');
+{
+  const two = [{ id: 'v1', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA' }, { id: 'v2', url: 'https://www.youtube.com/watch?v=BBBBBBBBBBB' }];
+  const tab = 'https://www.youtube.com/watch?v=AAAAAAAAAAA&t=10s';
+  assert.equal(M.applyLinkMeta(two, tab, { url: tab, title: 'First video' }), true);
+  assert.deepStrictEqual(two.map((e) => e.title), ['First video', undefined], 'one video does not name the others');
+  assert.equal(M.applyLinkMeta(two, two[1].url, { url: tab, title: 'spoof' }), false, 'nor may it speak for another video');
+}
 assert(/applyLinkMeta/.test(fs.readFileSync(path.join(SRC, 'modules/inboxBackgroundBundle.js'), 'utf8')), 'exposed to the classic-script background');
 assert(/inboxMeta/.test(bgSource()));
 

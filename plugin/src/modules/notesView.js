@@ -40,8 +40,9 @@ export { splitTags };
 /** The stream: notes and highlights together, newest first. Pure: everything it needs is passed in. */
 export function buildStream({ notes, comments, highlights, articles, questions }) {
     const byKey = new Map();
-    for (const a of articles || []) { if (!a || !a.url) continue; const s = { id: a.id, title: a.title || a.url, site: (() => { try { return new URL(a.url).host.replace(/^www\./, ''); } catch (_) { return ''; } })() }; byKey.set(pageKeyForUrl(a.url), s); byKey.set(stripQuery(a.url), s); }
-    const source = (url) => (url ? (byKey.get(url) || byKey.get(pageKeyForUrl(url)) || byKey.get(stripQuery(url)) || null) : null);
+    // the address without its query names a page only where the query does not (one video is not another)
+    for (const a of articles || []) { if (!a || !a.url) continue; const s = { id: a.id, title: a.title || a.url, site: (() => { try { return new URL(a.url).host.replace(/^www\./, ''); } catch (_) { return ''; } })() }; const key = pageKeyForUrl(a.url); byKey.set(key, s); if (!key.includes('?')) byKey.set(stripQuery(a.url), s); }
+    const source = (url) => { if (!url) return null; const key = pageKeyForUrl(url); return byKey.get(url) || byKey.get(key) || (key.includes('?') ? null : byKey.get(stripQuery(url))) || null; };
     const out = [];
     // a highlight from a book on an e-reader (koreader/…/books.lua) says which book: that is its source, there is no page
     const fromBook = (b) => (b && b.id && b.title ? { id: BOOK + b.id, title: b.title, site: b.authors || '', book: true } : null);
