@@ -91,4 +91,18 @@ res = assert(library().pull(keys))
 assert(res.back == 1 and res.why["here:content"] == 1, "what differs: " .. json.encode(res.why or {}))
 assert(library().pendingCount() == 1)
 server.put("r/" .. name, C.encryptFile(keys, json.encode(full)))
+-- what the server does not have yet is sent first, whatever its name sorts to
+lib = library()
+lib.edit("article:a4", { readAt = "2026-11-30T10:00:00.000Z" })   -- a change to a record the server has
+lib.edit("note:zz", { id = "zz", kind = "note", text = "new here", url = "https://x.example/1" })
+local first = lib.push(keys, function(done) return done < 1 end)
+assert(first.pushed == 1 and files[C.nameOf(keys, "note", "zz")], "the new note went first")
+assert(library().push(keys).pushed == 2, 'then the rest: the two changed articles')
+-- the connection lost in the middle of a download: what the pull learned is still told
+article(12); article(13); article(14); article(15)
+local get = server.get
+server.get = function() return nil, "The server could not be reached: no response" end
+local none, why, part = library().pull(keys)
+assert(none == nil and why:find("could not be reached", 1, true) and type(part) == "table" and #part.failed >= 3)
+server.get = get
 os.execute("rm -rf '" .. dir .. "'")

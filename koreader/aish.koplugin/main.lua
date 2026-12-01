@@ -1,13 +1,17 @@
 --[[--
 Kaivo library for KOReader.
 
-Connects to the encrypted sync place of the Kaivo browser extension (a folder on your Nextcloud/WebDAV server), decrypts it
+Connects to the encrypted sync place of the Kaivo browser extension (a folder on your Nextcloud/WebDAV server, or Kaivo
+Cloud), decrypts it
 on the reader and keeps a folder of HTML files: per article the AI summary, the full text and your notes. Kaivo collections
 become KOReader collections ("Kaivo: <name>").
 
 Highlights are KOReader's own: Kaivo highlights appear as KOReader highlights when an article is opened (AI ones underlined,
 comments as notes), and highlights and notes made on the reader go back to Kaivo, like deleting one and opening an article
 (it counts as read). Changes made on the reader are sent at the next sync, and when a Kaivo article is closed while online.
+
+Kaivo Cloud: the reader signs in to the account with a code sent by e-mail and keeps that session as its login
+(aishlib/cloud.lua), sealed by the PIN like any other.
 
 Security: "Connect with Nextcloud" logs the reader in with its own token (Login Flow v2: a QR code opened on the phone).
 "Wipe device" in Nextcloud then removes the Kaivo library from the reader the next time it is online; the token can be
@@ -96,8 +100,8 @@ function AISH:onDispatcherRegisterActions()
 end
 
 -- ── messages ──────────────────────────────────────────────────────────────
--- how long one sync sends (the reader does not react meanwhile): from the menu, and in the background
-local SEND_SECONDS, SEND_SECONDS_QUIET = 120, 30
+-- how long a background sync sends (the reader does not react meanwhile); from the menu it sends until done or stopped
+local SEND_SECONDS_QUIET = 30
 -- a background sync cannot be stopped by a tap: it downloads for this long at most, the rest follows later
 local DOWNLOAD_SECONDS_QUIET = 30
 -- after a sync with problems, nothing starts by itself for this long: it would block the reader with the message still up
@@ -224,6 +228,18 @@ function AISH:addToMainMenu(menu_items)
                 end,
                 enabled = false,
                 separator = true,
+            },
+            {
+                text_func = function()
+                    local c = self:conn()
+                    if c and c.kind == "cloud" then return T(_("Kaivo Cloud: %1"), c.username or "?") end
+                    return _("Connect with Kaivo Cloud")
+                end,
+                help_text = _([[For accounts with the Support Pass: the library lies encrypted in Kaivo Cloud, no server of your own needed. Switch it on in the Kaivo extension first (Settings → Sync & backup → Add a place → Kaivo Cloud).
+
+The reader signs in with a code sent to your e-mail address, then asks for the six words of the library.]]),
+                keep_menu_open = true,
+                callback = function(touchmenu) self:connectWithCloud(touchmenu) end,
             },
             {
                 text = _("Connect with Nextcloud (QR code)"),
@@ -357,7 +373,7 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                 text = _("Highlights from other books"),
                 help_text = _([[Sends the highlights and notes of the other books in KOReader's history to your Kaivo library, at each sync. They show there with the book's title.
 
-Your books are only read, never changed. A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
+The book files are never changed. A comment you write or change in Kaivo becomes the note of that highlight here (if both changed, this reader's wins). A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("book_highlights") end,
                 keep_menu_open = true,
@@ -398,7 +414,18 @@ function AISH:applyCode(text, touchmenu)
     local Code = require("aishlib.code")
     local c = Code.parse(text)
     if not c then notify(_("This is not a Kaivo library code. It starts with aish-library://")); return end
-    if c.kind ~= "webdav" then notify(_("This reader can only use a Nextcloud/WebDAV place for now, not S3.")); return end
+    if c.kind == "cloud" then
+        local now = self:conn()
+        -- signed in to Kaivo Cloud already: the code brings the folder and the words
+        if now and now.kind == "cloud" and self:isLocked() then return self:askPin(function() self:applyCode(text, touchmenu) end) end
+        if now and now.kind == "cloud" and self:secret("password") then
+            if now.root ~= c.root then self:saveConnection({ kind = "cloud", url = now.url, username = now.username, root = c.root }, { password = self:secret("password") }) end
+            if touchmenu then touchmenu:updateItems() end
+            return self:syncNow(c.words)
+        end
+        return self:connectWithCloud(touchmenu, { root = c.root, words = c.words })
+    end
+    if c.kind ~= "webdav" then notify(_("This reader can only use Kaivo Cloud or a Nextcloud/WebDAV place for now, not S3.")); return end
     self:saveConnection({ url = c.url, username = c.username, root = c.root }, { password = c.password })
     if touchmenu then touchmenu:updateItems() end
     self:syncNow(c.words)
@@ -437,16 +464,23 @@ function AISH:connectWithCode(touchmenu)
     dialog:onShowKeyboard()
 end
 
+--- The connection the Nextcloud and WebDAV forms start from: never the Kaivo Cloud one, whose password is the session.
+function AISH:davConn()
+    local c = self:conn()
+    if c and c.kind == "cloud" then return nil end
+    return c
+end
+
 function AISH:connectManually(touchmenu)
-    local c = self:conn() or {}
+    local c = self:davConn() or {}
     local dialog
     dialog = MultiInputDialog:new{
         title = _("Kaivo library on Nextcloud/WebDAV"),
         fields = {
             { text = c.url or "", hint = _("WebDAV address, e.g. https://cloud.example.com/remote.php/dav/files/you/") },
             { text = c.username or "", hint = _("User") },
-            { text = self:secret("password") or "", text_type = "password", hint = _("App password") },
-            { text = c.root or "aish-sync", hint = _("Folder of the Kaivo place") },
+            { text = self:davConn() and self:secret("password") or "", text_type = "password", hint = _("App password") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -454,7 +488,7 @@ function AISH:connectManually(touchmenu)
                 local f = dialog:getFields()
                 UIManager:close(dialog)
                 if not f[1]:match("^https?://") then notify(_("The address must start with https://")); return end
-                self:saveConnection({ url = util.trim(f[1]), username = util.trim(f[2]), root = util.trim(f[4]) ~= "" and util.trim(f[4]) or "aish-sync" }, { password = f[3] })
+                self:saveConnection({ url = util.trim(f[1]), username = util.trim(f[2]), root = util.trim(f[4]) ~= "" and util.trim(f[4]) or require("aishlib.code").ROOT }, { password = f[3] })
                 if touchmenu then touchmenu:updateItems() end
                 self:syncNow()
             end },
@@ -473,7 +507,7 @@ function AISH:disconnect(touchmenu)
             if c and c.flow and pw and NetworkMgr:isOnline() then   -- the reader's own login: given back to Nextcloud
                 pcall(function() require("aishlib.nc").new().revoke(c.server or require("aishlib.nc").serverOf(c.url), c.username, pw) end)
             end
-            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed", "book_highlights" }) do self.settings:delSetting(k) end
+            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed", "book_highlights", "cloud_renewed", "cloud_email" }) do self.settings:delSetting(k) end
             shared.secrets, shared.vault_key = nil, nil
             self:save()
             ffiUtil.purgeDir(self.data_dir)
@@ -485,13 +519,13 @@ end
 
 function AISH:connectWithNextcloud(touchmenu)
     local N = require("aishlib.nc")
-    local c = self:conn() or {}
+    local c = self:davConn() or {}
     local dialog
     dialog = MultiInputDialog:new{
         title = _("Connect with Nextcloud"),
         fields = {
             { text = c.server or N.serverOf(c.url) or "", hint = _("Address of your Nextcloud, e.g. cloud.example.com") },
-            { text = c.root or "aish-sync", hint = _("Folder of the Kaivo place") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -500,7 +534,7 @@ function AISH:connectWithNextcloud(touchmenu)
                 UIManager:close(dialog)
                 local server = N.normalizeServer(f[1])
                 if not server then notify(_("Enter the address of your Nextcloud.")); return end
-                local root = util.trim(f[2] or "") ~= "" and util.trim(f[2]) or "aish-sync"
+                local root = util.trim(f[2] or "") ~= "" and util.trim(f[2]) or require("aishlib.code").ROOT
                 NetworkMgr:runWhenOnline(function() self:loginFlow(server, root, touchmenu) end)
             end },
         } },
@@ -630,7 +664,7 @@ end
 --- After the server refused the login: was this reader removed in Nextcloud ("Wipe device")? Then everything goes.
 function AISH:checkWipe()
     local N = require("aishlib.nc")
-    local c, pw = self:conn(), self:secret("password")
+    local c, pw = self:davConn(), self:secret("password")
     if not (c and pw and pw ~= "") then return false end
     local server = c.server or N.serverOf(c.url)
     local nc = N.new()
@@ -657,9 +691,119 @@ function AISH:wipeAll()
         for __, name in ipairs(gone) do RC:removeCollection(name) end
     end)
     ffiUtil.purgeDir(self.data_dir)
-    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder", "book_highlights" }) do self.settings:delSetting(k) end
+    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder", "book_highlights", "cloud_renewed", "cloud_email" }) do self.settings:delSetting(k) end
     shared.secrets, shared.vault_key = nil, nil
     self:save()
+end
+
+-- ── Kaivo Cloud ─────────────────────────────────────────────────────────────
+--- Runs `work` (a request, which blocks the reader) with a message on the screen.
+local function busy(text, work)
+    local msg = InfoMessage:new{ text = text, dismissable = false }
+    UIManager:show(msg)
+    UIManager:forceRePaint()
+    local a, b, c = work()
+    UIManager:close(msg)
+    return a, b, c
+end
+
+--- Signs this reader in and connects it. `given` = { root, words } from a code.
+function AISH:connectWithCloud(touchmenu, given)
+    given = given or {}
+    -- changes not sent yet belong to the library connected now; another library starts without them
+    local waiting = self:davConn() and self:isConnected() and tonumber(self.settings:readSetting("pending")) or 0
+    if waiting > 0 and not given.anyway then
+        UIManager:show(ConfirmBox:new{
+            text = T(_("%1 changes made on this reader are not sent to the library connected now. Choose “Sync now” first, then connect Kaivo Cloud. If you connect now, they may be lost."), waiting),
+            ok_text = _("Connect anyway"),
+            ok_callback = function() self:connectWithCloud(touchmenu, { root = given.root, words = given.words, anyway = true }) end,
+        })
+        return
+    end
+    if self:isLocked() then return self:askPin(function() self:connectWithCloud(touchmenu, given) end) end
+    local c = self:conn()
+    self:askEmail(c and c.kind == "cloud" and c.username or self.settings:readSetting("cloud_email") or "", touchmenu, given)
+end
+
+function AISH:askEmail(email, touchmenu, given)
+    local dialog
+    dialog = InputDialog:new{
+        title = _("Kaivo Cloud: your e-mail address"),
+        description = _("The address of your Kaivo account. A code is sent to it."),
+        input = email,
+        input_hint = "name@example.com",
+        buttons = { {
+            { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
+            { text = _("Send code"), is_enter_default = true, callback = function()
+                local address = util.trim(dialog:getInputText()):lower()
+                UIManager:close(dialog)
+                if not address:match("^[^%s@]+@[^%s@]+%.[^%s@]+$") then
+                    notify(_("This is not an e-mail address."), 3)
+                    return self:askEmail(address, touchmenu, given)
+                end
+                self.settings:saveSetting("cloud_email", address); self:save()
+                NetworkMgr:runWhenOnline(function()
+                    local cloud = self:cloud(nil, given.root)
+                    local otpId, reason = busy(_("Sending the code…"), function() return cloud.requestCode(address) end)
+                    if not otpId then return report(T(_("No code was sent:\n%1"), reason or "?")) end
+                    self:askCode(cloud, otpId, address, touchmenu, given)
+                end)
+            end },
+        } },
+    }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+
+function AISH:askCode(cloud, otpId, address, touchmenu, given)
+    local dialog
+    dialog = InputDialog:new{
+        title = _("Code from the e-mail"),
+        description = T(_("Sent to %1. It can take a minute; look in the spam folder too."), address),
+        input_type = "number",
+        buttons = { {
+            { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
+            { text = _("Sign in"), is_enter_default = true, callback = function()
+                local typed = tostring(dialog:getInputText()):gsub("%s+", "")
+                UIManager:close(dialog)
+                NetworkMgr:runWhenOnline(function()
+                    local session, reason, status = busy(_("Signing in…"), function() return cloud.signIn(otpId, typed) end)
+                    if not session then
+                        report(T(_("The sign-in did not work:\n%1"), reason or "?"))
+                        if status ~= 429 then self:askCode(cloud, otpId, address, touchmenu, given) end
+                        return
+                    end
+                    self:cloudSignedIn(cloud, session, address, touchmenu, given)
+                end)
+            end },
+        } },
+    }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+
+--- The new session: the connection is only replaced when there is something in the cloud to connect to.
+function AISH:cloudSignedIn(cloud, session, address, touchmenu, given)
+    local status, reason = cloud.status()
+    if not status then return report(T(_("Signed in, but Kaivo Cloud did not answer:\n%1"), reason or "?")) end
+    if not status.available then return report(_("Signed in, but Kaivo Cloud is not available yet. The connection of this reader was not changed.")) end
+    local empty = (tonumber(status.files) or 0) == 0
+    if empty and not status.pass then
+        return report(_("Signed in, but Kaivo Cloud needs the Support Pass and this account has none. The connection of this reader was not changed.\n\nSigned in with the right address?"))
+    end
+    if empty and self:isConnected() and self:davConn() then
+        return report(_("Signed in, but there is no Kaivo library in your cloud yet. The connection of this reader was not changed. Switch Kaivo Cloud on in the Kaivo extension first, then connect again."))
+    end
+    local Cloud = require("aishlib.cloud")
+    local c, username, root = self:conn(), session.email or address, given.root or Cloud.ROOT
+    if c and c.kind == "cloud" and c.username == username and (c.root == root or not given.root) then
+        self:setSecrets({ password = session.token })   -- signed in again: the library and its key stay
+    else
+        self:saveConnection({ kind = "cloud", url = self.cloud_api or Cloud.API, username = username, root = root }, { password = session.token })
+    end
+    self.settings:saveSetting("cloud_renewed", os.time()); self:save()
+    if touchmenu then touchmenu:updateItems() end
+    self:syncNow(given.words)
 end
 
 -- ── syncing ─────────────────────────────────────────────────────────────────
@@ -783,13 +927,47 @@ function AISH:library(store)
     })
 end
 
+local function beforeRequest() socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT) end
+local function afterRequest() socketutil:reset_timeout() end
+
+--- Kaivo Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
+function AISH:cloud(token, root)
+    return require("aishlib.cloud").new({ token = token, root = root, base = self.cloud_api, http = require("socket.http"),
+        beforeRequest = beforeRequest, afterRequest = afterRequest })
+end
+
 function AISH:makeStore()
     local c = self:conn()
+    if c.kind == "cloud" then return self:cloud(self:secret("password"), c.root) end
     return require("aishlib.webdav").new({
         url = c.url, root = c.root, username = c.username, password = self:secret("password") or "", http = require("socket.http"),
-        beforeRequest = function() socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT) end,
-        afterRequest = function() socketutil:reset_timeout() end,
+        beforeRequest = beforeRequest, afterRequest = afterRequest,
     })
+end
+
+--- No library in the folder every new one gets: one from before the rename lies in the old folder, and the connection
+--- moves there. → store, meta.json (false when there is none either)
+function AISH:findLibrary(store)
+    local raw, err, status = store.get("meta.json")
+    local c, Code = self:conn(), require("aishlib.code")
+    if raw ~= false or c.root ~= Code.ROOT then return store, raw, err, status end
+    c.root = Code.OLD_ROOT
+    local old = self:makeStore()
+    local found, why, code = old.get("meta.json")
+    if not found then c.root = Code.ROOT; return store, found, why, code end
+    self.settings:saveSetting("connection", c); self:save()
+    return old, found
+end
+
+--- A session that ends soon is swapped for a fresh one; when that does not work, the sync says why.
+function AISH:renewCloud(store)
+    local Cloud = require("aishlib.cloud")
+    local token = self:secret("password")
+    if not Cloud.renewDue(token, tonumber(self.settings:readSetting("cloud_renewed"))) then return end
+    local fresh = store.renew()
+    if not fresh then return end
+    self.settings:saveSetting("cloud_renewed", os.time())
+    self:setSecrets({ password = fresh })
 end
 
 --- The keys for `meta`: the kept key when it still opens the place, else the passphrase (from the code, or asked for).
@@ -848,8 +1026,13 @@ function AISH:sync(words)
         local ok, err = pcall(function()
             local json = require("aishlib.json")
             local store = self:makeStore()
-            local raw, gerr, status = store.get("meta.json")
+            local cloud = self:conn().kind == "cloud"
+            if cloud then self:renewCloud(store) end
+            local raw, gerr, status
+            store, raw, gerr, status = self:findLibrary(store)
+            if cloud and (status == 401 or status == 402) then return self:fail(gerr) end
             if (status == 401 or status == 403) and self:checkWipe() then return end
+            if raw == false and cloud then return self:fail(_("There is no Kaivo library in your cloud yet. Switch Kaivo Cloud on in the Kaivo extension first (Settings → Sync & backup → Add a place), then sync again.")) end
             if raw == false then return self:fail(_("No Kaivo library in this folder. Check the folder name of the place.")) end
             if not raw then return self:fail(T(_("Could not reach the library:\n%1"), gerr or "?")) end
             local meta = json.decode(raw)
@@ -898,19 +1081,20 @@ function AISH:pullAndWrite(store, meta, keys)
         local shown = 0
         -- a message costs a moment each time (it waits for a tap): at most every two seconds
         local function every(text) if os.time() - shown < 2 then return true end; shown = os.time(); return self:progress(text) end
-        local res, perr = lib.pull(keys, function(done, todo)
+        local res, perr, part = lib.pull(keys, function(done, todo)
             if todo > 0 then return every(T(_("Downloading %1 of %2…"), done, todo)) end
         end, {
             seconds = self.quiet and DOWNLOAD_SECONDS_QUIET or nil,
             plan = function(todo, new, total) logger.info("Kaivo: to download", todo, "of", total, "files: new", new, "changed", todo - new) end,
         })
-        if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
-        if res.back then   -- records the server holds an older form of: they are sent again; the log says what differs
+        local got = res or part   -- also what came in before the connection was lost
+        if got and got.back then   -- records the server holds an older form of: they are sent again; the log says what differs
             local list = {}
-            for k, count in pairs(res.why) do list[#list + 1] = k .. "=" .. count end
+            for k, count in pairs(got.why) do list[#list + 1] = k .. "=" .. count end
             table.sort(list)
-            logger.info("Kaivo: to send back", res.back, "downloaded records:", table.concat(list, " "))
+            logger.info("Kaivo: to send back", got.back, "downloaded records:", table.concat(list, " "))
         end
+        if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
         if res.stopped then
             return self:stopped(T(_("Stopped. %1 files are still to be downloaded; the next sync goes on from there."), res.waiting))
         end
@@ -936,11 +1120,12 @@ function AISH:pullAndWrite(store, meta, keys)
         if lib.pendingCount() > 0 then
             self:progress(_("Sending changes…"))
             -- "Download everything again" sends everything: nothing is deleted while a change waits
-            local seconds = not self.fresh and (self.quiet and SEND_SECONDS_QUIET or SEND_SECONDS) or nil
+            local seconds = not self.fresh and self.quiet and SEND_SECONDS_QUIET or nil
             shown = 0
             sent = lib.push(keys, function(done, todo)
                 if done > 0 then return every(T(_("Sending changes: %1 of %2…"), done, todo)) end
             end, { seconds = seconds })
+            logger.info("Kaivo: sent", sent.pushed, "changes; failed", #sent.failed, "; waiting", sent.waiting or 0)
             if sent.stopped or self.stop_requested then return self:stopped(T(_("Stopped. %1 changes made on this reader are sent at the next sync."), lib.pendingCount())) end
         end
         if self.fresh then   -- "Download everything again": what the reader changed is in Kaivo now; then start over
@@ -985,6 +1170,9 @@ function AISH:pullAndWrite(store, meta, keys)
         if fromBooks and fromBooks.new + fromBooks.changed + fromBooks.removed > 0 then
             text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
         end
+        if fromBooks and fromBooks.received > 0 then
+            text = text .. "\n" .. T(_("%1 comments from Kaivo are now notes in your books."), fromBooks.received)
+        end
         if fromBooks and fromBooks.waiting > 0 then
             text = text .. "\n" .. T(_("%1 more highlights from your books follow at the next sync."), fromBooks.waiting)
         end
@@ -997,6 +1185,8 @@ function AISH:pullAndWrite(store, meta, keys)
         if #sent.failed > 0 then
             text = text .. "\n\n" .. T(_("%1 changes could not be sent yet. They are sent at the next sync."), #sent.failed + (sent.waiting or 0))
             for __, f in ipairs(sent.failed) do logger.warn("Kaivo: not sent", f.key, f.reason) end
+            -- Kaivo Cloud says in a sentence what to do (the pass ended, the storage is full)
+            if self:conn().kind == "cloud" and sent.failed[1].reason then text = text .. "\n" .. tostring(sent.failed[1].reason) end
         elseif (sent.waiting or 0) > 0 then
             text = text .. "\n" .. T(_("%1 more changes are sent at the next sync."), sent.waiting)
         end
@@ -1384,24 +1574,40 @@ end
 --- The highlights of other books → the library (sent with the other changes of this sync).
 function AISH:syncBooks(lib)
     local Books, crypto = require("aishlib.books"), require("aishlib.crypto")
-    local total = { new = 0, changed = 0, removed = 0, waiting = 0 }
+    local total = { new = 0, changed = 0, removed = 0, waiting = 0, received = 0 }
     local budget = { left = Books.MAX_NEW }
     self:progress(_("Highlights from your books…"))
+    local pending = Books.pending(lib.books.links, lib.commentOf)   -- comments written in Kaivo since the last look
     for __, file in ipairs(self:otherBooks(lib)) do
         local ok, err = pcall(function()
             local open = self:isOpenBook(file)
             local sidecar = not open and DocSettings:findSidecarFile(file)
             local mtime = sidecar and lfs.attributes(sidecar, "modification")
-            if mtime and lib.books.files[file] == mtime then return end   -- unchanged since it was read
+            if mtime and lib.books.files[file] == mtime and not pending[file] then return end   -- nothing new on either side
             local book, items = self:readBook(file)
             if not book then return end
+            -- a comment from Kaivo goes into the book's sidecar; not into the open book, which KOReader saves over it on closing
+            local settings, list
+            local function write(change)
+                settings = settings or DocSettings:open(file)
+                list = list or settings:readSetting("annotations")
+                if not Books.setNote(list, change, os.date("%Y-%m-%d %H:%M:%S")) then return false end
+                settings:saveSetting("annotations", list)
+                settings:flush()
+                return true
+            end
             local act = Books.reconcile({
                 book = book, file = file, items = items, links = lib.books.links, budget = budget,
                 exists = function(path) return lfs.attributes(path, "mode") == "file" end,
                 state = lib.stateOf, edit = lib.edit, delete = lib.delete, now = lib.isoNow,
+                comment = lib.commentOf, write = not open and write or nil,
                 hash = function(text) return crypto.toHex(crypto.hmac("aish-book", text)) end,
             })
             for k, n in pairs(act) do total[k] = total[k] + n end
+            if act.received > 0 then   -- the sidecar changed here: not to be read again as the reader's change
+                sidecar = DocSettings:findSidecarFile(file)
+                mtime = sidecar and lfs.attributes(sidecar, "modification")
+            end
             lib.books.files[file] = act.waiting == 0 and mtime or nil
             lib.touch()
         end)

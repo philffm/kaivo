@@ -4,7 +4,8 @@
 
 `aish.koplugin` keeps your **encrypted Kaivo library** on an e-reader running [KOReader](https://koreader.rocks):
 the AI summaries, the full articles, your highlights and notes. It reads the same encrypted sync place the Kaivo browser
-extension writes to your own Nextcloud/WebDAV folder, and decrypts it on the reader. Nothing goes anywhere else.
+extension writes to your own Nextcloud/WebDAV folder or to Kaivo Cloud, and decrypts it on the reader. Nothing goes
+anywhere else.
 
 Highlights and notes go **both ways**: what you mark on the reader appears in the extension, and the other way round.
 
@@ -30,9 +31,10 @@ Highlights and notes go **both ways**: what you mark on the reader appears in th
   (an AI highlight is dismissed). Opening an article marks it read; marking it **finished** in KOReader archives it in
   Kaivo. These go out when you close the article (when Wi-Fi is on) or at the next sync;
 - **highlights from your other books** (off until you turn on *Highlights from other books*; it first says how many there
-  are): the highlights and notes of the books in KOReader's history go to Kaivo at each sync, under the book's title. One
-  way only: your books are read, never changed. Removing a highlight on the reader removes it in Kaivo; deleting it in
-  Kaivo keeps it in the book. At most 500 new ones per sync. Page bookmarks and highlights without text (a picture area
+  are): the highlights and notes of the books in KOReader's history go to Kaivo at each sync, under the book's title.
+  Comments come back: one written or changed (or removed) in Kaivo becomes the note of that highlight on the reader, at
+  the next sync with the book closed; changed on both sides, the reader's wins. The book files are never changed.
+  Removing a highlight on the reader removes it in Kaivo; deleting it in Kaivo keeps it in the book. At most 500 new ones per sync. Page bookmarks and highlights without text (a picture area
   in a PDF) are left out;
 - **which articles are on the reader**: the newest 20, 50, 100 or 250, or all of them, plus all favourites if you like.
   The download itself covers the whole library (encrypted files); writing a large one can take very long;
@@ -44,7 +46,7 @@ Highlights and notes go **both ways**: what you mark on the reader appears in th
 - an **error** stays in a window with a Close button until you close it;
 - an article deleted in Kaivo is removed from the reader at the next sync (with its KOReader sidecar and images);
   renaming an article keeps its file, so your reading position stays;
-- each sync downloads only the files that changed (ETags); a file that cannot be read (or is too large for the reader's memory) is skipped and tried again later, and a sync that loses the connection stops. One sync sends changes for at most two minutes (half a minute in the background); the rest follows at the next one.
+- each sync downloads only the files that changed (ETags); a file that cannot be read (or is too large for the reader's memory) is skipped and tried again later, and a sync that loses the connection stops. A sync from the menu sends until it is done or stopped, what the server does not have yet first; in the background it sends for half a minute at most.
 
 *Download everything again* removes the Kaivo articles from the reader and loads the library anew (highlights and notes
 made on the reader are sent first and come back; reading positions start over).
@@ -66,6 +68,20 @@ Feed stubs (feed items not summarized yet) are left out.
 2. Restart KOReader. The menu is **Tools (🛠) → Kaivo library**.
 
 ## Connect
+
+**With Kaivo Cloud** (accounts with the Support Pass, no server of your own): switch it on in the extension first
+(**Settings → Sync & backup → Add a place → Kaivo Cloud**) and keep the six words. On the reader: **Tools → Kaivo
+library → Connect with Kaivo Cloud**, enter your e-mail address, then the code from the mail, then the six words. An
+e-reader has no camera, so nothing is scanned: to save typing the words, use **Save code as file (KOReader)** in the
+extension and copy `kaivo-library.txt` to the reader's home folder (the file holds your words, not your sign-in).
+The sign-in renews itself when the reader syncs; after a long time without a sync it ends, and you sign in again (the
+library and its key stay). The reader's sign-in is a login to your account: turn on the PIN protection for a reader
+that leaves the house. *Disconnect* forgets it.
+
+**With your own server:**
+
+The folder of a library is `kaivo-sync`; one made before the rename lies in `aish-sync`, which the reader finds by
+itself when nothing is in `kaivo-sync`.
 
 **With Nextcloud (recommended): Tools → Kaivo library → Connect with Nextcloud (QR code).** Enter the address of your
 Nextcloud and the folder of the Kaivo place. The reader shows a QR code: scan it with your phone, log in there and allow
