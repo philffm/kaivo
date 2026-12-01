@@ -8368,5 +8368,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "Eliminato. Queste sono parole nuove: salvale, poi premi Connetti."
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "Connessione e sincronizzazione. Una libreria grande richiede qualche minuto: tieni aperto questo pannello."
   }
 }

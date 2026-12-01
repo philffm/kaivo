@@ -8368,5 +8368,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "已刪除。這是新的字詞：請保存，然後按「連接」。"
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "正在連接和同步。資料庫較大時需要幾分鐘：請讓此面板保持開啟。"
   }
 }

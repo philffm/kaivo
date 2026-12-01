@@ -8650,5 +8650,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "Slettet. Her er nye ord: gem dem, og tryk så på Forbind."
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "Forbinder og synkroniserer. Et stort bibliotek tager et par minutter: hold dette panel åbent."
   }
 }

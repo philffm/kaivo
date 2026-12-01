@@ -8368,5 +8368,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "Supprimé. Voici de nouveaux mots : enregistrez-les, puis appuyez sur Connecter."
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "Connexion et synchronisation. Une grande bibliothèque prend quelques minutes : laissez ce panneau ouvert."
   }
 }

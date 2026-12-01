@@ -8449,5 +8449,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "Gelöscht. Das sind neue Wörter: Speichere sie und drücke dann Verbinden."
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "Verbinden und synchronisieren. Eine große Bibliothek braucht ein paar Minuten: Lass dieses Fenster offen."
   }
 }

@@ -8368,5 +8368,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "削除しました。新しい単語です。保存してから「接続」を押してください。"
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "接続して同期しています。大きなライブラリは数分かかります。このパネルは開いたままにしてください。"
   }
 }

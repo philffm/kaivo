@@ -8650,5 +8650,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "Usunięto. Oto nowe słowa: zapisz je, a potem naciśnij Połącz."
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "Łączenie i synchronizacja. Duża biblioteka zajmuje kilka minut: nie zamykaj tego panelu."
   }
 }

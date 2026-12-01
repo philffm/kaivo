@@ -1174,7 +1174,9 @@
         ".explanatory-card",
         ".sync-warn",
         ".sync-danger",
-        ".mcp-card[role=alert]"
+        ".mcp-card[role=alert]",
+        ".sync-callout",
+        ".sync-callout > .spinner"
       ],
       "source": [
         "plugin/src/modules/syncView.js",
@@ -1203,6 +1205,7 @@
         }
       },
       "a11y": [
+        "Work in progress: a spinner instead of the icon, role=status, the spinner aria-hidden and the text says what is happening",
         "Alert uses role=alert; others are plain text",
         "Icon repeats the meaning in shape"
       ],
@@ -1213,6 +1216,7 @@
         "Stacking several callouts"
       ],
       "tokens": [
+        "--accent",
         "--accent-a30",
         "--danger",
         "--danger-text",
@@ -1224,6 +1228,7 @@
         "--radius-lg",
         "--spacing-s-2",
         "--spacing-s-4",
+        "--text-primary",
         "--text-secondary",
         "--warn"
       ]

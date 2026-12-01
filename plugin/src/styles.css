@@ -1959,6 +1959,14 @@ input[type="range"]:focus {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* on a callout's light ground instead of a solid button */
+.sync-callout > .spinner {
+  flex: none;
+  margin: 2px 0 0;
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
+}
+
 /* ── Cards ─────────────────────────────────────────────────────────────── */
 
 ul#articleList {

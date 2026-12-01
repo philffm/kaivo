@@ -8368,5 +8368,8 @@
   },
   "f_deleted_these_are_new_words__5063": {
     "message": "已删除。这是新的单词：请保存，然后点按“连接”。"
+  },
+  "f_connecting_and_syncing_a_lar_563d": {
+    "message": "正在连接并同步。资料库较大时需要几分钟：请保持此面板打开。"
   }
 }

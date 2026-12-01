@@ -375,12 +375,13 @@ Status: stable · Figma node 1264:267
 
 Explains or warns inside a panel: Info, Warning, Danger, Alert.
 
-- CSS: `.explanatory-card`, `.sync-warn`, `.sync-danger`, `.mcp-card[role=alert]`
+- CSS: `.explanatory-card`, `.sync-warn`, `.sync-danger`, `.mcp-card[role=alert]`, `.sync-callout`, `.sync-callout > .spinner`
 - Source: `plugin/src/modules/syncView.js`, `plugin/src/modules/settingsNav.js`
 - Variants: Tone (Info / Warning / Danger / Alert)
 - Properties: Text (text), Show icon (boolean)
-- Tokens: `--accent-a30`, `--danger`, `--danger-text`, `--fs-base`, `--fs-sm`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--radius-lg`, `--spacing-s-2`, `--spacing-s-4`, `--text-secondary`, `--warn`
+- Tokens: `--accent`, `--accent-a30`, `--danger`, `--danger-text`, `--fs-base`, `--fs-sm`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--radius-lg`, `--spacing-s-2`, `--spacing-s-4`, `--text-primary`, `--text-secondary`, `--warn`
 - Accessibility:
+  - Work in progress: a spinner instead of the icon, role=status, the spinner aria-hidden and the text says what is happening
   - Alert uses role=alert; others are plain text
   - Icon repeats the meaning in shape
 - Do:

@@ -59,6 +59,8 @@ let fieldErr = null;          // { id, text }: the field a test or save error be
 let focusField = '';          // after the next render, move the focus here (the field with the error)
 let goal = null;              // empty state: what the person wants ({ mode, direction }), carried into the new place
 let nextPlace = '';           // a sync place that was just set up: offer the phone next
+let wiping = false;           // Kaivo Cloud is being emptied: a spinner stands where the button was
+let connecting = false;       // a place is being connected or saved, which ends with its first sync
 let ask = '';                 // an action waiting for its yes in the page: 'restore' | 'remove' | 'removeAll'
 let review = { placeId: '', choice: {} };   // answers to deletions from other devices: key → 'keep' | 'delete', sent on Apply
 const openFolds = new Set();  // editing: which setting sections are open
@@ -637,19 +639,28 @@ function phoneScreen(place, st, connections) {
     return out;
 }
 
+/** Work that takes a while: a spinner and what is happening. */
+function busyCallout(text) {
+    const c = el('div', 'sync-callout'); c.setAttribute('role', 'status');
+    const spin = el('span', 'spinner'); spin.setAttribute('aria-hidden', 'true');
+    const t = el('div', 'sync-callout-text'); t.append(el('span', null, text));
+    c.append(spin, t);
+    return c;
+}
+
 /** Kaivo Cloud: deleting what is stored there, asked in the page. `label` opens the question, `after` runs once it is gone. */
 function wipeCloudRows(label, after) {
+    if (wiping) return [busyCallout(T('Deleting. This can take a few minutes: keep this panel open.'))];
     if (ask !== 'wipeCloud') {
         return [button(label, 'mcp-link-button', () => { ask = 'wipeCloud'; testMsg = null; render().then(() => { const b = [...document.querySelectorAll('#syncSettings button')].find((x) => x.textContent === T('Cancel')); if (b) b.focus(); }); })];
     }
     const row = el('div', 'mcp-actions');
     row.append(button(T('Delete everything'), 'button-danger-outline btn-sm', async () => {
         if (busy) return;
-        busy = true; ask = ''; formError = ''; fieldErr = null;
-        testMsg = { ok: true, text: T('Deleting. This can take a few minutes: keep this panel open.') };
+        busy = true; wiping = true; ask = ''; testMsg = null; formError = ''; fieldErr = null;
         render();
-        try { await svc.deleteCloud(); testMsg = null; after(); } catch (e) { testMsg = { ok: false, text: e.message }; }
-        busy = false; render();
+        try { await svc.deleteCloud(); after(); } catch (e) { testMsg = { ok: false, text: e.message }; }
+        busy = false; wiping = false; render();
     }), button(T('Cancel'), 'button-secondary btn-sm', () => { ask = ''; render(); }));
     return [callout('danger', T('This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.'), { title: T('Delete everything in Kaivo Cloud?') }), row];
 }
@@ -904,6 +915,7 @@ function formScreen(place, st, count, connections = [], places = []) {
     const save = button(editing ? T('Save') : encrypted ? T('Connect') : T('Connect and publish'), 'button-primary btn-sm', async () => {
         if (busy) return; busy = true; save.disabled = true; formError = ''; fieldErr = null; testMsg = null;
         if (isFolder) await ensureFolderAccess(draft.folderId || draft.connectionId);
+        connecting = true; render();
         try {
             if (!editing && encrypted) {   // look at the folder first: a new library needs a passphrase twice, an existing one is joined
                 if (existingFlag === null) {
@@ -911,7 +923,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                     if (!t.ok) throw new Error(t.error.message);
                     existingFlag = !!t.existing;
                     if (t.root) draft.root = t.root;
-                    if (t.existing) { if (!draft.ownPass) { draft.passphrase = ''; draft.passphrase2 = ''; } busy = false; testMsg = { ok: true, text: T('This folder already holds an encrypted library. Enter its passphrase below, then press Connect again.') }; render(); return; }
+                    if (t.existing) { if (!draft.ownPass) { draft.passphrase = ''; draft.passphrase2 = ''; } busy = false; connecting = false; testMsg = { ok: true, text: T('This folder already holds an encrypted library. Enter its passphrase below, then press Connect again.') }; render(); return; }
                 }
                 if (!existingFlag && draft.passphrase !== draft.passphrase2) throw new Error(T('The two passphrases are not the same.'));
             }
@@ -928,8 +940,9 @@ function formScreen(place, st, count, connections = [], places = []) {
             if (view === 'form') view = 'list';
             draft = null; draftSecret = ''; editServer = false;
         } catch (e) { setFormError(e.message || T('Could not save this place.')); if (fieldErr && conn && !editServer && !isFolder && /^syncPass|^syncUser|^syncUrl|^syncBucket/.test(fieldErr.id)) editServer = true; }
-        busy = false; render();
+        busy = false; connecting = false; render();
     });
+    if (connecting) { save.disabled = true; test.disabled = true; out.push(busyCallout(T('Connecting and syncing. A large library takes a few minutes: keep this panel open.'))); }
     actions.append(test, save);
     out.push(actions);
 
