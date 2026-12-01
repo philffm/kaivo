@@ -5622,7 +5622,7 @@
     "message": "Ordner auf diesem Computer"
   },
   "f_a_simple_web_page_index_html_d002": {
-    "message": "Eine einfache Webseite (index.html), die library.json liest: Suche, Tags, Zeitleiste und Tag-Graph. Sie braucht einen Server, der HTML-Seiten ausliefert, etwa Ihren eigenen Webserver oder einen öffentlichen Bucket. Nextcloud-Freigaben tun das nicht."
+    "message": "Eine einfache Webseite (index.html), die library.json liest: Suche, Tags, Zeitleiste und Tag-Graph. Sie braucht einen Server, der HTML-Seiten ausliefert, etwa deinen eigenen Webserver oder einen öffentlichen Bucket. Nextcloud-Freigaben tun das nicht."
   },
   "f_ai_135f": {
     "message": "KI"
@@ -5664,19 +5664,19 @@
     "message": "Zusätzlich eine Viewer-Seite veröffentlichen"
   },
   "f_an_index_html_that_is_not_ou_889b": {
-    "message": "In diesem Ordner liegt bereits eine index.html, die nicht von uns stammt, deshalb wurde der Viewer nicht geschrieben. Wählen Sie einen anderen Ordner."
+    "message": "In diesem Ordner liegt bereits eine index.html, die nicht von uns stammt, deshalb wurde der Viewer nicht geschrieben. Wähle einen anderen Ordner."
   },
   "f_another_suggestion_09e8": {
     "message": "Anderer Vorschlag"
   },
   "f_anyone_who_can_open_this_fol_86f7": {
-    "message": "Jeder, der diesen Ordner öffnen kann, kann diese Dateien lesen. Nehmen Sie einen Ordner, den Sie kontrollieren, und halten Sie ihn privat, solange Sie nichts veröffentlichen wollen."
+    "message": "Jeder, der diesen Ordner öffnen kann, kann diese Dateien lesen. Nimm einen Ordner, den du kontrollierst, und halte ihn privat, solange du nichts veröffentlichen willst."
   },
   "f_app_password_6505": {
     "message": "App-Passwort"
   },
   "f_at_least_12_characters_it_is_01f8": {
-    "message": "Mindestens 12 Zeichen. Sie wird nirgends gespeichert: Verlieren Sie sie und den Wiederherstellungsschlüssel, kann niemand die Dateien öffnen."
+    "message": "Mindestens 12 Zeichen. Sie wird nirgends gespeichert: Verlierst du sie und den Wiederherstellungsschlüssel, kann niemand die Dateien öffnen."
   },
   "f_back_up_now_63b3": {
     "message": "Jetzt sichern"
@@ -5700,7 +5700,7 @@
     "message": "Ordner geprüft: {r} wiederhergestellt, {o} Reste gefunden."
   },
   "f_checking_your_library_f467": {
-    "message": "Ihre Bibliothek wird geprüft …"
+    "message": "Deine Bibliothek wird geprüft …"
   },
   "f_choose_6160": {
     "message": "Auswählen"
@@ -5712,7 +5712,7 @@
     "message": "Anderen Ordner wählen"
   },
   "f_cloudflare_r2_auto_leave_the_74e0": {
-    "message": "Cloudflare R2: auto. Lassen Sie den Standard stehen, wenn Ihr Anbieter nicht danach fragt."
+    "message": "Cloudflare R2: auto. Lass den Standard stehen, wenn dein Anbieter nicht danach fragt."
   },
   "f_comment_9ffe": {
     "message": "Kommentar"
@@ -5742,13 +5742,13 @@
     "message": "Kopiert."
   },
   "f_copies_of_other_people_s_art_db7e": {
-    "message": "Kopien fremder Artikel. Prüfen Sie, ob Sie sie weitergeben dürfen. Die Dateien werden deutlich größer."
+    "message": "Kopien fremder Artikel. Prüfe, ob du sie weitergeben darfst. Die Dateien werden deutlich größer."
   },
   "f_copy_did_not_work_select_the_5970": {
-    "message": "Kopieren hat nicht geklappt. Markieren Sie den Schlüssel und kopieren Sie ihn von Hand."
+    "message": "Kopieren hat nicht geklappt. Markiere den Schlüssel und kopiere ihn von Hand."
   },
   "f_copy_did_not_work_select_the_1dcb": {
-    "message": "Kopieren hat nicht geklappt. Markieren Sie die Wörter und kopieren Sie sie von Hand."
+    "message": "Kopieren hat nicht geklappt. Markiere die Wörter und kopiere sie von Hand."
   },
   "f_could_not_reach_the_server_aa7e": {
     "message": "Der Server ist nicht erreichbar"
@@ -5757,7 +5757,7 @@
     "message": "Dieser Ort konnte nicht gespeichert werden."
   },
   "f_created_for_you_use_one_fold_0390": {
-    "message": "Wird für Sie angelegt. Nehmen Sie für jeden Zweck einen eigenen Ordner, zum Beispiel „public“ für eine Website-Liste und „backup“ für eine vollständige Kopie."
+    "message": "Wird für dich angelegt. Nimm für jeden Zweck einen eigenen Ordner, zum Beispiel „public“ für eine Website-Liste und „backup“ für eine vollständige Kopie."
   },
   "f_danger_zone_19b4": {
     "message": "Gefahrenbereich"
@@ -5781,7 +5781,7 @@
     "message": "EU-Server"
   },
   "f_each_article_becomes_one_fil_f81c": {
-    "message": "Jeder Artikel wird eine Datei, dazu eine Liste für Ihre Website (library.json)."
+    "message": "Jeder Artikel wird eine Datei, dazu eine Liste für deine Website (library.json)."
   },
   "f_edit_comment_f0e4": {
     "message": "Kommentar bearbeiten"
@@ -5799,16 +5799,16 @@
     "message": "Endpunkt-Adresse"
   },
   "f_every_article_you_saved_goes_f744": {
-    "message": "Jeder gespeicherte Artikel geht hinaus, auch solche, die andere vielleicht nicht lesen sollen. Ein Backup, das nur Sie lesen können, sollte stattdessen verschlüsselt sein."
+    "message": "Jeder gespeicherte Artikel geht hinaus, auch solche, die andere vielleicht nicht lesen sollen. Ein Backup, das nur du lesen kannst, sollte stattdessen verschlüsselt sein."
   },
   "f_everything_8340": {
     "message": "Alles"
   },
   "f_everything_is_encrypted_on_t_1b86": {
-    "message": "Alles wird auf diesem Gerät verschlüsselt, bevor es hochgeladen wird. Notizen, Erinnerungen und Volltexte sind enthalten, weil nur Sie sie lesen können."
+    "message": "Alles wird auf diesem Gerät verschlüsselt, bevor es hochgeladen wird. Notizen, Erinnerungen und Volltexte sind enthalten, weil nur du sie lesen kannst."
   },
   "f_files_go_into_a_subfolder_of_5a98": {
-    "message": "Die Dateien kommen in einen Unterordner davon. Was diesen Ordner abgleicht (Syncthing, iCloud Drive, Dropbox, ein USB-Stick), bringt sie auf Ihre anderen Geräte."
+    "message": "Die Dateien kommen in einen Unterordner davon. Was diesen Ordner abgleicht (Syncthing, iCloud Drive, Dropbox, ein USB-Stick), bringt sie auf deine anderen Geräte."
   },
   "f_fine_the_suggested_words_are_36c0": {
     "message": "In Ordnung. Die vorgeschlagenen Wörter sind stärker."
@@ -5844,16 +5844,16 @@
     "message": "Ich habe den Wiederherstellungsschlüssel gespeichert"
   },
   "f_if_you_forget_the_passphrase_b15b": {
-    "message": "Wenn Sie die Passphrase vergessen, öffnet dieser Schlüssel „{name}“. Ohne beides kann niemand die Dateien lesen, auch wir nicht. Speichern Sie ihn in einem Passwortmanager oder drucken Sie ihn aus."
+    "message": "Wenn du die Passphrase vergisst, öffnet dieser Schlüssel „{name}“. Ohne beides kann niemand die Dateien lesen, auch wir nicht. Speichere ihn in einem Passwortmanager oder druck ihn aus."
   },
   "f_in_nextcloud_settings_securi_4fee": {
-    "message": "In Nextcloud: Einstellungen → Sicherheit → App-Passwort erstellen. Nehmen Sie nie Ihr Hauptpasswort."
+    "message": "In Nextcloud: Einstellungen → Sicherheit → App-Passwort erstellen. Nimm nie dein Hauptpasswort."
   },
   "f_joining_merges_this_device_w_8048": {
-    "message": "Beim Beitreten wird dieses Gerät mit der Bibliothek im Ordner zusammengeführt: Wo beide abweichen, gewinnt der Ordner. Machen Sie vorher ein Backup dieses Geräts."
+    "message": "Beim Beitreten wird dieses Gerät mit der Bibliothek im Ordner zusammengeführt: Wo beide abweichen, gewinnt der Ordner. Mach vorher ein Backup dieses Geräts."
   },
   "f_keep_your_library_in_step_ac_b5fe": {
-    "message": "Halten Sie Ihre Bibliothek auf allen Geräten aktuell, sichern Sie sie oder veröffentlichen Sie einen Teil für andere. Jeder Ort ist ein Ordner auf Ihrem eigenen Server oder auf diesem Computer. Nichts verlässt dieses Gerät, bis Sie einen Ort hinzufügen."
+    "message": "Halte deine Bibliothek auf allen Geräten aktuell, sichere sie oder veröffentliche einen Teil für andere. Jeder Ort ist ein Ordner auf deinem eigenen Server oder auf diesem Computer. Nichts verlässt dieses Gerät, bis du einen Ort hinzufügst."
   },
   "f_looking_at_what_is_in_the_fo_1e05": {
     "message": "Der Ordnerinhalt wird angesehen …"
@@ -5862,16 +5862,16 @@
     "message": "Jetzt Backup erstellen"
   },
   "f_make_an_access_key_just_for__abc9": {
-    "message": "Erstellen Sie einen Zugriffsschlüssel nur für diesen Bucket, mit Rechten zum Lesen, Schreiben, Auflisten und Löschen darin. Nehmen Sie nie den Hauptschlüssel Ihres Kontos."
+    "message": "Erstelle einen Zugriffsschlüssel nur für diesen Bucket, mit Rechten zum Lesen, Schreiben, Auflisten und Löschen darin. Nimm nie den Hauptschlüssel deines Kontos."
   },
   "f_meant_for_a_folder_only_you__33c0": {
-    "message": "Gedacht für einen Ordner, den nur Sie öffnen können, etwa ein privates Backup oder eine interne Liste. Jeder, der den Ordner öffnen kann, kann all das lesen."
+    "message": "Gedacht für einen Ordner, den nur du öffnen kannst, etwa ein privates Backup oder eine interne Liste. Jeder, der den Ordner öffnen kann, kann all das lesen."
   },
   "f_mine_84d6": {
     "message": "Meine"
   },
   "f_models_marked_eu_servers_run_7b00": {
-    "message": "Modelle mit „EU-Server“ laufen nur auf Servern in Europa, oft auf denen von US-Cloud-Konzernen. Nur Modelle mit „EU-Unternehmen“ stammen auch von einem europäischen Unternehmen. Jedes andere Modell funktioniert weiterhin, ist mit „Nicht auf EU-Servern“ markiert und läuft wie gewohnt; Auto-Auswahlen bleiben auf EU-Servern. EU-Server können etwas mehr kosten; angezeigt werden die EU-Preise. Vorlesen und Sprache-zu-Text haben keine EU-Option. Ihr Text läuft unterwegs weiterhin über unseren Dienst (ein Server in Deutschland) und dann über OpenRouter, ein US-Unternehmen."
+    "message": "Modelle mit „EU-Server“ laufen nur auf Servern in Europa, oft auf denen von US-Cloud-Konzernen. Nur Modelle mit „EU-Unternehmen“ stammen auch von einem europäischen Unternehmen. Jedes andere Modell funktioniert weiterhin, ist mit „Nicht auf EU-Servern“ markiert und läuft wie gewohnt; Auto-Auswahlen bleiben auf EU-Servern. EU-Server können etwas mehr kosten; angezeigt werden die EU-Preise. Vorlesen und Sprache-zu-Text haben keine EU-Option. Dein Text läuft unterwegs weiterhin über unseren Dienst (ein Server in Deutschland) und dann über OpenRouter, ein US-Unternehmen."
   },
   "f_my_nextcloud_741d": {
     "message": "Meine Nextcloud"
@@ -5895,7 +5895,7 @@
     "message": "Noch keine Notizen."
   },
   "f_no_tags_yet_end_a_note_with__ae68": {
-    "message": "Noch keine Tags. Schließen Sie eine Notiz mit #Tag ab."
+    "message": "Noch keine Tags. Schließe eine Notiz mit #Tag ab."
   },
   "f_not_eu_fb9c": {
     "message": "Nicht EU"
@@ -5931,7 +5931,7 @@
     "message": "Nur Artikel mit diesem Tag veröffentlichen"
   },
   "f_only_you_can_read_it_the_pro_a549": {
-    "message": "Nur Sie können es lesen. Der Anbieter sieht verschlüsselte Dateien."
+    "message": "Nur du kannst es lesen. Der Anbieter sieht verschlüsselte Dateien."
   },
   "f_open_the_page_ab11": {
     "message": "Seite öffnen"
@@ -5949,7 +5949,7 @@
     "message": "Orte"
   },
   "f_plain_json_files_for_your_we_5d31": {
-    "message": "Einfache JSON-Dateien für Ihre Website oder andere Werkzeuge."
+    "message": "Einfache JSON-Dateien für deine Website oder andere Werkzeuge."
   },
   "f_publish_everything_except_ar_74e7": {
     "message": "Alles veröffentlichen außer Artikel mit diesem Tag"
@@ -5964,7 +5964,7 @@
     "message": "Wird veröffentlicht …"
   },
   "f_questions_you_pinned_with_an_5f9e": {
-    "message": "Von Ihnen angeheftete Fragen mit Antworten"
+    "message": "Von dir angeheftete Fragen mit Antworten"
   },
   "f_readable_00b5": {
     "message": "Lesbar"
@@ -5979,7 +5979,7 @@
     "message": "Wiederherstellungsschlüssel (statt der Passphrase)"
   },
   "f_recovery_key_keep_it_somewhe_2fee": {
-    "message": "Wiederherstellungsschlüssel: {k}. Bewahren Sie ihn sicher auf."
+    "message": "Wiederherstellungsschlüssel: {k}. Bewahre ihn sicher auf."
   },
   "f_region_789d": {
     "message": "Region"
@@ -5997,10 +5997,10 @@
     "message": "Diesen Ort entfernen"
   },
   "f_remove_this_place_the_files__ad9c": {
-    "message": "Diesen Ort entfernen? Die Dateien, die schon auf Ihrem Server liegen, werden nicht gelöscht."
+    "message": "Diesen Ort entfernen? Die Dateien, die schon auf deinem Server liegen, werden nicht gelöscht."
   },
   "f_removing_a_place_stops_publi_caa4": {
-    "message": "Wird ein Ort entfernt, endet das Veröffentlichen. Die Dateien auf Ihrem Server bleiben, wo sie sind. Ein Server, den kein Ort mehr nutzt, wird samt Zugangsdaten vergessen."
+    "message": "Wird ein Ort entfernt, endet das Veröffentlichen. Die Dateien auf deinem Server bleiben, wo sie sind. Ein Server, den kein Ort mehr nutzt, wird samt Zugangsdaten vergessen."
   },
   "f_removing_of_9a27": {
     "message": "Entfernen: {done} von {total}"
@@ -6030,10 +6030,10 @@
     "message": "Server speichern"
   },
   "f_save_your_passphrase_and_rec_6a30": {
-    "message": "Speichern Sie Passphrase und Wiederherstellungsschlüssel"
+    "message": "Speichere Passphrase und Wiederherstellungsschlüssel"
   },
   "f_save_your_recovery_key_8c25": {
-    "message": "Speichern Sie den Wiederherstellungsschlüssel"
+    "message": "Speichere den Wiederherstellungsschlüssel"
   },
   "f_saving_of_566a": {
     "message": "Speichern: {done} von {total}"
@@ -6066,7 +6066,7 @@
     "message": "Wiederherstellungsschlüssel anzeigen"
   },
   "f_six_random_words_you_will_ty_5dd2": {
-    "message": "Sechs zufällige Wörter. Sie geben sie auf Ihren anderen Geräten ein, schreiben Sie sie also auf oder legen Sie sie in einem Passwortmanager ab. Sie werden nirgends sonst gespeichert: Zusammen mit dem Wiederherstellungsschlüssel sind sie der einzige Weg, Ihre Dateien zu öffnen."
+    "message": "Sechs zufällige Wörter. Du gibst sie auf deinen anderen Geräten ein, schreib sie also auf oder leg sie in einem Passwortmanager ab. Sie werden nirgends sonst gespeichert: Zusammen mit dem Wiederherstellungsschlüssel sind sie der einzige Weg, deine Dateien zu öffnen."
   },
   "f_soon_da12": {
     "message": "Bald"
@@ -6099,10 +6099,10 @@
     "message": "Der Browser hat den Zugriff nicht erlaubt."
   },
   "f_the_browser_takes_back_acces_aaf9": {
-    "message": "Der Browser nimmt den Zugriff auf einen Ordner beim Neustart zurück, und nur ein Klick von Ihnen gibt ihn wieder. Bis dahin wird der Ordner nicht synchronisiert."
+    "message": "Der Browser nimmt den Zugriff auf einen Ordner beim Neustart zurück, und nur ein Klick von dir gibt ihn wieder. Bis dahin wird der Ordner nicht synchronisiert."
   },
   "f_the_kind_of_a_place_cannot_b_8037": {
-    "message": "Die Art eines Ortes lässt sich nicht ändern. Fügen Sie einen weiteren Ort hinzu, um die andere Art zu nutzen."
+    "message": "Die Art eines Ortes lässt sich nicht ändern. Füge einen weiteren Ort hinzu, um die andere Art zu nutzen."
   },
   "f_the_login_is_saved_once_for__bcba": {
     "message": "Die Zugangsdaten werden einmal für alle gespeichert."
@@ -6111,7 +6111,7 @@
     "message": "Die Wiederherstellung wurde nicht abgeschlossen."
   },
   "f_the_save_for_later_time_and__7dff": {
-    "message": "Der Zeitpunkt zum späteren Lesen und Ihr Grund dafür."
+    "message": "Der Zeitpunkt zum späteren Lesen und dein Grund dafür."
   },
   "f_the_service_picks_a_model_fo_a591": {
     "message": "Der Dienst wählt für jede Anfrage ein Modell: Kurze Texte bekommen ein leichtes, lange ein größeres."
@@ -6123,13 +6123,13 @@
     "message": "Dieses Gerät war lange weg. Es wurde nur gesendet, was sich seitdem geändert hat, und nichts wurde gelöscht."
   },
   "f_this_device_writes_everythin_1070": {
-    "message": "Dieses Gerät schreibt alles in den Ort und liest nie zurück. Stellen Sie daraus wieder her, wenn Sie es brauchen."
+    "message": "Dieses Gerät schreibt alles in den Ort und liest nie zurück. Stell daraus wieder her, wenn du es brauchst."
   },
   "f_this_folder_already_holds_an_35d9": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie unten ihre Passphrase oder ihren Wiederherstellungsschlüssel ein und drücken Sie erneut auf Verbinden."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib unten ihre Passphrase oder ihren Wiederherstellungsschlüssel ein und drücke erneut auf Verbinden."
   },
   "f_this_folder_already_holds_an_7f00": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie ihre Passphrase oder ihren Wiederherstellungsschlüssel ein, um beizutreten."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib ihre Passphrase oder ihren Wiederherstellungsschlüssel ein, um beizutreten."
   },
   "f_this_model_does_not_run_on_e_21da": {
     "message": "Dieses Modell läuft nicht auf EU-Servern. Stattdessen {name} (EU) verwenden?"
@@ -6162,7 +6162,7 @@
     "message": "Ansicht"
   },
   "f_weak_use_at_least_12_charact_690f": {
-    "message": "Schwach: Nehmen Sie mindestens 12 Zeichen oder die vorgeschlagenen Wörter."
+    "message": "Schwach: Nimm mindestens 12 Zeichen oder die vorgeschlagenen Wörter."
   },
   "f_website_list_be8a": {
     "message": "Website-Liste"
@@ -6183,31 +6183,31 @@
     "message": "Funktioniert in Chrome und Edge am Computer."
   },
   "f_write_a_note_or_a_thought_wo_67b1": {
-    "message": "Schreiben Sie eine Notiz oder einen Gedanken, der es wert ist …"
+    "message": "Schreib eine Notiz oder einen Gedanken, der es wert ist …"
   },
   "f_write_a_note_c7c9": {
     "message": "Notiz schreiben …"
   },
   "f_write_one_below_or_highlight_7627": {
-    "message": "Schreiben Sie unten eine oder markieren Sie Text auf einer beliebigen Seite. Ihre Markierungen und die der KI erscheinen hier ebenfalls."
+    "message": "Schreib unten eine oder markiere Text auf einer beliebigen Seite. Deine Markierungen und die der KI erscheinen hier ebenfalls."
   },
   "f_you_will_type_these_words_wh_5bc5": {
-    "message": "Diese Wörter geben Sie ein, wenn Sie diesen Ort auf einem anderen Gerät hinzufügen."
+    "message": "Diese Wörter gibst du ein, wenn du diesen Ort auf einem anderen Gerät hinzufügst."
   },
   "f_your_articles_highlights_not_9c7c": {
-    "message": "Ihre Artikel, Markierungen, Notizen, Sammlungen, Zusammenfassungen und Volltexte, aktuell gehalten auf jedem Gerät, das mit derselben Passphrase beitritt."
+    "message": "Deine Artikel, Markierungen, Notizen, Sammlungen, Zusammenfassungen und Volltexte, aktuell gehalten auf jedem Gerät, das mit derselben Passphrase beitritt."
   },
   "f_your_own_index_html_is_in_th_8069": {
-    "message": "In diesem Ordner liegt Ihre eigene index.html, deshalb wurde der Viewer nicht ersetzt."
+    "message": "In diesem Ordner liegt deine eigene index.html, deshalb wurde der Viewer nicht ersetzt."
   },
   "f_your_own_notes_and_the_comme_6ef8": {
-    "message": "Ihre eigenen Notizen und die Kommentare zu Ihren Markierungen."
+    "message": "Deine eigenen Notizen und die Kommentare zu deinen Markierungen."
   },
   "f_your_passphrase_2512": {
-    "message": "Ihre Passphrase"
+    "message": "Deine Passphrase"
   },
   "f_your_yellow_and_ai_highlight_15a0": {
-    "message": "Ihre gelben und die KI-Markierungen"
+    "message": "Deine gelben und die KI-Markierungen"
   },
   "f_backed_up_ago_845b": {
     "message": "vor {t} gesichert"
@@ -6225,19 +6225,19 @@
     "message": "{a} von {b}"
   },
   "f_file_is_no_longer_wanted_her_48c4": {
-    "message": "{n} Datei wird hier nicht mehr gebraucht und würde von Ihrem Server entfernt. Prüfen Sie, ob das stimmt."
+    "message": "{n} Datei wird hier nicht mehr gebraucht und würde von deinem Server entfernt. Prüfe, ob das stimmt."
   },
   "f_files_are_no_longer_wanted_h_6975": {
-    "message": "{n} Dateien werden hier nicht mehr gebraucht und würden von Ihrem Server entfernt. Prüfen Sie, ob das stimmt."
+    "message": "{n} Dateien werden hier nicht mehr gebraucht und würden von deinem Server entfernt. Prüfe, ob das stimmt."
   },
   "f_files_had_problems_a60b": {
     "message": "{n} Dateien hatten Probleme"
   },
   "f_more_article_was_deleted_on__0e7e": {
-    "message": "{n} weiterer Artikel wurde auf einem anderen Gerät gelöscht. Er bleibt hier, bis Sie zustimmen. Prüfen Sie, ob das stimmt."
+    "message": "{n} weiterer Artikel wurde auf einem anderen Gerät gelöscht. Er bleibt hier, bis du zustimmst. Prüfe, ob das stimmt."
   },
   "f_more_articles_were_deleted_o_8348": {
-    "message": "{n} weitere Artikel wurden auf anderen Geräten gelöscht. Sie bleiben hier, bis Sie zustimmen. Prüfen Sie, ob das stimmt."
+    "message": "{n} weitere Artikel wurden auf anderen Geräten gelöscht. Sie bleiben hier, bis du zustimmst. Prüfe, ob das stimmt."
   },
   "f_place_b298": {
     "message": "{n} Ort"
@@ -6282,64 +6282,64 @@
     "message": "{n} Notizen"
   },
   "f_for_syncing_and_backup_only__f767": {
-    "message": "Für Sync und Backup. Nur Sie können es lesen, eine Website also nicht. Der Anbieter sieht verschlüsselte Dateien."
+    "message": "Für Sync und Backup. Nur du kannst es lesen, eine Website also nicht. Der Anbieter sieht verschlüsselte Dateien."
   },
   "f_passphrase_or_recovery_key_284e": {
     "message": "Passphrase oder Wiederherstellungsschlüssel"
   },
   "f_this_folder_already_holds_an_04e7": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie Ihre Passphrase (die Wörter) ein, oder den Wiederherstellungsschlüssel, falls Sie sie verloren haben."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib deine Passphrase (die Wörter) ein, oder den Wiederherstellungsschlüssel, falls du sie verloren hast."
   },
   "f_to_publish_on_your_own_websi_9caf": {
-    "message": "Zum Veröffentlichen auf Ihrer eigenen Website: einfache Dateien, die jeder mit dem Link lesen kann."
+    "message": "Zum Veröffentlichen auf deiner eigenen Website: einfache Dateien, die jeder mit dem Link lesen kann."
   },
   "f_two_ways_to_open_the_passphr_5ebf": {
-    "message": "Zwei Wege, „{name}“ zu öffnen: die Passphrase (die Wörter, die Sie auf jedem neuen Gerät eingeben) und dieser Wiederherstellungsschlüssel, eine Reserve für den Tag, an dem Sie die Wörter verlieren. Einer von beiden genügt. Verlieren Sie beide, kann niemand die Dateien lesen, auch wir nicht. Speichern Sie beide in einem Passwortmanager."
+    "message": "Zwei Wege, „{name}“ zu öffnen: die Passphrase (die Wörter, die du auf jedem neuen Gerät eingibst) und dieser Wiederherstellungsschlüssel, eine Reserve für den Tag, an dem du die Wörter verlierst. Einer von beiden genügt. Verlierst du beide, kann niemand die Dateien lesen, auch wir nicht. Speichere beide in einem Passwortmanager."
   },
   "f_at_least_12_characters_it_is_f78b": {
-    "message": "Mindestens 12 Zeichen. Sie wird nirgends gespeichert: Verlieren Sie sie, kann niemand die Dateien öffnen."
+    "message": "Mindestens 12 Zeichen. Sie wird nirgends gespeichert: Verlierst du sie, kann niemand die Dateien öffnen."
   },
   "f_i_saved_the_passphrase_81d0": {
     "message": "Ich habe die Passphrase gespeichert"
   },
   "f_save_your_passphrase_3801": {
-    "message": "Speichern Sie Ihre Passphrase"
+    "message": "Speichere deine Passphrase"
   },
   "f_six_random_words_you_will_ty_e18c": {
-    "message": "Sechs zufällige Wörter. Sie geben sie auf Ihren anderen Geräten ein, schreiben Sie sie also auf oder legen Sie sie in einem Passwortmanager ab. Sie werden nirgends sonst gespeichert: Verlieren Sie sie, kann niemand Ihre Dateien öffnen."
+    "message": "Sechs zufällige Wörter. Du gibst sie auf deinen anderen Geräten ein, schreib sie also auf oder leg sie in einem Passwortmanager ab. Sie werden nirgends sonst gespeichert: Verlierst du sie, kann niemand deine Dateien öffnen."
   },
   "f_these_six_words_are_the_key__f595": {
-    "message": "Diese sechs Wörter sind der Schlüssel zu „{name}“. Sie geben sie auf jedem neuen Gerät ein. Verlieren Sie sie, kann niemand die Dateien lesen, auch wir nicht. Speichern Sie sie in einem Passwortmanager."
+    "message": "Diese sechs Wörter sind der Schlüssel zu „{name}“. Du gibst sie auf jedem neuen Gerät ein. Verlierst du sie, kann niemand die Dateien lesen, auch wir nicht. Speichere sie in einem Passwortmanager."
   },
   "f_this_folder_already_holds_an_d923": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie ihre Passphrase ein (die gespeicherten Wörter). Ein Wiederherstellungsschlüssel aus einer älteren Einrichtung funktioniert ebenfalls."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib ihre Passphrase ein (die gespeicherten Wörter). Ein Wiederherstellungsschlüssel aus einer älteren Einrichtung funktioniert ebenfalls."
   },
   "f_passphrase_keep_it_somewhere_ca8a": {
-    "message": "Passphrase: {k}. Bewahren Sie sie sicher auf."
+    "message": "Passphrase: {k}. Bewahre sie sicher auf."
   },
   "f_show_passphrase_dda0": {
     "message": "Passphrase anzeigen"
   },
   "f_this_folder_already_holds_an_9f1e": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie ihre Passphrase ein (die gespeicherten Wörter)."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib ihre Passphrase ein (die gespeicherten Wörter)."
   },
   "f_this_folder_already_holds_an_8e8c": {
-    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Geben Sie unten ihre Passphrase ein und drücken Sie erneut auf Verbinden."
+    "message": "In diesem Ordner liegt bereits eine verschlüsselte Bibliothek. Gib unten ihre Passphrase ein und drücke erneut auf Verbinden."
   },
   "f_this_place_uses_your_own_pas_b61e": {
-    "message": "Dieser Ort nutzt Ihre eigene Passphrase. Sie wird auf diesem Gerät nicht gespeichert und kann deshalb nicht angezeigt werden."
+    "message": "Dieser Ort nutzt deine eigene Passphrase. Sie wird auf diesem Gerät nicht gespeichert und kann deshalb nicht angezeigt werden."
   },
   "f_code_for_the_phone_8494": {
     "message": "Code für das Handy"
   },
   "f_scan_it_with_ai_summary_help_572d": {
-    "message": "Scannen Sie ihn mit AI Summary Helper auf Ihrem Handy: Einstellungen → Library sync → Code scannen. Der Code enthält Ihren Server-Zugang, zeigen Sie ihn deshalb nur Ihrem eigenen Handy. Er blendet sich nach einer Minute selbst aus."
+    "message": "Scanne ihn mit AI Summary Helper auf deinem Handy: Einstellungen → Library sync → Code scannen. Der Code enthält deinen Server-Zugang, zeig ihn deshalb nur deinem eigenen Handy. Er blendet sich nach einer Minute selbst aus."
   },
   "f_show_code_for_the_phone_a8c1": {
     "message": "Code für das Handy anzeigen"
   },
   "f_this_place_uses_your_own_pas_823b": {
-    "message": "Dieser Ort nutzt Ihre eigene Passphrase. Sie steht nicht im Code: Geben Sie sie auf dem Handy ein."
+    "message": "Dieser Ort nutzt deine eigene Passphrase. Sie steht nicht im Code: Gib sie auf dem Handy ein."
   },
   "f_copy_puts_the_words_in_one_p_9b1c": {
     "message": "Kopieren liefert die Wörter in einem Stück, mit Bindestrichen verbunden. Das übersteht Konfigurationsdateien, Shells und Chat-Apps; beim Eintippen funktionieren Leerzeichen und Bindestriche gleichermaßen."
