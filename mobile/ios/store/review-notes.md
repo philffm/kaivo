@@ -1,13 +1,14 @@
-# App Review notes (draft, 2026-11-30)
+# App Review notes (draft, 2026-12-01)
 
-Paste the English text below into App Store Connect, version page, "App Review Information".
-Nothing here has been entered yet.
+Paste the English text below into App Store Connect: the version page under "App Review Information", and for external
+testing under TestFlight > Test Information > "Beta App Review Information". Leave **"Sign-in required" unticked**: the
+app works without an account, and the account features can be reached with Sign in with Apple.
 
 ---
 
 Kaivo is a reading app with a Safari web extension.
 
-**No account is needed** to save, read, highlight, follow feeds or use your own AI provider.
+**No account or sign-in is needed** to save, read, highlight, follow feeds or use your own AI provider.
 
 **Switch on the extension**
 1. Open Settings > Apps > Safari > Extensions > Kaivo and turn it on. Allow it on all websites.
@@ -21,7 +22,7 @@ user's own API key, or a model server in the user's own network. For the review:
 byPhil Cloud. No test account is needed.
 
 Before the first request to a server on the internet, the extension and the app name the recipient and ask for
-permission. The permission can be withdrawn under Models & API (extension) and Model (app).
+permission. The permission can be withdrawn under Models & API (extension) and Settings > Model for summaries (app).
 
 **Support Pass (in-app subscription)**
 Settings (gear) > Account and Support Pass > Sign in with Apple > Support Pass. Two auto-renewable
@@ -39,6 +40,9 @@ says so and opens the subscription settings.
 The extension asks for all websites because the reader may summarize, save or highlight any page, and may keep the
 library on a server of their own at any address. Page content is read only when the reader asks for it.
 
+**Camera:** only to scan the code of the reader's own library, shown by Kaivo on their computer (Settings > Sync >
+Scan code). No picture is stored or sent.
+
 **Background modes**
 Audio: reading articles aloud and playing podcast episodes. Fetch: refreshing the reader's feeds and library.
 **Local network:** only for a model server the reader enters. **Alarms:** only the wake alarm the reader switches on.
@@ -51,3 +55,22 @@ Before sending:
 * The Paid Apps agreement must be active, the server deployed with `APPLE_APP_ID` and the `CLOUD_S3_*` values, and the
   notification address entered, before the app is submitted.
 * Check the menu names above on the build that is submitted.
+
+---
+
+## TestFlight, external group (not entered)
+
+**Beta App Description**
+
+Kaivo is a reading app with a Safari extension: save articles, get summaries from the AI you choose, highlight what
+matters, follow feeds, and keep your library in step with your computer.
+
+**What to Test**
+
+Switch on the extension (Settings > Apps > Safari > Extensions > Kaivo), save and summarize a few pages, check that each
+highlight stays with its own page, and, if you use Kaivo on a computer, connect your library under Settings > Sync.
+
+Before a build goes to external testers: the "Paid Apps" agreement active (else the purchase screen offers nothing), and
+`APPLE_SANDBOX_OPEN=true` on the server while Apple reviews. It gives **every** TestFlight tester the pass for free, with
+the cloud's costs: keep the group invite-only, and set it back to false afterwards.
+

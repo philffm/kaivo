@@ -1,14 +1,23 @@
 # Writes descriptions.json (App Store description per locale) from the parts below. Run: python3 build.py
 # Only features the iOS app has are named. Native speakers have not checked the translations.
 import json, collections
+from pass_texts import PASS, TERMS
 HEAD = ['save', 'sum', 'keep', 'follow', 'yours']
-def text(t):
+def language(locale):
+    return locale if locale in PASS else locale.split('-')[0]
+def text(t, locale):
+    sync, title_, points_, terms, privacy = PASS[language(locale)]
     out = [t['intro']]
     for k in HEAD:
         title, *points = t[k]
+        if k == 'yours': points = points[:1] + [sync] + points[1:]
         out.append(title + '\n' + '\n'.join('• ' + p for p in points))
+    out.append(title_ + '\n' + '\n'.join('• ' + p for p in points_))
     out.append(t['setup'])
     if t.get('ui'): out.append(t['ui'])
+    # the policy that covers the app is the English and the German one
+    page = 'de/datenschutz.html' if locale == 'de-DE' else 'privacy.html'
+    out.append(terms + ': ' + TERMS + '\n' + privacy + ': https://kaivo.byphil.eu/' + page)
     return '\n\n'.join(out)
 T = collections.OrderedDict()
 T['en-US'] = dict(
@@ -228,7 +237,7 @@ T['zh-Hant'] = dict(
  follow=['持續追蹤','RSS 訂閱，附入門清單','由你追蹤的內容產生簡報','iOS 26 以上版本：用簡報叫醒你的鬧鐘'],
  yours=['屬於你','資料庫儲存在你的裝置上','開放原始碼'],
  setup='要在 Safari 中使用 Kaivo，請打開 App 並依步驟啟用延伸功能。')
-out = {loc: text(t) for loc, t in T.items()}
+out = {loc: text(t, loc) for loc, t in T.items()}
 assert len(out) == 28 and all(0 < len(v) <= 4000 for v in out.values()), {k: len(v) for k, v in out.items()}
 json.dump(out, open('descriptions.json', 'w'), ensure_ascii=False, indent=2)
 print(len(out), 'locales,', min(map(len, out.values())), 'to', max(map(len, out.values())), 'characters')

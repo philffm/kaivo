@@ -18,6 +18,15 @@ checklist, not legal advice.
   Apple's page (read as a summary) requires iPad 13" and a large iPhone size; foldable sizes from April 2027.
 * Decisions open: test access for the reviewer; app privacy answers.
 
+## State 2026-12-01
+
+* External TestFlight group added (owner). "Sign-in required" stays unticked; texts in `store/review-notes.md`.
+* `store/descriptions.json` rebuilt: Support Pass paragraph and the links to the terms and the privacy policy in all 28
+  texts. **Not entered yet** (the texts in App Store Connect are those of 26 Nov).
+* Subscription review screenshot: `videos/out/store-subscriptions/review-screenshot.png` (not uploaded).
+* Server: `/v1/webhooks/appstore` answers. Open: enter it in App Store Connect, Paid Apps agreement,
+  `APPLE_SANDBOX_OPEN=true` for the review, confirm `store/app-privacy.md`.
+
 ## Blockers
 
 | # | Guideline | State 2026-11-26 | What is left |

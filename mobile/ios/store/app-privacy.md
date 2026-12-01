@@ -26,11 +26,13 @@ Open decisions
 
 Once confirmed, the same types go into `App/PrivacyInfo.xcprivacy` (`NSPrivacyCollectedDataTypes`, still empty).
 
-## The privacy policy before submission
-`plugin/src/privacy.md` (generated from `site-src/pages/privacy.html`) is written for the browser extension: it says
-"AI Summary Helper" and "your browser", and does not mention the iPhone app. Add: the app and its widgets keep the
-library on the device; the share extension; sync from the reader's own server or a folder in Files / iCloud Drive; the
-wake alarm; read aloud and downloaded episodes stay on the device; the feedback form opens at formbricks.com; a model on
-the device, if offered. Also: signing in with an e-mail code, the subscription bought through Apple, Kaivo Cloud (where
-it is stored, with whom, for how long after a pass ends, deletion with the account), the six words in the iCloud
-Keychain if the reader chooses. Name the app Kaivo.
+## Recommended answers (2026-12-01, Phil confirms)
+
+Tracking: No. Collected, **linked to the user**, purpose **App Functionality** only, none used for tracking:
+Email Address · User ID · Other Usage Data · Purchase History · Other User Content (text relayed for a byPhil Cloud
+summary, and the encrypted library in Kaivo Cloud). Nothing else (no location, contacts, diagnostics, advertising data).
+The camera reads a code on the device only: nothing is collected from it.
+
+## The privacy policy
+Since 2026-12-01 the English and German page cover the app (storage, sync, Kaivo Cloud, Apple sign-in and purchases,
+camera). The other website languages still show an older policy without the app.
