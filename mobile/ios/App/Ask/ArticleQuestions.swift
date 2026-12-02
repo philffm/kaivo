@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Under the summary: what was asked about the article, the questions a model has prepared, and the field to ask more.
+/// Under the summary: what was asked about the article, the questions a model has prepared, and the field to ask more. Folded to one
+/// row like the summary until asked for; it opens by itself while an answer is being written.
 /// An answer is folded to its question unless it is shown with the summary, was just given, or has been opened.
 struct ArticleQuestions: View {
     let article: Article
@@ -19,10 +20,33 @@ struct ArticleQuestions: View {
     /// Answers opened or folded by hand.
     @State private var toggled: Set<String> = []
     @FocusState private var writing: Bool
+    @State private var open = false
 
     private var waiting: Questions.Asking? { questions.asking[article.id] }
 
     var body: some View {
+        DisclosureGroup(isExpanded: $open) {
+            content.padding(.top, 8).padding(.bottom, 4)
+        } label: {
+            HStack(spacing: 8) {
+                Label("Ask", systemImage: "bubble.left").font(.headline)
+                if let asked = article.questions?.count, asked > 0 { Text(verbatim: asked.formatted()).font(.subheadline).foregroundStyle(.secondary) }
+            }
+            .frame(minHeight: 44)
+            .foregroundStyle(KaivoTokens.accent)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("ask-card")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        .background(KaivoTokens.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .tint(KaivoTokens.accent)
+        // a question asked from elsewhere shows its answer
+        .onChange(of: waiting != nil) { _, now in if now { open = true } }
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(article.questions ?? []) { turn($0) }
             if let waiting {
