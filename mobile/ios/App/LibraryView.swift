@@ -1,20 +1,22 @@
 import SwiftUI
 
 struct LibraryView: View {
-    private enum Filter: String, CaseIterable, Identifiable {
+    fileprivate enum Filter: String, CaseIterable, Identifiable {
         case all, unread, highlighted
         var id: Self { self }
         var title: LocalizedStringKey { self == .all ? "All" : self == .unread ? "Unread" : "Highlighted" }
     }
 
     @Environment(Library.self) private var library
-    @State private var search = ""
+    @State private var search = LaunchOptions.search ?? ""
     @State private var filter = Filter.all
     /// The topics narrowed down to, in the order they were chosen.
     @State private var chosen: [String] = []
     /// A topic held over the middle of the net.
     @State private var preview: String?
     /// The article a note is being written about, and the one asked about deleting (from the menu of a long press).
+    /// The articles whose text holds the search (the titles are matched at once; the text is read beside the screen).
+    @State private var textMatches: [ArticleSearch.Match] = []
     @State private var noting: Article?
     @State private var deleting: Article?
     @Environment(Router.self) private var router
@@ -24,8 +26,26 @@ struct LibraryView: View {
     /// What the filter and the search leave, before any topic.
     private var matching: [Article] {
         library.articles.filter { article in
-            (filter == .all || (filter == .unread ? article.isUnread : article.firstHighlight != nil))
+            article.matches(filter)
                 && (search.isEmpty || ([article.title, article.host] + article.tags).contains { $0.localizedStandardContains(search) })
+        }
+    }
+
+    /// An article in a list: opens, swipes away, and offers its menu to a long press. `snippet`: where the search found it.
+    private func row(_ article: Article, snippet: String? = nil) -> some View {
+        NavigationLink(value: Route.article(article.id)) {
+            VStack(alignment: .leading, spacing: 6) {
+                ArticleRow(article: article)
+                if let snippet { Text(ArticleSearch.marked(snippet, words: search)).font(.footnote).foregroundStyle(.secondary).lineLimit(3) }
+            }
+        }
+        .swipeActions {
+            Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
+        }
+        .contextMenu {
+            ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
+        } preview: {
+            ArticlePreview(article: article)
         }
     }
 
@@ -38,7 +58,7 @@ struct LibraryView: View {
             // filed by month, after the topics have narrowed it down: only the months that have something
             let groups = Months.group(listed)
             // from about three months on, the edge of the list is a timeline
-            let scrubber = groups.count >= 4
+            let scrubber = groups.count >= 4 && search.isEmpty
             return ScrollViewReader { proxy in
             List(selection: selection) {
                 if !library.articles.isEmpty {
@@ -67,7 +87,22 @@ struct LibraryView: View {
                     }
                     .listRowSeparator(.hidden)
                 }
-                if groups.isEmpty {
+                if !search.isEmpty {
+                    // by what was found, not by month: the titles first, then what the words of the articles hold
+                    let titled = Set(listed.map(\.id))
+                    let inText = textMatches.compactMap { match -> (Article, String)? in
+                        guard !titled.contains(match.id), let article = library.article(match.id), article.matches(filter),
+                              chosen.allSatisfy(article.tags.contains) else { return nil }
+                        return (article, match.snippet)
+                    }
+                    if !listed.isEmpty {
+                        Section("Titles") { ForEach(listed) { row($0) } }
+                    }
+                    if !inText.isEmpty {
+                        Section("In the text") { ForEach(inText, id: \.0.id) { row($0.0, snippet: $0.1) } }
+                    }
+                    if listed.isEmpty && inText.isEmpty { ContentUnavailableView.search(text: search) }
+                } else if groups.isEmpty {
                     Section {
                     if listed.isEmpty {
                         if !search.isEmpty {
@@ -96,17 +131,7 @@ struct LibraryView: View {
                 } else {
                     ForEach(groups) { group in
                         Section {
-                            ForEach(group.articles) { article in
-                            NavigationLink(value: Route.article(article.id)) { ArticleRow(article: article) }
-                            .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
-                            }
-                            .contextMenu {
-                                ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
-                            } preview: {
-                                ArticlePreview(article: article)
-                            }
-                            }
+                            ForEach(group.articles) { article in row(article) }
                         } header: {
                             VStack(alignment: .leading, spacing: 2) {
                                 if group.id == groups.first?.id, !chosen.isEmpty {
@@ -134,6 +159,28 @@ struct LibraryView: View {
             .navigationTitle("Library")
             .toolbar { SyncToolbar(sync: sync) }
             .searchable(text: $search, prompt: "Words, topics, sources")
+            .searchSuggestions {
+                // before anything is typed: what was begun and not finished
+                if search.isEmpty {
+                    ForEach(library.articles.filter { $0.progress > 0 && $0.progress < 1 }.prefix(5)) { article in
+                        Button { router.libraryPath = [.article(article.id)] } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                ArticleRow(article: article)
+                                ProgressView(value: article.progress).tint(KaivoTokens.accent)
+                            }
+                        }
+                    }
+                }
+            }
+            // the words of the articles are read beside the screen once the typing has paused
+            .task(id: search) {
+                guard !search.isEmpty else { textMatches = []; return }
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                let articles = library.articles, words = search
+                let found = await Task.detached(priority: .userInitiated) { ArticleSearch.inText(articles, words: words) }.value
+                if !Task.isCancelled { textMatches = found }
+            }
             .sheet(item: $noting) { article in
                 NoteEditor(quote: nil, title: "Note", text: "") { library.addNote($0, url: article.link, title: article.title) }
             }
@@ -153,5 +200,12 @@ struct LibraryView: View {
             }
             }
         }
+    }
+}
+
+private extension Article {
+    /// Whether the library's "All / Unread / Highlighted" filter lets it through.
+    func matches(_ filter: LibraryView.Filter) -> Bool {
+        filter == .all || (filter == .unread ? isUnread : firstHighlight != nil)
     }
 }

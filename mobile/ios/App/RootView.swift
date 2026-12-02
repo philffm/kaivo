@@ -273,6 +273,8 @@ enum LaunchOptions {
     static var showMenu: String? { debugValue("KaivoShowMenu") }
     /// `-KaivoSpread YES`: the samples saved some weeks apart, to see a long library.
     static var spread: Bool { debugValue("KaivoSpread") != nil }
+    /// `-KaivoSearch words`: the library opens with this typed into its search.
+    static var search: String? { debugValue("KaivoSearch") }
     static var touches: Bool { debugValue("KaivoTouches") != nil }
     /// Writes the samples as real data (replacing what is there), for a demo device: widgets and highlights then work.
     static var seed: Bool { debugValue("KaivoSeed") != nil }
