@@ -103,8 +103,11 @@ enum LinkExtractor {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
+    /// The text of some HTML: a tag that breaks the text (a paragraph, a line, a list item) is a space, one that does not (a link, an emphasis)
+    /// is nothing, so that "report</a>, it" reads "report, it".
     private static func strip(_ html: String) -> String {
-        decode(html.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression))
+        let broken = html.replacingOccurrences(of: #"</?(br|p|div|li|ul|ol|h[1-6]|blockquote|tr|td|th|dd|dt|figcaption|figure|section|article)\b[^>]*>"#, with: " ", options: [.regularExpression, .caseInsensitive])
+        return decode(broken.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression))
     }
 
     private static func decode(_ text: String) -> String {
