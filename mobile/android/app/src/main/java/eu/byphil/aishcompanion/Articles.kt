@@ -29,12 +29,13 @@ data class Article(
     val aid: String = "",
     /** What someone who sent this article added. */
     val recommendation: Recommendation? = null,
+    /** Its topics: the tags the library keeps for it (see [Topics.clean]). */
+    val tags: List<String> = emptyList(),
 )
 
 /**
- * Wire format v2 (extension → phone): AES-256-GCM like v1, but the plaintext is gzip(JSON). The JSON is
- * {v:2, url, sentAt, title, site, byline, lang, summary?, blocks:[[type,text],...], truncated?}.
- * Pure JVM, unit-tested against the article part of the shared vector (src/test/resources/inbox-vector.json).
+ * The article as the phone keeps it (JSON v2: url, title, blocks, summary, `hl` highlights, `tags`, ...). Pure JVM, unit-tested against the article part of the
+ * shared vector (src/test/resources/article-v1-vector.json).
  */
 object ArticleCodec {
     const val MAX_RAW = 4_000_000   // decompressed bytes accepted; guards against a decompression bomb
@@ -55,12 +56,6 @@ object ArticleCodec {
             }
             return out.toByteArray()
         }
-    }
-
-    /** Decrypts and decompresses one item; returns the article and the plain JSON (kept on the phone as is). Throws on anything wrong. */
-    fun decrypt(inboxId: String, encKey: String, data: String, id: String): Pair<Article, String> {
-        val json = String(gunzip(InboxCrypto.decryptBytes(inboxId, encKey, data)), Charsets.UTF_8)
-        return parse(json, id) to json
     }
 
     fun parse(json: String, id: String): Article {
@@ -92,6 +87,7 @@ object ArticleCodec {
             truncated = o.optBoolean("truncated", false), highlights = marks, local = o.optBoolean("local", false),
             recommendation = o.optJSONObject("rec")?.let { Recommendation.from(it) },
             aid = o.optString("aid").takeIf { AID.matches(it) } ?: "",
+            tags = o.optJSONArray("tags")?.let { t -> Topics.clean((0 until t.length()).map { t.optString(it) }) } ?: emptyList(),
         )
     }
 }

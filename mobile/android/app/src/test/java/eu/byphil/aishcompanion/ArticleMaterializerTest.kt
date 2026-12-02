@@ -52,6 +52,13 @@ class ArticleMaterializerTest {
         assertEquals("a1", JSONObject(json).getString("aid"))
     }
 
+    @Test fun theTopicsOfARecordCometoTheArticle_withoutTheLanguageMark() {
+        article("a1", values().put("tags", org.json.JSONArray(listOf("Economy", "🌐 en", " Prices ", "economy"))))
+        run()
+        assertEquals(listOf("Economy", "Prices"), sink.saved["a1"]!!.first.tags)
+        assertEquals(listOf("Economy", "Prices"), ArticleCodec.parse(sink.saved["a1"]!!.second, "a1").tags)
+    }
+
     @Test fun aSecondRunTouchesNothingUntilSomethingChanges() {
         article("a1", values()); assertEquals(1, run().saved)
         assertEquals(0, run().saved)

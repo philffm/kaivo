@@ -27,7 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Sign in with an email code, like in the browser extension; shows the plan once signed in. Syncing with the browser stays end-to-end encrypted via pairing. */
+/** Sign in with an email code, like in the browser extension; shows the plan once signed in. Syncing with the browser stays end-to-end encrypted through the library. */
 @Composable
 fun AccountCard(model: AppModel) {
     val scope = rememberCoroutineScope()
@@ -93,7 +93,7 @@ fun AccountCard(model: AppModel) {
             }
         }
         note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        Text("Signing in only identifies your account. Your feeds and reading list sync with the browser end-to-end encrypted through the pairing code, never through the account.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Signing in only identifies your account. Your feeds and reading list sync with the browser end-to-end encrypted through the library you join, never through the account.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

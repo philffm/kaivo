@@ -28,7 +28,7 @@ class ArticleStoreSink(private val store: ArticleStore) : ArticleSink {
 class ArticleMaterializer(private val records: RecordStore, private val sink: ArticleSink, private val stateFile: File, private val own: () -> Set<String> = { emptySet() }) {
     class Result(var saved: Int = 0, var removed: Int = 0, var skipped: Int = 0)
 
-    private companion object { const val FORM = "i1" }
+    private companion object { const val FORM = "i2" }
 
     private fun loadState(): JSONObject = runCatching { JSONObject(stateFile.readText()) }.getOrDefault(JSONObject())
     private fun norm(url: String) = url.substringBefore('#').trimEnd('/')
@@ -70,6 +70,7 @@ class ArticleMaterializer(private val records: RecordStore, private val sink: Ar
                 .put("summary", HtmlBlocks.summaryToText(v.optString("summaryBase")))
                 .put("blocks", JSONArray(blocks.map { (type, text) -> if (type.startsWith("img:")) JSONArray().put("img").put(text).put(type.removePrefix("img:")) else JSONArray().put(type).put(text) })).put("aid", id)
                 .put("sentAt", sentAt(v)).put("truncated", false)
+                .put("tags", JSONArray(Topics.clean(v.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.optString(it) } } ?: emptyList())))
             marks[norm(url)]?.let { json.put("hl", JSONArray(it.take(200))) }
             runCatching { ArticleCodec.parse(json.toString(), id) }.onSuccess { a -> sink.pictures(id, pictures.found); sink.save(a, json.toString(), sentAt(v)); state.put(id, signature); out.saved++ }.onFailure { out.skipped++ }
         }

@@ -3,30 +3,12 @@ package eu.byphil.aishcompanion
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The shared vector the extension's tests/test147.mjs writes: the sealed document opens, and every merge case gives the same list on both sides. */
+/** The shared vector the extension's tests/test147.mjs writes: every merge case gives the same list on both sides. */
 class FeedSyncTest {
     private val vec = JSONObject(javaClass.getResource("/feed-sync-vector.json")!!.readText())
-    private val inbox = JSONObject(javaClass.getResource("/inbox-vector.json")!!.readText())
-    private val vaultId = vec.getString("vaultId")
-    private val key = inbox.getString("encKey")
-
-    @Test fun opensTheExtensionsSealedDocument() {
-        val feeds = VaultCodec.open(vaultId, key, vec.getJSONObject("envelope").getString("data"))
-        assertEquals(2, feeds.size)
-        assertTrue(feeds.any { it.title == "Größe & Wunder ✓" && it.tags == listOf("Nachrichten", "日本語") })
-        assertTrue(feeds.any { it.removed && it.url == "https://b.example/rss" })
-    }
-
-    @Test fun ownRoundTripAndWrongVaultRejected() {
-        val feeds = listOf(FeedEntry("https://a.example/f", "A", listOf("x"), 5), FeedEntry("https://b.example/f", "", emptyList(), 6, true))
-        val sealed = VaultCodec.seal(vaultId, key, feeds)
-        assertEquals(FeedSync.cleanEntries(feeds), VaultCodec.open(vaultId, key, sealed))
-        assertThrows(javax.crypto.AEADBadTagException::class.java) { VaultCodec.open("AAAAAAAAAAAAAAAAAAAAAA", key, sealed) }
-    }
 
     @Test fun mergeCasesMatchTheExtension() {
         val now = vec.getLong("now")
@@ -59,12 +41,5 @@ class FeedSyncTest {
         assertEquals(listOf(SyncSub("https://a.example/f", "A", listOf("n"))), plan.update)
         assertTrue(plan.remove.isEmpty())
         assertFalse(plan.isEmpty)
-    }
-
-    @Test fun pairingCarriesTheVault() {
-        val p = Pairing.parse("aish-inbox://v1?i=${inbox.getString("inboxId")}&k=$key&w=${inbox.getString("writeToken")}&vi=${inbox.getString("inboxId")}&vt=${inbox.getString("readToken")}")!!
-        assertTrue(p.canSync); assertFalse(p.canReceive)
-        assertEquals(p, Pairing.parse(p.toCode()))
-        assertFalse(Pairing.parse(inbox.getString("pairing"))!!.canSync)
     }
 }

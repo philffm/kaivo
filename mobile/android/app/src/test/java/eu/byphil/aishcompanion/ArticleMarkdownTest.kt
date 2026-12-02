@@ -12,7 +12,7 @@ class ArticleMarkdownTest {
     private val phone = vec.getJSONObject("phone")
 
     private fun article(aid: Boolean = true): Article {
-        val (a, _) = ArticleCodec.decrypt(phone.getString("inboxId"), phone.getString("encKey"), phone.getJSONObject("envelope").getString("data"), "abc123")
+        val a = ArticleCodec.parse(phone.getJSONObject("message").toString(), "abc123")
         return if (aid) a else a.copy(aid = "")
     }
 

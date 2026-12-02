@@ -3,7 +3,7 @@ package eu.byphil.aishcompanion
 import org.json.JSONObject
 
 /**
- * Settings that move to a new phone. Only preferences listed here: never the pairing (it holds the message key and the
+ * Settings that move to a new phone. Only preferences listed here: never the library code (it holds the message key and the
  * tokens), the licence, the account, cached recaps or counters. Pure, unit-tested.
  */
 object SettingsBackup {

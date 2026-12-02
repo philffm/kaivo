@@ -10,6 +10,9 @@ data class FeedEntry(val url: String, val title: String, val tags: List<String>,
 /** A feed on this phone as the vault sees it. */
 data class SyncSub(val url: String, val title: String, val tags: List<String>)
 
+/** What the phone remembers about the feed list between syncs: the merged list as of the last one (including tombstones) and when it was. */
+data class SyncState(val rev: Long = 0, val base: List<FeedEntry> = emptyList(), val lastSyncAt: Long = 0)
+
 data class SyncPlan(val add: List<SyncSub>, val update: List<SyncSub>, val remove: List<String>) {
     val isEmpty: Boolean get() = add.isEmpty() && update.isEmpty() && remove.isEmpty()
 }

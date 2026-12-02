@@ -46,6 +46,28 @@ class PhoneUploaderTest {
         assertEquals("nothing changes the second time", 0, run().articles)
     }
 
+    @Test fun aLinkSentFromThePhoneBecomesASavedArticleOnce() {
+        val link = LinkQueue.Link("https://news.example/story?utm_source=x", "", 1_700_000_000_000L)
+        assertEquals(1, uploader().run(source, clock, listOf(link)).links)
+        val v = records.get("article:ph_" + java.security.MessageDigest.getInstance("SHA-1").digest("news.example/story".toByteArray()).joinToString("") { "%02x".format(it) }.take(16))!!.getJSONObject("values")
+        assertEquals(true, v.getBoolean("savedOnly")); assertEquals("news.example", v.getString("title")); assertEquals(link.url, v.getString("url"))
+        assertEquals(1, uploader().ownKeys().size)
+        assertEquals("sent twice, the same record, nothing new", 0, uploader().run(source, clock, listOf(link)).links)
+        // a page the library holds already is not saved again
+        libraryArticle("b1", "https://other.example/page")
+        assertEquals(0, uploader().run(source, clock, listOf(LinkQueue.Link("https://www.other.example/page/", "", 1L))).links)
+        // no address of an article: nothing
+        assertEquals(0, uploader().run(source, clock, listOf(LinkQueue.Link("https://site.example/", "", 1L))).links)
+    }
+
+    @Test fun theQueueKeepsALinkOnceAndLetsGoOfWhatWasTaken() {
+        val q = LinkQueue(File(Files.createTempDirectory("q").toFile(), "links.json"))
+        q.add("https://a.example/x", "A", 1); q.add("https://a.example/x?utm_medium=y", "A again", 2); q.add("https://b.example/y", "", 3); q.add("not a link")
+        assertEquals(listOf("https://a.example/x", "https://b.example/y"), q.all().map { it.url })
+        q.remove(listOf("https://a.example/x"))
+        assertEquals(listOf("https://b.example/y"), q.all().map { it.url })
+    }
+
     /** What another device did to a record, as the sync merges it into the phone's copy. */
     private fun elsewhere(key: String, vararg changes: Pair<String, Any>) {
         val r = SyncFields.edit(records.get(key)!!, JSONObject().apply { changes.forEach { put(it.first, it.second) } }, SyncClock(device = "d_browser"), t + 1000)

@@ -61,7 +61,7 @@ class ShareActivity : ComponentActivity() {
             finish(); return
         }
         val subject = intent?.getStringExtra(Intent.EXTRA_SUBJECT).orEmpty()
-        val paired = Store(this).pairing != null
+        val paired = libraryOf(this).isConnected()
         setContent {
             AishTheme(highContrast = Store(this).highContrast, reduceMotion = Store(this).reduceMotion, themeMode = Store(this).themeMode, dynamicColor = Store(this).dynamicColor) {
                 ShareSheet(
@@ -71,7 +71,7 @@ class ShareActivity : ComponentActivity() {
                         if (saved != null) { syncLibrarySoon(this); Toast.makeText(this, "Saved as a note", Toast.LENGTH_SHORT).show() }
                         finish()
                     },
-                    onSend = { link?.let { SendWorker.enqueue(this, it) }; Toast.makeText(this, R.string.toast_queued, Toast.LENGTH_SHORT).show(); finish() },
+                    onSend = { link?.let { LinkQueue.send(this, it) }; Toast.makeText(this, R.string.toast_queued, Toast.LENGTH_SHORT).show(); finish() },
                     onSummarize = {
                         startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             .putExtra(MainActivity.EXTRA_OPEN_URL, link.orEmpty()).putExtra(MainActivity.EXTRA_SUMMARIZE, true))
@@ -107,7 +107,7 @@ private fun ShareSheet(link: String?, text: String, canSend: Boolean, onNote: ()
                 remind.value = !remind.value
             }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Filled.Alarm, null, Modifier.size(18.dp)); Text("  Remind me") }
             if (remind.value) for (o in ReminderTimes.options(java.time.ZonedDateTime.now())) OutlinedButton(onClick = { onRemind(o.delayMs, o.label) }, modifier = Modifier.fillMaxWidth()) { Text(o.label) }
-            if (!canSend) Text("Pair this phone in Settings to also send links to your browser.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!canSend) Text("Join your library in Settings to also send links to your browser.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

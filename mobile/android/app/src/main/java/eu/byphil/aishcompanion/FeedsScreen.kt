@@ -173,7 +173,7 @@ fun FeedsScreen(
     }
     val doSend = {
         val links = chosen.map { it.stored.item.link }.filter { it.isNotEmpty() }.distinct()
-        links.forEach { SendWorker.enqueue(context, it) }
+        links.forEach { LinkQueue.send(context, it) }
         picked = emptySet()
         scope.launch { snackbar.showSnackbar(if (links.isEmpty()) "These items have no link." else if (links.size == 1) "Queued for the browser." else "${links.size} links queued for the browser.") }
         Unit
@@ -307,7 +307,7 @@ fun FeedsScreen(
                             }
                             }
                             if (picked.isNotEmpty()) SelectionBar(
-                                allFav = allFav, allRead = allRead, canSend = model.pairing != null,
+                                allFav = allFav, allRead = allRead, canSend = model.library.isConnected(),
                                 onFav = doFav, onRead = doRead, onShare = doShare, onSend = doSend,
                             ) else if (searching) {
                                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -421,7 +421,7 @@ private fun FeedItemDetail(model: AppModel, e: FeedEntryRef, onOpenWeb: (String)
         val play = item.audio.isNotEmpty()
         val read = if (item.link.isNotEmpty()) BarAction(Icons.Filled.OpenInBrowser, "Read page") { onOpenWeb(item.link) } else null
         val playAct = if (play) BarAction(Icons.Filled.PlayArrow, "Play episode" + (if (item.duration > 0) ", " + PodcastTime.format(item.duration * 1000) else "")) { PodcastPlayer.play(context, Episode(item.audio, item.title, e.feed.name)) } else null
-        val toBrowser = if (item.link.isNotEmpty() && model.pairing != null) BarAction(Icons.AutoMirrored.Filled.Send, if (sent) "Queued for the browser" else "Send to the browser", enabled = !sent) { SendWorker.enqueue(context, item.link); sent = true } else null
+        val toBrowser = if (item.link.isNotEmpty() && model.library.isConnected()) BarAction(Icons.AutoMirrored.Filled.Send, if (sent) "Queued for the browser" else "Send to the browser", enabled = !sent) { LinkQueue.send(context, item.link); sent = true } else null
         val saved = if (play) PodcastDownloads.has(context, item.audio) else false
         val fetching = if (play) PodcastDownloads.active[item.audio] else null
         val offline = if (!play) null else when {
@@ -501,18 +501,18 @@ private fun FeedRow(model: AppModel, f: Feed, source: String, menuFor: String?, 
 @Composable
 private fun SyncCard(model: AppModel, onAdd: () -> Unit) {
     val scope = rememberCoroutineScope()
-    val canSync = model.pairing?.canSync == true
+    val canSync = model.library.isConnected()
     Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(if (canSync) "Synced with your extension" else "Not synced with the extension", style = MaterialTheme.typography.titleSmall)
+            Text(if (canSync) "Synced with your library" else "Not synced with a library", style = MaterialTheme.typography.titleSmall)
             Text(
                 if (canSync) "Feeds you add, rename, tag or remove here appear in the browser extension, and the other way round." + (if (model.lastSyncAt > 0) " Last sync " + relativeTime(model.lastSyncAt) + "." else "")
-                else "Switch on feed sync in the extension and scan its code in Settings to share your feed list.",
+                else "Join the library of your browser in Settings → Library sync to share your feed list.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilledTonalButton(onClick = onAdd) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Text("  Add feed") }
-                if (canSync) OutlinedButton(onClick = { scope.launch { model.syncFeeds() } }, enabled = !model.syncing) { Icon(Icons.Filled.Sync, null, Modifier.size(18.dp)); Text(if (model.syncing) "  Syncing…" else "  Sync now") }
+                if (canSync) OutlinedButton(onClick = { scope.launch { model.message = model.syncLibrary() } }, enabled = !model.syncing) { Icon(Icons.Filled.Sync, null, Modifier.size(18.dp)); Text(if (model.syncing) "  Syncing…" else "  Sync now") }
             }
         }
     }

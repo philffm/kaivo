@@ -51,12 +51,11 @@ class AppModel(context: Context) {
     }
     val feedStore = FeedStore(File(app.filesDir, "feeds"))
 
-    var pairing by mutableStateOf(store.pairing)
     var feeds by mutableStateOf(feedStore.feeds())
     var entries by mutableStateOf(feedStore.everything())
     var articleList by mutableStateOf(articles.list())
     var alarm by mutableStateOf(store.alarm)
-    /** The Pro license key (from the pairing code or typed in); empty when there is none. */
+    /** The Pro license key (typed in, or the one of the account); empty when there is none. */
     var license by mutableStateOf(store.license)
     /** Why the alarm could not be set, for the settings card. */
     var alarmError by mutableStateOf<String?>(null)
@@ -122,7 +121,6 @@ class AppModel(context: Context) {
         entries = feedStore.everything()
         articleList = articles.list()
         lastSyncAt = feedStore.syncState().lastSyncAt
-        pairing = store.pairing
     }
 
     /** Puts a page summarized on the phone into the reading list (marked as local; same link replaces the old entry). */
@@ -180,13 +178,6 @@ class AppModel(context: Context) {
     fun changeSummaryLang(code: String) { store.summaryLang = code; summaryLang = code }
     fun changeGhostMarks(on: Boolean) { store.ghostMarks = on; ghostMarks = on }
 
-    fun applyPairing(p: Pairing?) {
-        store.pairing = p; store.lastError = null; pairing = p
-        if (p == null) saveLicense("")   // unpairing also forgets the Pro key
-        else p.license?.let { saveLicense(it) }   // a key in the code replaces the one entered by hand
-        if (p?.canReceive == true) ReceiveWorker.schedule(app) else ReceiveWorker.cancel(app)
-    }
-
     var onboarded by mutableStateOf(store.onboarded)
     fun finishOnboarding() { store.onboarded = true; onboarded = true }
     var accountEmail by mutableStateOf(store.accountEmail)
@@ -210,11 +201,10 @@ class AppModel(context: Context) {
 
     // ── feeds ──
 
-    /** Fetches every feed (one after the other) and, when the vault is paired, syncs the list first. Returns the number of new items. */
+    /** Fetches every feed, one after the other. Returns the number of new items. */
     suspend fun refreshAll(force: Boolean = true): Int = withContext(Dispatchers.IO) {
         refreshing = true
         try {
-            if (pairing?.canSync == true) runCatching { runSync() }   // a failed sync must not stop the feeds from refreshing or the stored items from showing
             var added = 0
             val now = System.currentTimeMillis()
             for (f in feedStore.feeds()) {
@@ -245,7 +235,6 @@ class AppModel(context: Context) {
                     feedStore.update(f.url) { it.copy(lastFetched = now) }
                     reload()
                     syncLibrarySoon(app)
-                    if (pairing?.canSync == true) syncFeeds()
                     null
                 }
             }
@@ -261,7 +250,6 @@ class AppModel(context: Context) {
             val added = list.count { feedStore.add(it.url, it.title, it.tags, now) != null }
             reload()
             if (added > 0) syncLibrarySoon(app)
-            if (added > 0 && pairing?.canSync == true) syncFeeds()
             if (added == 0) "All ${list.size} feeds were already here." else "Added $added feed" + (if (added == 1) "" else "s") + (if (added < list.size) ", ${list.size - added} were already here." else ".")
         }
     }
@@ -271,20 +259,17 @@ class AppModel(context: Context) {
     suspend fun removeFeed(url: String) = withContext(Dispatchers.IO) {
         feedStore.remove(url); reload()
         syncLibrarySoon(app)
-        if (pairing?.canSync == true) syncFeeds()
     }
 
     /** Replaces the feed's tags with the comma-separated [tagText]. The extension's tags are all kept and shown; nothing is reduced to one folder. */
     suspend fun setTags(url: String, tagText: String) = withContext(Dispatchers.IO) {
         feedStore.update(url) { it.copy(tags = parseTags(tagText)) }; reload()
         syncLibrarySoon(app)
-        if (pairing?.canSync == true) syncFeeds()
     }
 
     suspend fun rename(url: String, name: String) = withContext(Dispatchers.IO) {
         feedStore.update(url) { it.copy(customTitle = if (name.isBlank() || name == it.title) "" else name.trim().take(200)) }; reload()
         syncLibrarySoon(app)
-        if (pairing?.canSync == true) syncFeeds()
     }
 
     var recapText by mutableStateOf(store.recapText)
@@ -369,52 +354,15 @@ class AppModel(context: Context) {
     // ── sync ──
 
     /** Runs one vault sync and stores the result. Returns an error code or null. Call on a background thread. */
-    private fun runSync(): String? {
-        val p = pairing ?: return "not-enabled"
-        if (!p.canSync) return "not-enabled"
-        val now = System.currentTimeMillis()
-        val result = VaultClient().sync(p, feedStore.syncSubs(), feedStore.syncState(), now)
-        if (result.error != null) return result.error
-        feedStore.applyPlan(result.plan, now)
-        feedStore.saveSyncState(SyncState(result.rev, result.merged, now))
-        reload()
-        return null
-    }
-
-    /** User-triggered sync with a message. */
-    suspend fun syncFeeds(): String = withContext(Dispatchers.IO) {
-        syncing = true
+    /** User-triggered: syncs the joined library (articles, notes, feeds), makes the reading list of it and shows what came. A line for the UI. */
+    suspend fun syncLibrary(): String = withContext(Dispatchers.IO) {
+        if (!library.isConnected()) return@withContext "Join a library in Settings → Library sync first."
+        checking = true; syncing = true
         try {
-            val before = feedStore.feeds().size
-            val err = runSync()
-            val text = when (err) {
-                null -> { val after = feedStore.feeds().size; if (after == before) "Feed list is up to date." else "Feed list synced (${after - before} " + (if (after >= before) "new" else "removed") + ")." }
-                "not-enabled" -> "Switch on feed sync in the extension first, then scan the new code."
-                "unreadable" -> "The synced list could not be read. Scan the code again."
-                "too-large" -> "The feed list is too large to sync."
-                "conflict" -> "Another device changed the list at the same time. Try again."
-                "rate-limited" -> "Too many requests. Try again later."
-                "pairing-invalid" -> "The pairing is no longer valid. Scan the code again."
-                "unreachable" -> "The server is not reachable."
-                else -> "Sync did not work."
-            }
-            message = text
-            text
-        } finally { syncing = false }
-    }
-
-    suspend fun checkArticles(): String = withContext(Dispatchers.IO) {
-        checking = true
-        try {
-            val out = Receiver.run(app)
-            reload()
-            when (out.error) {
-                null -> if (out.added == 0) "Nothing new." else "${out.added} new."
-                "unreachable" -> "The server is not reachable."
-                "pairing-invalid" -> "The pairing is no longer valid. Scan the code again."
-                else -> "Could not check right now."
-            }
-        } finally { checking = false }
+            val s = library.syncNow()
+            val changed = materialize(); reload()
+            s.errors.firstOrNull()?.toString() ?: if (changed == 0) "Up to date." else "$changed article" + (if (changed == 1) "" else "s") + " updated."
+        } catch (e: Exception) { e.message ?: "Could not sync right now." } finally { checking = false; syncing = false }
     }
 
     companion object {

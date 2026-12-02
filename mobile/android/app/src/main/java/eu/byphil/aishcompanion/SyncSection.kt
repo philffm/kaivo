@@ -71,7 +71,9 @@ fun libraryOf(context: Context): LibrarySync {
     val session = CloudSession(app)
     return LibrarySync(kv, records, storeFactory = { c -> val bearer = lazy { session.fresh() }; LibrarySync.defaultStore(c) { bearer.value } }, joinFeeds = { place, list -> FeedStore(File(app.filesDir, "feeds")).takeLibrary(place, list, System.currentTimeMillis()) }, afterPull = { clock ->
         val up = PhoneUploader(records, { System.currentTimeMillis() }, uploaded)
-        up.run(StorePhoneArticles(ArticleStore(app)), clock)
+        val queue = LinkQueue(File(app.filesDir, "sync/links.json")); val waiting = queue.all()
+        up.run(StorePhoneArticles(ArticleStore(app)), clock, waiting)
+        queue.remove(waiting.map { it.url })
         up.ownKeys()
     })
 }

@@ -1,24 +1,23 @@
 # AISH Companion (Android)
 
-A companion for the AISH browser extension, in two directions, both end-to-end encrypted:
+A companion for the Kaivo browser extension. Everything goes through the **library** you join (Settings → Library sync: Kaivo Cloud, a Nextcloud/WebDAV
+folder or an S3 bucket), end-to-end encrypted:
 
-* **Phone → browser:** share a link from any app → **AISH**; it is encrypted on the phone (AES-256-GCM, key from the pairing
-  code) and put in your byPhil inbox. The extension collects it, lists it under **History → From phone**, and you tap **Summarize**.
-* **Browser → phone:** in the extension choose **⋯ → Send to phone** on an article. The full text (no images) is encrypted,
-  sent through a second inbox, and the app collects it every 15 minutes (or on **Check now**), saves it on the phone and deletes
-  it from the server. Read it offline in the **Reading list**.
+* **Browser → phone:** what you save in the browser (articles with their summaries and highlights, notes, tags, the feed list) arrives with the library
+  sync and is turned into the **Reading list** and **Notes**, to read offline. Pull down in the Reading list to sync now.
+* **Phone → browser:** pages summarized on the phone, your highlights and notes go up with the same sync. A link shared from any app → **Kaivo** (or **Send to the
+  browser** on a feed item) is queued and becomes an article saved without AI in the library; the browser opens it and you tap **Summarize** there.
 
 * **Feeds:** a basic RSS reader (RSS, Atom, JSON Feed; own parser, no external entities). The feed *list* (URL, name, tags; the
-  first tag is the folder) syncs end-to-end encrypted with the extension through one vault document; items and articles never sync,
-  each device fetches its own. A joined **library** carries the same list too (`feeds.bin` beside its records): feeds added,
-  removed or sorted on the phone reach the browser, and the other way round. In a feed item tap **To browser** to send the link to the extension, or **Read page** to open it in
-  the in-app web view.
-* **Reading list:** articles from **Send to phone**, with the AI summary as bullets and your highlights and the AI's ghost highlights
-  marked in the text (yellow, blue) and listed below. Articles that come with the library sync also show the pictures saved inside their text; nothing is loaded from
+  first tag is the folder) syncs with the extension through the joined **library** (`feeds.bin` beside its records): feeds added, removed or sorted on the phone reach
+  the browser, and the other way round. Items and articles never sync as such, each device fetches its own. In a feed item tap **To browser** to queue the link for the
+  library, or **Read page** to open it in the in-app web view.
+* **Reading list:** the articles of the library, with topics shown as bubbles and a net (tap one, then the topics that share articles with it), with the AI summary as bullets and your highlights and the AI's ghost highlights
+  marked in the text (yellow, blue) and listed below. The articles also show the pictures saved inside their text; nothing is loaded from
   the web.
 * **Reading tools:** per article, read aloud (play, pause, speed), speed reading (one word at a time, 150–900 wpm), copy or share as
   Markdown (front matter like the extension), archive (swipe left; an Archive filter keeps them), and search over title, site and text.
-  **Settings → Backup & restore** exports preferences to a file (never the pairing, licence or account) and imports them on a new phone.
+  **Settings → Backup & restore** exports preferences to a file (never the library code, licence or account) and imports them on a new phone.
 * **Highlights:** press and hold a paragraph in the reader to highlight it (again to remove); they are stored on the phone, shown with the
   highlights from the browser, and included in Markdown copy/share.
 * **Reader comfort:** typeface (app font Hanken Grotesk, serif, or Atkinson Hyperlegible "easy read"), text size, line spacing and background
@@ -31,22 +30,17 @@ A companion for the AISH browser extension, in two directions, both end-to-end e
 ## Build
 Open `mobile/android` in Android Studio (Koala or newer), let it sync, run on a device. The Gradle wrapper is pinned to 8.13 (the
 range the Android Gradle plugin 8.13 supports; Gradle 9.x needs a newer plugin). Unit tests: `./gradlew test`. They use the shared
-vectors in `src/test/resources/` (`inbox-vector.json`, `feed-sync-vector.json`, `sync-vector.json`), copies of `plugin/tests/fixtures/`: keep them identical (CI compares).
+vectors in `src/test/resources/` (`feed-sync-vector.json`, `sync-vector.json`, `article-v1-vector.json`), copies of `plugin/tests/fixtures/`: keep them identical (CI compares).
 
-## Pairing
-Extension → Settings → Phone inbox → **Pair a phone** shows a QR code; the app scans it with Google's code scanner
-(no camera permission) or accepts the pasted `aish-inbox://v1?...` text. The code holds the inbox id, the message key and a
-*write-only* token; the read token of that inbox stays in the extension. When **Send to phone** is on, the code also carries
-`&ti=<inbox id>&tr=<read token>` of the second inbox (the one the phone reads); when **feed sync** is on it carries
-`&vi=<vault id>&vt=<vault token>` as well. If you switch either on later, scan the new code once.
+## Library
+Settings → **Library sync** joins the library of the browser: scan its QR code (Google's code scanner, no camera permission) or paste the code, then the
+passphrase. The old pairing through the byPhil inbox is gone from the app: a phone that was paired keeps the articles it received, and its stored keys are removed.
 
 ## Notes
-* Articles: wire format v2 (gzip, then AES-GCM), plain text blocks only (`h1 h2 h3 p li q pre`), at most 4 MB after decompression.
+* Articles: stored as JSON v2 (the text, `tags` and highlights `hl` of one article), plain text blocks only (`h1 h2 h3 p li q pre`), at most 4 MB after decompression.
   They are stored in the app's private storage (`files/articles`), not readable by other apps, and removed on uninstall.
-  The unit tests decrypt the `article` part of the shared vector.
-* Wire format and API: `plugin/inbox-api/openapi.yaml`.
-* Only http(s) links are sent; the first one in the shared text.
-* Offline or server busy: WorkManager retries with backoff. A rejected pairing shows an error in the app.
+  The tests read the `article` part of the shared vector.
+* Only http(s) links are queued for the browser; the first one in the shared text. They wait on the phone (offline too) until the next library sync.
 * Launcher icons are rendered from `plugin/src/icons/icon.svg` (adaptive icon: gradient background + artwork in the safe zone, legacy PNGs for every density, and `ic_launcher-playstore.png` (512 px) for the Play listing).
 
 ## Releases

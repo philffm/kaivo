@@ -71,25 +71,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
-/** Pairing, feed sync, sending articles: everything that has to do with the link to the browser extension. */
+/** The settings of the app. The link to the browser is the library: joined and synced under Library sync. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPanel: String = "") {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var error by remember { mutableStateOf<String?>(null) }
-    var pasted by remember { mutableStateOf("") }
-    var showPaste by remember { mutableStateOf(false) }
-    val p = model.pairing
 
     LaunchedEffect(model.message) { model.message?.let { snackbar.showSnackbar(it); model.consumeMessage() } }
-
-    fun accept(text: String?) {
-        val parsed = text?.let { Pairing.parse(it) }
-        if (parsed == null) { error = "That is not a Kaivo pairing code."; return }
-        model.applyPairing(parsed); error = null; pasted = ""; showPaste = false
-        if (parsed.canSync) scope.launch { model.syncFeeds() }
-    }
 
     var panel by rememberSaveable(startPanel) { mutableStateOf<String?>(startPanel.ifEmpty { null }) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -100,7 +90,6 @@ fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPa
 
     val rows = listOf(
         SettingsRow("account", "ACCOUNT", Icons.Outlined.Person, "Account & Plan", if (model.accountEmail.isNotBlank()) model.accountEmail else "Sign in with an email code", "login log in sign in email code otp plan license pro account"),
-        SettingsRow("link", "ACCOUNT", Icons.Outlined.Link, "Browser link", if (p == null) "Not paired" else listOf("Paired", if (p.canSync) "feed sync" else "", if (p.canReceive) "send to phone" else "").filter { it.isNotEmpty() }.joinToString(" · "), "pair pairing qr scan sync send to phone unpair extension browser"),
         SettingsRow("sync", "ACCOUNT", Icons.Outlined.Sync, "Library sync", if (model.library.isConnected()) "Joined · " + model.library.config()?.label().orEmpty() else "Join the library of your browser", "library sync nextcloud webdav s3 notes encrypted passphrase browser articles"),
         SettingsRow("ai", "SUMMARIZING", Icons.Outlined.AutoAwesome, "On-device AI", "Model · summary language · highlights · read aloud", "model gemma download language ghost highlight key passages read aloud tts speak summary"),
         SettingsRow("feeds", "FEEDS", Icons.Outlined.RssFeed, "Feed preferences", if (model.groupSimilar) "Grouping similar items" else "Not grouping", "group similar stories stacks refresh"),
@@ -130,50 +119,6 @@ fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPa
     val panelContent: @Composable () -> Unit = {
         when (cur) {
             null -> {}
-                        "link" -> {
-                    if (p == null) {
-                        Header()
-                        Steps("Set up once", listOf(
-                            "In the browser extension open Settings → Phone inbox and tap Pair a phone.",
-                            "Tap Scan pairing code below and scan the QR code on your screen.",
-                            "Then share links to Kaivo, read feeds, and read articles you send from the browser.",
-                        ))
-                        Button(onClick = { onScan { accept(it) } }, Modifier.fillMaxWidth()) { Text("Scan pairing code") }
-                        if (showPaste) {
-                            OutlinedTextField(pasted, { pasted = it }, Modifier.fillMaxWidth(), label = { Text("Pairing code") }, singleLine = true)
-                            Button(onClick = { accept(pasted) }, Modifier.fillMaxWidth(), enabled = pasted.isNotBlank()) { Text("Pair") }
-                        } else TextButton(onClick = { showPaste = true }) { Text("Paste the code instead") }
-                    } else {
-                        InfoCard("Paired", "This phone can send links to your browser.")
-                        if (p.canSync) {
-                            InfoCard("Feed sync is on", "Your feed list (not the articles) syncs end-to-end encrypted with the browser. " +
-                                (if (model.lastSyncAt > 0) "Last synced ${relativeTime(model.lastSyncAt)}." else "Not synced yet.")) {
-                                OutlinedButton(onClick = { scope.launch { model.syncFeeds() } }, enabled = !model.syncing) { Text(if (model.syncing) "Syncing…" else "Sync now") }
-                            }
-                        } else {
-                            InfoCard("Feed sync is off", "To keep your feeds in step with the browser: in the extension open Settings → Phone inbox, tap Switch on feed sync, then scan the new code.") {
-                                Button(onClick = { onScan { accept(it) } }) { Text("Scan the new code") }
-                            }
-                        }
-                        if (p.canReceive) {
-                            InfoCard("Send to phone is on", "${model.articleList.size} article" + (if (model.articleList.size == 1) "" else "s") + " saved on this phone. They arrive within about 15 minutes.") {
-                                OutlinedButton(onClick = { scope.launch { model.message = model.checkArticles() } }, enabled = !model.checking) { Text(if (model.checking) "Checking…" else "Check now") }
-                            }
-                        } else {
-                            InfoCard("Send to phone is off", "To read articles from your browser here: in the extension open Settings → Phone inbox, tap Switch on Send to phone, then scan the new code.") {
-                                Button(onClick = { onScan { accept(it) } }) { Text("Scan the new code") }
-                            }
-                        }
-                        Steps("How to use", listOf(
-                            "In any app tap Share and choose Kaivo: the link goes to your browser, end-to-end encrypted.",
-                            "In the browser open History → From phone and tap Summarize.",
-                            "To read on the go, choose ⋯ → Send to phone on an article in the extension.",
-                            "In Feeds, open an item and tap To browser to send it to the extension.",
-                        ))
-                        model.store.lastError?.let { InfoCard("Last problem", it, isError = true) }
-                        TextButton(onClick = { model.applyPairing(null) }) { Text("Unpair this phone") }
-                    }
-                        }
                         "account" -> AccountCard(model)
                         "sync" -> LibrarySyncCard(model, onScan)
                         "ai" -> { ModelCard(model); SummaryCard(model) }

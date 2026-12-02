@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Settings to a file and back, so a new phone is quick to set up. The file holds preferences only (alarm, summary language,
- * reader, layout): never the pairing, licence or account. On the new phone: scan the pairing code, then import the file.
+ * reader, layout): never the pairing, licence or account. On the new phone: join the library, then import the file.
  */
 @Composable
 fun BackupCard(model: AppModel) {
@@ -43,8 +43,8 @@ fun BackupCard(model: AppModel) {
     SettingsGroup {
         Text("Move your settings to another phone", style = MaterialTheme.typography.titleMedium)
         Text(
-            "The file has your preferences: alarm, summary language, reader size and speed, layout. It does not contain the pairing, your licence or your account. " +
-                "On the new phone scan the pairing code first, then import this file.",
+            "The file has your preferences: alarm, summary language, reader size and speed, layout. It does not contain the library, your licence or your account. " +
+                "On the new phone join the library first, then import this file.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

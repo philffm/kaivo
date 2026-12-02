@@ -104,24 +104,30 @@ import androidx.compose.runtime.mutableIntStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** The reading list: articles sent from the browser (Send to phone). Two panes on wide screens. */
+/** The reading list: what the library holds from the browser, and pages summarized on this phone. Topics lead to the net. Two panes on wide screens. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit, onOpenWeb: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
-    val canReceive = model.pairing?.canReceive == true
+    val joined = model.library.isConnected()
     val current = model.articleList.firstOrNull { it.id == selected }
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var view by rememberSaveable { mutableStateOf(ReadingView.ALL) }
     // Search also looks into the article text; each text is read from disk once per list.
     val texts = remember(model.articleList) { HashMap<String, String>() }
-    val shown = remember(model.articleList, query, view, model.readTick) {
+    val base = remember(model.articleList, query, view, model.readTick) {
         ReadingFilter.apply(model.articleList, query, view, { model.articles.isRead(it) }, { model.articles.isArchived(it) }) { id ->
             texts.getOrPut(id) { model.articles.load(id)?.let { a -> a.summary + " " + a.blocks.joinToString(" ") { b -> b.text } }.orEmpty() }
         }
     }
+
+    // the topic chosen in the net (kept as one text so that it survives a rotation); the list shows what carries every chosen topic
+    var chosenText by rememberSaveable { mutableStateOf("") }
+    val chosen = remember(chosenText) { chosenText.split('\u001f').filter { it.isNotEmpty() } }
+    val choose: (List<String>) -> Unit = { chosenText = it.joinToString("\u001f") }
+    val shown = remember(base, chosen) { if (chosen.isEmpty()) base else base.filter { m -> chosen.all { it in m.tags } } }
 
     LaunchedEffect(Unit) { model.reload() }
 
@@ -167,7 +173,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                     if (model.articleList.isNotEmpty() && (isWide() || current == null)) IconButton(onClick = { searching = !searching; if (!searching) query = "" }) {
                         Icon(if (searching) Icons.Filled.Close else Icons.Filled.Search, contentDescription = if (searching) "Close search" else "Search")
                     }
-                    if (canReceive) IconButton(onClick = { scope.launch { snackbar.showSnackbar(model.checkArticles()) } }, enabled = !model.checking) { Icon(Icons.Filled.Refresh, contentDescription = "Check for new articles") }
+                    if (joined) IconButton(onClick = { scope.launch { snackbar.showSnackbar(model.syncLibrary()) } }, enabled = !model.checking) { Icon(Icons.Filled.Refresh, contentDescription = "Sync the library") }
                 },
             )
         },
@@ -181,8 +187,8 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                     if (model.articleList.isEmpty()) {
                         EmptyState(
                             "Nothing to read yet",
-                            if (canReceive) "In the browser extension open ⋯ → Send to phone on an article. It arrives within about 15 minutes, or tap refresh."
-                            else "Switch on Send to phone in the extension (Settings → Phone inbox), then scan the new code in Settings here.",
+                            if (joined) "Articles you save in the browser arrive with the next library sync. Tap refresh to sync now."
+                            else "Join the library of your browser in Settings → Library sync to read what you saved there.",
                         )
                     } else {
                         Column(Modifier.fillMaxSize()) {
@@ -202,6 +208,8 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 20.dp).semantics { liveRegion = LiveRegionMode.Polite },
                             )
+                            // a chosen topic that the view leaves empty must still be a way back
+                            if (shown.isEmpty() && chosen.isNotEmpty()) Box(Modifier.padding(horizontal = 16.dp)) { TopicSection(base, shown, chosen, choose) }
                             if (shown.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth()) {
                                 EmptyState(
                                     if (query.isNotBlank()) "No match" else if (view == ReadingView.ARCHIVED) "Archive is empty" else if (view == ReadingView.UNREAD) "All read" else "Nothing here",
@@ -209,8 +217,9 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                     else if (view == ReadingView.ARCHIVED) "Swipe an article to the left to archive it. It stays on the phone, out of the way."
                                     else "Switch the filter above to see the rest.",
                                 )
-                            } else PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { snackbar.showSnackbar(model.checkArticles()) } }, modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            } else PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { snackbar.showSnackbar(model.syncLibrary()) } }, modifier = Modifier.weight(1f).fillMaxWidth()) {
                                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    item(key = "topics") { TopicSection(base, shown, chosen, choose) }
                                     itemsIndexed(shown, key = { _, a -> a.id }) { row, a ->
                                         val shape = groupShape(row, shown.size)
                                         val unread = model.readTick >= 0 && !model.articles.isRead(a.id)
@@ -426,7 +435,6 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
                 if (android.os.Build.VERSION.SDK_INT >= 33 && !Reminders.canNotify(context)) notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                 remindMenu = true
             },
-            if (model.pairing != null && article.local) ReaderAction(Icons.AutoMirrored.Filled.Send, if (sent) "Sent to the browser" else "Send to the browser") { if (!sent) { SendWorker.enqueue(context, article.url); sent = true } } else null,
             ReaderAction(if (archived) Icons.Filled.Unarchive else Icons.Filled.Archive, if (archived) "Unarchive" else "Archive") { if (archived) model.setArchived(id, false) else onArchive(id) },
             ReaderAction(Icons.Filled.Delete, "Delete", danger = true) { onDelete(id) },
         )

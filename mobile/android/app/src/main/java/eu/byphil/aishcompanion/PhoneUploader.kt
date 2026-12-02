@@ -38,7 +38,7 @@ class StorePhoneArticles(private val store: ArticleStore) : PhoneArticles {
  * does not receive its own articles back, and the same article is never uploaded under two keys.
  */
 class PhoneUploader(private val records: RecordStore, private val now: () -> Long, private val stateFile: File) {
-    class Result(var articles: Int = 0, var highlights: Int = 0, var removed: Int = 0)
+    class Result(var articles: Int = 0, var highlights: Int = 0, var removed: Int = 0, var links: Int = 0)
 
     private fun loadState() = runCatching { JSONObject(stateFile.readText()) }.getOrDefault(JSONObject())
     /** The keys of every record this phone made (the engine may upload them; the reading list must not turn them into articles again). */
@@ -46,13 +46,15 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
         val s = loadState(); val out = HashSet<String>()
         s.optJSONObject("articles")?.let { a -> for (k in a.keys()) out.add(a.getString(k)) }
         s.optJSONArray("hl")?.let { h -> for (i in 0 until h.length()) out.add(h.getString(i)) }
+        s.optJSONObject("links")?.let { a -> for (k in a.keys()) out.add(a.getString(k)) }
         return out
     }
 
     /** [c] is the clock of the sync run in progress, so every stamp made here is above the ones seen in it and below the ones that follow. */
-    fun run(source: PhoneArticles, c: SyncClock): Result {
+    fun run(source: PhoneArticles, c: SyncClock, links: List<LinkQueue.Link> = emptyList()): Result {
         val out = Result(); val state = loadState()
         val upArticles = state.optJSONObject("articles") ?: JSONObject()
+        val upLinks = state.optJSONObject("links") ?: JSONObject()
         val oldHl = HashSet<String>().apply { state.optJSONArray("hl")?.let { h -> for (i in 0 until h.length()) add(h.getString(i)) } }
         val own = ownKeys()
         // the pages the library already holds (records that came from the browser, not the ones made here)
@@ -101,12 +103,23 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
                 if (put(key, f)) out.highlights++
             }
         }
+        // links sent from this phone: a page the library does not hold yet becomes an article saved without AI, which the browser can open and summarize
+        for (l in links) {
+            val pageKey = ArticleIdentity.key(l.url); if (pageKey.isEmpty()) continue
+            if (pageKey in library && !upLinks.has(pageKey)) continue
+            val key = upLinks.optString(pageKey).ifEmpty { "article:ph_" + sha(pageKey).take(16) }
+            val host = pageKey.substringBefore('/').substringBefore('?')
+            val f = JSONObject().put("id", key.removePrefix("article:")).put("url", l.url).put("title", l.title.ifBlank { host })
+                .put("timestamp", Instant.ofEpochMilli(l.at).toString()).put("savedOnly", true)
+            if (put(key, f)) out.links++
+            upLinks.put(pageKey, key)
+        }
         for (key in oldHl) if (key !in desiredHl) {   // unmarked on this phone since: a deletion marker, so it goes from the browser too
             val rec = records.get(key) ?: continue
             val t = SyncFields.tombstone(rec, c, now()); if (t.changed) { records.put(key, t.record); out.removed++ }
         }
         stateFile.parentFile?.mkdirs()
-        stateFile.writeText(JSONObject().put("articles", upArticles).put("hl", JSONArray(desiredHl.toList())).put("sent", sent).toString())
+        stateFile.writeText(JSONObject().put("articles", upArticles).put("links", upLinks).put("hl", JSONArray(desiredHl.toList())).put("sent", sent).toString())
         return out
     }
 

@@ -50,9 +50,8 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
 /**
- * AI Summary Helper (AISH) on the phone: Feeds, Reading list and Settings, like the extension's Feeds · Summarize · History bar. Pair once (scan the
- * code from the extension), then read feeds (kept in step through the encrypted feed sync), read articles sent from the browser,
- * and share links to the browser. The layout follows the window width, so it also fits foldables: the Fold's inner screen shows
+ * AI Summary Helper (AISH) on the phone: Feeds, Reading list and Settings, like the extension's Feeds · Summarize · History bar.
+ * Join the library of the browser once (Settings → Library sync) to read what you saved there and to send links back. The layout follows the window width, so it also fits foldables: the Fold's inner screen shows
  * a side rail and list + detail side by side. The activity handles size changes itself (see the manifest), so folding and
  * unfolding keeps the open article and the scroll position.
  */
@@ -88,7 +87,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) intent?.action?.takeIf { it in Shortcuts.ALL }?.let { model.asked = it }
         // Only on a fresh start: after a system restart the saved state already holds the page that was open.
         if (savedInstanceState == null) intent?.getStringExtra(EXTRA_OPEN_URL)?.takeIf { it.isNotEmpty() }?.let { model.pendingRecommendation = recommendationIn(intent); model.pendingShare = it to (intent?.getBooleanExtra(EXTRA_SUMMARIZE, false) == true) }
-        if (model.pairing?.canReceive == true) ReceiveWorker.schedule(this)
+        androidx.work.WorkManager.getInstance(this).cancelUniqueWork("receive-articles")   // the inbox through the byPhil database is gone: the library carries the articles
         FeedWorker.schedule(this)
         runCatching { AlarmScheduler.reschedule(this) }   // keeps the alarm right after updates, restarts and clock changes
         setContent {
@@ -202,7 +201,7 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
     if (webUrl.isNotEmpty()) {
         // A fresh page state for every link: the summary and the reading of one page never leak into the next.
         androidx.compose.runtime.key(webUrl) {
-            WebScreen(webUrl, canSend = model.pairing != null, autoSummarize = autoSummarize,
+            WebScreen(webUrl, canSend = model.library.isConnected(), autoSummarize = autoSummarize,
                 queued = queue.size, nextLabel = queue.firstOrNull()?.let { android.net.Uri.parse(it.substring(2)).host ?: it.substring(2) }.orEmpty(), onNext = advance,
                 onSummarized = { u, page, text, marks -> model.saveSummary(u, page, text, marks) },
                 onOpenReading = { id -> model.pendingRecommendation = null; articleSel = id; tab = Tab.Reading.ordinal; webUrl = ""; autoSummarize = false; queue = ArrayList() },
