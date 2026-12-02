@@ -20,6 +20,8 @@ struct LibraryView: View {
     /// The article a note is being written about, and the one asked about deleting (from the menu of a long press).
     /// The articles whose text holds the search (the titles are matched at once; the text is read beside the screen).
     @State private var textMatches: [ArticleSearch.Match] = []
+    /// What is on screen, for the timeline (not observed here: scrolling must not redraw the list).
+    @State private var visibleRows = VisibleRows()
     @State private var noting: Article?
     @State private var deleting: Article?
     @Environment(Router.self) private var router
@@ -42,6 +44,8 @@ struct LibraryView: View {
                 if let snippet { Text(ArticleSearch.marked(snippet, words: search)).font(.footnote).foregroundStyle(.secondary).lineLimit(3) }
             }
         }
+        .onAppear { visibleRows.ids.insert(article.id) }
+        .onDisappear { visibleRows.ids.remove(article.id) }
         .swipeActions {
             Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
         }
@@ -194,7 +198,7 @@ struct LibraryView: View {
             // the timeline has a strip of its own beside the list
             .safeAreaInset(edge: .trailing, spacing: 0) {
                 if scrubber {
-                    TimelineScrubber(groups: groups) { group in
+                    TimelineScrubber(groups: groups, visible: visibleRows) { group in
                         if let first = group.articles.first { proxy.scrollTo(first.id, anchor: .top) }
                     }
                     .padding(.vertical, 90)

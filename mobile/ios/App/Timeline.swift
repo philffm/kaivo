@@ -1,3 +1,4 @@
+import Observation
 import SwiftUI
 
 /// The articles of one month, newest first; the ones with no date at all stand last in a group of their own.
@@ -33,77 +34,140 @@ enum Months {
     }
 }
 
-/// The edge of a long list that is filed by month: dragging along it shows the month under the finger and takes the list there.
-/// Years are written, the months between are ticks; with many months only some of the ticks are drawn, the finger still lands on each.
+/// Which articles of the list are on screen, kept outside the views so that scrolling does not redraw the list: only the timeline reads it.
+@Observable
+final class VisibleRows {
+    var ids: Set<String> = []
+}
+
+/// The edge of a long list that is filed by month. It shows what the list is made of: the years, and a letter for each month; the month
+/// the list is at is marked, and named for a moment while the list moves. Dragging along it takes the list to the month under the finger
+/// and names that month beside the finger.
 struct TimelineScrubber: View {
     let groups: [MonthGroup]
+    let visible: VisibleRows
     let pick: (MonthGroup) -> Void
-    @State private var current: String?
+    /// The month the finger last chose; the list's own position takes over when it scrolls.
+    @State private var chosen: String?
     @State private var touch: CGFloat?
+    /// The list moved a moment ago: its month is named.
+    @State private var moving = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     static func title(_ group: MonthGroup) -> String {
         group.start?.formatted(.dateTime.month(.wide).year()) ?? String(localized: "Undated")
     }
 
+    /// One line of the strip: a year, or a month (an index into `groups`).
+    private enum Mark: Hashable {
+        case year(Int, before: Int)
+        case month(Int)
+    }
+
+    private var marks: [Mark] {
+        var out: [Mark] = []
+        var year: Int?
+        for (at, group) in groups.enumerated() {
+            let now = group.start.map { Calendar.current.component(.year, from: $0) }
+            if let now, now != year { out.append(.year(now, before: at)); year = now }
+            out.append(.month(at))
+        }
+        return out
+    }
+
+    /// The month the list is at: the first one that has an article on screen.
+    private var position: String? {
+        groups.first { group in group.articles.contains { visible.ids.contains($0.id) } }?.id
+    }
+
+    private var active: String? { touch != nil ? chosen : (position ?? chosen) }
+
     var body: some View {
         GeometryReader { geometry in
             let height = geometry.size.height
+            let marks = marks
             ZStack(alignment: .topTrailing) {
-                strip(height: height)
+                strip(marks, height: height)
                     .gesture(DragGesture(minimumDistance: 0)
                         .onChanged { drag in
                             touch = min(max(0, drag.location.y), height)
-                            let index = index(at: drag.location.y, of: height)
-                            if groups[index].id != current { current = groups[index].id; pick(groups[index]) }
+                            let group = group(at: drag.location.y, of: height, marks: marks)
+                            if group.id != chosen { chosen = group.id; pick(group) }
                         }
                         .onEnded { _ in withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { touch = nil } })
-                if let touch, let group = groups.first(where: { $0.id == current }) {
-                    Text(verbatim: Self.title(group))
+                if let label = pillText {
+                    Text(verbatim: label)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Color(.systemBackground))
                         .padding(.horizontal, 16).padding(.vertical, 8)
                         .background(KaivoTokens.accent, in: Capsule())
-                        .offset(x: -40, y: min(max(0, touch - 20), height - 40))
-                        .transition(.opacity)
+                        .offset(x: -40, y: min(max(0, (touch ?? rowCentre(marks, height: height)) - 20), height - 40))
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
+                        .transition(.opacity)
                 }
             }
-            .sensoryFeedback(.selection, trigger: current)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: pillText)
+            .sensoryFeedback(.selection, trigger: chosen)
         }
         .frame(width: 30)
+        // while the list moves its month is named for a moment
+        .task(id: position) {
+            guard touch == nil else { return }
+            moving = true
+            try? await Task.sleep(for: .milliseconds(1300))
+            if !Task.isCancelled { moving = false }
+        }
         .accessibilityElement()
         .accessibilityLabel("Timeline")
-        .accessibilityValue(Text(verbatim: groups.first { $0.id == current }.map(Self.title) ?? Self.title(groups[0])))
+        .accessibilityValue(Text(verbatim: (groups.first { $0.id == active } ?? groups[0]).start == nil ? String(localized: "Undated") : Self.title(groups.first { $0.id == active } ?? groups[0])))
         .accessibilityAdjustableAction { direction in
-            let at = groups.firstIndex { $0.id == current } ?? 0
+            let at = groups.firstIndex { $0.id == active } ?? 0
             let next = min(max(0, at + (direction == .increment ? 1 : -1)), groups.count - 1)
-            current = groups[next].id
+            chosen = groups[next].id
             pick(groups[next])
         }
     }
 
-    private func index(at y: CGFloat, of height: CGFloat) -> Int {
-        min(groups.count - 1, max(0, Int(y / max(1, height) * CGFloat(groups.count))))
+    private var pillText: String? {
+        guard touch != nil || moving, let group = groups.first(where: { $0.id == active }) else { return nil }
+        return Self.title(group)
     }
 
-    private func strip(height: CGFloat) -> some View {
-        // a label needs about 16 points; what does not fit is left to the ticks
-        let rows = max(1, Int(height / 16))
-        let every = max(1, Int((Double(groups.count) / Double(rows)).rounded(.up)))
+    private func group(at y: CGFloat, of height: CGFloat, marks: [Mark]) -> MonthGroup {
+        let row = min(marks.count - 1, max(0, Int(y / max(1, height) * CGFloat(marks.count))))
+        switch marks[row] {
+        case .year(_, let before): return groups[before]
+        case .month(let at): return groups[at]
+        }
+    }
+
+    private func rowCentre(_ marks: [Mark], height: CGFloat) -> CGFloat {
+        guard let at = marks.firstIndex(where: { if case .month(let i) = $0 { return groups[i].id == active }; return false }) else { return 0 }
+        return (CGFloat(at) + 0.5) / CGFloat(marks.count) * height
+    }
+
+    private func strip(_ marks: [Mark], height: CGFloat) -> some View {
+        // a letter needs about 12 points; where the months are too many for that, the years and a tick for each month stand
+        let letters = height / CGFloat(marks.count) >= 12
         return VStack(spacing: 0) {
-            ForEach(Array(groups.enumerated()), id: \.element.id) { at, group in
-                let year = group.start.map { Calendar.current.component(.year, from: $0) }
-                let newYear = at == 0 || year != groups[at - 1].start.map { Calendar.current.component(.year, from: $0) }
+            ForEach(Array(marks.enumerated()), id: \.offset) { _, mark in
                 Group {
-                    if newYear, let year {
+                    switch mark {
+                    case .year(let year, _):
                         Text(verbatim: String(format: "’%02d", year % 100)).font(.system(size: 10, weight: .bold)).foregroundStyle(.secondary)
-                    } else if at % every == 0 {
-                        Capsule().fill(group.id == current ? AnyShapeStyle(KaivoTokens.accent) : AnyShapeStyle(Color(.tertiaryLabel)))
-                            .frame(width: group.id == current ? 14 : 6, height: 3)
-                    } else {
-                        Color.clear
+                    case .month(let at):
+                        let on = groups[at].id == active
+                        if letters {
+                            Text(verbatim: letter(groups[at]))
+                                .font(.system(size: 11, weight: on ? .heavy : .semibold))
+                                .foregroundStyle(on ? Color(.systemBackground) : .secondary)
+                                .frame(width: 22, height: 18)
+                                .background(on ? AnyShapeStyle(KaivoTokens.accent) : AnyShapeStyle(.clear), in: Capsule())
+                        } else {
+                            Capsule().fill(on ? AnyShapeStyle(KaivoTokens.accent) : AnyShapeStyle(Color(.tertiaryLabel)))
+                                .frame(width: on ? 16 : 6, height: on ? 4 : 3)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -112,5 +176,11 @@ struct TimelineScrubber: View {
         .frame(width: 30, height: height)
         .background(.thinMaterial, in: Capsule())
         .contentShape(Capsule())
+    }
+
+    /// The month's first letter, in the reader's language; a dot for the articles with no date.
+    private func letter(_ group: MonthGroup) -> String {
+        guard let start = group.start else { return "·" }
+        return Calendar.current.veryShortMonthSymbols[Calendar.current.component(.month, from: start) - 1]
     }
 }
