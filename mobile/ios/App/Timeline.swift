@@ -86,27 +86,30 @@ struct TimelineScrubber: View {
         GeometryReader { geometry in
             let height = geometry.size.height
             let marks = marks
-            ZStack(alignment: .topTrailing) {
-                strip(marks, height: height)
-                    .gesture(DragGesture(minimumDistance: 0)
-                        .onChanged { drag in
-                            touch = min(max(0, drag.location.y), height)
-                            let group = group(at: drag.location.y, of: height, marks: marks)
-                            if group.id != chosen { chosen = group.id; pick(group) }
-                        }
-                        .onEnded { _ in withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { touch = nil } })
-                if let label = pillText {
-                    Text(verbatim: label)
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(Color(.systemBackground))
-                        .padding(.horizontal, 16).padding(.vertical, 8)
-                        .background(KaivoTokens.accent, in: Capsule())
-                        .offset(x: -40, y: min(max(0, (touch ?? rowCentre(marks, height: height)) - 20), height - 40))
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                        .transition(.opacity)
+            strip(marks, height: height)
+                .gesture(DragGesture(minimumDistance: 0)
+                    .onChanged { drag in
+                        touch = min(max(0, drag.location.y), height)
+                        let group = group(at: drag.location.y, of: height, marks: marks)
+                        if group.id != chosen { chosen = group.id; pick(group) }
+                    }
+                    .onEnded { _ in withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { touch = nil } })
+                // an overlay, so that its width does not change the strip's: the strip is 30 points wide, the month's name is not
+                .overlay(alignment: .topTrailing) {
+                    if let label = pillText {
+                        Text(verbatim: label)
+                            .font(.title3.weight(.bold))
+                            .lineLimit(1)
+                            .fixedSize()
+                            .foregroundStyle(Color(.systemBackground))
+                            .padding(.horizontal, 16).padding(.vertical, 8)
+                            .background(KaivoTokens.accent, in: Capsule())
+                            .offset(x: -40, y: min(max(0, (touch ?? rowCentre(marks, height: height)) - 20), height - 40))
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                            .transition(.opacity)
+                    }
                 }
-            }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: pillText)
             .sensoryFeedback(.selection, trigger: chosen)
         }
