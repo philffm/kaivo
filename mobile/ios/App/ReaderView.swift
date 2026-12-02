@@ -65,6 +65,7 @@ struct ReaderView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: "\(article.host) · \(article.duration)").font(.footnote).foregroundStyle(.secondary)
                 Text(article.title).readerText(look, title: true).accessibilityAddTraits(.isHeader)
+                if !article.tags.isEmpty { ArticleTags(tags: article.tags) }
                 if paper { PaperHead(paper: article.paper, link: article.link) }
                 if let recommendation = article.recommendation { RecommendationCard(recommendation: recommendation) }
                 if !article.passages.isEmpty || !article.summary.isEmpty {
@@ -82,6 +83,7 @@ struct ReaderView: View {
                         }
                     }
                 }
+                ArticleNotes(article: article)
                 if article.passages.isEmpty {
                     Text("The text of this article is not on this device yet.").foregroundStyle(.secondary)
                     if let url = article.url { Link(destination: url) { Label("Read the full article in Safari", systemImage: "safari") } }
