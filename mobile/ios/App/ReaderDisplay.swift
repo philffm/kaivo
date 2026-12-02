@@ -23,9 +23,11 @@ struct ReaderDisplayButton: View {
 struct ReaderDisplayPanel: View {
     /// nil inside the reader's menu, which has its own head and is closed by its own means.
     let close: (() -> Void)?
+    /// Where the panel says how high its content is, for a sheet that fits it.
+    var fit: ((CGFloat) -> Void)?
     private var stored = StoredReaderLook()
 
-    init(close: (() -> Void)? = nil) { self.close = close }
+    init(close: (() -> Void)? = nil, fit: ((CGFloat) -> Void)? = nil) { self.close = close; self.fit = fit }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -83,6 +85,7 @@ struct ReaderDisplayPanel: View {
                 }
                 .padding(.top, 4)
                 .padding(.bottom, 8)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fit?($0) }
             }
             .scrollBounceBehavior(.basedOnSize)
             // in the reader's menu the settings rest at the foot of the sheet, where the thumb is

@@ -26,6 +26,8 @@ struct ReaderMenu: View {
     let show: (String) -> Void
     let listen: () -> Void
     let close: () -> Void
+    /// The height the sheet should have for this page; nil where it keeps its usual heights.
+    var onFit: (CGFloat?) -> Void = { _ in }
     @State private var showServer = false
     @State private var recommending = false
 
@@ -34,28 +36,62 @@ struct ReaderMenu: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @AppStorage(Speaker.paceKey) private var pace = 1.0
 
+    /// The height each of the short pages needs, as they report it.
+    @State private var measured: [Page: CGFloat] = [:]
+    @State private var tabsHeight: CGFloat = 0
+    /// The room the home indicator takes below the tabs.
+    @State private var homeIndicator: CGFloat = 0
+    /// The question field has the keyboard: the tabs step aside, as the keyboard would push them up into the page.
+    @State private var typing = false
+
+    /// The sheet's height for a page that does not fill it (Text, Listen): the page, the tabs, the grip above and the screen's lower
+    /// edge. nil for the pages that scroll: those keep the sheet's usual heights.
+    private var fit: CGFloat? {
+        guard page == .text || page == .listen, let need = measured[page], tabsHeight > 0 else { return nil }
+        return need + tabsHeight + 12 + homeIndicator
+    }
+
+    /// The inset of the screen's lower edge (the home indicator), 0 on a phone without one.
+    private static var homeIndicatorRoom: CGFloat {
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first?.keyWindow?.safeAreaInsets.bottom ?? 0
+    }
+
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             // closed like any sheet: pulled down (beside the button: a tap elsewhere)
-            // the row of tabs does not grow with the text: at very large sizes a menu stands in its place
             Group {
-                if textSize.isAccessibilitySize {
-                    pages.pickerStyle(.menu).font(.headline).frame(maxWidth: .infinity, minHeight: 44)
-                } else {
-                    pages.pickerStyle(.segmented)
+                switch page {
+                case .summary: summary
+                case .text: ReaderDisplayPanel { measured[.text] = $0 }
+                case .listen: reading
+                case .more: more
                 }
             }
-            .accessibilityIdentifier("menu-pages")
-            .padding(.horizontal, 12)
-            .padding(.top, 22)
-            switch page {
-            case .summary: summary
-            case .text: ReaderDisplayPanel()
-            case .listen: reading
-            case .more: more
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.top, 12)
+            // the tabs are at the foot of the sheet, where the thumb is; the row does not grow with the text:
+            // at very large sizes a menu stands in its place
+            if !typing {
+                Group {
+                    if textSize.isAccessibilitySize {
+                        pages.pickerStyle(.menu).font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                    } else {
+                        pages.pickerStyle(.segmented)
+                    }
+                }
+                .accessibilityIdentifier("menu-pages")
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tabsHeight = $0 }
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        // said once the parts have stopped changing: a sheet that is told several heights in a row keeps the first
+        .onAppear { homeIndicator = Self.homeIndicatorRoom }
+        .task(id: fit) {
+            try? await Task.sleep(for: .milliseconds(150))
+            if !Task.isCancelled { onFit(fit) }
+        }
         .modifier(ReaderPrompts(id: article.id, active: true, showServer: $showServer))
         .sheet(isPresented: $recommending) { RecommendView(article: article) }
     }
@@ -77,6 +113,7 @@ struct ReaderMenu: View {
                 }
                 if !article.passages.isEmpty {
                     ArticleQuestions(article: article, show: show, setUp: { showServer = true }) { now in
+                        typing = now
                         if now { proxy.keepInView(ArticleQuestions.composer) }
                     }
                 } else {
@@ -115,6 +152,7 @@ struct ReaderMenu: View {
                 }
             }
             .padding(20)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { measured[.listen] = $0 }
         }
         .scrollBounceBehavior(.basedOnSize)
         .defaultScrollAnchor(.bottom)

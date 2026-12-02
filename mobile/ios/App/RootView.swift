@@ -269,6 +269,8 @@ enum LaunchOptions {
     static var startTab: String { debugValue("KaivoStartTab") ?? "today" }
     static var startArticle: String? { debugValue("KaivoStartArticle") }
     static var showSummary: Bool { debugValue("KaivoShowSummary") != nil }
+    /// `-KaivoShowMenu text`: opens the reader's menu on that page (summary, text, listen, more).
+    static var showMenu: String? { debugValue("KaivoShowMenu") }
     static var touches: Bool { debugValue("KaivoTouches") != nil }
     /// Writes the samples as real data (replacing what is there), for a demo device: widgets and highlights then work.
     static var seed: Bool { debugValue("KaivoSeed") != nil }

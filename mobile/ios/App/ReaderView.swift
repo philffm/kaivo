@@ -11,11 +11,13 @@ struct ReaderView: View {
     /// The highlight that is being written on.
     @State private var commenting: NoteItem?
     @State private var showServer = false
-    @State private var menu = false
+    @State private var menu = LaunchOptions.showMenu != nil
     /// A question is being written in the article: the button would lie on its arrow.
     @State private var writing = false
-    @State private var menuPage = ReaderMenu.Page.summary
+    @State private var menuPage = LaunchOptions.showMenu.flatMap(ReaderMenu.Page.init(rawValue:)) ?? .summary
     @State private var detent = PresentationDetent.medium
+    /// The height the menu needs for the page it shows (Text, Listen); nil for the pages that scroll.
+    @State private var menuHeight: CGFloat?
     private var stored = StoredReaderLook()
     @Environment(\.dynamicTypeSize) private var systemTextSize
     @State private var summaryOpen = LaunchOptions.showSummary
@@ -190,9 +192,10 @@ struct ReaderView: View {
                                    go: { menu = false; jump(to: $0, shown: shown, with: proxy) },
                                    show: { menu = false; jump(toWords: $0, of: article, shown: shown, with: proxy) },
                                    listen: { listen(article) },
-                                   close: { menu = false })
-                            .frame(minWidth: 360, idealWidth: 400, minHeight: 420, idealHeight: 580)
-                            .presentationDetents([.medium, .large], selection: $detent)
+                                   close: { menu = false },
+                                   onFit: { menuHeight = $0 })
+                            .modifier(PopoverSize())
+                            .presentationDetents(menuHeight.map { [.height($0), .large] } ?? [.medium, .large], selection: menuDetent)
                             .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                             .presentationDragIndicator(.visible)
                             // solid: the article behind it would show through the choices
@@ -221,6 +224,18 @@ struct ReaderView: View {
         // while the menu is open, it asks: a second window cannot come up from behind it
         .modifier(ReaderPrompts(id: article.id, active: !menu, showServer: $showServer))
         }
+    }
+
+    /// The sheet's height: as high as the page it shows where that page does not fill it, else the usual one. One pulled up to full
+    /// height stays there. It is always one of the heights on offer, so that a change of page never leaves the sheet between two.
+    private var menuDetent: Binding<PresentationDetent> {
+        Binding(
+            get: {
+                if detent == .large { return .large }
+                return menuHeight.map { .height($0) } ?? .medium
+            },
+            set: { detent = $0 }
+        )
     }
 
     private func listen(_ article: Article) {
@@ -403,5 +418,18 @@ enum ArticlePicture {
         }.value
         if let picture { cache.setObject(picture, forKey: name as NSString) }
         return picture
+    }
+}
+
+/// The menu's size beside its button where there is room (iPad): the sheet on a phone is as high as it is, not at least this.
+private struct PopoverSize: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        if sizeClass == .regular {
+            content.frame(minWidth: 360, idealWidth: 400, minHeight: 420, idealHeight: 580)
+        } else {
+            content
+        }
     }
 }
