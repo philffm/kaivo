@@ -122,6 +122,16 @@ final class LibraryStore: @unchecked Sendable {
         }
     }
 
+    /// The links in the text of one article, found when it is opened rather than for the whole library at once.
+    func links(of id: String, base: String) async throws -> [ArticleLink] {
+        try await host.read { storage in
+            guard let area = try Self.listed(storage).first(where: { ($0.entry["id"] as? String) == id })?.area else { return [] }
+            let key = area + "articles:rec:" + id
+            let record = Self.json(try storage.data([key])[key]) as? [String: Any] ?? [:]
+            return LinkExtractor.links(in: record["content"] as? String ?? "", base: base)
+        }
+    }
+
     /// The list alone, without texts and highlights: there at once, also for a large library.
     func listing() async throws -> [Article] {
         let pictures = shared

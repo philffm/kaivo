@@ -13,6 +13,8 @@ final class Router {
     var todayPath: [Route] = []
     var feedsPath: [Route] = []
     var notesPath: [Route] = []
+    /// The topics the library is narrowed down to, in the order they were chosen: the reader's tags set them too.
+    var chosenTopics: [String] = []
     var libraryPath: [Route] = LaunchOptions.startArticle.map { [.article($0)] } ?? []
 
     func open(_ link: DeepLink) {

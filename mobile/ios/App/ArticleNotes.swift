@@ -27,10 +27,7 @@ struct ArticleNotes: View {
                 .foregroundStyle(KaivoTokens.accent)
                 .accessibilityElement(children: .combine)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
-            .background(KaivoTokens.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .tint(KaivoTokens.accent)
+            .foldedCard()
         }
     }
 
@@ -65,5 +62,66 @@ struct ArticleNotes: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(minHeight: 36)
+    }
+}
+
+extension View {
+    /// The look of a folded section under an article's title: a tinted card.
+    func foldedCard() -> some View {
+        self.padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .background(KaivoTokens.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .tint(KaivoTokens.accent)
+    }
+}
+
+/// The links in the text of the article, as the browser lists them: the sources first, each with the sentence it stands in.
+struct ArticleLinks: View {
+    let links: [ArticleLink]
+    @State private var open = false
+
+    var body: some View {
+        if !links.isEmpty {
+            DisclosureGroup(isExpanded: $open) {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(links) { row($0) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 8).padding(.bottom, 4)
+            } label: {
+                HStack(spacing: 8) {
+                    Label("Links", systemImage: "link").font(.headline)
+                    Text(verbatim: links.count.formatted()).font(.subheadline).foregroundStyle(.secondary)
+                }
+                .frame(minHeight: 44)
+                .foregroundStyle(KaivoTokens.accent)
+                .accessibilityElement(children: .combine)
+            }
+            .foldedCard()
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ link: ArticleLink) -> some View {
+        if let url = URL(string: link.url) {
+            Link(destination: url) {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        if link.kind == .source {
+                            Image(systemName: "checkmark.seal").font(.footnote).foregroundStyle(KaivoTokens.accent).accessibilityLabel("Source")
+                        }
+                        Text(verbatim: link.title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                    }
+                    if !link.context.isEmpty {
+                        Text(verbatim: link.context).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading).lineLimit(3)
+                    }
+                    Text(verbatim: link.host).font(.caption).foregroundStyle(.tertiary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minHeight: 36)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
     }
 }

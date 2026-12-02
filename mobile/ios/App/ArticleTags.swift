@@ -3,19 +3,36 @@ import SwiftUI
 /// The topics of an article, as the library keeps them, in a row that wraps under its title.
 struct ArticleTags: View {
     let tags: [String]
+    /// What a tap on a tag does; without it the tags are only shown.
+    var pick: ((String) -> Void)?
 
     var body: some View {
         ChipFlow(spacing: 8) {
             ForEach(tags, id: \.self) { tag in
-                Text(verbatim: tag)
-                    .font(.footnote.weight(.medium))
-                    .lineLimit(1)
-                    .padding(.horizontal, 12).padding(.vertical, 6)
-                    .background(KaivoTokens.accent.opacity(0.14), in: Capsule())
-                    .accessibilityLabel("Topic \(tag)")
+                chip(tag)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func chip(_ tag: String) -> some View {
+        if let pick {
+            Button { pick(tag) } label: { label(tag).frame(minHeight: 44).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityHint("Shows the articles with this topic")
+        } else {
+            label(tag)
+        }
+    }
+
+    private func label(_ tag: String) -> some View {
+        Text(verbatim: tag)
+            .font(.footnote.weight(.medium))
+            .lineLimit(1)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(KaivoTokens.accent.opacity(0.14), in: Capsule())
+            .accessibilityLabel("Topic \(tag)")
     }
 }
 

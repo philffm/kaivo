@@ -18,6 +18,9 @@ struct ReaderView: View {
     @State private var detent = PresentationDetent.medium
     /// The height the menu needs for the page it shows (Text, Listen); nil for the pages that scroll.
     @State private var menuHeight: CGFloat?
+    /// The links in the article's text, found once it is open.
+    @State private var links: [ArticleLink] = []
+    @Environment(Router.self) private var router
     private var stored = StoredReaderLook()
     @Environment(\.dynamicTypeSize) private var systemTextSize
     @State private var summaryOpen = LaunchOptions.showSummary
@@ -50,6 +53,10 @@ struct ReaderView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .readingFullScreen()
+        .task(id: "\(id)-\(library.loaded)") {
+            guard library.loaded, let article = library.article(id) else { return }
+            links = await library.links(of: article)
+        }
     }
 
     private func content(_ article: Article) -> some View {
@@ -67,7 +74,14 @@ struct ReaderView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: "\(article.host) · \(article.duration)").font(.footnote).foregroundStyle(.secondary)
                 Text(article.title).readerText(look, title: true).accessibilityAddTraits(.isHeader)
-                if !article.tags.isEmpty { ArticleTags(tags: article.tags) }
+                if !article.tags.isEmpty {
+                    ArticleTags(tags: article.tags) { tag in
+                        // back to the library, narrowed down to the topic: the net opens there
+                        router.chosenTopics = [tag]
+                        router.libraryPath = []
+                        router.tab = "library"
+                    }
+                }
                 if paper { PaperHead(paper: article.paper, link: article.link) }
                 if let recommendation = article.recommendation { RecommendationCard(recommendation: recommendation) }
                 if !article.passages.isEmpty || !article.summary.isEmpty {
@@ -86,6 +100,7 @@ struct ReaderView: View {
                     }
                 }
                 ArticleNotes(article: article) { jump(toWords: $0, of: article, shown: shown, with: proxy) }
+                ArticleLinks(links: links)
                 if article.passages.isEmpty {
                     Text("The text of this article is not on this device yet.").foregroundStyle(.secondary)
                     if let url = article.url { Link(destination: url) { Label("Read the full article in Safari", systemImage: "safari") } }

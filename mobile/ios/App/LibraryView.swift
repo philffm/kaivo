@@ -10,8 +10,11 @@ struct LibraryView: View {
     @Environment(Library.self) private var library
     @State private var search = LaunchOptions.search ?? ""
     @State private var filter = Filter.all
-    /// The topics narrowed down to, in the order they were chosen.
-    @State private var chosen: [String] = []
+    /// The topics narrowed down to, in the order they were chosen (kept by the router: the reader's tags set them as well).
+    private var chosen: [String] {
+        get { router.chosenTopics }
+        nonmutating set { router.chosenTopics = newValue }
+    }
     /// A topic held over the middle of the net.
     @State private var preview: String?
     /// The article a note is being written about, and the one asked about deleting (from the menu of a long press).
@@ -70,7 +73,7 @@ struct LibraryView: View {
                                 }
                             } else {
                                 let related = Library.related(shown, to: chosen)
-                                TopicNet(chosen: $chosen, articles: shown.count, related: related,
+                                TopicNet(chosen: $router.chosenTopics, articles: shown.count, related: related,
                                          // further out only from a single topic: with two, the way back would be lost
                                          beyond: chosen.count == 1 ? Library.beyond(matching, from: chosen, through: Array(related.prefix(NetLayout.most)), most: NetLayout.outerMost) : [],
                                          preview: $preview)

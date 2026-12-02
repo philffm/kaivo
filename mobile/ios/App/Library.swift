@@ -282,6 +282,12 @@ final class Library {
     }
 
     func article(_ id: Article.ID) -> Article? { articles.first { $0.id == id } }
+
+    /// The links in an article's text (none for samples, which have no saved page).
+    func links(of article: Article) async -> [ArticleLink] {
+        guard let store, !article.link.isEmpty else { return [] }
+        return (try? await store.links(of: article.id, base: article.link)) ?? []
+    }
     func contains(link: String) -> Bool { !link.isEmpty && articles.contains { $0.link == link } }
 
     /// The most used tags first; ties in alphabetical order.
