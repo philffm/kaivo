@@ -83,7 +83,7 @@ struct ReaderView: View {
                         }
                     }
                 }
-                ArticleNotes(article: article)
+                ArticleNotes(article: article) { jump(toWords: $0, of: article, shown: shown, with: proxy) }
                 if article.passages.isEmpty {
                     Text("The text of this article is not on this device yet.").foregroundStyle(.secondary)
                     if let url = article.url { Link(destination: url) { Label("Read the full article in Safari", systemImage: "safari") } }
@@ -323,6 +323,15 @@ private struct AbstractBox: ViewModifier {
 struct ArticleImage: View {
     let source: String
     let description: String
+    /// A picture kept on the device, read and scaled off the main thread: decoding it in the body made scrolling stutter.
+    @State private var picture: UIImage?
+    @State private var missing = false
+
+    init(source: String, description: String) {
+        self.source = source
+        self.description = description
+        _picture = State(initialValue: ArticlePicture.cached(source))
+    }
 
     var body: some View {
         Group {
@@ -334,9 +343,17 @@ struct ArticleImage: View {
                         ProgressView().frame(maxWidth: .infinity, minHeight: 120)
                     }
                 }
-            } else if let picture = UIImage(contentsOfFile: SharedStore.directory.appending(path: source).path) {
+            } else if let picture {
                 shaped(Image(uiImage: picture))
+            } else if !missing {
+                // room for it, so that the text below does not jump when it arrives
+                Color.clear.frame(maxWidth: .infinity, minHeight: 120)
             }
+        }
+        .task(id: source) {
+            guard !source.hasPrefix("https://"), picture == nil else { return }
+            picture = await ArticlePicture.load(source)
+            missing = picture == nil
         }
         .accessibilityElement()
         .accessibilityLabel(Text(verbatim: description))
@@ -359,5 +376,32 @@ private struct FloatingAction: ViewModifier {
         } else {
             content.buttonStyle(.borderedProminent)
         }
+    }
+}
+
+/// The pictures saved with the articles: read once, scaled to what the reader shows, kept in memory while there is room.
+enum ArticlePicture {
+    private static let cache = NSCache<NSString, UIImage>()
+    /// Wide enough for a phone in portrait at three times; larger pictures are scaled down while they are read.
+    private static let longest: CGFloat = 1600
+
+    static func cached(_ name: String) -> UIImage? { cache.object(forKey: name as NSString) }
+
+    static func load(_ name: String) async -> UIImage? {
+        if let kept = cached(name) { return kept }
+        let url = SharedStore.directory.appending(path: name)
+        let picture = await Task.detached(priority: .userInitiated) { () -> UIImage? in
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceShouldCacheImmediately: true,
+                kCGImageSourceThumbnailMaxPixelSize: longest,
+            ]
+            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+                  let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+            return UIImage(cgImage: image)
+        }.value
+        if let picture { cache.setObject(picture, forKey: name as NSString) }
+        return picture
     }
 }

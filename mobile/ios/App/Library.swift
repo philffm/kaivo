@@ -83,6 +83,13 @@ final class Library {
         }
     }
 
+    /// The notes and marked passages of one article, newest first. Cheaper than `entries`, which the reader must not work out again
+    /// while it is scrolled (it reads only the notes, not every article's questions).
+    func notes(of id: Article.ID) -> [NoteItem] {
+        (store == nil ? sampleEntries : stored).filter { $0.article == id && $0.kind != .question }
+            .sorted { ($1.when, $0.id) < ($0.when, $1.id) }
+    }
+
     /// Everything "Notes" lists: notes, highlights and the saved questions, newest first.
     var entries: [NoteItem] {
         let questions = articles.flatMap { article in

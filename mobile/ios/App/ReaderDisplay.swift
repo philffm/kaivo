@@ -85,6 +85,8 @@ struct ReaderDisplayPanel: View {
                 .padding(.bottom, 8)
             }
             .scrollBounceBehavior(.basedOnSize)
+            // in the reader's menu the settings rest at the foot of the sheet, where the thumb is
+            .defaultScrollAnchor(close == nil ? .bottom : .top)
         }
     }
 

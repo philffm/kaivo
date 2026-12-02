@@ -117,6 +117,7 @@ struct ReaderMenu: View {
             .padding(20)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .defaultScrollAnchor(.bottom)
     }
 
     private var more: some View {
