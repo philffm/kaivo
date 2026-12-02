@@ -355,6 +355,13 @@ final class Library {
         return true
     }
 
+    /// Back to unread: the progress is taken away, as reading adds it.
+    func markUnread(_ id: Article.ID) {
+        guard let i = articles.firstIndex(where: { $0.id == id }), articles[i].progress > 0 else { return }
+        articles[i].progress = 0
+        changed { try await $0.change(id, entry: ["progress": 0]) }
+    }
+
     func remove(_ id: Article.ID) {
         if let safariID = article(id)?.safariID, !samples {
             SafariInbox.markRemoved(safariID)

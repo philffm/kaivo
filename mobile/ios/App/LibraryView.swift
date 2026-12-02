@@ -14,6 +14,9 @@ struct LibraryView: View {
     @State private var chosen: [String] = []
     /// A topic held over the middle of the net.
     @State private var preview: String?
+    /// The article a note is being written about, and the one asked about deleting (from the menu of a long press).
+    @State private var noting: Article?
+    @State private var deleting: Article?
     @Environment(Router.self) private var router
     @Environment(SyncModel.self) private var sync
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -65,6 +68,11 @@ struct LibraryView: View {
                             .swipeActions {
                                 Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
                             }
+                            .contextMenu {
+                                ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
+                            } preview: {
+                                ArticlePreview(article: article)
+                            }
                     }
                     if listed.isEmpty {
                         if !search.isEmpty {
@@ -94,6 +102,13 @@ struct LibraryView: View {
             .navigationTitle("Library")
             .toolbar { SyncToolbar(sync: sync) }
             .searchable(text: $search, prompt: "Words, topics, sources")
+            .sheet(item: $noting) { article in
+                NoteEditor(quote: nil, title: "Note", text: "") { library.addNote($0, url: article.link, title: article.title) }
+            }
+            .confirmationDialog("Delete this article?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                                titleVisibility: .visible, presenting: deleting) { article in
+                Button("Delete", role: .destructive) { library.remove(article.id) }
+            }
         }
     }
 }
