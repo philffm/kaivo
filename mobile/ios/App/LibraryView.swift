@@ -35,7 +35,12 @@ struct LibraryView: View {
             let matching = matching   // filtered once for the list and the net
             let shown = matching.filter { article in chosen.allSatisfy(article.tags.contains) }
             let listed = preview.map { topic in shown.filter { $0.tags.contains(topic) } } ?? shown
-            return List(selection: selection) {
+            // filed by month, after the topics have narrowed it down: only the months that have something
+            let groups = Months.group(listed)
+            // from about three months on, the edge of the list is a timeline
+            let scrubber = groups.count >= 4
+            return ScrollViewReader { proxy in
+            List(selection: selection) {
                 if !library.articles.isEmpty {
                     Section {
                         Group {
@@ -62,18 +67,8 @@ struct LibraryView: View {
                     }
                     .listRowSeparator(.hidden)
                 }
-                Section {
-                    ForEach(listed) { article in
-                        NavigationLink(value: Route.article(article.id)) { ArticleRow(article: article) }
-                            .swipeActions {
-                                Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
-                            }
-                            .contextMenu {
-                                ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
-                            } preview: {
-                                ArticlePreview(article: article)
-                            }
-                    }
+                if groups.isEmpty {
+                    Section {
                     if listed.isEmpty {
                         if !search.isEmpty {
                             ContentUnavailableView.search(text: search)
@@ -86,7 +81,7 @@ struct LibraryView: View {
                                                    description: library.articles.isEmpty ? Text("Save articles from your feeds and they appear here.") : Text("Nothing matches this filter."))
                         }
                     }
-                } header: {
+                    } header: {
                     if !chosen.isEmpty {
                         let names = NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
                         HStack(spacing: 4) {
@@ -95,8 +90,45 @@ struct LibraryView: View {
                         }
                         .textCase(nil)
                     }
-                } footer: {
-                    if !listed.isEmpty { SampleNote() }
+                    } footer: {
+                        if !listed.isEmpty { SampleNote() }
+                    }
+                } else {
+                    ForEach(groups) { group in
+                        Section {
+                            ForEach(group.articles) { article in
+                            NavigationLink(value: Route.article(article.id)) { ArticleRow(article: article) }
+                            .swipeActions {
+                                Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
+                            }
+                            .contextMenu {
+                                ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
+                            } preview: {
+                                ArticlePreview(article: article)
+                            }
+                            }
+                        } header: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                if group.id == groups.first?.id, !chosen.isEmpty {
+                                    if !chosen.isEmpty {
+                                        let names = NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
+                                        HStack(spacing: 4) {
+                                            if preview != nil { Text("Preview"); Text(verbatim: "·") }
+                                            Text(verbatim: "\(names) · \(listed.count.formatted())")
+                                        }
+                                        .textCase(nil)
+                                    }
+                                }
+                                HStack {
+                                    Text(verbatim: TimelineScrubber.title(group))
+                                    Spacer()
+                                    Text(verbatim: group.articles.count.formatted()).foregroundStyle(.secondary)
+                                }
+                            }
+                        } footer: {
+                            if group.id == groups.last?.id { SampleNote() }
+                        }
+                    }
                 }
             }
             .navigationTitle("Library")
@@ -108,6 +140,17 @@ struct LibraryView: View {
             .confirmationDialog("Delete this article?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                                 titleVisibility: .visible, presenting: deleting) { article in
                 Button("Delete", role: .destructive) { library.remove(article.id) }
+            }
+            // the timeline has a strip of its own beside the list
+            .safeAreaInset(edge: .trailing, spacing: 0) {
+                if scrubber {
+                    TimelineScrubber(groups: groups) { group in
+                        if let first = group.articles.first { proxy.scrollTo(first.id, anchor: .top) }
+                    }
+                    .padding(.vertical, 90)
+                    .padding(.trailing, 4)
+                }
+            }
             }
         }
     }

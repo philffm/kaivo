@@ -35,6 +35,9 @@ final class Library {
         if samples {
             self.store = nil
             articles = SampleData.articles
+            if LaunchOptions.spread {
+                for index in articles.indices { articles[index].savedAt = articles[index].savedAt.addingTimeInterval(-Double(index) * 20 * 86_400) }
+            }
             loaded = true
             return
         }
