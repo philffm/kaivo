@@ -1,10 +1,11 @@
 // content/notesPopover.js
-// The selection toolbar (✏️ highlight · 💬 comment · 📝 note) and its small composer, for any page. Lives in its own shadow root so
+// The selection toolbar (highlight · comment · note) and its small composer, for any page. Lives in its own shadow root so
 // the page's CSS cannot touch it; the look comes from the design tokens in inPage.css (Figma AISH-039).
 // Names are prefixed `np` (the content-script bundle shares one scope).
 // Nothing here writes storage: the caller turns a click into a highlight or sends a message to the background.
 import { splitTags } from '../modules/noteText.js';
 import { ipsAttach } from './inPageStyles.js';
+import { ipiIcon, ipiLabel } from './inPageIcons.js';
 
 const NP_ID = 'aish-np-host';
 let npClose = null;   // what to undo when the toolbar or composer goes away
@@ -49,8 +50,8 @@ export function npShowToolbar({ x, y, onHighlight, onComment, onNote }) {
   npHide();
   const host = npEnsureHost(), root = host._root;
   const bar = document.createElement('div'); bar.className = 'np-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Highlight, comment or note on the selection');
-  for (const [glyph, label, fn] of [['✏️', 'Highlight', onHighlight], ['💬', 'Highlight and comment', onComment], ['📝', 'Note with this quote', onNote]]) {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = glyph; b.title = label; b.setAttribute('aria-label', label);
+  for (const [name, label, fn] of [['pencil', 'Highlight', onHighlight], ['message-square', 'Highlight and comment', onComment], ['sticky-note', 'Note with this quote', onNote]]) {
+    const b = document.createElement('button'); b.type = 'button'; b.appendChild(ipiIcon(name)); b.title = label; b.setAttribute('aria-label', label);
     b.addEventListener('mousedown', (e) => e.preventDefault());   // keep the selection while pressing
     b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); npHide(); fn(); });
     bar.appendChild(b);
@@ -63,14 +64,15 @@ export function npShowToolbar({ x, y, onHighlight, onComment, onNote }) {
 
 /**
  * A small menu of text buttons at a point on the page: what to do with a highlight that was clicked (Keep / Dismiss / Remove)
- * or "Attach here" for a highlight being re-attached. items: [[label, fn, 'primary'|'danger'|undefined], …]
+ * or "Attach here" for a highlight being re-attached. items: [[label, fn, 'primary'|'danger'|undefined, icon name], …]
  */
 export function npShowActions({ x, y, label, items }) {
   npHide();
   const host = npEnsureHost(), root = host._root;
   const bar = document.createElement('div'); bar.className = 'np-bar np-bar--text'; bar.setAttribute('role', 'menu'); bar.setAttribute('aria-label', label);
-  for (const [text, fn, kind] of items) {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = text;
+  for (const [text, fn, kind, name] of items) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem');
+    if (name) ipiLabel(b, name, text); else b.textContent = text;
     if (kind) b.className = 'np-' + kind;
     b.addEventListener('mousedown', (e) => e.preventDefault());   // keep a selection (re-attach) while pressing
     b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); npHide(); fn(); });
@@ -94,7 +96,7 @@ export function npShowComposer({ x, y, heading, quote = '', placeholder = 'Write
   const card = document.createElement('div'); card.className = 'np-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', heading);
   const head = document.createElement('div'); head.className = 'np-head';
   const title = document.createElement('span'); title.textContent = heading;
-  const x_ = document.createElement('button'); x_.type = 'button'; x_.textContent = '✕'; x_.className = 'np-x'; x_.setAttribute('aria-label', 'Close'); x_.addEventListener('click', npHide);
+  const x_ = document.createElement('button'); x_.type = 'button'; x_.appendChild(ipiIcon('x')); x_.className = 'np-x'; x_.setAttribute('aria-label', 'Close'); x_.addEventListener('click', npHide);
   head.append(title, x_); card.appendChild(head);
   if (quote) { const q = document.createElement('p'); q.className = 'np-quote'; q.textContent = '“' + (quote.length > 160 ? quote.slice(0, 160) + '…' : quote) + '”'; card.appendChild(q); }
   const ta = document.createElement('textarea'); ta.className = 'np-ta'; ta.placeholder = placeholder; ta.setAttribute('aria-label', heading); card.appendChild(ta);

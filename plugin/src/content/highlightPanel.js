@@ -1,8 +1,9 @@
 // content/highlightPanel.js
-// On-page highlights panel + scrollbar ticks + the ✏️ n | ✨ Summarize button. Lives in a shadow root so page CSS cannot touch it;
+// On-page highlights panel + scrollbar ticks + the pencil n | Summarize button. Lives in a shadow root so page CSS cannot touch it;
 // the look comes from the design tokens in inPage.css (Figma AISH-039: Pill segmented filter, Note-card highlights, one Primary).
 // Names are prefixed `hlp` (the bundler shares one scope).
 import { ipsAttach } from './inPageStyles.js';
+import { ipiHtml } from './inPageIcons.js';
 
 const HLP_ID = 'aish-hl-host';
 let hlpOpen = false;
@@ -46,18 +47,18 @@ export function hlpRender(items, actions) {
   const shown = items.filter(i => hlpFilter === 'all' || (hlpFilter === 'user' && i.type === 'user') || (hlpFilter === 'ghost' && i.type === 'ghost'));
   const pending = actions.pending && actions.pending();
   const ticks = items.filter(i => i.frac !== null).map(i => `<div class="hlp-tick hlp-tick--${i.type}" data-id="${hlpEsc(i.id)}" style="top:${(i.frac * 100).toFixed(2)}%" title="${hlpEsc(i.text.slice(0, 60))}"></div>`).join('');
-  const kind = (i) => i.status === 'lost' ? '⚠ Can’t find this on the page' : i.type === 'ghost' ? '✨ AI suggestion' : '✏️ Your highlight';
+  const kind = (i) => i.status === 'lost' ? ipiHtml('circle-alert') + ' Can’t find this on the page' : i.type === 'ghost' ? ipiHtml('sparkles') + ' AI suggestion' : ipiHtml('pencil') + ' Your highlight';
   const note = (i) => i.status === 'ambiguous' ? 'appears more than once' : '';
   const quote = (i) => '“' + hlpEsc(i.text.length > 140 ? i.text.slice(0, 140) + '…' : i.text) + '”';
   const btn = (act, label, cls = '') => `<button type="button" class="hlp-act${cls}" data-act="${act}">${label}</button>`;
   const card = (i) => `<article class="hlp-card hlp-card--${i.status === 'lost' ? 'lost' : i.type}" data-id="${hlpEsc(i.id)}" aria-label="${i.type === 'ghost' ? 'AI suggestion' : 'Your highlight'}">
         <header class="hlp-card-head"><span>${kind(i)}</span>${note(i) ? `<span class="hlp-card-note">${note(i)}</span>` : ''}</header>
         ${i.status !== 'lost' ? `<button type="button" class="hlp-q" data-act="jump" title="Jump to this text">${quote(i)}</button>` : `<p class="hlp-q">${quote(i)}</p>`}
-        ${i.comment && hlpEdit !== i.id ? `<p class="hlp-cmt">💬 ${hlpEsc(i.comment)}</p>` : ''}
+        ${i.comment && hlpEdit !== i.id ? `<p class="hlp-cmt">${ipiHtml('message-square')} ${hlpEsc(i.comment)}</p>` : ''}
         ${hlpEdit === i.id ? `<textarea class="hlp-ta hlp-cm-ta" placeholder="Add a comment… (end with #tags)" aria-label="Comment">${hlpEsc(hlpDraft.comment !== undefined ? hlpDraft.comment : (i.comment || ''))}</textarea><div class="hlp-row">${btn('ccancel', 'Cancel', ' hlp-btn')}${btn('csave', 'Save', ' hlp-btn hlp-btn--primary')}</div>` : ''}
         <footer class="hlp-acts">
           ${i.status === 'lost' ? btn('reattach', 'Re-attach') : ''}
-          ${actions.comment && hlpEdit !== i.id ? btn('comment', i.comment ? '💬 Edit comment' : '💬 Comment') : ''}
+          ${actions.comment && hlpEdit !== i.id ? btn('comment', ipiHtml('message-square') + (i.comment ? ' Edit comment' : ' Comment')) : ''}
           <span class="hlp-acts-end">${i.type === 'ghost' && i.status !== 'lost' ? btn('keep', 'Keep') : ''}${btn('remove', i.type === 'ghost' ? 'Dismiss' : 'Remove', ' hlp-act--danger')}</span>
         </footer></article>`;
   const yours = counts.user;
@@ -66,18 +67,18 @@ export function hlpRender(items, actions) {
   h._body.innerHTML = `
     <div class="hlp-ticks">${ticks}</div>
     <div class="hlp-split">
-      <button type="button" class="hlp-pill" data-act="toggle" aria-expanded="${hlpOpen}" aria-label="Highlights on this page: ${items.length}${lost ? `, ${lost} not found` : ''}">✏️ ${items.length}${lost ? ` · ${lost} ⚠` : ''}</button>
-      <button type="button" class="hlp-sum" data-act="summarize" ${hlpBusy ? 'disabled' : ''} title="${yours ? `${yours} of your highlights become the focus` : 'Summarizes this page'}">${hlpBusy ? '⏳ Summarizing…' : '✨ Summarize'}</button>
+      <button type="button" class="hlp-pill" data-act="toggle" aria-expanded="${hlpOpen}" aria-label="Highlights on this page: ${items.length}${lost ? `, ${lost} not found` : ''}">${ipiHtml('pencil')} ${items.length}${lost ? ` · ${lost} ${ipiHtml('circle-alert')}` : ''}</button>
+      <button type="button" class="hlp-sum" data-act="summarize" ${hlpBusy ? 'disabled' : ''} title="${yours ? `${yours} of your highlights become the focus` : 'Summarizes this page'}">${hlpBusy ? ipiHtml('loader') + ' Summarizing…' : ipiHtml('sparkles') + ' Summarize'}</button>
     </div>
     ${hlpOpen ? `<section class="hlp-panel" role="dialog" aria-label="Highlights on this page">
-      <header class="hlp-head"><h2>Highlights on this page</h2><button type="button" class="hlp-x" data-act="toggle" aria-label="Close highlights">✕</button></header>
+      <header class="hlp-head"><h2>Highlights on this page</h2><button type="button" class="hlp-x" data-act="toggle" aria-label="Close highlights">${ipiHtml('x')}</button></header>
       <div class="hlp-seg" role="radiogroup" aria-label="Show">${['all', 'user', 'ghost'].map(f => `<button type="button" role="radio" aria-checked="${hlpFilter === f}" tabindex="${hlpFilter === f ? 0 : -1}" class="${hlpFilter === f ? 'on' : ''}" data-filter="${f}">${{ all: 'All', user: 'Yours', ghost: 'AI' }[f]} · ${counts[f]}</button>`).join('')}</div>
       ${pending ? '<p class="hlp-hint" role="status">Select the new text on the page, then press “Attach here”.</p>' : ''}
       <div class="hlp-stack"><div class="hlp-list">${shown.map(card).join('') || '<p class="hlp-meta">Nothing here.</p>'}</div>${hlpFilter !== 'all' ? `<div class="hlp-list hlp-sizer" aria-hidden="true" inert>${items.map(card).join('').replace(/ (data-id|data-act|aria-label|id)="[^"]*"/g, '').replace(/hlp-cm-ta/g, '')}</div>` : ''}</div>
       ${hlpNoteOpen ? `<textarea class="hlp-ta hlp-nt-ta" placeholder="A note about this page… (end with #tags)" aria-label="Note about this page">${hlpEsc(hlpDraft.note || '')}</textarea><div class="hlp-row">${btn('ncancel', 'Cancel', ' hlp-btn')}${btn('nsave', 'Save note', ' hlp-btn hlp-btn--primary')}</div>` : ''}
-      ${(actions.note && !hlpNoteOpen) || actions.openNotes ? `<div class="hlp-foot">${actions.note && !hlpNoteOpen ? btn('note', '📝 Note about this page', ' hlp-ghost') : ''}${actions.openNotes ? btn('opennotes', 'Open in Notes ›', ' hlp-ghost') : ''}</div>` : ''}
+      ${(actions.note && !hlpNoteOpen) || actions.openNotes ? `<div class="hlp-foot">${actions.note && !hlpNoteOpen ? btn('note', ipiHtml('sticky-note') + ' Note about this page', ' hlp-ghost') : ''}${actions.openNotes ? btn('opennotes', 'Open in Notes ' + ipiHtml('chevron-right'), ' hlp-ghost') : ''}</div>` : ''}
       ${actions.hideSite ? `<button type="button" class="hlp-hide" data-act="hidesite">Don’t show highlights on ${hlpEsc(location.hostname.replace(/^www\./, ''))}</button>` : ''}
-      <p class="hlp-meta hlp-sum-note">${yours ? `✨ Summarize: ${yours} of your highlights become the focus` : '✨ Summarize: summarizes this page'}</p>
+      <p class="hlp-meta hlp-sum-note">${ipiHtml('sparkles')} ${yours ? `Summarize: ${yours} of your highlights become the focus` : 'Summarize: summarizes this page'}</p>
     </section>` : ''}`;
   hlpRestoreFocus(h, focusedAct);
   h._body.onkeydown = (e) => {

@@ -73,7 +73,7 @@ const page = () => `<!doctype html><html><head><title>A2UI 1.0</title></head><bo
   assert.deepEqual(panel.radios, ['All · 3', 'Yours · 1', 'AI · 2']);
   assert.equal(panel.cards.length, 3); assert.equal(panel.summarize, 1, 'one Summarize');
   assert(closed, 'Esc closes'); assert(bar && bar.n === 3, 'selection toolbar'); assert(card, 'composer');
-  assert.deepEqual(menu, ['⭐ Keep', '✕ Dismiss'], 'mark menu');
+  assert.deepEqual(menu.map((t) => t.trim()), ['Keep', 'Dismiss'], 'mark menu: words beside line icons');
   assert.deepEqual([...new Set(marks.map((m) => m.toLowerCase()))].sort(), ['#0284c7', '#0c4a6e', '#713f12', '#e0f2fe', '#eab308', '#fef9c3'], 'marks use the token colours');
   assert.deepEqual(errs, []);
   await ctx.close(); srv.close();

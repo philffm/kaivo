@@ -444,7 +444,7 @@ function hlTouchSelection() {
       else applyHighlightFromRange(held, whole);
       hlReattachId = null;
       selection.removeAllRanges();
-    }, '🔗 Attach here');
+    });
     return;
   }
   npShowToolbar({
@@ -519,7 +519,7 @@ export function handleTextSelection(event) {
       else applyHighlightFromRange(selectedRange, selectedText);
       hlReattachId = null;
       selection.removeAllRanges();
-    }, '🔗 Attach here');
+    });
     return;
   }
   if (!q) return;
@@ -585,8 +585,8 @@ function hlReattach(id, range) {
   hlRefreshPanel();
 }
 
-function showHighlightTooltip(x, y, onClick, label = '✏️ Highlight') {
-  npShowActions({ x, y, label: 'Re-attach the highlight', items: [[label, onClick, 'primary']] });
+function showHighlightTooltip(x, y, onClick) {
+  npShowActions({ x, y, label: 'Re-attach the highlight', items: [['Attach here', onClick, 'primary', 'link']] });
 }
 
 function generateHighlightGroupId() {
@@ -704,8 +704,8 @@ function hlKeep(id) {
 function hlShowMenu(x, y, entry) {
   const ghost = entry.ann.type === 'ghost', id = entry.ann.id;
   npShowActions({ x, y, label: ghost ? 'AI suggestion' : 'Your highlight', items: ghost
-    ? [['⭐ Keep', () => hlKeep(id), 'primary'], ['✕ Dismiss', () => hlRemove(id, { dismiss: true })]]
-    : [['🗑 Remove highlight', () => hlRemove(id, { dismiss: false }), 'danger']] });
+    ? [['Keep', () => hlKeep(id), 'primary', 'star'], ['Dismiss', () => hlRemove(id, { dismiss: true }), undefined, 'x']]
+    : [['Remove highlight', () => hlRemove(id, { dismiss: false }), 'danger', 'trash-2']] });
 }
 
 // ── 2. AI highlights ─────────────────────────────────────────────────────────
