@@ -7,7 +7,7 @@
   "siteHost": "kaivo.byphil.eu",
   "provisional": [
     "name: decided 17 Nov 2026 (Kaivo, Finnish 'well'); TMview Is/Similar in cl. 9/41/42 and native check (Finnish, Japanese) still open",
-    "icons: mark F (book on water) from AISH-043/045, unchanged from Fonti; needs a designer pass at 16-20 px"
+    "icons: the extension uses the iOS icon (book, water, knowledge net) drawn flat from mobile/ios/App/AppIcon.icon; at 16 px without the net. icons/icon.svg (mark F, book on water) is the website's"
   ],
   "colors": {
     "#2563eb": "#0F6675",
@@ -36,7 +36,7 @@
   ],
   "assets": {
     "extension": {
-      "icons/icon.svg": "icons/icon.svg",
+      "icons/icon.svg": "icons/icon-extension.svg",
       "icons/icon16.png": "icons/icon16.png",
       "icons/icon48.png": "icons/icon48.png",
       "icons/icon128.png": "icons/icon128.png"
