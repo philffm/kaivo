@@ -743,7 +743,7 @@ Feeds and History: the search field with Graph and Analytics at the bottom, abov
 - CSS: `.search-dock`
 - Source: `plugin/src/modules/searchDock.js`
 - Variants: Screen (Feeds / History)
-- Tokens: `--bg-page`, `--bottom-nav-gap`, `--bottom-nav-height`, `--radius-full`, `--spacing-s-4`, `--surface-sheet`, `--z-bar`
+- Tokens: `--accent`, `--bg-page`, `--bottom-nav-gap`, `--bottom-nav-height`, `--glass-card`, `--outline`, `--radius-full`, `--spacing-s-4`, `--text-secondary`, `--z-bar`
 - Accessibility:
   - A search landmark; the buttons keep their names
   - Hidden while an article is open

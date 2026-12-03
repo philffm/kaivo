@@ -2255,12 +2255,15 @@
       "do": [],
       "dont": [],
       "tokens": [
+        "--accent",
         "--bg-page",
         "--bottom-nav-gap",
         "--bottom-nav-height",
+        "--glass-card",
+        "--outline",
         "--radius-full",
         "--spacing-s-4",
-        "--surface-sheet",
+        "--text-secondary",
         "--z-bar"
       ]
     },

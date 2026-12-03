@@ -6480,6 +6480,7 @@ body.home { box-sizing: border-box; transition: padding var(--duration-slower) v
 .dsheet-snap { position: fixed; z-index: calc(var(--z-sheet) + 1); box-sizing: border-box; border: 2px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); pointer-events: none; }
 .dsheet-snap[data-where='left'], .dsheet-snap[data-where='right'] { inset-block: 8px; width: var(--dsheet-side-w); }
 .dsheet-snap[data-where='left'] { inset-inline-start: 8px; }
+.dsheet-snap[data-where='full'] { inset: 12px 12px 100px; }   /* where the full-size window lies: above the dock */
 .dsheet-snap[data-where='right'] { inset-inline-end: 8px; }
 .dsheet-snap[data-where='sheet'] { inset-block-end: 16px; inset-inline-start: calc((100% - min(300px, calc(100% - 24px))) / 2); width: min(300px, calc(100% - 24px)); height: 76px; }
 .dsheet-snap[hidden] { display: none; }
@@ -6553,10 +6554,19 @@ body[data-screen='history'][data-dock-history]:not(.history-detail) > #historyDo
 /* lists, floating buttons and the player keep clear of it */
 body[data-screen='feeds'][data-dock-feeds], body[data-screen='history'][data-dock-history]:not(.history-detail) { --search-dock-height: 60px; --bottom-nav-space: calc(var(--bottom-nav-height) + var(--bottom-nav-gap) + var(--search-dock-height)); --nav-clearance: calc(var(--bottom-nav-space) + var(--controls-bottom-gap) + var(--spacing-s-4)); --floating-stack-height: calc(var(--bottom-nav-space) + var(--controls-bottom-gap) + var(--controls-overlay-height)); }
 .search-dock > .search-wrap, .search-dock > .feed-search { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; }
-.search-dock input[type='text'], .search-dock input[type='search'] { height: 46px; margin: 0; border-radius: var(--radius-full); background: var(--surface-sheet); }
+.search-dock input[type='text'], .search-dock input[type='search'] { height: 46px; margin: 0; }
 .search-dock > .action-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 46px; min-width: 46px; height: 46px; margin: 0; padding: 0; border-radius: var(--radius-full); }
-.search-dock > .action-btn:not(.active, [aria-pressed='true']) { background: var(--surface-sheet); }
+.search-dock > .action-btn:not(.active, [aria-pressed='true']) { background: var(--glass-card); border: 1px solid var(--outline); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .search-dock > .action-btn .btn-label { display: none; }
+/* the field is the same pill as Summarize's and Notes' (.composer-pill): glass, 24px corners, text 16px in, the accent at its edge while one writes. At the bottom and, in wide windows, above the list.
+   With picked topics the wrapper is the field (.has-tags) and takes the pill. */
+:is(.search-dock, #historyTopRow, #feedToolbar) > .feed-search, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap:not(.has-tags) > input, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap.has-tags { border: 1px solid var(--outline); border-radius: 24px; background: var(--glass-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+:is(.search-dock, #historyTopRow, #feedToolbar) > .feed-search, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap:not(.has-tags) > input { height: 46px; margin: 0; padding-left: 16px; font-size: 14px; }
+:is(.search-dock, #historyTopRow, #feedToolbar) > .feed-search:focus, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap:not(.has-tags) > input:focus, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap.has-tags:focus-within { border-color: var(--accent); background: var(--glass-card); box-shadow: none; }
+:is(.search-dock, #historyTopRow, #feedToolbar) > .feed-search::placeholder, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap > input::placeholder { color: var(--text-secondary); opacity: 0.8; }
+:is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap.has-tags { min-height: 46px; padding-left: 10px; }
+:is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap.has-tags > input { height: 34px; }
+@media (forced-colors: active) { :is(.search-dock, #historyTopRow, #feedToolbar) > .feed-search, :is(.search-dock, #historyTopRow, #feedToolbar) > .search-wrap > input { border: 1px solid CanvasText; } }
 /* the navigation starts and ends where the fields and cards above it do */
 html:not([data-compact]) .bottom-nav { left: var(--spacing-s-4); right: calc(var(--spacing-s-4) + 6px); }
 /* Summarize's field too: as high above the navigation, and ending where the cards end (beside the scrollbar) */

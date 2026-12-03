@@ -3,6 +3,7 @@
 // header there: the window has one title bar (name, settings, attach/detach, full size, close). Dragged by that bar the window
 // leaves the dock and floats where it is put (its edges and corners resize it); dropped on the dock it goes back; dragged to the
 // left or right edge it becomes a column on that side, the page makes room, and the dock goes with it: the app's own dock then takes the page's place.
+// Pushed against the top edge it takes its full size.
 // createDockSheet({ host, titles(), getMode(), saveMode(mode), getPosition(), savePosition({ x, y }), onChange(isOpen, screen) })
 // → { toggle, open, close, isOpen }
 // host: the element that becomes the window; it holds the bar of tabs (.dsheet-nav with buttons carrying data-screen).
@@ -12,6 +13,7 @@ import { bp } from './breakpoints.js';
 const PLAIN = ['feeds', 'history', 'notes'];   // screens the running app switches to by itself, without loading again
 const EDGE = 8, STEP = 24, FLOAT_W = 440, FLOAT_H = 660, DOCK_ROOM = 100;   // DOCK_ROOM: what the dock takes at the foot
 const SIDE_PULL = 48;   // a drag released this close to the left or right edge docks the window there
+const TOP_PULL = 6;     // released against the top edge: full size. Narrow, a floating window may sit right below that edge
 const SIDES = ['left', 'right'];
 const MIN_W = 340, MIN_H = 360;   // as small as a floating window gets
 const EDGES = ['n', 'e', 's', 'w', 'ne', 'nw', 'sw', 'se'];   // se last: the corner that also takes the keyboard
@@ -143,10 +145,11 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
   const toggle = (s) => { if (shown && (!s || s === base())) close(); else open(s); };
 
   // ── moving it: by the title bar (not by its buttons), or with the arrow keys on the title ──
-  /** Where a drag released at this point puts the window: a side, back on the dock, or floating there. */
+  /** Where a drag released at this point puts the window: a side, full size, back on the dock, or floating there. */
   const target = (x, y) => {
     if (x <= SIDE_PULL) return 'left';
     if (x >= win.innerWidth - SIDE_PULL) return 'right';
+    if (y <= TOP_PULL) return 'full';
     return y > win.innerHeight - DOCK_ROOM && Math.abs(x - win.innerWidth / 2) < 200 ? 'sheet' : 'float';
   };
   const preview = (where) => { snap.hidden = !where || where === 'float'; snap.dataset.where = where || ''; };
@@ -183,9 +186,11 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
     e.preventDefault();
     const now = current();
     if (SIDES.includes(now) && (e.key === 'ArrowLeft') === (now === 'left') && d[0]) return;   // already at that edge
+    if (now === 'full' && e.key !== 'ArrowDown') return;   // only down leads out of full size
     const rect = now === 'float' ? position : { x: host.getBoundingClientRect().left, y: host.getBoundingClientRect().top };
     // pushed on against an edge it already touches: it becomes that side's column
     if (now === 'float' && d[0] && clamp({ ...saved(), x: rect.x + d[0], y: rect.y }).x === rect.x) { choose(d[0] < 0 ? 'left' : 'right'); return; }
+    if (now === 'float' && d[1] < 0 && clamp({ ...saved(), x: rect.x, y: rect.y + d[1] }).y === rect.y) { choose('full'); return; }
     position = clamp({ ...saved(), x: rect.x + d[0], y: rect.y + d[1] });
     if (now !== 'float') choose('float'); else place();
     savePosition(position);
