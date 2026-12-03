@@ -227,3 +227,61 @@ export function ancQuoteUsable(idx, quote, minWords = 8) {
   if (occ.length > 1 && exact.split(' ').length < minWords) return null;
   return exact;
 }
+
+const ANC_RECOVER_WORDS = 5;    // a shorter shared start says too little about which passage was meant
+const ANC_RECOVER_MAX = 450;    // longer than this is a paragraph, not a highlight
+
+/** [start,end) of the block (paragraph, heading, list item …) the normalised position `pos` lies in. */
+function ancBlockSpan(idx, pos) {
+  const blockOf = e => e.node.parentElement.closest(ANC_BLOCK);
+  const at = idx.entries.findIndex(e => pos < e.nEnd);
+  if (at < 0) return null;
+  const block = blockOf(idx.entries[at]);
+  let a = at, b = at;
+  while (a > 0 && blockOf(idx.entries[a - 1]) === block) a--;
+  while (b < idx.entries.length - 1 && blockOf(idx.entries[b + 1]) === block) b++;
+  return { start: idx.entries[a].nStart, end: idx.entries[b].nEnd };
+}
+
+function ancSentences(text) {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: 'sentence' }).segment(text)].map(s => ({ start: s.index, end: s.index + s.segment.length }));
+  return [...text.matchAll(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]|$)\s*/g)].map(m => ({ start: m.index, end: m.index + m[0].length }));
+}
+
+/**
+ * A model quote that is not on the page word for word (it changed the ending, say): take its longest start that
+ * occurs exactly once, and return the page's own sentences around that start. Null when that stays uncertain.
+ */
+export function ancRecoverQuote(idx, quote) {
+  const words = ancNormalize(quote).split(' ');
+  for (let n = words.length - 1; n >= ANC_RECOVER_WORDS; n--) {
+    const start = words.slice(0, n).join(' ');
+    const occ = ancOccurrences(idx, start);
+    if (!occ.length) continue;
+    if (occ.length > 1) return null;                       // shorter starts would be even less specific
+    const block = ancBlockSpan(idx, occ[0]);
+    if (!block || occ[0] + start.length > block.end) return null;
+    const sentences = ancSentences(idx.text.slice(block.start, block.end));
+    const from = occ[0] - block.start, to = from + start.length;
+    const first = sentences.find(s => from < s.end), last = sentences.find(s => to <= s.end);
+    if (!first || !last) return null;
+    const exact = idx.text.slice(block.start + first.start, block.start + last.end).trim();
+    return exact.length <= ANC_RECOVER_MAX ? exact : null;
+  }
+  return null;
+}
+
+/** textContent with a line break around blocks, so that a heading does not run into the paragraph after it. */
+export function ancBlockText(root) {
+  let out = '';
+  const visit = node => {
+    if (node.nodeType === 3) { out += node.nodeValue; return; }
+    if (node.nodeType !== 1) return;
+    const block = node !== root && node.matches(ANC_BLOCK);
+    if (block) out += '\n';
+    node.childNodes.forEach(visit);
+    if (block) out += '\n';
+  };
+  visit(root);
+  return out;
+}

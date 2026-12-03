@@ -6,7 +6,7 @@ import { SK, hlPageKey } from '../modules/storageKeys.js';
 // searched only inside the article. Where supported it is painted with the CSS
 // Custom Highlight API (no DOM changes); otherwise it falls back to <mark>.
 
-import { ancScopeRoot, ancBuildIndex, ancMakeSelector, ancResolve, ancToRange, ancQuoteUsable, ancNormalize } from './anchor.js';
+import { ancScopeRoot, ancBuildIndex, ancMakeSelector, ancResolve, ancToRange, ancQuoteUsable, ancRecoverQuote, ancNormalize } from './anchor.js';
 import { hlpRender } from './highlightPanel.js';
 import { npShowToolbar, npShowComposer, npShowActions, npHide } from './notesPopover.js';
 import { MK } from './markColors.js';
@@ -717,7 +717,7 @@ export function applyGhostHighlights(quotes = []) {
     const url = getPageKey();
     const fresh = [];
     quotes.forEach(quote => {
-      const exact = ancQuoteUsable(idx, quote, 8);            // unique in the article, or long enough to be specific
+      const exact = ancQuoteUsable(idx, quote, 8) || ancRecoverQuote(idx, quote);   // as quoted, else the page's own sentence
       if (!exact) return;
       // already known (also when dismissed earlier): never re-create
       if (annotations.some(a => a.url === url && a.type === 'ghost' && a.text === exact)) return;

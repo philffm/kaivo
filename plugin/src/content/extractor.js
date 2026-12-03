@@ -1,6 +1,6 @@
 import { debug } from '../modules/log.js';
 import { getUserHighlightTexts } from './highlighter.js';
-import { ancArticleRoot } from './anchor.js';
+import { ancArticleRoot, ancBlockText } from './anchor.js';
 // content/extractor.js
 // Pure page-content extraction & parsing helpers. No DOM event wiring here —
 // these are called by the content.js orchestrator.
@@ -88,7 +88,7 @@ export function getAllTextContent() {
     }
   }
 
-  let text = clone.textContent || '';
+  let text = ancBlockText(clone);
   let cleanText = text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 
   const noisePatterns = [
@@ -149,7 +149,7 @@ export function getAllTextContent() {
     }
     // eslint-disable-next-line no-unsanitized/property -- reviewed: copies the page's own body markup into a detached clone of the same page
     clone.innerHTML = bodyClone.innerHTML;
-    text = bodyClone.textContent || '';
+    text = ancBlockText(bodyClone);
     cleanText = text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   }
 
