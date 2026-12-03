@@ -28,6 +28,7 @@
     "test:release": "node plugin/tests/run.mjs --release && node scripts/feed-i18n.mjs check",
     "lint": "eslint plugin/src",
     "knip": "knip --reporter compact",
+    "refactor:scan": "node scripts/refactor-scan.mjs",
     "tokens": "node design-system/build.mjs && node design-system/components.mjs",
     "tokens:check": "node design-system/build.mjs --check && node design-system/components.mjs --check && node design-system/lint.mjs",
     "components": "node design-system/components.mjs",
