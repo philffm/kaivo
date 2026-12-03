@@ -293,6 +293,12 @@ final class Library {
     /// The most used tags first; ties in alphabetical order.
     var topics: [TopicBubbles.Topic] { Self.ranked(articles.flatMap(\.tags)) }
 
+    /// The articles the chosen topics leave: those that carry all of them, or with `either` at least one.
+    nonisolated static func narrowed(_ articles: [Article], to chosen: [String], either: Bool = false) -> [Article] {
+        guard !chosen.isEmpty else { return articles }
+        return articles.filter { article in either ? chosen.contains(where: article.tags.contains) : chosen.allSatisfy(article.tags.contains) }
+    }
+
     /// The topics that come together with all of `chosen`, counted in articles, the most shared first.
     nonisolated static func related(_ articles: [Article], to chosen: [String]) -> [TopicBubbles.Topic] {
         ranked(articles.filter { article in chosen.allSatisfy(article.tags.contains) }

@@ -76,6 +76,10 @@ struct Beyond: Identifiable, Equatable {
 /// one; tapping one of those moves on to that pair.
 struct TopicNet: View {
     @Binding var chosen: [String]
+    /// With two topics: the articles with either of them. Nothing stands around the middle then.
+    @Binding var either: Bool
+    /// With two topics: how many articles carry both, and how many at least one.
+    var pairCounts = (both: 0, either: 0)
     /// How many articles carry every chosen topic.
     let articles: Int
     /// The topics those articles also carry, the most shared first.
@@ -96,6 +100,14 @@ struct TopicNet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             trail
+            if chosen.count == 2 {
+                Picker("Show", selection: $either.animation(reduceMotion ? nil : .snappy)) {
+                    Text("Both topics · \(pairCounts.both.formatted())").tag(false)
+                    Text("Either topic · \(pairCounts.either.formatted())").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("net-join")
+            }
             GeometryReader { geometry in
                 let shown = Array(related.prefix(NetLayout.most))
                 let (middle, places) = NetLayout.positions(shown.count, width: geometry.size.width)
@@ -148,7 +160,7 @@ struct TopicNet: View {
                 }
                 .coordinateSpace(.named("net"))
                 // a new choice is a new picture
-                .id(chosen)
+                .id(chosen + [either ? "either" : "both"])
                 .transition(reduceMotion ? .identity : .scale(scale: 0.7).combined(with: .opacity))
             }
             .frame(height: NetLayout.height)
@@ -187,15 +199,25 @@ struct TopicNet: View {
         .accessibilityHint("Reached through \(item.via)")
     }
 
+    /// "ai or privacy", in the reader's language.
+    static func eitherNames(_ topics: [String]) -> String {
+        let two = NetLayout.together(topics)
+        return two.count == 2 ? String(localized: "\(two[0]) or \(two[1])") : two.joined(separator: " + ")
+    }
+
     /// All topics › the chosen ones; each step leads back to itself.
     private var trail: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 6) {
                 Button("All topics") { choose([]) }
-                ForEach(Array(chosen.enumerated()), id: \.element) { index, name in
+                ForEach(Array((either ? [] : chosen).enumerated()), id: \.element) { index, name in
                     Image(systemName: "chevron.forward").font(.caption2).foregroundStyle(.secondary).accessibilityHidden(true)
                     Button { choose(Array(chosen.prefix(index + 1))) } label: { Text(verbatim: name) }
                         .disabled(index == chosen.count - 1)
+                }
+                if either {
+                    Image(systemName: "chevron.forward").font(.caption2).foregroundStyle(.secondary).accessibilityHidden(true)
+                    Text(verbatim: Self.eitherNames(chosen)).foregroundStyle(.secondary)
                 }
             }
             .font(.subheadline.weight(.medium))
@@ -209,8 +231,9 @@ struct TopicNet: View {
     private func centre(covered: Bool) -> some View {
         // all of them: what is listed carries every one
         let names = NetLayout.together(chosen)
+        let said = either ? Self.eitherNames(chosen) : names.joined(separator: " + ")
         return Button { choose(Array(chosen.dropLast())) } label: {
-            label(names.joined(separator: " +\n"), count: articles, font: names.count > 1 ? .footnote.weight(.semibold) : .headline, lines: max(1, names.count))
+            label(either ? said : names.joined(separator: " +\n"), count: articles, font: names.count > 1 ? .footnote.weight(.semibold) : .headline, lines: max(1, names.count))
                 .opacity(covered ? 0 : 1)
                 .frame(width: NetLayout.centre * 2, height: NetLayout.centre * 2)
                 .foregroundStyle(Color(.systemBackground))
@@ -218,7 +241,7 @@ struct TopicNet: View {
                 .contentShape(Circle())
         }
         .buttonStyle(PressedBubble(reduceMotion: reduceMotion))
-        .accessibilityLabel("Topic \(names.joined(separator: " + "))")
+        .accessibilityLabel("Topic \(said)")
         .accessibilityValue(Text(verbatim: articles.formatted()))
         .accessibilityHint("Goes back one step")
         .accessibilityAddTraits(.isSelected)

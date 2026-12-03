@@ -19,6 +19,31 @@ final class TopicNetTests: XCTestCase {
         XCTAssertTrue(Library.related([], to: ["ai"]).isEmpty)
     }
 
+    func testTwoTopicsLeaveBothOrEither() {
+        let articles = [article(["ai", "privacy"]), article(["ai"]), article(["privacy"]), article(["health"])]
+        XCTAssertEqual(Library.narrowed(articles, to: ["ai", "privacy"]).count, 1)
+        XCTAssertEqual(Library.narrowed(articles, to: ["ai", "privacy"], either: true).count, 3)
+        XCTAssertEqual(Library.narrowed(articles, to: [], either: true).count, 4, "nothing chosen leaves everything")
+    }
+
+    @MainActor
+    func testTheBubbleUnderTheFingerIsAnotherOne() {
+        let frames = ["a": CGRect(x: 0, y: 0, width: 100, height: 100), "b": CGRect(x: 110, y: 0, width: 80, height: 80)]
+        XCTAssertEqual(TopicBubbles.target(at: CGPoint(x: 150, y: 40), in: frames, except: "a"), "b")
+        XCTAssertNil(TopicBubbles.target(at: CGPoint(x: 50, y: 50), in: frames, except: "a"), "not onto itself")
+        XCTAssertNil(TopicBubbles.target(at: CGPoint(x: 112, y: 78), in: frames, except: "a"), "the corner beside a circle is not the circle")
+    }
+
+    @MainActor
+    func testAThirdTopicEndsTheEither() {
+        let router = Router()
+        router.chosenTopics = ["a", "b"]; router.topicsEither = true
+        router.chosenTopics = ["a", "c"]
+        XCTAssertTrue(router.topicsEither)
+        router.chosenTopics = ["a"]
+        XCTAssertFalse(router.topicsEither)
+    }
+
     func testEitherOrderIsTheSame() {
         let articles = [article(["ai", "privacy"]), article(["privacy", "law", "ai"]), article(["ai"]), article(["privacy"])]
         func listed(_ chosen: [String]) -> [String] { articles.filter { a in chosen.allSatisfy(a.tags.contains) }.map(\.id) }

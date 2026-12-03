@@ -60,7 +60,8 @@ struct LibraryView: View {
         @Bindable var router = router
         return ListAndDetail(path: $router.libraryPath, empty: "Choose an article", symbol: "books.vertical") { selection in
             let matching = matching   // filtered once for the list and the net
-            let shown = matching.filter { article in chosen.allSatisfy(article.tags.contains) }
+            let either = router.topicsEither && chosen.count == 2
+            let shown = Library.narrowed(matching, to: chosen, either: either)
             let listed = preview.map { topic in shown.filter { $0.tags.contains(topic) } } ?? shown
             // filed by month, after the topics have narrowed it down: only the months that have something
             let groups = Months.group(listed)
@@ -72,12 +73,18 @@ struct LibraryView: View {
                     Section {
                         Group {
                             if chosen.isEmpty {
-                                TopicBubbles(topics: Array(library.topics.prefix(6))) { name in
+                                TopicBubbles(topics: Array(library.topics.prefix(6)), pick: { name in
                                     withAnimation(reduceMotion ? nil : .snappy) { chosen = [name] }
-                                }
+                                }, count: { pair, either in
+                                    Library.narrowed(matching, to: pair, either: either).count
+                                }, join: { pair, either in
+                                    withAnimation(reduceMotion ? nil : .snappy) { chosen = pair; router.topicsEither = either }
+                                })
                             } else {
-                                let related = Library.related(shown, to: chosen)
-                                TopicNet(chosen: $router.chosenTopics, articles: shown.count, related: related,
+                                let related = either ? [] : Library.related(shown, to: chosen)
+                                TopicNet(chosen: $router.chosenTopics, either: $router.topicsEither,
+                                         pairCounts: chosen.count == 2 ? (Library.narrowed(matching, to: chosen).count, Library.narrowed(matching, to: chosen, either: true).count) : (0, 0),
+                                         articles: shown.count, related: related,
                                          // further out only from a single topic: with two, the way back would be lost
                                          beyond: chosen.count == 1 ? Library.beyond(matching, from: chosen, through: Array(related.prefix(NetLayout.most)), most: NetLayout.outerMost) : [],
                                          preview: $preview)
@@ -85,6 +92,8 @@ struct LibraryView: View {
                         }
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
+                        .onAppear { visibleRows.topics = true }
+                        .onDisappear { visibleRows.topics = false }
                         Picker("Show", selection: $filter) {
                             ForEach(Filter.allCases) { Text($0.title).tag($0) }
                         }
@@ -99,7 +108,7 @@ struct LibraryView: View {
                     let titled = Set(listed.map(\.id))
                     let inText = textMatches.compactMap { match -> (Article, String)? in
                         guard !titled.contains(match.id), let article = library.article(match.id), article.matches(filter),
-                              chosen.allSatisfy(article.tags.contains) else { return nil }
+                              !Library.narrowed([article], to: chosen, either: either).isEmpty else { return nil }
                         return (article, match.snippet)
                     }
                     if !listed.isEmpty {
@@ -125,7 +134,7 @@ struct LibraryView: View {
                     }
                     } header: {
                     if !chosen.isEmpty {
-                        let names = NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
+                        let names = either ? TopicNet.eitherNames(chosen) : NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
                         HStack(spacing: 4) {
                             if preview != nil { Text("Preview"); Text(verbatim: "·") }
                             Text(verbatim: "\(names) · \(listed.count.formatted())")
@@ -143,7 +152,7 @@ struct LibraryView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 if group.id == groups.first?.id, !chosen.isEmpty {
                                     if !chosen.isEmpty {
-                                        let names = NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
+                                        let names = either ? TopicNet.eitherNames(chosen) : NetLayout.together(chosen + [preview].compactMap { $0 }).joined(separator: " + ")
                                         HStack(spacing: 4) {
                                             if preview != nil { Text("Preview"); Text(verbatim: "·") }
                                             Text(verbatim: "\(names) · \(listed.count.formatted())")

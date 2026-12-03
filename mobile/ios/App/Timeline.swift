@@ -38,11 +38,13 @@ enum Months {
 @Observable
 final class VisibleRows {
     var ids: Set<String> = []
+    /// The topics at the head of the list are on screen: nothing is laid over them unless the finger is on the timeline.
+    var topics = false
 }
 
 /// The edge of a long list that is filed by month. It shows what the list is made of: the years, and a letter for each month; the month
-/// the list is at is marked, and named for a moment while the list moves. Dragging along it takes the list to the month under the finger
-/// and names that month beside the finger.
+/// the list is at is marked, and named for a moment while the list moves below the topics. Dragging along it takes the list to the month
+/// under the finger and names that month beside the finger; shortly after the finger lifts, the name goes back into the strip.
 struct TimelineScrubber: View {
     let groups: [MonthGroup]
     let visible: VisibleRows
@@ -52,6 +54,7 @@ struct TimelineScrubber: View {
     @State private var touch: CGFloat?
     /// The list moved a moment ago: its month is named.
     @State private var moving = false
+    @State private var lastTouching = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     static func title(_ group: MonthGroup) -> String {
@@ -93,7 +96,7 @@ struct TimelineScrubber: View {
                         let group = group(at: drag.location.y, of: height, marks: marks)
                         if group.id != chosen { chosen = group.id; pick(group) }
                     }
-                    .onEnded { _ in withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { touch = nil } })
+                    .onEnded { _ in touch = nil })
                 // an overlay, so that its width does not change the strip's: the strip is 30 points wide, the month's name is not
                 .overlay(alignment: .topTrailing) {
                     if let label = pillText {
@@ -107,18 +110,22 @@ struct TimelineScrubber: View {
                             .offset(x: -40, y: min(max(0, (touch ?? rowCentre(marks, height: height)) - 20), height - 40))
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
-                            .transition(.opacity)
+                            // out of the strip, and back into it
+                            .transition(reduceMotion ? .opacity : .scale(scale: 0.5, anchor: .trailing).combined(with: .offset(x: 24)).combined(with: .opacity))
                     }
                 }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: pillText)
+            .animation(reduceMotion ? .easeOut(duration: 0.2) : .snappy(duration: 0.28), value: pillText == nil)
             .sensoryFeedback(.selection, trigger: chosen)
         }
         .frame(width: 30)
-        // while the list moves its month is named for a moment
-        .task(id: position) {
-            guard touch == nil else { return }
+        // while the list moves its month is named for a moment, and so is the month the finger left. Every run ends with the name put
+        // away or hands over to the next run, so that it cannot stay behind.
+        .task(id: Moment(position: position, touching: touch != nil)) {
+            let lifted = lastTouching && touch == nil
+            lastTouching = touch != nil
+            guard touch == nil else { moving = false; return }
             moving = true
-            try? await Task.sleep(for: .milliseconds(1300))
+            try? await Task.sleep(for: .milliseconds(lifted ? 450 : 900))
             if !Task.isCancelled { moving = false }
         }
         .accessibilityElement()
@@ -132,8 +139,13 @@ struct TimelineScrubber: View {
         }
     }
 
+    private struct Moment: Equatable {
+        var position: String?
+        var touching: Bool
+    }
+
     private var pillText: String? {
-        guard touch != nil || moving, let group = groups.first(where: { $0.id == active }) else { return nil }
+        guard touch != nil || (moving && !visible.topics), let group = groups.first(where: { $0.id == active }) else { return nil }
         return Self.title(group)
     }
 

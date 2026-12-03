@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The one control the system does not have: topics as a cluster of bubbles, larger and deeper in colour for the more
-/// used ones. Tapping one filters the list and leads on to the topic net.
+/// used ones. Tapping one filters the list and leads on to the topic net. Pressing one and pulling it onto another puts
+/// the two together: the articles with both, or with either (as dragging the bubbles does in the extension).
 struct TopicBubbles: View {
     struct Topic: Identifiable, Equatable {
         var name: String
@@ -11,8 +12,22 @@ struct TopicBubbles: View {
 
     let topics: [Topic]
     let pick: (String) -> Void
+    /// How many articles two topics leave together (`either`: with at least one of them).
+    var count: (_ pair: [String], _ either: Bool) -> Int = { _, _ in 0 }
+    /// Two topics were put together and one of the two ways chosen; nil: the bubbles cannot be combined.
+    var join: ((_ pair: [String], _ either: Bool) -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
+    @State private var held: Held?
+    @State private var frames: [String: CGRect] = [:]
+    /// The two that were put together, while the choice is open.
+    @State private var pair: [String] = []
+
+    private struct Held: Equatable {
+        var name: String
+        var offset: CGSize
+        var over: String?
+    }
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -44,33 +59,93 @@ struct TopicBubbles: View {
         }
         return BubbleLayout(radii: radii) {
             ForEach(Array(topics.enumerated()), id: \.element.id) { rank, topic in
+                let pulled = held?.name == topic.name ? held : nil
+                let under = held?.over == topic.name
                 bubble(topic, rank: rank)
+                    .scaleEffect((pulled != nil || under) && !reduceMotion ? (under ? 1.14 : 1.06) : 1)
+                    .overlay { if under { Circle().strokeBorder(KaivoTokens.accent, lineWidth: 3).padding(-5) } }
+                    .shadow(color: .black.opacity(pulled != nil ? 0.22 : 0), radius: 8, y: 4)
+                    .offset(pulled?.offset ?? .zero)
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: under)
+                    .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: pulled == nil)
+                    .onTapGesture { pick(topic.name) }
+                    .modifier(Pull(space: "bubbles") { phase in if join != nil { pull(topic.name, phase) } })
                     .scaleEffect(shown || reduceMotion ? 1 : 0.3)
                     .opacity(shown || reduceMotion ? 1 : 0)
                     .animation(reduceMotion ? nil : .spring(duration: 0.55, bounce: 0.35).delay(Double(rank) * 0.05), value: shown)
+                    // the place in the cluster, outside of what moves and grows
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("bubbles")) } action: { frames[topic.name] = $0 }
+                    .zIndex(pulled == nil ? 0 : 1)
             }
         }
+        .coordinateSpace(.named("bubbles"))
+        .overlay(alignment: .bottom) {
+            if let held, let over = held.over {
+                Text(verbatim: "\(held.name) + \(over)")
+                    .font(.footnote.weight(.semibold)).lineLimit(1)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(.regularMaterial, in: Capsule())
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+        .sensoryFeedback(.impact, trigger: held?.over) { _, now in now != nil }
+        .confirmationDialog(Text(verbatim: NetLayout.together(pair).joined(separator: " · ")),
+                            isPresented: Binding(get: { !pair.isEmpty }, set: { if !$0 { pair = [] } }), titleVisibility: .visible, presenting: pair) { two in
+            let both = count(two, false)
+            if both > 0 { Button("Both topics · \(both.formatted())") { join?(two, false) } }
+            Button("Either topic · \(count(two, true).formatted())") { join?(two, true) }
+        }
         .onAppear { shown = true }
+        .onDisappear { held = nil }
+    }
+
+    /// The bubble under the finger, other than the one being pulled.
+    static func target(at point: CGPoint, in frames: [String: CGRect], except name: String) -> String? {
+        frames.filter { $0.key != name }
+            .map { (name: $0.key, away: hypot(point.x - $0.value.midX, point.y - $0.value.midY), reach: $0.value.width / 2) }
+            .filter { $0.away < $0.reach }
+            .min { $0.away < $1.away }?.name
+    }
+
+    private func pull(_ name: String, _ phase: Pull.Phase) {
+        switch phase {
+        case .moved(let offset, let point):
+            held = Held(name: name, offset: offset, over: Self.target(at: point, in: frames, except: name))
+        case .ended(let point):
+            held = nil
+            if let over = Self.target(at: point, in: frames, except: name) { pair = [name, over] }
+        case .cancelled:
+            held = nil
+        }
     }
 
     private func bubble(_ topic: Topic, rank: Int) -> some View {
         let strong = rank == 0
         let depth = [1.0, 0.55, 0.34, 0.24, 0.18, 0.14][min(rank, 5)]
-        return Button { pick(topic.name) } label: {
-            Text(verbatim: topic.name)
-                .font(rank == 0 ? .headline : .footnote.weight(.semibold))
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
-                .padding(6)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .foregroundStyle(strong ? Color(.systemBackground) : Color.primary)
-                .background(Circle().fill(KaivoTokens.accent.opacity(strong ? 1 : depth)))
-                .contentShape(Circle())
-        }
-        .buttonStyle(PressedBubble(reduceMotion: reduceMotion))
-        .accessibilityLabel("Topic \(topic.name)")
-        .accessibilityValue(Text(verbatim: topic.count.formatted()))
+        // no Button: its tap would also fire at the end of a pull, wherever the bubble was let go
+        return Text(verbatim: topic.name)
+            .font(rank == 0 ? .headline : .footnote.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .lineLimit(2)
+            .minimumScaleFactor(0.6)
+            .padding(6)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .foregroundStyle(strong ? Color(.systemBackground) : Color.primary)
+            .background(Circle().fill(Color(.systemBackground)).overlay(Circle().fill(KaivoTokens.accent.opacity(strong ? 1 : depth))))
+            .contentShape(Circle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Topic \(topic.name)")
+            .accessibilityValue(Text(verbatim: topic.count.formatted()))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { pick(topic.name) }
+            .accessibilityActions {
+                if join != nil {
+                    ForEach(topics.filter { $0.name != topic.name }) { other in
+                        Button("Combine with \(other.name)") { pair = [topic.name, other.name] }
+                    }
+                }
+            }
     }
 }
 

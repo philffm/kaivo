@@ -275,6 +275,9 @@ enum LaunchOptions {
     static var spread: Bool { debugValue("KaivoSpread") != nil }
     /// `-KaivoSearch words`: the library opens with this typed into its search.
     static var search: String? { debugValue("KaivoSearch") }
+    /// `-KaivoTopics a,b -KaivoEither YES`: the library opens narrowed to these topics.
+    static var topics: [String] { debugValue("KaivoTopics")?.split(separator: ",").map(String.init) ?? [] }
+    static var either: Bool { debugValue("KaivoEither") != nil }
     static var touches: Bool { debugValue("KaivoTouches") != nil }
     /// Writes the samples as real data (replacing what is there), for a demo device: widgets and highlights then work.
     static var seed: Bool { debugValue("KaivoSeed") != nil }

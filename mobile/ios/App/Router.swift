@@ -14,7 +14,11 @@ final class Router {
     var feedsPath: [Route] = []
     var notesPath: [Route] = []
     /// The topics the library is narrowed down to, in the order they were chosen: the reader's tags set them too.
-    var chosenTopics: [String] = []
+    var chosenTopics: [String] = LaunchOptions.topics {
+        didSet { if chosenTopics.count != 2 { topicsEither = false } }
+    }
+    /// Two chosen topics: the articles with either of them, instead of with both.
+    var topicsEither = LaunchOptions.either
     var libraryPath: [Route] = LaunchOptions.startArticle.map { [.article($0)] } ?? []
 
     func open(_ link: DeepLink) {

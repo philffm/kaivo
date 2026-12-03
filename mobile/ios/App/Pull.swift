@@ -6,17 +6,18 @@ import UIKit
 /// rested for a moment. (On iOS 17 tapping does the same job, without pulling.)
 struct Pull: ViewModifier {
     enum Phase {
-        /// How far the finger has come, and where it is (in the space named "net").
+        /// How far the finger has come, and where it is (in the space named `space`).
         case moved(CGSize, CGPoint)
         case ended(CGPoint)
         case cancelled
     }
 
+    var space = "net"
     let action: (Phase) -> Void
 
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
-            content.gesture(PressAndPull(action: action))
+            content.gesture(PressAndPull(space: space, action: action))
         } else {
             content
         }
@@ -25,6 +26,7 @@ struct Pull: ViewModifier {
 
 @available(iOS 18.0, *)
 private struct PressAndPull: UIGestureRecognizerRepresentable {
+    let space: String
     let action: (Pull.Phase) -> Void
 
     final class Coordinator { var start = CGPoint.zero }
@@ -38,7 +40,7 @@ private struct PressAndPull: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ press: UILongPressGestureRecognizer, context: Context) {
-        let point = context.converter.location(in: .named("net"))
+        let point = context.converter.location(in: .named(space))
         // the finger's own way on the screen: the view moves along with it, so positions inside the view would not do
         let finger = press.location(in: nil)
         switch press.state {
