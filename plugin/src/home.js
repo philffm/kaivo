@@ -14,6 +14,8 @@ import { isBookPage } from './modules/pageKey.js';
 import { renderInline, renderAnswer } from './modules/qaView.js';
 import { chipCites, citedSources } from './modules/recapCites.js';
 import { lazyList } from './modules/lazyList.js';
+import { wireBubbleDrag } from './modules/bubbleDrag.js';
+import { withTopics, topicRoute } from './modules/topicPair.js';
 import { findGaps, tagIdOf, tagLabelOf } from './modules/graphGaps.js';
 import { loadLexicon } from './modules/topicLexicon.js';
 import { isLanguageTag } from './modules/topicConcepts.js';
@@ -151,6 +153,21 @@ const gapRow = (g) => {
   return link(first ? readerUrl(first) : '#', g.label, g.never ? TN(g.articles.length, '{n} article, never opened', '{n} articles, never opened', { n: g.articles.length }) : TN(g.articles.length, '{n} article, untouched for a while', '{n} articles, untouched for a while', { n: g.articles.length }));
 };
 
+/** Two topics were put together: offer both (articles with each of them) or either, with the number behind each. */
+async function combineTopics(index, a, b, anchor, done) {
+  const topics = [a.raw || a.label, b.raw || b.label], live = (index || []).filter((x) => x && !x.archived);
+  const count = (mode) => withTopics(live, { mode, topics }, tagIdOf).length;
+  const { openItems } = await import('./modules/cardMenu.js');
+  const item = (mode, icon, label, n) => ({ icon, label, tag: String(n), run: () => dock && dock.open(topicRoute(mode, topics)) });
+  const both = count('and'), items = [item('or', 'layers', T('Either topic'), count('or'))];
+  if (both) items.unshift(item('and', 'link', T('Both topics'), both));
+  openItems(anchor, items);
+  const menu = document.querySelector('.card-menu'); if (!menu) { done(); return; }
+  menu.setAttribute('aria-label', a.label + ' + ' + b.label);
+  const gone = new MutationObserver(() => { if (!menu.isConnected) { gone.disconnect(); done(); } });
+  gone.observe(document.body, { childList: true });
+}
+
 const builders = {
   quiz: (d) => card(T('Time to repeat'), listOf(dueQuizzes(d.quizzes).slice(0, 3).map(quizRow), ''), 'history'),
   gaps: (d) => card(T('Started, never deepened'), listOf(d.gaps.slice(0, 3).map(gapRow), ''), 'history'),
@@ -190,6 +207,7 @@ const builders = {
       [['0%', 0.95], ['55%', 0.78], ['100%', 0]].forEach(([o, a]) => { const st = mk('stop', { offset: o, 'stop-opacity': String(a) }, gr); st.style.stopColor = `var(--chart-${i})`; });
     }
     const glow = mk('g', { class: 'hm-glow' }, svg), crisp = mk('g', { class: 'hm-bubbles' }, svg);
+    const items = [];
     bubbles.forEach((b, i) => {
       const k = i % 8, colour = `var(--chart-${k})`;
       const gc = mk('circle', { cx: b.x.toFixed(1), cy: b.y.toFixed(1), r: (b.r * 2).toFixed(1) }, glow); gc.style.fill = colour;
@@ -197,13 +215,22 @@ const builders = {
       const t = mk('title', {}, g); t.textContent = `${b.label} · ${b.n}`;
       // a bubble is a button: History opens beside the page, searched for this topic
       g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', T('Show articles about {topic}', { topic: b.label }));
-      const go = (e) => { e.stopPropagation(); if (dock) dock.open('history/tag/' + encodeURIComponent(b.raw || b.label)); };
+      const go = (e) => { e.stopPropagation(); if (dock) dock.open(topicRoute('and', [b.raw || b.label])); };
       g.addEventListener('click', go); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
       const c = mk('circle', { cx: b.x.toFixed(1), cy: b.y.toFixed(1), r: (b.r * 1.12).toFixed(1) }, g); c.style.fill = `url(#hmb${k})`; c.style.setProperty('--hm-solid', colour);
-      if (i < 4 && b.r > 17) { const tx = mk('text', { x: b.x.toFixed(1), y: (b.y + 3).toFixed(1), class: 'hm-bubble-label' }, g); tx.textContent = b.label.length > 12 ? b.label.slice(0, 11) + '…' : b.label; }
+      // every bubble has its name; the small ones show it only while they are dragged or aimed at
+      const tx = mk('text', { x: b.x.toFixed(1), y: (b.y + 3).toFixed(1), class: 'hm-bubble-label' + (i < 4 && b.r > 17 ? '' : ' hm-bubble-label--quiet') }, g); tx.textContent = b.label.length > 12 ? b.label.slice(0, 11) + '…' : b.label;
+      items.push({ g, glow: gc, b });
+    });
+    const hint = el('p', 'hm-combine-hint'); hint.setAttribute('aria-live', 'polite');
+    const idle = bubbles.length > 1 ? T('Drag one topic onto another to combine them') : '';
+    hint.textContent = idle;
+    wireBubbleDrag(svg, items, {
+      hint: (from, to) => { hint.textContent = to ? from.b.label + ' + ' + to.b.label : idle; },
+      combine: (from, to, anchor, done) => combineTopics(d.index, from.b, to.b, anchor, done),
     });
     if (!bubbles.length) body.append(el('p', 'hm-empty', T('Topics show up here once you have saved a few articles.')));
-    else { svg.addEventListener('click', () => dock && dock.open('history/graph')); body.append(svg); }
+    else { svg.addEventListener('click', () => dock && dock.open('history/graph')); body.append(svg, hint); }
     const c = card(T('Your topics'), body, 'history/graph'); c.classList.add('hm-card--art');
     // the card's own colours, from the biggest topics: a soft wash behind the strip and (hm-card--art::before) around it
     bubbles.slice(0, 3).forEach((b, i) => c.style.setProperty('--art-' + (i + 1), `var(--chart-${i % 8})`));

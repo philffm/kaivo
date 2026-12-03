@@ -129,7 +129,7 @@ export function initCompact(doc = document) {
         const pick = picker(tabs, (x) => x.getAttribute('aria-selected') === 'true');
         pick.element.id = 'historyPick';
         historyRow.prepend(pick.element);
-        historyRow.append(searcher(history, () => $('searchInput'), () => $('searchInput')?.value.trim()));
+        historyRow.append(searcher(history, () => $('searchInput'), () => $('searchInput')?.value.trim() || doc.querySelector('#searchInputWrap .search-tag')));
         let due = false;
         watch($('historyScreen'), () => { if (due) return; due = true; setTimeout(() => { due = false; pick.paint(); }, 60); });
         pick.paint();

@@ -8410,5 +8410,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "आप यह पैनल बंद कर सकते हैं। सिंक चलता रहेगा।"
+  },
+  "f_both_topics_aae6": {
+    "message": "दोनों विषय"
+  },
+  "f_either_topic_de13": {
+    "message": "कोई एक विषय"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "जोड़ने के लिए एक विषय को दूसरे पर खींचें"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "दोनों विषय: किसी एक पर बदलें"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "कोई एक विषय: दोनों पर बदलें"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "विषय {topic} हटाएँ"
+  },
+  "f_and_c2a6": {
+    "message": "और"
+  },
+  "f_or_2984": {
+    "message": "या"
   }
 }

@@ -8692,5 +8692,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Du kan lukke dette panelet. Synkroniseringen fortsetter."
+  },
+  "f_both_topics_aae6": {
+    "message": "Begge emner"
+  },
+  "f_either_topic_de13": {
+    "message": "Ett av emnene"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "Dra et emne over på et annet for å kombinere dem"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "Begge emner: bytt til ett av dem"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "Ett av emnene: bytt til begge"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "Fjern emnet {topic}"
+  },
+  "f_and_c2a6": {
+    "message": "og"
+  },
+  "f_or_2984": {
+    "message": "eller"
   }
 }

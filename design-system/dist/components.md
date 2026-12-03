@@ -1,6 +1,6 @@
 # AISH components
 
-Generated from `design-system/components.json` and `plugin/src/styles.css` by `design-system/components.mjs`. Do not edit. Figma: Library v3 on the Components page of the AISH file.
+Generated from `design-system/components.json`, `plugin/src/styles.css` and `plugin/src/home.css` by `design-system/components.mjs`. Do not edit. Figma: Library v3 on the Components page of the AISH file.
 
 ## Button
 
@@ -609,7 +609,7 @@ Status: beta · not in Figma yet
 - CSS: `.cmdk`, `.cmdk-panel`, `.cmdk-input`, `.cmdk-item`
 - Source: `plugin/src/modules/commandPalette.js`, `plugin/src/modules/commands.js`
 - Properties: Placeholder (text)
-- Tokens: `--accent`, `--accent-soft`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-md`, `--on-accent`, `--outline`, `--radius-lg`, `--radius-md`, `--sheet-bg`, `--sheet-border`, `--sheet-shadow`, `--text-primary`, `--z-modal`
+- Tokens: `--accent`, `--accent-soft`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-offset`, `--focus-ring-width`, `--fs-base`, `--fs-md`, `--glass-input`, `--on-accent`, `--outline`, `--outline-strong`, `--radius-lg`, `--radius-md`, `--sheet-bg`, `--sheet-border`, `--sheet-shadow`, `--text-primary`, `--z-modal`
 - Accessibility:
   - Dialog with a combobox input and a listbox; aria-activedescendant follows the highlighted row
   - Arrow keys move, Enter runs, Escape closes; focus is trapped and returns to the opener
@@ -668,7 +668,7 @@ Highlight a passage in the briefing of the home page: select text, press the but
 - CSS: `.hm-mark-pop`, `.hm-brief-text mark`
 - Source: `plugin/src/modules/homeHighlights.js`
 - Variants: State (Selected text / Highlighted / Remove offered)
-- Tokens: `--elevation-2`, `--focus-ring`, `--focus-ring-offset`, `--focus-ring-width`, `--radius-sm`, `--saved-note-user-bg`, `--saved-note-user-fg`
+- Tokens: `--elevation-2`, `--focus-ring`, `--focus-ring-offset`, `--focus-ring-width`, `--fs-md`, `--radius-sm`, `--saved-note-user-bg`, `--saved-note-user-fg`
 - Accessibility:
   - Highlights are in the tab order with the role button and a label that starts with "Remove highlight"
   - Enter or Space on a highlight offers the button and moves focus to it; Escape closes it
@@ -763,3 +763,37 @@ Home page: a dock at the bottom edge out of which the app grows as a window (att
   - Escape and a click beside the window close it (not while detached)
   - The detached window moves with the arrow keys on its title and resizes with them on its lower right corner
   - Focus moves into the app when it opens and back to the opener when it closes
+
+## Search tag
+
+Status: beta · not in Figma yet
+
+A topic picked as a filter, shown inside History's search field; with two, a word between them switches between both and either.
+
+- CSS: `.search-tag`, `.search-tag-x`, `.search-tag-join`
+- Source: `plugin/src/modules/articleManager.js`
+- Variants: State (Default / Hover / Focus)
+- Tokens: `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--glass-card`, `--glass-input`, `--outline`, `--radius-full`, `--text-muted`, `--text-primary`
+- Accessibility:
+  - Remove button names the topic
+  - Backspace in the empty field removes the last tag
+- Do:
+  - Use for filters that narrow the list below
+- Don't:
+  - Not for the read-only tags on an article card (Tag)
+
+## Topic bubble
+
+Status: beta · not in Figma yet
+
+A topic on the home page: click to see its articles, drag onto another bubble to see both or either (Card menu).
+
+- CSS: `.hm-bubble`, `.hm-bubble-label`, `.hm-combine-hint`
+- Source: `plugin/src/home.js`, `plugin/src/modules/bubbleDrag.js`
+- Variants: State (Default / Hover / Dragging / Target / Picked / Focus)
+- Tokens: `--accent`, `--bg-page`, `--duration-base`, `--duration-fast`, `--easing-decelerate`, `--easing-in-out`, `--easing-standard`, `--focus-ring`, `--fs-xs`, `--on-accent`, `--outline`, `--text-muted`, `--text-primary`
+- Accessibility:
+  - Shift+Enter picks a bubble up, Enter on another combines them
+  - The line below names the pair being aimed at
+- Don't:
+  - Dragging never merges tags by itself

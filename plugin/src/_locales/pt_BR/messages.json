@@ -8410,5 +8410,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Você pode fechar este painel. A sincronização continua."
+  },
+  "f_both_topics_aae6": {
+    "message": "Os dois temas"
+  },
+  "f_either_topic_de13": {
+    "message": "Qualquer um dos temas"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "Arraste um tema sobre outro para combiná-los"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "Os dois temas: mudar para qualquer um"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "Qualquer um: mudar para os dois"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "Remover o tema {topic}"
+  },
+  "f_and_c2a6": {
+    "message": "e"
+  },
+  "f_or_2984": {
+    "message": "ou"
   }
 }

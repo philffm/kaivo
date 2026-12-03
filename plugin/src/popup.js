@@ -1,3 +1,4 @@
+import { parseTopicRoute } from './modules/topicPair.js';
 import { modelIconName } from './modules/modelBadge.js';
 import { modelPriceLabel, suggestModels, autoModels } from './modules/modelManager.js';
 import { regionTag } from './modules/cloudRegion.js';
@@ -120,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     {
         // #notes / #feeds / #history / #settings, or #settings/<panel>/<control>: a link from the reading view or the home page straight to a setting
-        const [scr, panel, control] = ((window.location && window.location.hash) || '').slice(1).split('/');
+        const [scr, panel, control, rest] = ((window.location && window.location.hash) || '').slice(1).split('/');
         ui.showScreen(['notes', 'feeds', 'history', 'settings'].includes(scr) ? scr : (currentSurface() === 'float' ? 'history' : "main"));
         // #feeds/recap/<day>: the Feeds screen with that day's briefing opened and refreshed (the home page's update button)
         if (scr === 'feeds' && panel === 'recap' && control) setTimeout(async () => { try { await onDemand.feeds(); document.dispatchEvent(new CustomEvent('aish:recap-refresh', { detail: { day: Number(control) } })); } catch (_) { /* Feeds stays as it is */ } }, 0);
@@ -133,6 +134,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!done && ++tries < 14) setTimeout(apply, 250);
             };
             setTimeout(apply, 250);
+        }
+        // #history/topics/<and|or>/<tag>,<tag>: History narrowed to one or two topics, shown as tags in the search field (the home page's bubbles)
+        if (scr === 'history' && panel === 'topics') {
+            const pick = parseTopicRoute(control, rest);
+            if (pick) import('./modules/articleManager.js').then((m) => m.setTopicPick(pick)).catch(() => {});
         }
         // #history/graph: History with the graph open (the home page's topics card leads there)
         if (scr === 'history' && panel === 'graph') {

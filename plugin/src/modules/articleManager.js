@@ -16,6 +16,8 @@ import { attachCardMenu } from './cardMenu.js';
 import { T, TN, locale, uiLocale } from './feedI18n.js';
 import { topicLabel } from './topicConcepts.js';
 import { tagMatches, learnTagPairs } from './topicConcepts.js';
+import { withTopics } from './topicPair.js';
+import { tagIdOf, tagLabelOf } from './graphGaps.js';
 import { loadLexicon, saveLexicon } from './topicLexicon.js';
 import { paperState, paperChips, paperType, paperSearchText } from './paperInfo.js';
 import { mountPhoneCards, loadPhoneEntries, pollInbox } from './inboxView.js';
@@ -72,7 +74,51 @@ let collectionCount = 0;   // shown on the Collections tab; refreshed when that 
 const RESEARCH_FILTERS = [['all', () => T('All')], ['review', () => T('Reviews')], ['trial', () => T('Trials')], ['preprint', () => T('Preprints')]];
 let researchFilter = 'all';
 
+// One or two topics picked on the home page: every tab shows only those articles, and the search field carries them as tags.
+let topicPick = null;
+export async function setTopicPick(pick) {
+    if (pick) await loadLexicon();   // the topic ids the bubbles were counted with
+    topicPick = pick && pick.topics.length ? pick : null;
+    paintSearchTags();
+    if (historyLoaded) { renderTab(); const f = document.getElementById('searchInput'); if (f && f.value.trim()) filterArticles(); }
+}
+
+/** The picked topics as removable tags inside the search field, with "and" / "or" between two of them. */
+function paintSearchTags() {
+    const wrap = document.getElementById('searchInputWrap'), input = document.getElementById('searchInput');
+    if (!wrap || !input) return;
+    wrap.querySelector('.search-tags')?.remove();
+    wrap.classList.toggle('has-tags', !!topicPick);
+    if (!input.__topicKeys) {
+        input.__topicKeys = true;
+        input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !input.value && topicPick) { e.preventDefault(); setTopicPick({ ...topicPick, topics: topicPick.topics.slice(0, -1) }); } });
+    }
+    if (!topicPick) return;
+    // the iPhone layout keeps the search field folded away: a list narrowed by tags must show them
+    if (document.documentElement.dataset.compact) document.getElementById('historyTopBar')?.classList.add('compact-open');
+    const row = document.createElement('span'); row.className = 'search-tags';
+    const button = (cls, name, run) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.title = name; b.setAttribute('aria-label', name); b.addEventListener('click', run); return b; };
+    topicPick.topics.forEach((topic, i) => {
+        if (i) {
+            const or = topicPick.mode === 'or';
+            const join = button('search-tag-join', or ? T('Either topic: switch to both') : T('Both topics: switch to either'), () => setTopicPick({ ...topicPick, mode: or ? 'and' : 'or' }));
+            join.textContent = or ? T('or') : T('and');
+            row.append(join);
+        }
+        const name = tagLabelOf(topic), tag = document.createElement('span'); tag.className = 'search-tag';
+        const text = document.createElement('span'); text.className = 'search-tag-text'; text.textContent = name;
+        const x = button('search-tag-x', T('Remove topic {topic}', { topic: name }), () => { setTopicPick({ ...topicPick, topics: topicPick.topics.filter((_, k) => k !== i) }); input.focus(); });
+        x.append(iconEl('x', 'icon--sm'));
+        tag.append(text, x); row.append(tag);
+    });
+    wrap.prepend(row);
+}
+
 function tabList(tab) {
+    return withTopics(allInTab(tab), topicPick, tagIdOf);
+}
+
+function allInTab(tab) {
     if (tab === 'read') return hist.cached.filter(a => a.readAt);
     if (tab === 'sent') return hist.cached.filter(isSent);
     if (tab === 'archive') return hist.archived;

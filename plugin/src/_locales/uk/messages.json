@@ -8692,5 +8692,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Панель можна закрити. Синхронізація триватиме."
+  },
+  "f_both_topics_aae6": {
+    "message": "Обидві теми"
+  },
+  "f_either_topic_de13": {
+    "message": "Будь-яка з тем"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "Перетягніть одну тему на іншу, щоб поєднати їх"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "Обидві теми: перемкнути на будь-яку"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "Будь-яка з тем: перемкнути на обидві"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "Вилучити тему {topic}"
+  },
+  "f_and_c2a6": {
+    "message": "і"
+  },
+  "f_or_2984": {
+    "message": "або"
   }
 }

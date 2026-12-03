@@ -8410,5 +8410,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "このパネルは閉じて大丈夫です。同期は続きます。"
+  },
+  "f_both_topics_aae6": {
+    "message": "両方のトピック"
+  },
+  "f_either_topic_de13": {
+    "message": "いずれかのトピック"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "トピックを別のトピックにドラッグして組み合わせます"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "両方：いずれかに切り替え"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "いずれか：両方に切り替え"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "トピック {topic} を削除"
+  },
+  "f_and_c2a6": {
+    "message": "かつ"
+  },
+  "f_or_2984": {
+    "message": "または"
   }
 }

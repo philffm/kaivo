@@ -31,6 +31,15 @@ assert.equal((await hw.pickSnippet({ hlIndex: hlIdx, readPage, noteIndex: [{ id:
 // a note written with a quote brings the quote
 const withQ = await hw.pickNote([{ id: 'q1', kind: 'note' }], async () => ({ text: 'My thought on this passage, in my own words.', quote: 'The passage I selected on the page.', title: 'T', url: 'https://q.com/' }));
 assert.equal(withQ.quote, 'The passage I selected on the page.'); assert(/^My thought/.test(withQ.text));
+// topics picked together: the home page counts with the same function History filters with
+const tp = await imp('../src/modules/topicPair.js');
+const tid = (t) => t.toLowerCase(), pa = [{ tags: ['AI', 'Energy'] }, { tags: ['ai'] }, { tags: ['Energy'] }, { tags: ['Email'] }];
+assert.equal(tp.withTopics(pa, { mode: 'and', topics: ['AI', 'Energy'] }, tid).length, 1);
+assert.equal(tp.withTopics(pa, { mode: 'or', topics: ['AI', 'Energy'] }, tid).length, 3, '"ai" is not "email"');
+assert.equal(tp.withTopics(pa, null, tid).length, 4);
+const route = tp.topicRoute('or', ['a,b', 'c/d']).split('/');
+assert.deepEqual(tp.parseTopicRoute(route[2], route[3]), { mode: 'or', topics: ['a,b', 'c/d'] });
+assert.equal(tp.parseTopicRoute('and', '%E0%A4%A'), null);
 // topics and their bubbles
 const arts2 = [['AI', 'Energy'], ['AI'], ['AI', 'Energy'], ['Energy'], ['Solo'], ['AI', '🌐 de']].map((tags, i) => ({ id: 'z' + i, tags, timestamp: new Date().toISOString() }));
 const tt = hw.topTopics(arts2, { tagId: (t) => 'tag-' + t, tagLabel: (t) => t, isLanguage: (t) => t.startsWith('🌐') });
@@ -134,7 +143,7 @@ const topics = d.querySelector('[data-card="graph"]');
 assert(topics && topics.querySelectorAll('circle').length >= 2 && /Energy/.test(topics.textContent), 'bubbles for the topics with at least two articles');
 // a bubble opens History beside the page, searched for that topic
 const bubble = topics.querySelector('.hm-bubble'); bubble.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); await tick(60);
-assert(/#history\/tag\/(Energy|AI)$/.test(d.querySelector('iframe.dsheet-frame').src), 'a click on a topic filters History by that topic: ' + d.querySelector('iframe.dsheet-frame').src);
+assert(/#history\/topics\/and\/(Energy|AI)$/.test(d.querySelector('iframe.dsheet-frame').src), 'a click on a topic filters History by that topic: ' + d.querySelector('iframe.dsheet-frame').src);
 assert.equal(bubble.getAttribute('role'), 'button'); assert.equal(bubble.getAttribute('tabindex'), '0');
 const tt2 = hw.topTopics([{ tags: ['Tech', 'x'] }, { tags: ['Tech'] }], { tagId: (t) => t.toLowerCase(), tagLabel: (t) => 'Technik' });
 assert.equal(tt2[0].raw, 'Tech', 'the tag as saved is kept for the search');

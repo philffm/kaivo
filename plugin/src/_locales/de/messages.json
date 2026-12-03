@@ -8491,5 +8491,29 @@
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Du kannst dieses Panel schließen. Der Sync läuft weiter."
+  },
+  "f_both_topics_aae6": {
+    "message": "Beide Themen"
+  },
+  "f_either_topic_de13": {
+    "message": "Eines der Themen"
+  },
+  "f_drag_one_topic_onto_another__f449": {
+    "message": "Zieh ein Thema auf ein anderes, um sie zu kombinieren"
+  },
+  "f_both_topics_switch_to_either_9036": {
+    "message": "Beide Themen: auf eines umschalten"
+  },
+  "f_either_topic_switch_to_both_1b3d": {
+    "message": "Eines der Themen: auf beide umschalten"
+  },
+  "f_remove_topic_0e1d": {
+    "message": "Thema {topic} entfernen"
+  },
+  "f_and_c2a6": {
+    "message": "und"
+  },
+  "f_or_2984": {
+    "message": "oder"
   }
 }

@@ -201,6 +201,18 @@ body.home { overflow: clip; min-height: 100dvh; }   /* the light of the topics c
 .hm-bubble:focus { outline: none; }
 .hm-bubble:focus-visible circle { stroke: var(--focus-ring); stroke-width: 3; opacity: 1; }
 .hm-bubble-label { fill: var(--on-accent); font-size: 10px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+/* Combining topics: a bubble can be dragged onto another (bubbleDrag.js). While held it stops floating, and its glow comes along. */
+.hm-topics svg { touch-action: pan-y; }
+.hm-bubble { cursor: grab; touch-action: none; user-select: none; }
+.hm-bubble.is-dragging, .hm-bubble.is-returning { animation: none; }
+.hm-bubble.is-dragging { cursor: grabbing; }
+.hm-bubble.is-dragging circle { opacity: .75; }
+.hm-bubble.is-returning { transition: transform var(--duration-base) var(--easing-decelerate); }
+.hm-bubble.is-target circle, .hm-bubble.is-picked circle { transform: scale(1.18); opacity: 1; stroke: var(--focus-ring); stroke-width: 2; }
+.hm-bubble.is-dragging .hm-bubble-label { transform: translateY(-15px); paint-order: stroke; stroke: var(--accent); stroke-width: 3px; }   /* the held name sits above the target's */
+.hm-bubble-label--quiet { opacity: 0; }
+.hm-bubble.is-dragging .hm-bubble-label--quiet, .hm-bubble.is-target .hm-bubble-label--quiet, .hm-bubble.is-picked .hm-bubble-label--quiet, .hm-bubble:focus-visible .hm-bubble-label--quiet { opacity: 1; paint-order: stroke; stroke: var(--accent); stroke-width: 3px; }
+.hm-combine-hint { margin: 0; min-height: 1.4em; font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .hm-card--art::before, .hm-card--art::after, .hm-bubble { animation: none; } .hm-bubble circle { transition: none; } .hm-bubble:hover circle { transform: none; } }
 /* High contrast: no glow, no wash, no halo: crisp bubbles with a hard edge */
 :root[data-design='contrast'] .hm-card--art { background-image: none; }
