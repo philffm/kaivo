@@ -221,20 +221,6 @@ export function modelContextFromShow(info) {
 }
 
 /**
- * Split text into chunks of a given size.
- */
-export function chunkText(text, chunkSize) {
-  if (!text) return [];
-  const chunks = [];
-  let start = 0;
-  while (start < text.length) {
-    chunks.push(text.slice(start, start + chunkSize));
-    start += chunkSize;
-  }
-  return chunks;
-}
-
-/**
  * Strip all HTML tags from a string.
  */
 export function stripHtmlTags(html) {

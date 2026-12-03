@@ -8,7 +8,6 @@
 //      localSearch.js already built, no re-analysis.
 
 import { levenshtein } from './textUtils.js';
-import { topTermsFor } from './localSearch.js';
 import { conceptKey, isKnownTopic } from './topicConcepts.js';
 
 // Small curated alias table for the abbreviations/variants that come up
@@ -119,22 +118,4 @@ export function applyCanonicalTags(tags, canonicalMap) {
         if (!seen.has(key)) { seen.add(key); out.push(canonical); }
     }
     return out;
-}
-
-/**
- * Suggest extra tags for an article from its own top TF-IDF terms —
- * useful when the AI returned only 1-2 tags, or none (e.g. a Ollama model
- * that ignored the tag instruction). Reuses the prebuilt search index.
- */
-export function suggestTags(index, article, { maxSuggestions = 3 } = {}) {
-    const existing = new Set((article.tags || []).map(t => t.toLowerCase()));
-    const terms = topTermsFor(index, article.timestamp, 10);
-    const suggestions = [];
-    for (const term of terms) {
-        if (existing.has(term)) continue;
-        if (term.length < 4) continue;
-        suggestions.push(term);
-        if (suggestions.length >= maxSuggestions) break;
-    }
-    return suggestions;
 }

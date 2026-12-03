@@ -127,8 +127,6 @@ function allInTab(tab) {
     return hist.cached;
 }
 
-export const currentHistoryTab = () => historyTab;
-
 /** Re-render the list for the active tab (Inbox = everything not archived). */
 export function renderTab() { renderArticles(tabList(historyTab)); }
 
@@ -325,7 +323,6 @@ function ensureSearchIndex() {
     return searchIndex;
 }
 
-
 export const wsActive = () => !!document.getElementById('historyScreen')?.classList.contains('ws-active');
 
 /** Keeps every star in sync (list card, detail bar, caches) after a favorite change. */
@@ -403,7 +400,6 @@ async function mountStorageHint(articleList) {
     box.append(tx, go, later);
     articleList.prepend(box);
 }
-
 
 /**
  * Delete flow (AISH-032 · A4, instead of window.confirm): a sheet says what is deleted and what stays; the articles
@@ -990,7 +986,6 @@ export function renderArticles(articles) {
         articleList.appendChild(emptyMessage);
         return;
     }
-
 
     const sortedArticles = articles.slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 

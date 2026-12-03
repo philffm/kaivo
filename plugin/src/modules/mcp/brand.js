@@ -11,7 +11,6 @@ import { PALETTES, SCHEME_IDS, paletteFor, cssFor, lookFrom } from './palettes.j
 const FULL = SHORT === NAME ? NAME : `${NAME} (${SHORT})`;
 const DEFAULT_SCHEME = SHORT.toLowerCase();   // the build's own colours: a scheme of the same name (Aish, Kaivo), else Kaivo   // a brand whose short name is its name says it once
 
-
 const hexOf = (p) => `background ${p.bg}, cards ${p.card} with a soft 1px outline ${p.outline}; text ${p.text}, secondary ${p.text2}, muted ${p.muted}; accent ${p.accent} (buttons, active states, key numbers), lighter accent ${p.accent2}, links ${p.link}`;
 
 /** The colours: the user's own choice first (what the app shows), then every other scheme so the person can switch afterwards. */
@@ -75,9 +74,6 @@ Plain product screens stay calm; a recap should be loud and fun. There, go big:
 ${cssFor(look.scheme, look.mode)}
 \`\`\`
 `;
-
-export const defaultLook = () => lookFrom({}, DEFAULT_SCHEME);
-export const BRAND_GUIDE = buildGuide(defaultLook());
 
 /** The scheme the user has set, with every scheme's values, so a report can be switched afterwards. */
 export function brandNow(appearance = {}) {

@@ -12,7 +12,7 @@ import { dedupeArticles } from './textUtils.js';
 import { resolveLocale } from './i18n.js';
 import { conceptKey, conceptId, conceptList, topicLabel, hasLabel, lexiconLearn, lexiconBroader, lexiconMarkName, normalizeTopic, humanizeTag } from './topicConcepts.js';
 import { resolveFeedStyle, styleSuffix } from './promptBuilder.js';
-import { resolveCites, stripCites, maxRef } from './recapCites.js';
+import { resolveCites, stripCites } from './recapCites.js';
 import { SK } from './storageKeys.js';
 import { storeBuild } from './storeBuild.js';
 
@@ -561,16 +561,6 @@ export function parseScores(text, n) {
         const v = Number(arr[k]);
         out.push(Number.isFinite(v) ? Math.max(-1, Math.min(1, v)) : null);
     }
-    return out;
-}
-
-export function parseLabelsJson(text, n) {
-    const out = new Array(n).fill(null);
-    try {
-        const s = String(text || '');
-        const obj = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
-        if (Array.isArray(obj.labels)) obj.labels.slice(0, n).forEach((v, k) => { out[k] = typeof v === 'string' ? cleanLabel(v) : null; });
-    } catch (e) { /* labels are optional */ }
     return out;
 }
 

@@ -4,7 +4,7 @@
 // end state, never while paused, hidden or after an error; any input stops it).
 // Lives in an open shadow root with the app's design tokens (inPage.css, generated regions + component CSS).
 // Names start with `sr` (the content-script bundle shares one scope).
-import { RSVP_MIN_WPM, RSVP_MAX_WPM, RSVP_STEP_WPM, rsvpClampWpm, rsvpBuild, rsvpChunks, rsvpDelayMs, rsvpPivot, rsvpSecondsLeft, rsvpSentenceStart } from '../modules/rsvp.js';
+import { RSVP_STEP_WPM, rsvpClampWpm, rsvpBuild, rsvpChunks, rsvpDelayMs, rsvpPivot, rsvpSecondsLeft, rsvpSentenceStart } from '../modules/rsvp.js';
 import { DECISION_TIMEFRAMES } from '../modules/decisionTime.js';
 import { i18nKey } from '../modules/i18nKey.js';
 import { appearanceAttrs } from '../modules/appearance.js';
@@ -53,7 +53,6 @@ let srActive = null;
 
 /** Streamed summary text while it is being written (content.js calls this for every chunk). */
 export function speedReadStream(text) { if (srActive) srActive.stream(text); }
-export function speedReadIsOpen() { return !!srActive; }
 
 /**
  * Open the reader in its "writing the summary" state. Returns { stream, read, error, destroy }.
@@ -435,6 +434,3 @@ function srCreate(opts) {
     const api = { stream, read, error, destroy, get state() { return state; }, get at() { return at; }, get wpm() { return wpm; }, root, pause, play };
     return api;
 }
-
-// for the tests
-export const __srLimits = { RSVP_MIN_WPM, RSVP_MAX_WPM, SR_COUNTDOWN_S };

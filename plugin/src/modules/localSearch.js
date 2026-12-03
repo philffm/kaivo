@@ -183,13 +183,3 @@ export function similarTo(index, articles, targetArticle, { limit = 5, minScore 
     }
     return scored.sort((a, b) => b.score - a.score).slice(0, limit);
 }
-
-/** Top-N highest-weight terms for a document — used by tagIntelligence for tag suggestions. */
-export function topTermsFor(index, articleTimestamp, n = 8) {
-    const vec = index.vectors.get(articleTimestamp);
-    if (!vec) return [];
-    return Array.from(vec.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, n)
-        .map(([term]) => term);
-}

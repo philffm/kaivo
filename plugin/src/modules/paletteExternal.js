@@ -38,7 +38,6 @@ export function externalArticleSearch(openArticle, notify) {
 export function openExternalPalette({ extra = [], openArticle, notify, doc = document } = {}) {
     openPalette({ doc, getCommands: () => externalCommands({ extra }), findMore: externalArticleSearch(openArticle, notify) });
 }
-export const paletteKeyHint = () => (isMac() ? '⌘K' : 'Ctrl+K');
 
 /** ⌘K / Ctrl+K on a page. */
 export function bindPaletteKey(open, doc = document) {

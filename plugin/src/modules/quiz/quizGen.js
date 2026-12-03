@@ -12,7 +12,6 @@ import { T } from '../feedI18n.js';
 export const QUIZ_MIN_ARTICLES = 2;
 export const QUIZ_MAX_ARTICLES = 15;                 // = collections MAX_SOURCES
 export const QUIZ_SIZES = [5, 10, 15, 20];
-export const QUIZ_MIXES = ['article', 'across', 'both'];
 const TEXT_MAX = 24000;                              // characters of article text per request (few articles) ≈ 6k tokens
 const TEXT_MAX_MANY = 10000;                         // … when there are more than MANY articles
 const MANY = 8;

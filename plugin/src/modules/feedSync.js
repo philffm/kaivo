@@ -11,7 +11,6 @@
 //   • the entry with the larger updatedAt wins; on a tie a tombstone wins, then the larger canonical JSON;
 //   • tombstones older than TOMBSTONE_TTL_MS are dropped.
 
-export const FEED_SYNC_VERSION = 1;
 export const TOMBSTONE_TTL_MS = 90 * 24 * 3600e3;
 export const MAX_FEEDS = 1000;
 const MAX_TAGS = 8;

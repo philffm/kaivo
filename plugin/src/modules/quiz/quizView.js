@@ -340,5 +340,3 @@ export async function openSavedQuiz(id) {
     startRun(quiz, missed.length ? missed : quiz.questions.map(q => q.id));
     return true;
 }
-
-export const __test = { close, viewResult, startRun };

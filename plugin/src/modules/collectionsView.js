@@ -6,7 +6,7 @@ import { trapFocus } from './sheet.js';
 import { iconEl } from './icons.js';
 import { syncTabbar } from './tabbar.js';
 import { makeReorderable, reorderGrip } from './reorder.js';
-import { confirmSheet, undoToast, flushUndo } from './confirmSheet.js';
+import { confirmSheet, undoToast } from './confirmSheet.js';
 import { createActionBar } from './actionBar.js';
 import StorageManager from './storageManager.js';
 import { paperDoi, doiUrl } from './paperInfo.js';
@@ -491,9 +491,6 @@ function openCreate(host, onCount) {
 let detailTab = 'sources';
 const pendingDeletes = new Set();   // collection ids hidden while their Undo toast runs (deleted when it runs out)
 
-/** Deletes every collection still waiting in its Undo window now (when the page goes away, and for tests). */
-export const flushCollectionsUndo = () => flushUndo();
-
 /** Status line + bar: "{a} of {n} sources checked". No sources → "No sources yet" and no bar. */
 function paintProgress(box, done, total) {
     box.textContent = '';
@@ -764,6 +761,3 @@ async function renderDetail(host, id, onCount) {
     paintTab();
     bar.refresh();
 }
-
-/** Forget which collection was open (after a language change or reset). */
-export function resetCollectionsView() { openId = ''; detailTab = 'sources'; }

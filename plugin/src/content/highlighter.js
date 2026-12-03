@@ -193,13 +193,6 @@ function hlRemoveFromStorage(id, { dismiss = false } = {}) {
   hlSend([{ op: dismiss ? 'dismiss' : 'remove', id }]);
 }
 
-/** Legacy text-based removal (kept for callers that only know the text). */
-export function removeAnnotationFromStorage(text, type = 'user') {
-  const compactText = (text || '').replace(/\s+/g, ' ').trim();
-  if (!compactText) return;
-  hlSend([{ op: 'removeText', text: compactText, type }]);
-}
-
 /** Remove every highlight of this page (context menu). The background works out the page from this tab, so tracking and content parameters match. */
 export function clearPageHighlights(done = () => {}) {
   hlSend([{ op: 'clearPage' }], () => done());
@@ -296,7 +289,6 @@ export function startAnnotationWatchers() {
     });
   }
 }
-
 
 // ── Restore ──────────────────────────────────────────────────────────────────
 
@@ -565,12 +557,6 @@ export function highlightFromSelectionOrText(text) {
   return range ? applyHighlightFromRange(range, clean) : null;
 }
 
-// Compatibility shim: callers that only have text (first match in the article).
-export function highlightTextOnPage(element, text, isGhost) {
-  if (isGhost) return applyGhostHighlights([text]);
-  return highlightFromSelectionOrText(text);
-}
-
 function hlReattach(id, range) {
   const entry = hlLive.get(id);
   if (!entry) return;
@@ -809,7 +795,6 @@ function hlJump(id) {
     setTimeout(() => CSS.highlights.delete('aish-flash'), 1400);
   } else if (el) { el.classList.add('aish-hl-flash'); setTimeout(() => el.classList.remove('aish-hl-flash'), 1400); }
 }
-
 
 /** Scroll to a passage of the page (an AI answer's source quote) and select it briefly. Returns true when found. */
 export function revealQuote(quote) {

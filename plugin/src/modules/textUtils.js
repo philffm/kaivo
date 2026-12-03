@@ -64,15 +64,6 @@ export function countSyllables(word) {
     return Math.max(1, count);
 }
 
-/** Normalize a title for comparison: lowercase, strip punctuation/whitespace noise. */
-export function normalizeTitle(title) {
-    return (title || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
 /** Normalize a URL for duplicate comparison: drop protocol, www, trailing slash, tracking params. */
 export function normalizeUrl(url) {
     try {
@@ -109,25 +100,6 @@ export function dedupeArticles(list) {
         if (score(a) > score(out[i])) out[i] = a;
     });
     return out;
-}
-
-/** Dice coefficient over word sets — cheap, good for short strings like titles. */
-export function diceCoefficient(aWords, bWords) {
-    const a = new Set(aWords);
-    const b = new Set(bWords);
-    if (a.size === 0 || b.size === 0) return 0;
-    let overlap = 0;
-    for (const w of a) if (b.has(w)) overlap++;
-    return (2 * overlap) / (a.size + b.size);
-}
-
-/** Jaccard similarity over two sets. */
-export function jaccard(aSet, bSet) {
-    if (aSet.size === 0 && bSet.size === 0) return 0;
-    let inter = 0;
-    for (const x of aSet) if (bSet.has(x)) inter++;
-    const union = aSet.size + bSet.size - inter;
-    return union === 0 ? 0 : inter / union;
 }
 
 /** Word-level k-shingles (default trigrams) for near-duplicate content checks. */

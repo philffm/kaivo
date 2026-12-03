@@ -37,56 +37,6 @@ export function storageGet(area, keys) {
 }
 
 /**
- * Promise-based storage set.
- * @param {'sync' | 'local'} area
- * @param {object} data
- * @returns {Promise<void>}
- */
-export function storageSet(area, data) {
-    return new Promise((resolve) => {
-        ext.storage[area].set(data, resolve);
-    });
-}
-
-/**
- * Promise-based storage remove.
- * @param {'sync' | 'local'} area
- * @param {string | string[]} keys
- * @returns {Promise<void>}
- */
-export function storageRemove(area, keys) {
-    return new Promise((resolve) => {
-        ext.storage[area].remove(keys, resolve);
-    });
-}
-
-/**
- * Promise-based storage clear.
- * @param {'sync' | 'local'} area
- * @returns {Promise<void>}
- */
-export function storageClear(area) {
-    return new Promise((resolve) => {
-        ext.storage[area].clear(resolve);
-    });
-}
-
-/**
- * Detect the current platform.
- * @returns {'chrome' | 'firefox' | 'safari' | 'unknown'}
- */
-export function detectPlatform() {
-    if (typeof browser !== 'undefined') {
-        // Firefox exposes `browser` globally; Safari does too inside
-        // Safari WebExtension contexts.
-        if (navigator.userAgent?.includes('Firefox')) return 'firefox';
-        if (navigator.userAgent?.includes('Safari')) return 'safari';
-        return 'firefox'; // safe fallback — non-Chrome browser
-    }
-    return 'chrome';
-}
-
-/**
  * Check whether the native `chrome.sidePanel` API is available.
  * Safari and Firefox do not support it.
  */
