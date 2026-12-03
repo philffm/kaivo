@@ -25,7 +25,7 @@ const n1 = await ns.add({ text: '  Ask Anna about the cap  ', tags: ['#todo', 'T
 assert.equal(n1.text, 'Ask Anna about the cap'); assert.deepEqual(n1.tags, ['todo', 'inflation'], 'hash removed, duplicates by case dropped');
 assert.equal(n1.kind, 'note'); assert.ok(/^n_/.test(n1.id)); assert.equal(n1.created, n1.updated);
 assert.deepEqual(store[SK.notesIndex].map((e) => e.id), [n1.id]); assert.equal(store[noteRecKey(n1.id)].text, 'Ask Anna about the cap');
-assert.equal((await ns.add({ text: 'x'.repeat(30000) })).text.length, N.MAX_TEXT, 'long text is capped');
+assert.equal((await ns.add({ text: 'x'.repeat(N.MAX_TEXT + 5000) })).text.length, N.MAX_TEXT, 'long text is capped');
 
 // parallel adds: nothing is lost from the index
 await Promise.all(Array.from({ length: 12 }, (_, i) => ns.add({ text: 'parallel ' + i })));

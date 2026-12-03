@@ -71,8 +71,27 @@ local fs = {
         assert(os.rename(p .. ".part", p))
     end,
     remove = function(p) os.remove(p) end,
+    ls = function(dir)
+        local out = {}
+        if lfs.attributes(dir, "mode") ~= "directory" then return out end
+        for name in lfs.dir(dir) do if name ~= "." and name ~= ".." then out[#out + 1] = name end end
+        return out
+    end,
     touch = function(p, t) pcall(lfs.touch, p, t, t) end,
 }
+
+-- what is being written by hand must also survive an empty battery: the new file is on the disk before it takes the old
+-- one's place
+local draftFs = setmetatable({
+    write = function(p, s)
+        local f = assert(io.open(p .. ".part", "wb"))
+        assert(f:write(s))
+        if ffiUtil.fsyncOpenedFile then ffiUtil.fsyncOpenedFile(f) end
+        assert(f:close())
+        assert(os.rename(p .. ".part", p))
+        if ffiUtil.fsyncDirectory then pcall(ffiUtil.fsyncDirectory, p) end
+    end,
+}, { __index = fs })
 
 -- KOReader makes one instance of a plugin for the file browser and one for each opened book. What must not differ
 -- between them lives here, once: the settings object (two copies would overwrite each other's changes), the PIN-unlocked
@@ -219,6 +238,12 @@ function AISH:addToMainMenu(menu_items)
                 text = _("Go to Kaivo folder"),
                 enabled_func = function() return lfs.attributes(self:outDir(), "mode") == "directory" end,
                 callback = function() self:goToFolder() end,
+            },
+            {
+                text = _("Drafts"),
+                help_text = _("Your Kaivo notes tagged #draft. Each is also a Markdown file in the folder Write inside the Kaivo folder; what you write goes to Kaivo at the next sync."),
+                enabled_func = function() return self:isConnected() end,
+                sub_item_table_func = function() return self:draftEntries() end,
             },
             {
                 text_func = function()
@@ -523,9 +548,88 @@ function AISH:connectManually(touchmenu)
     dialog:onShowKeyboard()
 end
 
+-- ── drafts (aishlib/drafts.lua) ─────────────────────────────────────────────
+function AISH:draftsDir() return self:outDir() .. "/Write" end
+function AISH:drafts(lib)
+    return require("aishlib.drafts").new({ lib = lib, dir = self:draftsDir(), fs = draftFs })
+end
+--- Files and notes brought together; a draft that is open in the editor waits.
+function AISH:reconcileDrafts(drafts, pulled)
+    local ok, res = pcall(function() return drafts.reconcile({ pulled = pulled, open = shared.editing_draft }) end)
+    if not ok then logger.err("Kaivo: drafts failed", res); return nil end
+    for __, f in ipairs(res.tooLong) do logger.warn("Kaivo: draft too long, not sent", f) end
+    for __, f in ipairs(res.conflicts) do logger.warn("Kaivo: draft changed in two places, copy", f) end
+    return res
+end
+
+function AISH:draftEntries()
+    local entries = { { text = _("New draft"), keep_menu_open = true, separator = true, callback = function(touchmenu) self:editDraft(nil, touchmenu) end } }
+    local lib = self:library()
+    for __, d in ipairs(self:drafts(lib).list()) do
+        entries[#entries + 1] = {
+            text = d.title, keep_menu_open = true,
+            callback = function(touchmenu) self:editDraft(d.id, touchmenu) end,
+            hold_callback = function(touchmenu) self:deleteDraft(d, touchmenu) end,
+        }
+    end
+    return entries
+end
+
+local function refreshDrafts(self, touchmenu)
+    if not (touchmenu and touchmenu.updateItems) then return end
+    touchmenu.item_table = self:draftEntries()
+    touchmenu:updateItems()
+end
+
+--- Saves a draft and counts it as waiting to be sent. → its id
+function AISH:saveDraft(id, text)
+    assert(not shared.syncing, "a sync is running")   -- the two would write over each other's list of changes
+    local lib = self:library()
+    id = self:drafts(lib).write(id, text)
+    lib.flush()
+    self.settings:saveSetting("pending", lib.pendingCount()); self:save()
+    return id
+end
+
+function AISH:editDraft(id, touchmenu)
+    if shared.syncing then notify(_("Wait until the sync has finished."), 3); return end
+    local text = id and self:drafts(self:library()).read(id) or ""
+    local dialog
+    shared.editing_draft = id or "new"   -- no sync while the editor is open
+    dialog = InputDialog:new{
+        title = _("Draft"),
+        input = text,
+        fullscreen = true, condensed = true, allow_newline = true, cursor_at_end = true, add_nav_bar = true,
+        save_callback = function(content)
+            local ok, saved = pcall(function() return self:saveDraft(id, content) end)
+            if not ok then logger.err("Kaivo: draft not saved", saved); return false, _("The draft could not be saved.") end
+            id = saved; shared.editing_draft = id
+            return true, _("Draft saved.")
+        end,
+        close_callback = function() shared.editing_draft = nil; refreshDrafts(self, touchmenu) end,
+    }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+
+function AISH:deleteDraft(d, touchmenu)
+    UIManager:show(ConfirmBox:new{
+        text = T(_("Delete the draft “%1” here and in Kaivo?"), d.title),
+        ok_text = _("Delete"),
+        ok_callback = function()
+            if shared.syncing then notify(_("Wait until the sync has finished."), 3); return end
+            local lib = self:library()
+            self:drafts(lib).delete(d.id)
+            lib.flush()
+            self.settings:saveSetting("pending", lib.pendingCount()); self:save()
+            refreshDrafts(self, touchmenu)
+        end,
+    })
+end
+
 function AISH:disconnect(touchmenu)
     UIManager:show(ConfirmBox:new{
-        text = _("Forget the login and the key of the Kaivo library on this reader?\n\nThe downloaded articles stay in the Kaivo folder; delete it in the file browser if you no longer want them."),
+        text = _("Forget the login and the key of the Kaivo library on this reader?\n\nThe downloaded articles and your drafts stay in the Kaivo folder; delete it in the file browser if you no longer want them."),
         ok_text = _("Disconnect"),
         ok_callback = function()
             local c, pw = self:conn(), self:secret("password")
@@ -703,6 +807,7 @@ function AISH:checkWipe()
 end
 
 function AISH:wipeAll()
+    pcall(function() ffiUtil.purgeDir(self:draftsDir()) end)   -- before the folder setting goes
     pcall(function()
         local lib = self:library()
         for __, f in ipairs(lib.files()) do self:removeArticle(f) end
@@ -877,7 +982,7 @@ end
 
 --- Wi-Fi on, or the reader woke up: a quiet sync when it is due (not while reading, not while locked by the PIN).
 function AISH:autoSync()
-    if not self:isConnected() or not self.settings:nilOrTrue("auto_sync") or shared.syncing or self:isLocked() then return end
+    if not self:isConnected() or not self.settings:nilOrTrue("auto_sync") or shared.syncing or shared.editing_draft or self:isLocked() then return end
     if self.ui and self.ui.document then return end
     if shared.failed and os.time() - shared.failed < AUTO_PAUSE then return end
     local last = self.settings:readSetting("last_sync")
@@ -893,6 +998,7 @@ function AISH:onResume() UIManager:scheduleIn(5, function() self:autoSync() end)
 function AISH:syncNow(words)
     if not self:isConnected() then notify(_("Connect the Kaivo library first (Tools → Kaivo library).")); return end
     if shared.syncing then return end
+    if shared.editing_draft then notify(_("Close the draft first."), 3); return end   -- the sync and the editor would write over each other
     if self:isLocked() then
         if self.quiet then self.quiet = false; return end   -- a background sync never asks
         return self:askPin(function() self:syncNow(words) end)
@@ -1101,6 +1207,8 @@ function AISH:pullAndWrite(store, meta, keys)
         local function lap(name) local now = os.time(); times[#times + 1] = name .. " " .. (now - clock) .. " s"; clock = now end
         self.cover_time, self.covers_drawn, self.covers_used = 0, 0, {}
         local lib = self:library(store)
+        local drafts = self:drafts(lib)
+        drafts.watch()
         lib.resetIfNewPlace(meta.salt)
         self:progress(_("Looking for changes…"))
         local shown = 0
@@ -1138,6 +1246,7 @@ function AISH:pullAndWrite(store, meta, keys)
         self:progress(_("Highlights and notes…"))
         local hl = self:reconcileAll(lib)
         local fromBooks = self.settings:isTrue("book_highlights") and self:syncBooks(lib) or nil
+        local drafted = self:reconcileDrafts(drafts, #res.failed == 0 and not res.waiting and not res.stopped)
         lib.flush()
         lap("highlights")
         if self.stop_requested then return self:stopped(_("Stopped. Changes made on this reader are sent at the next sync.")) end
@@ -1152,6 +1261,10 @@ function AISH:pullAndWrite(store, meta, keys)
             end, { seconds = seconds })
             logger.info("Kaivo: sent", sent.pushed, "changes; failed", #sent.failed, "; waiting", sent.waiting or 0)
             if sent.stopped or self.stop_requested then return self:stopped(T(_("Stopped. %1 changes made on this reader are sent at the next sync."), lib.pendingCount())) end
+        end
+        if sent.pushed > 0 or #drafts.copies > 0 then   -- what arrived is now agreed on; a copy kept during the push goes next time
+            local after = self:reconcileDrafts(drafts, false); lib.flush()
+            if drafted and after then for __, f in ipairs(after.conflicts) do drafted.conflicts[#drafted.conflicts + 1] = f end end
         end
         if self.fresh then   -- "Download everything again": what the reader changed is in Kaivo now; then start over
             self.fresh = nil
@@ -1194,6 +1307,12 @@ function AISH:pullAndWrite(store, meta, keys)
         end
         if fromBooks and fromBooks.new + fromBooks.changed + fromBooks.removed > 0 then
             text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
+        end
+        if drafted and #drafted.conflicts > 0 then
+            text = text .. "\n" .. T(_("%1 drafts were changed here and in Kaivo: both versions are kept."), #drafted.conflicts)
+        end
+        if drafted and #drafted.tooLong > 0 then
+            text = text .. "\n" .. T(_("%1 drafts are too long and were not sent."), #drafted.tooLong)
         end
         if fromBooks and fromBooks.received > 0 then
             text = text .. "\n" .. T(_("%1 comments from Kaivo are now notes in your books."), fromBooks.received)

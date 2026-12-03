@@ -11,7 +11,7 @@ import { SK, noteRecKey } from './storageKeys.js';
 import { withLock } from './articleLock.js';
 import { markDeleted } from './syncStampClient.js';
 
-export const MAX_TEXT = 20000, MAX_TAGS = 12;
+export const MAX_TEXT = 200000, MAX_TAGS = 12;   // drafts written on a reader are long; the reader's limit is the same (drafts.lua)
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const cleanTags = (tags) => {
     const seen = new Set(), out = [];

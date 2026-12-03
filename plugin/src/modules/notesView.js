@@ -175,11 +175,12 @@ async function removeHighlight(item) {
 
 function editor(item, inst) {
     const box = el('div', 'st-edit');
+    const draft = item.kind === 'note' && (item.tags || []).some((t) => String(t).toLowerCase() === 'draft');   // written as Markdown: a last line "#word" is text
     const ta = document.createElement('textarea'); ta.rows = 3; ta.className = 'st-ta'; ta.value = item.kind === 'note' ? item.text : (item.comment || '');
     ta.placeholder = item.kind === 'note' ? T('Write a note…') : T('Add a comment…'); ta.setAttribute('aria-label', ta.placeholder);
     const row = el('div', 'st-edit-row');
     const save = button(T('Save'), 'button-primary btn-sm', async () => {
-        const { text, tags } = splitTags(ta.value);
+        const { text, tags } = draft ? { text: ta.value.trim(), tags: [] } : splitTags(ta.value);
         if (item.kind === 'note') await store.update(item.id, { text: text || item.text, tags: tags.length ? tags : item.tags });
         else await store.setComment(item.id, { text, tags: tags.length ? tags : item.tags, url: item.url });
         inst.editing = ''; renderAll();
@@ -189,7 +190,9 @@ function editor(item, inst) {
     row.append(cancel, save);
     ta.addEventListener('keydown', (e) => { if (e.key === 'Escape') { inst.editing = ''; render(inst); } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') save.click(); });
     box.append(ta, row);
-    setTimeout(() => ta.focus(), 0);
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(window.innerHeight * 0.6, ta.scrollHeight + 2) + 'px'; };
+    ta.addEventListener('input', grow);
+    setTimeout(() => { grow(); ta.focus(); }, 0);
     return box;
 }
 

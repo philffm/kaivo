@@ -173,14 +173,20 @@ if phase == "plugin3" then
     assert(shown[#shown].text:find("Kaivo library: 2 articles", 1, true), "synced through the new login: " .. tostring(shown[#shown].text))
     -- lost: "Wipe device" in Nextcloud. The server refuses the login; the reader asks, deletes everything, confirms
     AISH._shared.secrets.password = "revoked"
+    assert(fsu.exists(home .. "/Kaivo/Write/Draft from the reader.md"))
     shown = {}
     fresh:syncNow()
     assert(fakeCalls[#fakeCalls - 1] == "wipe? revoked" and fakeCalls[#fakeCalls] == "wiped revoked", table.concat(fakeCalls, ", "))
-    assert(#fsu.ls(home .. "/Kaivo") == 0, "articles deleted")
+    assert(#fsu.ls(home .. "/Kaivo") == 0, "articles and drafts deleted")
     st = settingsStore[settingsFile]
     assert(not st.connection and not st.sealed and not st.master and not AISH._shared.secrets, "login, key and seal deleted")
     assert(not fsu.exists(work .. "/data/aish/index.json"), "library data deleted")
     assert(shown[#shown].text:find("Wipe device", 1, true))
+    -- "Disconnect", unlike a wipe, leaves what was written
+    fsu.mkdirp(home .. "/Kaivo/Write"); fsu.write(home .. "/Kaivo/Write/mine.md", "mine\n")
+    shown = {}
+    fresh:disconnect(); press("Disconnect")
+    assert(fsu.read(home .. "/Kaivo/Write/mine.md") == "mine\n", "drafts stay on disconnect")
     print("TEST plugin3 OK")
     os.exit(0)
 end
@@ -198,6 +204,7 @@ if phase == "plugin2" then
         if it.aish_id == "h-3" then h3 = it end
     end
     assert(ko and ko.note == "Edited in the browser.", "comment edited in the browser → note in the closed book: " .. tostring(ko and ko.note))
+    assert(fsu.read(home .. "/Kaivo/Write/Draft from the reader.md") == "Draft from the reader\n\nfinished in the browser\n", "the draft edited in the browser → its file")
     assert(not h3, "highlight deleted in the browser → gone from the book")
     local RCo = require("readcollection")
     local arch = {}; for f in pairs(RCo.coll["Kaivo · Archive"] or {}) do arch[#arch + 1] = f end
@@ -240,16 +247,16 @@ if phase == "plugin2" then
     os.exit(0)
 end
 local function entries() return menu.aish_library.sub_item_table_func() end
-assert(menu.aish_library and #entries() == 21, "menu")
-assert(entries()[5].text_func() == "Not connected")
+assert(menu.aish_library and #entries() == 22, "menu")
+assert(entries()[6].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 fsu.write(home .. "/aish-library.txt", "Here is my code:\naish-library://v1?k=webdav&u=" .. enc(os.getenv("AISH_URL")) .. "&n=phil&p=" .. enc("app pass/ü") .. "&r=" .. enc("My Library") .. "&w=" .. enc("orbit lemon tunnel paper river cloud") .. "\n")
-assert(#entries() == 22 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
+assert(#entries() == 23 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
 assert(fsu.exists(home .. "/aish-library.txt"), "looking for it removes nothing")
 local offered = entries()
 offered[1].callback()
-assert(#offered == 21 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
+assert(#offered == 22 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
 assert(last.kind == "info" and last.text:find("Kaivo library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
@@ -278,8 +285,8 @@ plugin:onAishOpenNewest()
 assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true), "newest unread opened")
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
-assert(entries()[5].text_func():find("2 articles"), "status line")
-assert(#entries() == 21, "connected: no offer for a code file")
+assert(entries()[6].text_func():find("2 articles"), "status line")
+assert(#entries() == 22, "connected: no offer for a code file")
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}
@@ -351,4 +358,20 @@ assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time == 0, "paused 
 AISH._shared.failed = os.time() - 301
 plugin:onNetworkConnected()
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time > 0, "synced again")
+-- a draft written on the reader: New draft → Save → the next sync takes it to Kaivo
+local draftMenu; for _, e in ipairs(entries()) do if e.text == "Drafts" then draftMenu = e end end
+shown = {}
+draftMenu.sub_item_table_func()[1].callback()
+local editor = shown[#shown]
+assert(editor.kind == "input" and editor.fullscreen and editor.save_callback, "a full-screen editor")
+assert(editor.save_callback("Draft from the reader\n\nsecond line"))
+local last = settingsStore[work .. "/settings/aish.lua"].last_sync.time
+plugin:onNetworkConnected()
+assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time == last, "no sync while a draft is open")
+editor.close_callback()
+local listed = draftMenu.sub_item_table_func()
+assert(#listed == 2 and listed[2].text == "Draft from the reader", "listed under its first line")
+plugin:syncNow()
+assert(fsu.read(home .. "/Kaivo/Write/Draft from the reader.md") == "Draft from the reader\n\nsecond line\n")
+assert(settingsStore[work .. "/settings/aish.lua"].last_sync.pending == 0, "the draft was sent")
 print("TEST plugin OK")

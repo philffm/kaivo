@@ -13,10 +13,11 @@ if (mode === 'edit') {
   await dev.area.set({ [noteRecKey(id)]: { ...rec, text: 'Edited in the browser.', updated: new Date().toISOString() } });
   await dev.area.set({ [SK.annotations]: anns().filter((a) => a.id !== 'h-3') });
   await dev.st.markDeleted('hl', ['h-3']); await dev.idle();
+  for (const [k, v] of [...dev.data]) if (k.startsWith(noteRecKey('')) && (v.tags || []).includes('draft')) await dev.area.set({ [k]: { ...v, text: 'Draft from the reader\n\nfinished in the browser', updated: new Date().toISOString() } });
   await dev.sync(place);
 }
 dev.save();
 const notes = {};
-for (const [k, v] of dev.data) if (k.startsWith('note:rec:') || k.startsWith(noteRecKey(''))) notes[v.id] = { text: v.text, highlightId: v.highlightId, kind: v.kind };
+for (const [k, v] of dev.data) if (k.startsWith('note:rec:') || k.startsWith(noteRecKey(''))) notes[v.id] = { text: v.text, highlightId: v.highlightId, kind: v.kind, tags: v.tags };
 const idx = dev.data.get(SK.articlesIndex) || [];
 console.log(JSON.stringify({ pulled: r1.pulled, annotations: anns(), notes, readAt: Object.fromEntries(idx.map((a) => [a.id, a.readAt || null])) }));

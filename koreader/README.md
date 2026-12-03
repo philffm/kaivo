@@ -61,6 +61,13 @@ When a note was changed on both sides since the last sync, the reader's wins.
 
 Feed stubs (feed items not summarized yet) are left out.
 
+## Drafts
+
+Kaivo notes tagged `#draft` are also Markdown files in `Kaivo/Write/`. **Kaivo library → Drafts** lists them and opens
+one in a full-screen editor (hold an entry to delete it here and in Kaivo). New `.md` files put into the folder become
+drafts too. A draft changed on the reader and elsewhere is kept twice; earlier texts of a file are in `Write/.history`.
+Disconnecting leaves the folder, "Wipe device" removes it. In the extension the drafts are under Notes.
+
 ## Install
 
 1. Copy the folder `aish.koplugin` into KOReader's `plugins` folder

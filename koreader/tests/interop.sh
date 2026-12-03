@@ -52,6 +52,9 @@ assert.equal(r.notes["c_" + ko.id].text, "Try it this week."); assert.equal(r.no
 assert.equal(r.notes["c_h-1"].text, "Matches chapter 3 - and chapter 5.", "comment edited on the reader");
 assert.equal(r.annotations.find((a) => a.id === "h-2").dismissed, true, "AI highlight removed on the reader: dismissed");
 assert(r.readAt["k-a1"], "opened on the reader: read"); assert(!r.readAt["k-a3"], "not opened: not read");
+const draft = Object.values(r.notes).find((n) => (n.tags || []).includes("draft"));
+assert(draft && draft.kind === "note", "the draft is a note in the browser, tagged draft");
+assert.equal(draft.text, "Draft from the reader\n\nsecond line");
 console.log("BROWSER SEES THE READER OK");
 ' "$work/report.json"
 node "$here/browser-step.mjs" "$work/place/browser.json" "$work/dav/My Library" edit > /dev/null

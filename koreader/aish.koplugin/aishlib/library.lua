@@ -170,6 +170,9 @@ function M.new(o)
         -- what belongs to a book on the reader is no article's: gather() and goneHighlights() need not read it
         if (typ == "hl" or typ == "note") and not rec.deleted and rec.values and type(rec.values.url) == "string"
                 and rec.values.url:sub(1, #books.HOST) == books.HOST then e.bk = true end
+        if typ == "note" and not rec.deleted and rec.values then   -- which notes are drafts (drafts.lua)
+            e.dr = (json.val(rec.values["tag:draft"]) and json.val(rec.values.kind) == "note") and true or false
+        end
         self.index[key] = e
     end
 
@@ -209,6 +212,12 @@ function M.new(o)
             if res then res.changed[rec.key] = true end
         else
             local merged, changedLocal, changedRemote = stamps.mergeRecord(mine, remote)
+            -- a note changed here and not sent wins over another text from elsewhere: that text is about to be written
+            -- over, here and on the server, and this is the one place that still holds it (drafts.lua keeps it)
+            if self.onLost and cur.dirty and cur.type == "note" and not merged.deleted and not remote.deleted then
+                local theirs = json.val(remote.values.text)
+                if type(theirs) == "string" and theirs ~= json.val((merged.values or {}).text) then self.onLost(rec.key, theirs) end
+            end
             if res and changedRemote and not cur.dirty then   -- nothing waited here, yet it goes back to the server
                 res.back, res.why = (res.back or 0) + 1, res.why or {}
                 why(merged, remote, res.why)
