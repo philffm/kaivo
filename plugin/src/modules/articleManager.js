@@ -86,6 +86,17 @@ export const currentHistoryTab = () => historyTab;
 /** Re-render the list for the active tab (Inbox = everything not archived). */
 export function renderTab() { renderArticles(tabList(historyTab)); }
 
+/** A tab leads back to the list, as in Feeds: close Graph / Analytics if one is covering it (the split layout shows them beside it). */
+function closeAltViews() {
+    if (wsActive()) return false;
+    const open = ['graphContainer', 'reportContainer'].map(id => document.getElementById(id)).filter(c => c && c.style.display === 'block');
+    if (!open.length) return false;
+    open.forEach(c => { c.style.display = 'none'; });
+    const list = document.getElementById('articleList');
+    if (list) list.style.display = 'block';
+    return true;
+}
+
 // One persistent bar (like Feeds' scope row): re-attached on every render, updated in place,
 // so the brand indicator slides between tabs instead of being rebuilt.
 let historyNav = null;
@@ -102,7 +113,12 @@ function buildTabs() {
             b.setAttribute('role', 'tab');
             b.dataset.tab = id;
             b.append(document.createElement('span'), Object.assign(document.createElement('span'), { className: 'history-tab-n tabbar-n' }));
-            b.addEventListener('click', () => { if (historyTab === id) return; historyTab = id; renderTab(); const f = document.getElementById('searchInput'); if (f && f.value.trim()) filterArticles(); });
+            b.addEventListener('click', () => {
+                const closed = closeAltViews();
+                if (historyTab === id && !closed) return;
+                historyTab = id; renderTab();
+                const f = document.getElementById('searchInput'); if (f && f.value.trim()) filterArticles();
+            });
             nav.appendChild(b);
         });
         historyNav = nav;
