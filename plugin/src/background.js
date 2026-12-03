@@ -1139,9 +1139,9 @@ const MESSAGE_HANDLERS = {
         ensureContent(sender.tab.id).then((ok) => sendResponse({ ok })).catch(() => sendResponse({ ok: false }));
         return true;
     } },
-    // "Open AISH" on our website (loader.js marks only that site): the toolbar popup, else the app in a tab next to it.
+    // "Open AISH" on our website (loader.js marks only that site): the toolbar popup, else the home page in a tab next to it.
     'aish:openFromSite': { from: 'page', check: (msg, sender) => isOwnSite(sender && (sender.url || (sender.tab && sender.tab.url))), run(msg, sender, sendResponse) {
-        const inTab = () => chrome.tabs.create({ url: chrome.runtime.getURL('popup.html?surface=tab'), index: sender.tab.index + 1, openerTabId: sender.tab.id });
+        const inTab = () => chrome.tabs.create({ url: chrome.runtime.getURL('home.html'), index: sender.tab.index + 1, openerTabId: sender.tab.id });
         Promise.resolve().then(() => chrome.action.openPopup({ windowId: sender.tab.windowId })).catch(inTab);
         sendResponse({ ok: true });
         return false;

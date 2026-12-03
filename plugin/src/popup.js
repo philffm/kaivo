@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // ── Open in new tab (full page) ────────────────────────────────────
+    // ── Open in new tab: the home page ─────────────────────────────────
     const openTabBtn = document.getElementById('openTabButton');
     if (openTabBtn) {
         if (surface === 'tab') openTabBtn.hidden = true;
@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const label = T('Open in new tab');
             openTabBtn.title = label; openTabBtn.setAttribute('aria-label', label);
             openTabBtn.addEventListener('click', async () => {
-                const url = chrome.runtime.getURL('popup.html') + '?surface=tab';
+                const url = chrome.runtime.getURL('home.html');
                 try { await chrome.tabs.create({ url }); } catch (_) { window.open(url, '_blank', 'noopener'); }
                 if (surface === 'popup') window.close();
             });
