@@ -3,6 +3,7 @@
 // theme and width are the reader's choice and are remembered. Stored page HTML is untrusted — cleaned before display.
 import { bootPage } from './modules/pageBoot.js';
 import { T } from './modules/feedI18n.js';
+import { setIconLabel } from './modules/icons.js';
 import { escapeHtml, cleanUntrustedHtml, countWords } from './modules/textUtils.js';
 import { withQuestions } from './modules/conversation.js';
 import { fetchAnnotationsForArticle } from './modules/annotationExporter.js';
@@ -183,7 +184,11 @@ function wireHighlights() {
   const pop = document.createElement('div');
   pop.className = 'rp-pop'; pop.setAttribute('role', 'toolbar'); pop.hidden = true;
   const act = document.createElement('button'); act.type = 'button'; act.className = 'button-primary btn-sm';
-  pop.appendChild(act); document.body.appendChild(pop);
+  const keep = document.createElement('button'); keep.type = 'button'; keep.className = 'button-primary btn-sm rp-keep'; keep.hidden = true;
+  setIconLabel(keep, 'star', T('Keep'));
+  pop.append(keep, act); document.body.appendChild(pop);
+  /** An AI suggestion offers both: keep it, or dismiss it (the quieter of the two). */
+  const offer = (words, suggestion = false) => { keep.hidden = !suggestion; act.className = (suggestion ? 'button-secondary' : 'button-primary') + ' btn-sm'; act.textContent = words; };
   let pending = null;   // { kind: 'add', range } | { kind: 'remove', n }
   const hide = () => { pop.hidden = true; pending = null; };
   const rectOf = (r) => (typeof r.getBoundingClientRect === 'function' ? r.getBoundingClientRect() : { left: 0, top: 0, width: 0, bottom: 0 });
@@ -199,7 +204,7 @@ function wireHighlights() {
   const updateSel = () => {
     const root = content(), range = root && selectionIn(root);
     if (btn) { btn.disabled = !range; btn.hidden = false; }
-    if (range) { pending = { kind: 'add', range: range.cloneRange() }; act.textContent = T('Highlight'); place(rectOf(range)); }
+    if (range) { pending = { kind: 'add', range: range.cloneRange() }; offer(T('Highlight')); place(rectOf(range)); }
     else if (pending && pending.kind === 'add') hide();
   };
   let timer = 0;
@@ -209,12 +214,13 @@ function wireHighlights() {
     const mk = e.target.closest && e.target.closest('.rp-page mark[data-hl-n]');
     if (mk && window.getSelection().isCollapsed) {
       const n = Number(mk.dataset.hlN), ghost = mk.dataset.hlType === 'ghost';
-      pending = { kind: 'remove', n }; act.textContent = ghost ? T('Dismiss highlight') : T('Remove highlight'); place(rectOf(mk));
+      pending = { kind: 'remove', n }; offer(ghost ? T('Dismiss') : T('Remove highlight'), ghost); place(rectOf(mk));
     } else if (pending && pending.kind === 'remove') hide();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { hide(); } });
   window.addEventListener('scroll', () => { if (!pop.hidden) { if (pending && pending.kind === 'add') updateSel(); else hide(); } }, { passive: true });
   pop.addEventListener('mousedown', (e) => e.preventDefault());   // keeps the selection
+  keep.addEventListener('click', () => { if (pending && pending.kind === 'remove') { const n = pending.n; done(() => hl.keep(document, n)); } });
   act.addEventListener('click', () => { if (!pending) return; pending.kind === 'add' ? doAdd(pending.range) : doRemove(pending.n); });
   if (btn) {
     setText(btn, T('Highlight')); btn.disabled = true;

@@ -15,6 +15,7 @@ store['hl:schema'] = 2;
 store['hl:page:' + key] = [
   { url: key, text: 'important sentence here', type: 'user', timestamp: stamp },                                   // old record: no id
   { id: 'hl_ghost1', url: key, text: 'second passage of the article', type: 'ghost', timestamp: stamp },
+  { id: 'hl_ghost2', url: key, text: 'more words follow', type: 'ghost', timestamp: stamp },
 ];
 const art = { id: 'a1', url, title: 'Hello', timestamp: stamp, summary: '<p>Short summary</p>', content: '<h2>One</h2><p>An important sentence here and more words follow.</p><p>The second passage of the article is here, plus a third sentence to mark.</p>' };
 store['articles:index'] = [{ id: 'a1', url, title: art.title, timestamp: art.timestamp }];
@@ -53,7 +54,8 @@ assert(addBtn.disabled, 'no highlight from the summary');
 w.getSelection().removeAllRanges();
 
 // remove: click the new highlight, confirm
-const act = () => d.querySelector('.rp-pop button');
+const act = () => d.querySelector('.rp-pop button:not(.rp-keep)');
+const keep = () => d.querySelector('.rp-pop .rp-keep');
 d.querySelector(`mark[data-hl-id="${added.id}"]`).click(); await tick(20);
 assert(!d.querySelector('.rp-pop').hidden, 'popover next to the highlight');
 act().click(); await tick(80);
@@ -62,8 +64,15 @@ assert(!list.some((h) => h.id === added.id), 'removed from the store');
 assert(sent.some((m) => m.action === 'syncHlDeleted' && m.ids.includes(added.id)), 'the worker is told, so sync does not bring it back');
 assert(!d.querySelector(`mark[data-hl-id="${added.id}"]`) && d.querySelector('.rp-content').textContent.includes('third sentence'), 'text stays, mark gone');
 
+// an AI highlight is taken over as one's own
+d.querySelector('mark[data-hl-id="hl_ghost2"]').click(); await tick(20); keep().click(); await tick(80);
+const kept = (await hls()).find((h) => h.id === 'hl_ghost2');
+assert(kept && kept.type === 'user' && !kept.dismissed, 'kept as a highlight of one\'s own');
+assert.equal(d.querySelector('mark[data-hl-id="hl_ghost2"]').dataset.hlType, 'user', 'and drawn as one at once');
+d.querySelector('mark[data-hl-id="hl_ghost2"]').click(); await tick(20); assert(keep().hidden && /Remove/.test(act().textContent), 'now it is removed like any other'); d.body.click(); await tick(20);
+
 // an AI highlight is dismissed, not removed
-d.querySelector('mark[data-hl-type="ghost"]').click(); await tick(20); act().click(); await tick(80);
+d.querySelector('mark[data-hl-type="ghost"]').click(); await tick(20); assert(!keep().hidden && /Keep/.test(keep().textContent) && /Dismiss/.test(act().textContent), 'an AI highlight offers both'); act().click(); await tick(80);
 const g = (await createHighlightStore({ storage: chrome.storage.local }).forPage(key)).find((h) => h.id === 'hl_ghost1');
 assert(g && g.dismissed, 'ghost kept as dismissed');
 assert(!sent.some((m) => m.action === 'syncHlDeleted' && m.ids.includes('hl_ghost1')), 'a dismissal is not a deletion');

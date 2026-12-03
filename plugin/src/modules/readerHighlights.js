@@ -97,6 +97,15 @@ export function createReaderHighlights({ store, annotations, page, tell = () => 
       try { await store.apply([{ op: 'add', hl: ann }]); } catch (e) { unwrapMarks(marks); annotations.pop(); throw e; }
       return ann;
     },
+    /** Takes AI suggestion number n over as one's own highlight, as "Keep" does on the website. → false when it is none. */
+    async keep(root, n) {
+      const ann = annotations[n]; if (!ann || ann._gone || ann.type !== 'ghost') return false;
+      const which = ann.id ? { id: ann.id, page: key } : { text: ann.text, type: 'ghost', page: ann.url };
+      await store.apply([{ op: 'patch', ...which, patch: { type: 'user' } }]);
+      ann.type = 'user';
+      for (const mk of marksOf(root, n)) mk.setAttribute('data-hl-type', 'user');
+      return true;
+    },
     /** Removes highlight number n (user) or dismisses it (AI). */
     /** root: any element or the document that holds the marks. */
     async remove(root, n) {

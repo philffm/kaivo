@@ -87,6 +87,9 @@ body { transition: padding-inline-end var(--duration-base) var(--easing-standard
 /* highlights: the popover next to a selection or a highlight, and the highlights the reader can click */
 .rp-pop { position: fixed; z-index: 45; box-shadow: var(--shadow-modal); border-radius: var(--radius-md); }
 .rp-pop[hidden] { display: none; }
+.rp-pop { display: flex; gap: 4px; }
+.rp-pop > button { display: inline-flex; align-items: center; gap: 6px; margin: 0; width: auto; white-space: nowrap; }
+.rp-pop > button[hidden] { display: none; }
 .rp-page mark[data-hl-n] { cursor: pointer; }
 .rp-page mark[data-hl-type='ghost'] { background: var(--rp-mark-ghost) !important; }
 
