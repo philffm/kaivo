@@ -89,6 +89,8 @@ body { transition: padding-inline-end var(--duration-base) var(--easing-standard
 .rp-pop[hidden] { display: none; }
 /* a solid plate: it lies over the article's own words, nothing may show through */
 .rp-pop { display: flex; gap: 4px; padding: 4px; background: var(--rp-bg); border: 1px solid var(--rp-line); }
+/* flat accent: the gradient's dark-theme end is under 4.5:1 with this small text */
+.rp-pop > .button-primary, .rp-pop > .button-primary:hover { background: var(--color-accent-bg); color: var(--color-accent-fg); }
 .rp-pop > .button-secondary, .rp-pop > .button-secondary:hover { background: var(--rp-bg); color: var(--rp-text); border: 1px solid var(--rp-line); box-shadow: none; }
 .rp-pop > .button-secondary:hover { background: color-mix(in srgb, var(--rp-text) 12%, var(--rp-bg)); }
 .rp-pop > button { display: inline-flex; align-items: center; gap: 6px; margin: 0; width: auto; white-space: nowrap; }
