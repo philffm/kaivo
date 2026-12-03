@@ -1,6 +1,128 @@
 {
   "app": {
     "semantic": {
+      "color": {
+        "color-bg-page": {
+          "$value": "{app.semantic.surface.bg-page}",
+          "$description": "The page behind everything. The new name for --bg-page (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-sheet": {
+          "$value": "{app.semantic.surface.surface-sheet}",
+          "$description": "Opaque plate of sheets, menus and popovers. The new name for --surface-sheet (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-bar": {
+          "$value": "{app.semantic.surface.surface-bar}",
+          "$description": "Bars at the edge of a window. The new name for --surface-bar (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-field": {
+          "$value": "{app.semantic.surface.surface-field}",
+          "$description": "Input fields. The new name for --surface-field (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-glass-card": {
+          "$value": "{app.semantic.surface.glass-card}",
+          "$description": "Translucent card on the page; never for anything floating over content. The new name for --glass-card (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-glass-field": {
+          "$value": "{app.semantic.surface.glass-input}",
+          "$description": "Translucent field or hover plate on the page. The new name for --glass-input (ADR 0006).",
+          "$type": "color"
+        },
+        "color-bg-inverse": {
+          "$value": "{app.semantic.inverse.surface-inverse}",
+          "$description": "Inverse bar, like a native text menu. The new name for --surface-inverse (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-default": {
+          "$value": "{app.semantic.text.text-primary}",
+          "$description": "Body text and headings. The new name for --text-primary (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-secondary": {
+          "$value": "{app.semantic.text.text-secondary}",
+          "$description": "Supporting text. The new name for --text-secondary (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-muted": {
+          "$value": "{app.semantic.text.text-muted}",
+          "$description": "Metadata and hints. The new name for --text-muted (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-link": {
+          "$value": "{app.semantic.text.text-link}",
+          "$description": "Links. The new name for --text-link (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-inverse": {
+          "$value": "{app.semantic.inverse.text-inverse}",
+          "$description": "Text on an inverse background. The new name for --text-inverse (ADR 0006).",
+          "$type": "color"
+        },
+        "color-fg-accent": {
+          "$value": "{app.semantic.accent.accent}",
+          "$description": "Accent used as text or icon colour. The new name for --accent (ADR 0006).",
+          "$type": "color"
+        },
+        "color-accent-bg": {
+          "$value": "{app.semantic.accent.accent}",
+          "$description": "Accent fill of primary actions and selection. The new name for --accent (ADR 0006).",
+          "$type": "color"
+        },
+        "color-accent-fg": {
+          "$value": "{app.semantic.accent.on-accent}",
+          "$description": "Text and icons on the accent fill. The new name for --on-accent (ADR 0006).",
+          "$type": "color"
+        },
+        "color-accent-bg-subtle": {
+          "$value": "{app.semantic.accent.accent-subtle}",
+          "$description": "Faintest accent tint behind content. The new name for --accent-subtle (ADR 0006).",
+          "$type": "color"
+        },
+        "color-accent-bg-soft": {
+          "$value": "{app.semantic.accent.accent-soft}",
+          "$description": "Accent tint of a chosen or hovered item. The new name for --accent-soft (ADR 0006).",
+          "$type": "color"
+        },
+        "color-border-default": {
+          "$value": "{app.semantic.outline.outline}",
+          "$description": "Borders and dividers. The new name for --outline (ADR 0006).",
+          "$type": "color"
+        },
+        "color-border-subtle": {
+          "$value": "{app.semantic.outline.outline-soft}",
+          "$description": "Quiet dividers. The new name for --outline-soft (ADR 0006).",
+          "$type": "color"
+        },
+        "color-border-strong": {
+          "$value": "{app.semantic.outline.outline-strong}",
+          "$description": "Borders that must be seen. The new name for --outline-strong (ADR 0006).",
+          "$type": "color"
+        },
+        "color-danger-bg": {
+          "$value": "{app.semantic.feedback.danger}",
+          "$description": "Fill of destructive or failed states. The new name for --danger (ADR 0006).",
+          "$type": "color"
+        },
+        "color-danger-fg": {
+          "$value": "{app.semantic.feedback.danger-text}",
+          "$description": "Error and delete text. The new name for --danger-text (ADR 0006).",
+          "$type": "color"
+        },
+        "color-success-bg": {
+          "$value": "{app.semantic.feedback.ok}",
+          "$description": "Fill of success states. The new name for --ok (ADR 0006).",
+          "$type": "color"
+        },
+        "color-warning-bg": {
+          "$value": "{app.semantic.feedback.warn}",
+          "$description": "Fill of warnings. The new name for --warn (ADR 0006).",
+          "$type": "color"
+        }
+      },
       "scale": {
         "radius-xs": {
           "$type": "dimension",

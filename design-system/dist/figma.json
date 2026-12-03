@@ -2414,6 +2414,38 @@
      "a": 1
     }
    },
+   "alpha/accent-600-10": {
+    "aish": {
+     "r": 37,
+     "g": 99,
+     "b": 235,
+     "a": 0.1
+    },
+    "graphite": {
+     "r": 70,
+     "g": 68,
+     "b": 63,
+     "a": 0.1
+    },
+    "kaivo": {
+     "r": 15,
+     "g": 102,
+     "b": 117,
+     "a": 0.1
+    },
+    "koru": {
+     "r": 31,
+     "g": 122,
+     "b": 90,
+     "a": 0.1
+    },
+    "viola": {
+     "r": 98,
+     "g": 51,
+     "b": 232,
+     "a": 0.1
+    }
+   },
    "alpha/accent-600-5": {
     "aish": {
      "r": 37,
@@ -2476,38 +2508,6 @@
      "g": 51,
      "b": 232,
      "a": 0.08
-    }
-   },
-   "alpha/accent-600-10": {
-    "aish": {
-     "r": 37,
-     "g": 99,
-     "b": 235,
-     "a": 0.1
-    },
-    "graphite": {
-     "r": 70,
-     "g": 68,
-     "b": 63,
-     "a": 0.1
-    },
-    "kaivo": {
-     "r": 15,
-     "g": 102,
-     "b": 117,
-     "a": 0.1
-    },
-    "koru": {
-     "r": 31,
-     "g": 122,
-     "b": 90,
-     "a": 0.1
-    },
-    "viola": {
-     "r": 98,
-     "g": 51,
-     "b": 232,
-     "a": 0.1
     }
    },
    "alpha/accent-600-12": {
@@ -2732,6 +2732,38 @@
      "g": 240,
      "b": 248,
      "a": 0.96
+    }
+   },
+   "alpha/accent-400-14": {
+    "aish": {
+     "r": 96,
+     "g": 165,
+     "b": 250,
+     "a": 0.14
+    },
+    "graphite": {
+     "r": 140,
+     "g": 137,
+     "b": 130,
+     "a": 0.14
+    },
+    "kaivo": {
+     "r": 63,
+     "g": 166,
+     "b": 179,
+     "a": 0.14
+    },
+    "koru": {
+     "r": 92,
+     "g": 201,
+     "b": 160,
+     "a": 0.14
+    },
+    "viola": {
+     "r": 139,
+     "g": 104,
+     "b": 255,
+     "a": 0.14
     }
    },
    "alpha/accent-400-5": {
@@ -2990,38 +3022,6 @@
      "a": 0.18
     }
    },
-   "alpha/accent-400-14": {
-    "aish": {
-     "r": 96,
-     "g": 165,
-     "b": 250,
-     "a": 0.14
-    },
-    "graphite": {
-     "r": 140,
-     "g": 137,
-     "b": 130,
-     "a": 0.14
-    },
-    "kaivo": {
-     "r": 63,
-     "g": 166,
-     "b": 179,
-     "a": 0.14
-    },
-    "koru": {
-     "r": 92,
-     "g": 201,
-     "b": 160,
-     "a": 0.14
-    },
-    "viola": {
-     "r": 139,
-     "g": 104,
-     "b": 255,
-     "a": 0.14
-    }
-   },
    "alpha/accent-400-26": {
     "aish": {
      "r": 96,
@@ -3246,6 +3246,38 @@
      "a": 0.3
     }
    },
+   "alpha/postil-accent-10": {
+    "aish": {
+     "r": 0,
+     "g": 51,
+     "b": 204,
+     "a": 0.1
+    },
+    "graphite": {
+     "r": 31,
+     "g": 29,
+     "b": 26,
+     "a": 0.1
+    },
+    "kaivo": {
+     "r": 10,
+     "g": 70,
+     "b": 80,
+     "a": 0.1
+    },
+    "koru": {
+     "r": 20,
+     "g": 98,
+     "b": 74,
+     "a": 0.1
+    },
+    "viola": {
+     "r": 63,
+     "g": 27,
+     "b": 166,
+     "a": 0.1
+    }
+   },
    "alpha/postil-accent-5": {
     "aish": {
      "r": 0,
@@ -3308,38 +3340,6 @@
      "g": 27,
      "b": 166,
      "a": 0.08
-    }
-   },
-   "alpha/postil-accent-10": {
-    "aish": {
-     "r": 0,
-     "g": 51,
-     "b": 204,
-     "a": 0.1
-    },
-    "graphite": {
-     "r": 31,
-     "g": 29,
-     "b": 26,
-     "a": 0.1
-    },
-    "kaivo": {
-     "r": 10,
-     "g": 70,
-     "b": 80,
-     "a": 0.1
-    },
-    "koru": {
-     "r": 20,
-     "g": 98,
-     "b": 74,
-     "a": 0.1
-    },
-    "viola": {
-     "r": 63,
-     "g": 27,
-     "b": 166,
-     "a": 0.1
     }
    },
    "alpha/postil-accent-12": {
@@ -3598,6 +3598,38 @@
      "a": 0.96
     }
    },
+   "alpha/postil-accent-dark-10": {
+    "aish": {
+     "r": 173,
+     "g": 198,
+     "b": 255,
+     "a": 0.1
+    },
+    "graphite": {
+     "r": 213,
+     "g": 211,
+     "b": 207,
+     "a": 0.1
+    },
+    "kaivo": {
+     "r": 168,
+     "g": 221,
+     "b": 227,
+     "a": 0.1
+    },
+    "koru": {
+     "r": 195,
+     "g": 235,
+     "b": 219,
+     "a": 0.1
+    },
+    "viola": {
+     "r": 205,
+     "g": 189,
+     "b": 255,
+     "a": 0.1
+    }
+   },
    "alpha/postil-accent-dark-5": {
     "aish": {
      "r": 173,
@@ -3660,38 +3692,6 @@
      "g": 189,
      "b": 255,
      "a": 0.08
-    }
-   },
-   "alpha/postil-accent-dark-10": {
-    "aish": {
-     "r": 173,
-     "g": 198,
-     "b": 255,
-     "a": 0.1
-    },
-    "graphite": {
-     "r": 213,
-     "g": 211,
-     "b": 207,
-     "a": 0.1
-    },
-    "kaivo": {
-     "r": 168,
-     "g": 221,
-     "b": 227,
-     "a": 0.1
-    },
-    "koru": {
-     "r": 195,
-     "g": 235,
-     "b": 219,
-     "a": 0.1
-    },
-    "viola": {
-     "r": 205,
-     "g": 189,
-     "b": 255,
-     "a": 0.1
     }
    },
    "alpha/postil-accent-dark-12": {
@@ -4446,6 +4446,1366 @@
     "graphite-contrast-dark"
    ],
    "vars": {
+    "color/color-bg-page": {
+     "codeSyntax": "var(--color-bg-page)",
+     "description": "The page behind everything. The new name for --bg-page (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "surface/page-light"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/100"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/950"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-100"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-950"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "surface/page-light"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/night-950"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      }
+     }
+    },
+    "color/color-bg-sheet": {
+     "codeSyntax": "var(--color-bg-sheet)",
+     "description": "Opaque plate of sheets, menus and popovers. The new name for --surface-sheet (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "surface/sheet-light"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "surface/sheet-dark"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/150"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/850"
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "surface/sheet-dark"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-150"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-850"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "surface/sheet-light"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "surface/sheet-dark"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "surface/sheet-light"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "surface/sheet-dark"
+      }
+     }
+    },
+    "color/color-bg-bar": {
+     "codeSyntax": "var(--color-bg-bar)",
+     "description": "Bars at the edge of a window. The new name for --surface-bar (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/50"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/900"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-50"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-900"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/night-950"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      }
+     }
+    },
+    "color/color-bg-field": {
+     "codeSyntax": "var(--color-bg-field)",
+     "description": "Input fields. The new name for --surface-field (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "neutral/150"
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.08
+       }
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/150"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/850"
+      },
+      "contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.08
+       }
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-150"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-850"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "neutral/150"
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.08
+       }
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "neutral/150"
+      },
+      "graphite-contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.08
+       }
+      }
+     }
+    },
+    "color/color-bg-glass-card": {
+     "codeSyntax": "var(--color-bg-glass-card)",
+     "description": "Translucent card on the page; never for anything floating over content. The new name for --glass-card (ADR 0006).",
+     "modes": {
+      "light": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.06
+       }
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/50"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/900"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-50"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-900"
+      },
+      "graphite": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.06
+       }
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      }
+     }
+    },
+    "color/color-bg-glass-field": {
+     "codeSyntax": "var(--color-bg-glass-field)",
+     "description": "Translucent field or hover plate on the page. The new name for --glass-input (ADR 0006).",
+     "modes": {
+      "light": {
+       "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.04
+       }
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      },
+      "postil": {
+       "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.04
+       }
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/850"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "postil-tint": {
+       "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.04
+       }
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-850"
+      },
+      "graphite": {
+       "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.04
+       }
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      }
+     }
+    },
+    "color/color-bg-inverse": {
+     "codeSyntax": "var(--color-bg-inverse)",
+     "description": "Inverse bar, like a native text menu. The new name for --surface-inverse (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "slate/900"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "slate/900"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "slate/900"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "mono/slate-900"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/slate-150"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "slate/900"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      }
+     }
+    },
+    "color/color-fg-default": {
+     "codeSyntax": "var(--color-fg-default)",
+     "description": "Body text and headings. The new name for --text-primary (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "slate/900"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "sepia/900"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/100"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "sepia/900"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "bone/100"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "mono/slate-900"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/slate-150"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      }
+     }
+    },
+    "color/color-fg-secondary": {
+     "codeSyntax": "var(--color-fg-secondary)",
+     "description": "Supporting text. The new name for --text-secondary (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "slate/700"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "slate/350"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "sepia/700"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/300"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "sepia/700"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "bone/300"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "mono/slate-700"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/slate-350"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      }
+     }
+    },
+    "color/color-fg-muted": {
+     "codeSyntax": "var(--color-fg-muted)",
+     "description": "Metadata and hints. The new name for --text-muted (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "slate/550"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "slate/400"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "sepia/550"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/400"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "slate/150"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "sepia/550"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "bone/400"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "mono/slate-550"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/slate-400"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "mono/slate-850"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "mono/slate-150"
+      }
+     }
+    },
+    "color/color-fg-link": {
+     "codeSyntax": "var(--color-fg-link)",
+     "description": "Links. The new name for --text-link (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "accent/700"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "accent/300"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "cocoa/700"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/200"
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark-text"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/accent"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/accent-dark"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "accent/700"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "accent/300"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "accent/contrast"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark-text"
+      }
+     }
+    },
+    "color/color-fg-inverse": {
+     "codeSyntax": "var(--color-fg-inverse)",
+     "description": "Text on an inverse background. The new name for --text-inverse (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "mono/night-950"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "night/950"
+      }
+     }
+    },
+    "color/color-fg-accent": {
+     "codeSyntax": "var(--color-fg-accent)",
+     "description": "Accent used as text or icon colour. The new name for --accent (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "accent/600"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "accent/400"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "cocoa/600"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/200"
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/accent"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/accent-dark"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "accent/600"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "accent/400"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "accent/contrast"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark"
+      }
+     }
+    },
+    "color/color-accent-bg": {
+     "codeSyntax": "var(--color-accent-bg)",
+     "description": "Accent fill of primary actions and selection. The new name for --accent (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "accent/600"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "accent/400"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "cocoa/600"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "bone/200"
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/accent"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/accent-dark"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "accent/600"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "accent/400"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "accent/contrast"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "accent/contrast-dark"
+      }
+     }
+    },
+    "color/color-accent-fg": {
+     "codeSyntax": "var(--color-accent-fg)",
+     "description": "Text and icons on the accent fill. The new name for --on-accent (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "accent/950"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/950"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-950"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "accent/950"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "black"
+      }
+     }
+    },
+    "color/color-accent-bg-subtle": {
+     "codeSyntax": "var(--color-accent-bg-subtle)",
+     "description": "Faintest accent tint behind content. The new name for --accent-subtle (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "accent/50"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/150"
+      },
+      "postil-dark": {
+       "value": {
+        "r": 207,
+        "g": 203,
+        "b": 193,
+        "a": 0.1
+       }
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-150"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "alpha/postil-accent-dark-10"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "accent/50"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "accent/50"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      }
+     }
+    },
+    "color/color-accent-bg-soft": {
+     "codeSyntax": "var(--color-accent-bg-soft)",
+     "description": "Accent tint of a chosen or hovered item. The new name for --accent-soft (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Brand",
+       "name": "alpha/accent-600-10"
+      },
+      "dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "postil": {
+       "value": {
+        "r": 63,
+        "g": 60,
+        "b": 55,
+        "a": 0.1
+       }
+      },
+      "postil-dark": {
+       "value": {
+        "r": 207,
+        "g": 203,
+        "b": 193,
+        "a": 0.1
+       }
+      },
+      "contrast-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "alpha/postil-accent-10"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "alpha/postil-accent-dark-10"
+      },
+      "graphite": {
+       "alias": "Brand",
+       "name": "alpha/accent-600-10"
+      },
+      "graphite-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      },
+      "graphite-contrast": {
+       "alias": "Brand",
+       "name": "alpha/accent-contrast-10"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Brand",
+       "name": "alpha/accent-400-14"
+      }
+     }
+    },
+    "color/color-border-default": {
+     "codeSyntax": "var(--color-border-default)",
+     "description": "Borders and dividers. The new name for --outline (ADR 0006).",
+     "modes": {
+      "light": {
+       "value": {
+        "r": 100,
+        "g": 116,
+        "b": 139,
+        "a": 0.25
+       }
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.1
+       }
+      },
+      "postil": {
+       "value": {
+        "r": 26,
+        "g": 25,
+        "b": 23,
+        "a": 0.16
+       }
+      },
+      "postil-dark": {
+       "value": {
+        "r": 228,
+        "g": 225,
+        "b": 217,
+        "a": 0.14
+       }
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      },
+      "postil-tint": {
+       "value": {
+        "r": 26,
+        "g": 25,
+        "b": 23,
+        "a": 0.16
+       }
+      },
+      "postil-tint-dark": {
+       "value": {
+        "r": 228,
+        "g": 225,
+        "b": 217,
+        "a": 0.14
+       }
+      },
+      "graphite": {
+       "value": {
+        "r": 123,
+        "g": 120,
+        "b": 116,
+        "a": 0.25
+       }
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.1
+       }
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "black"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "white"
+      }
+     }
+    },
+    "color/color-border-subtle": {
+     "codeSyntax": "var(--color-border-subtle)",
+     "description": "Quiet dividers. The new name for --outline-soft (ADR 0006).",
+     "modes": {
+      "light": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      },
+      "postil": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "postil-dark": {
+       "value": {
+        "r": 228,
+        "g": 225,
+        "b": 217,
+        "a": 0.08
+       }
+      },
+      "contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      },
+      "postil-tint": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "postil-tint-dark": {
+       "value": {
+        "r": 228,
+        "g": 225,
+        "b": 217,
+        "a": 0.08
+       }
+      },
+      "graphite": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      },
+      "graphite-contrast": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.55
+       }
+      },
+      "graphite-contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.05
+       }
+      }
+     }
+    },
+    "color/color-border-strong": {
+     "codeSyntax": "var(--color-border-strong)",
+     "description": "Borders that must be seen. The new name for --outline-strong (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "neutral/250"
+      },
+      "dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.12
+       }
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "paper/300"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "char/700"
+      },
+      "contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.12
+       }
+      },
+      "postil-tint": {
+       "alias": "Brand",
+       "name": "postil/paper-300"
+      },
+      "postil-tint-dark": {
+       "alias": "Brand",
+       "name": "postil/char-700"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "neutral/250"
+      },
+      "graphite-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.12
+       }
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "neutral/250"
+      },
+      "graphite-contrast-dark": {
+       "value": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.12
+       }
+      }
+     }
+    },
+    "color/color-danger-bg": {
+     "codeSyntax": "var(--color-danger-bg)",
+     "description": "Fill of destructive or failed states. The new name for --danger (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "red/600"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "red/600"
+      }
+     }
+    },
+    "color/color-danger-fg": {
+     "codeSyntax": "var(--color-danger-fg)",
+     "description": "Error and delete text. The new name for --danger-text (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "red/700"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "red/700"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "red/700"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "red/700"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "red/700"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "red/300"
+      }
+     }
+    },
+    "color/color-success-bg": {
+     "codeSyntax": "var(--color-success-bg)",
+     "description": "Fill of success states. The new name for --ok (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "green/700"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "green/700"
+      }
+     }
+    },
+    "color/color-warning-bg": {
+     "codeSyntax": "var(--color-warning-bg)",
+     "description": "Fill of warnings. The new name for --warn (ADR 0006).",
+     "modes": {
+      "light": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "postil": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "postil-dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "contrast-dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "postil-tint": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "postil-tint-dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "graphite": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "graphite-dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "graphite-contrast": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      },
+      "graphite-contrast-dark": {
+       "alias": "Primitives",
+       "name": "amber/600"
+      }
+     }
+    },
     "base/on-solid": {
      "codeSyntax": "var(--on-solid)",
      "description": "Text/icons on a fill that is coloured in every theme (badges, media, the green saved button).",

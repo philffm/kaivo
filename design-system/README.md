@@ -53,7 +53,8 @@ explicit, gate-checked exceptions:
 - **Component** tokens start with their component: `--player-bg`, `--sheet-grab`, `--switch-knob`, `--saved-note-user-bg`,
   `--chart-3`, `--mock-accent` (or `--on-<component>-…` for content on it). The JSON group is the component; the gate checks the prefix.
 - **Semantic** tokens start with a role or category: `--text-*`, `--accent*`, `--on-accent`, `--ok`, `--danger`,
-  `--elevation-*`, `--bg*`, `--surface-*`, `--border-*`, `--glass-*`, `--tone-*`, `--fs-*`, `--radius-*`.
+  `--elevation-*`, `--bg*`, `--surface-*`, `--border-*`, `--glass-*`, `--tone-*`, `--fs-*`, `--radius-*`; new colour names
+  start with `--color-` (ADR 0006).
 - **Primitives** are not emitted in the extension; the website's palette names say what they are (`--gray-990`,
   `--brand-accent-400`) and the test keeps them out of component rules.
 - In Figma the tier is the first path segment (`semantic/text/text-primary`, `component/player/player-bg`), in JSON the
@@ -81,8 +82,8 @@ Colours are written as CSS colour strings (`#2563eb`, `hsl(…)`) rather than th
 hand-editable; the generator parses both.
 
 A context token's CSS name is its last key: `{app.semantic.text.text-primary}` → `--text-primary`. The names are the ones the
-code already used, so 4,700 lines of extension CSS did not have to change. Renaming them to the full grammar
-(`color.text.primary` → `--color-text-primary`) is a later, separate step with a codemod (see `adr/0003`).
+code already used. Colours are moving to one grammar, `--color-{role}-{bg|fg|border}`: the new names exist as aliases, new
+code uses them (see `adr/0006`).
 
 ## Add or change a token
 

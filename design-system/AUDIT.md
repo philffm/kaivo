@@ -41,7 +41,11 @@ values**, and **what the contrast gate cannot see**.
 8. **Override pressure**: 53 `!important`, 87 inline `color-mix`, 57 `backdrop-filter`; `styles.css` has about 6600 lines.
 9. **Two vocabularies** for extension and website (ADR 0003, still open).
 
-## Proposed grammar: category, role, property, state
+**Also found:** `.button-primary` is a gradient from `--accent` to `--accent-light`; in the dark theme the light end carries its
+text at only 3.4:1 (light theme 4.7:1). The gate does not look at gradients. The reader's menu uses the flat accent now; the
+other primary buttons still need a decision (darker second stop, or no gradient).
+
+## Grammar (accepted, ADR 0006): category, role, property, state
 
 `--color-{role}-{bg|fg|border}[-{variant}][-{state}]`
 
