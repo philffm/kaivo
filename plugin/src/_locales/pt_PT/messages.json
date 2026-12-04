@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Passagem semelhante no seu exemplar"
+  },
+  "f_open_book_4236": {
+    "message": "Abrir livro"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "A abrir o livro…"
+  },
+  "f_chapter_dd72": {
+    "message": "Capítulo {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Capítulo anterior"
+  },
+  "f_next_chapter_342d": {
+    "message": "Capítulo seguinte"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "Neste navegador"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Apenas na nuvem"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Remover deste navegador"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Manter neste navegador"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Livros neste navegador"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept} de {all} livros aqui ({size}) · {total} na sua nuvem"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Remover os livros deste navegador?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Continuam na sua biblioteca e são descarregados de novo ao abri-los."
   }
 }

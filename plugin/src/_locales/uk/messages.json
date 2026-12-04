@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Схоже місце у вашому примірнику"
+  },
+  "f_open_book_4236": {
+    "message": "Відкрити книжку"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Відкриваємо книжку…"
+  },
+  "f_chapter_dd72": {
+    "message": "Розділ {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Попередній розділ"
+  },
+  "f_next_chapter_342d": {
+    "message": "Наступний розділ"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "У цьому браузері"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Лише в хмарі"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Прибрати з цього браузера"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Зберігати в цьому браузері"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Книжки в цьому браузері"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "Тут {kept} з {all} книжок ({size}) · {total} у вашій хмарі"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Прибрати книжки з цього браузера?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Вони лишаться в бібліотеці й завантажаться знову, коли відкриєте."
   }
 }

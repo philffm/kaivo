@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Bagian serupa di salinan Anda"
+  },
+  "f_open_book_4236": {
+    "message": "Buka buku"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Membuka buku…"
+  },
+  "f_chapter_dd72": {
+    "message": "Bab {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Bab sebelumnya"
+  },
+  "f_next_chapter_342d": {
+    "message": "Bab berikutnya"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "Di browser ini"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Hanya di cloud"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Hapus dari browser ini"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Simpan di browser ini"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Buku di browser ini"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept} dari {all} buku di sini ({size}) · {total} di cloud Anda"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Hapus buku dari browser ini?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Buku tetap ada di pustaka Anda dan diunduh lagi saat dibuka."
   }
 }

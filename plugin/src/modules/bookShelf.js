@@ -6,6 +6,9 @@ import { createSyncService } from './syncService.js';
 import { makeStore } from './syncStores.js';
 import { createBookCloud } from './bookCloud.js';
 import { briefingView } from './bookBriefView.js';
+import { openBookReader } from './bookReader.js';
+import { createBookStore, bookFile, keepBooks } from './bookStore.js';
+import { storeBuild } from './storeBuild.js';
 
 /** What a dropped file is for: 'book', 'pdf' or ''. */
 export const fileKind = (f) => (!f ? '' : /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' ? 'book' : /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf' ? 'pdf' : '');
@@ -49,6 +52,9 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     const cloud = createBookCloud({ open: () => svc.openLibrary(), thumbnail: coverThumb });
     const say = (m) => ui.showToast(m, 4500);
     const list = document.getElementById('articleList');
+    const store = createBookStore();
+    let here = new Set(), keeping = false;   // ids of the books whose file is in this browser
+    const fileOf = async (id) => { const file = await bookFile(store, cloud, id); await look(); return file; };
     let books = [], known = {}, usable = false, busy = '', open = '', sure = false;
 
     const shelf = document.createElement('section'); shelf.id = 'bookShelf'; shelf.className = 'book-shelf'; shelf.hidden = true; shelf.setAttribute('aria-label', T('Books'));
@@ -77,13 +83,28 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         const card = el('div', 'book-detail');
         card.append(el('strong', '', b.title), el('span', 'book-meta', [(b.authors || []).join(', '), sizeText(b.size)].filter(Boolean).join(' · ')));
         const actions = el('div', 'book-actions');
-        actions.append(button(T('Download'), 'button-primary btn-sm', () => download(b)),
+        actions.append(button(opening === b.id ? T('Opening the book…') : T('Open book'), 'button-primary btn-sm', () => read(b)),
+            button(T('Download'), 'button-secondary btn-sm', () => download(b)),
             button(sure ? T('Really delete?') : T('Delete'), 'button-danger-outline btn-sm', () => { if (!sure) { sure = true; render(); return; } removeBook(b); }));
-        card.append(actions, brief.block(b)); shelf.append(card);
+        const where = el('div', 'book-where');
+        where.append(el('span', 'book-meta', here.has(b.id) ? T('In this browser') : T('Only in the cloud')),
+            button(here.has(b.id) ? T('Remove from this browser') : T('Keep in this browser'), 'button-secondary btn-sm', () => (here.has(b.id) ? offload(b) : keep(b))));
+        card.append(actions, where, brief.block(b)); shelf.append(card);
+    }
+
+    async function look() { try { here = new Set((await store.state()).kept.keys()); } catch (_) { here = new Set(); } }
+    async function offload(b) { try { await store.offload(b.id); } catch (e) { say(why(e)); } await look(); render(); }
+    async function keep(b) { try { await store.remove(b.id); await fileOf(b.id); } catch (e) { say(why(e)); } render(); }
+    // every book of the library stays here too, so it opens without the network; fetched quietly, one after the other
+    async function keepAll() {
+        if (keeping || storeBuild()) return;   // a phone keeps what was opened or asked for, not the whole shelf
+        keeping = true;
+        try { await keepBooks(store, cloud, books, () => { look().then(render); }); } catch (e) { console.warn('[Books]', e.message); }
+        keeping = false; await look(); render();
     }
 
     const brief = briefingView({
-        cloud, say, why, redraw: () => render(),
+        cloud, file: (id) => fileOf(id), say, why, redraw: () => render(),
         keep(card) {
             books = books.map((b) => (b.id === card.id ? card : b));
             for (const k of Object.values(known)) if (k.card.id === card.id) { k.card = card; k.etag = ''; }   // read again at the next look
@@ -92,13 +113,16 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     });
 
     async function remember() { await chrome.storage.local.set({ [SK.bookCards]: known }); }
+    // what was seen last stands at once and also without the network; only a library that is gone empties the shelf
     async function refresh() {
         try {
+            const kept = (await chrome.storage.local.get({ [SK.bookCards]: {} }))[SK.bookCards] || {};
+            known = kept; books = Object.values(kept).map((k) => k.card).sort((a, b) => b.added - a.added);
+            if (books.length) { usable = true; await look(); render(); }
             usable = !!(await svc.openLibrary());
             if (!usable) { books = []; known = {}; render(); return; }
-            const kept = (await chrome.storage.local.get({ [SK.bookCards]: {} }))[SK.bookCards] || {};
-            known = kept; books = Object.values(kept).map((k) => k.card).sort((a, b) => b.added - a.added); render();
-            ({ books, known } = await cloud.list(kept)); await remember(); render();
+            ({ books, known } = await cloud.list(kept)); await remember(); await look(); render();
+            keepAll();
         } catch (e) { render(); console.warn('[Books]', e.message); }
     }
     async function addBook(file) {
@@ -107,20 +131,29 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         say(T('Adding “{name}”…', { name: file.name }));
         try {
             const { card, already } = await cloud.add(file);
+            if (!already) await store.put(card.id, new Blob([await file.arrayBuffer()], { type: 'application/epub+zip' })).catch((e) => console.warn('[Books] not kept:', e.message));
             say(already ? T('“{name}” is already in your books.', { name: card.title }) : T('“{name}” is in your Library.', { name: card.title }));
             busy = ''; await refresh();
         } catch (e) { say(why(e)); }
         busy = ''; render();
     }
+    let opening = '';
+    async function read(b) {
+        if (opening) return;
+        opening = b.id; render();
+        try { await openBookReader(b, () => fileOf(b.id)); }
+        catch (e) { say(why(e)); }
+        opening = ''; render();
+    }
     async function download(b) {
         try {
-            const url = URL.createObjectURL(new Blob([await cloud.fetchFile(b.id)], { type: 'application/epub+zip' }));
+            const url = URL.createObjectURL(await fileOf(b.id));
             const a = el('a'); a.href = url; a.download = (b.title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'book') + '.epub'; a.click();
             setTimeout(() => URL.revokeObjectURL(url), 60000);
         } catch (e) { say(why(e)); }
     }
     async function removeBook(b) {
-        try { await cloud.remove(b.id); open = ''; books = books.filter((x) => x.id !== b.id); await refresh(); }
+        try { await cloud.remove(b.id); await store.remove(b.id).catch(() => {}); open = ''; books = books.filter((x) => x.id !== b.id); await refresh(); }
         catch (e) { say(why(e)); }
     }
 

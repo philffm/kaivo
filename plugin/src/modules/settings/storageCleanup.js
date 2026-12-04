@@ -4,6 +4,7 @@ import { SK } from '../storageKeys.js';
 import StorageManager from '../storageManager.js';
 import { T } from '../feedI18n.js';
 import { autoSave } from './autosave.js';
+import { createBookStore } from '../bookStore.js';
 
 // ── Section: Storage & cleanup (Library & Data) ───────────────────────
 // Frees space without touching the statistics: images and page text go, titles, summaries, tags and highlights stay.
@@ -19,6 +20,7 @@ export function initStorageCleanup(storageData = {}) {
         txtTitle: T('Remove page text of old articles'), txtBtn: T('Remove page text'),
         age: T('Not opened for at least (days)'),
         txtNote: T('Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped.'),
+        bookTitle: T('Books kept in this browser'), bookBtn: T('Remove from this browser'),
         revTitle: T('Review large, unopened articles'), revHint: T('Duplicates and large, unopened articles. Pick what to trim or delete.'), revBtn: T('Review'),
     };
     root.querySelectorAll('[data-t]').forEach(e => { if (texts[e.dataset.t]) e.textContent = texts[e.dataset.t]; });
@@ -76,8 +78,21 @@ export function initStorageCleanup(storageData = {}) {
             $('storageImagesButton').disabled = !scan.images.n;
             $('storageTextHint').textContent = scan.text.n ? T('{n} articles · about {size}', { n: scan.text.n, size: sh.formatBytes(scan.text.bytes) }) : T('Nothing old enough.');
             $('storageTextButton').disabled = !scan.text.n;
+            await books(sh);
             return { sh, index, keep, report };
         } catch (_) { $('storageUsage').textContent = ''; return null; }
+    };
+    // books: the files here, and what the whole shelf takes in the cloud
+    const bookStore = createBookStore();
+    const books = async (sh) => {
+        const cards = Object.values((await chrome.storage.local.get({ [SK.bookCards]: {} }))[SK.bookCards] || {}).map((k) => k.card);
+        const row = $('storageBooksRow'); if (!row) return;
+        let kept = new Map();
+        try { kept = (await bookStore.state()).kept; } catch (_) { /* no database */ }
+        row.hidden = !cards.length && !kept.size;
+        const bytes = (list) => list.reduce((n, v) => n + (v || 0), 0);
+        $('storageBooksHint').textContent = T('{kept} of {all} books here ({size}) · {total} in your cloud', { kept: kept.size, all: cards.length, size: sh.formatBytes(bytes([...kept.values()])), total: sh.formatBytes(bytes(cards.map((c) => c.size))) });
+        $('storageBooksButton').disabled = !kept.size;
     };
     const guard = (fn) => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; await refresh(); } };
 
@@ -103,6 +118,10 @@ export function initStorageCleanup(storageData = {}) {
         if (!(await confirmSheet({ title: T('Remove saved page text?'), text: T('Remove the saved page text of {n} articles? Summaries and statistics stay. This cannot be undone.', { n: ids.length }), keeps: T('Title, summary, tags, highlights and statistics stay.'), confirmLabel: T('Remove text') }))) return;
         const r = await ctx.sh.dropPageText(ctx.index, ids, SK.articlesIndex);
         result(T('Page text removed from {n} articles · about {size} freed', { n: r.n, size: ctx.sh.formatBytes(r.bytes) }));
+    }));
+    $('storageBooksButton')?.addEventListener('click', guard(async () => {
+        if (!(await confirmSheet({ title: T('Remove the books from this browser?'), text: T('They stay in your library and are downloaded again when you open them.'), confirmLabel: T('Remove from this browser') }))) return;
+        for (const id of (await bookStore.state()).kept.keys()) await bookStore.offload(id);
     }));
     $('storageReviewButton')?.addEventListener('click', guard(async () => {
         const ctx = await refresh(); if (!ctx) return;

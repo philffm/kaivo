@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "你的版本中的相近段落"
+  },
+  "f_open_book_4236": {
+    "message": "打开图书"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "正在打开图书…"
+  },
+  "f_chapter_dd72": {
+    "message": "第 {n} 章"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "上一章"
+  },
+  "f_next_chapter_342d": {
+    "message": "下一章"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "在此浏览器中"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "仅在云端"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "从此浏览器移除"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "保留在此浏览器中"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "此浏览器中的图书"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "此处有 {all} 本中的 {kept} 本（{size}）· 云端 {total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "要从此浏览器移除图书吗？"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "它们仍在你的书库中，打开时会重新下载。"
   }
 }

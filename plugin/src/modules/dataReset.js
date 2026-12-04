@@ -5,6 +5,7 @@
 // the real chrome ones) so they can be tested with plain objects.
 import { SK, SK_LEGACY, SK_DEAD, ARTICLE_REC, ARTICLE_REC_LEGACY, COLL_REC, TARGET_LEDGER, SYNC_STAMPS, SYNC_LEDGER, SYNC_FEEDLIST, HL_PAGE, isHlPageKey } from './storageKeys.js';
 import { FEED_BODY, FEED_BODY_INDEX } from './feedBodies.js';
+import { createBookStore } from './bookStore.js';
 
 export const CATEGORY_IDS = ['articles', 'highlights', 'feeds', 'podcasts', 'keys', 'send', 'prefs'];
 
@@ -20,7 +21,7 @@ export const TRANSIENT_PREFIXES = [SYNC_STAMPS, SYNC_LEDGER, SYNC_FEEDLIST];
 
 export const CATEGORIES = {
     // the summaries and everything attached to them
-    articles: { keys: [SK.bookCards, SK.articlesIndex, SK.articlesSchema, SK.collIndex, SK.graphSim, SK.nativeSent], prefixes: [ARTICLE_REC, ARTICLE_REC_LEGACY, COLL_REC, SYNC_STAMPS, SYNC_LEDGER], extra: ['articles', 'articleHistory'] },
+    articles: { keys: [SK.bookCards, SK.bookPlaces, SK.articlesIndex, SK.articlesSchema, SK.collIndex, SK.graphSim, SK.nativeSent], prefixes: [ARTICLE_REC, ARTICLE_REC_LEGACY, COLL_REC, SYNC_STAMPS, SYNC_LEDGER], extra: ['articles', 'articleHistory'] },
     // yellow highlights and AI ghost highlights, all pages (one key per page + the index; hl:all is the old single list)
     highlights: { keys: [SK.hlIndex, SK.annotations], prefixes: [HL_PAGE], extra: [...SK_DEAD.filter((k) => k !== 'articleHistory'), 'annotations'] },
     // RSS: subscriptions, fetched items, recaps, mood snapshots, listening position, background processing state
@@ -121,6 +122,8 @@ export async function deleteData(ids, env = {}) {
             if (rm.length) await call(sync, 'remove', rm);
         }
     }
+    // the books kept in this browser are files of their own, beside the storage areas
+    if (chosen.includes('articles')) { try { await (env.books || (globalThis.indexedDB ? createBookStore() : null))?.clear(); } catch (e) { console.warn('[Books]', e.message); } }
     if (everything) {
         try { if (session && session.clear) await call(session, 'clear'); } catch (e) { /* session storage is optional */ }
         try { if (alarms && alarms.clearAll) await call(alarms, 'clearAll'); } catch (e) { /* alarms are optional */ }

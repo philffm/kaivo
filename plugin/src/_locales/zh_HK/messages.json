@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "你的版本中的相近段落"
+  },
+  "f_open_book_4236": {
+    "message": "打開書籍"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "正在打開書籍…"
+  },
+  "f_chapter_dd72": {
+    "message": "第 {n} 章"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "上一章"
+  },
+  "f_next_chapter_342d": {
+    "message": "下一章"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "在此瀏覽器中"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "只在雲端"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "從此瀏覽器移除"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "保留在此瀏覽器中"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "此瀏覽器中的書籍"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "此處有 {all} 本中的 {kept} 本（{size}）· 雲端 {total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "要從此瀏覽器移除書籍嗎？"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "書籍仍在你的書庫中，開啟時會重新下載。"
   }
 }

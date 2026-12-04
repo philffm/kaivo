@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "ข้อความใกล้เคียงในฉบับของคุณ"
+  },
+  "f_open_book_4236": {
+    "message": "เปิดหนังสือ"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "กำลังเปิดหนังสือ…"
+  },
+  "f_chapter_dd72": {
+    "message": "บทที่ {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "บทก่อนหน้า"
+  },
+  "f_next_chapter_342d": {
+    "message": "บทถัดไป"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "อยู่ในเบราว์เซอร์นี้"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "อยู่บนคลาวด์เท่านั้น"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "นำออกจากเบราว์เซอร์นี้"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "เก็บไว้ในเบราว์เซอร์นี้"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "หนังสือในเบราว์เซอร์นี้"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "อยู่ที่นี่ {kept} จาก {all} เล่ม ({size}) · บนคลาวด์ {total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "นำหนังสือออกจากเบราว์เซอร์นี้หรือไม่"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "หนังสือยังอยู่ในคลังของคุณ และจะดาวน์โหลดใหม่เมื่อเปิด"
   }
 }

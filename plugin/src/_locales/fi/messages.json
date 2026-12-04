@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Samankaltainen kohta kappaleessasi"
+  },
+  "f_open_book_4236": {
+    "message": "Avaa kirja"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Avataan kirjaa…"
+  },
+  "f_chapter_dd72": {
+    "message": "Luku {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Edellinen luku"
+  },
+  "f_next_chapter_342d": {
+    "message": "Seuraava luku"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "Tässä selaimessa"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Vain pilvessä"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Poista tästä selaimesta"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Säilytä tässä selaimessa"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Kirjat tässä selaimessa"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept}/{all} kirjaa täällä ({size}) · {total} pilvessäsi"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Poistetaanko kirjat tästä selaimesta?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Ne pysyvät kirjastossasi ja ladataan uudelleen, kun avaat ne."
   }
 }

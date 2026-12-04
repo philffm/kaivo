@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Podobny fragment w twoim egzemplarzu"
+  },
+  "f_open_book_4236": {
+    "message": "Otwórz książkę"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Otwieranie książki…"
+  },
+  "f_chapter_dd72": {
+    "message": "Rozdział {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Poprzedni rozdział"
+  },
+  "f_next_chapter_342d": {
+    "message": "Następny rozdział"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "W tej przeglądarce"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Tylko w chmurze"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Usuń z tej przeglądarki"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Zachowaj w tej przeglądarce"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Książki w tej przeglądarce"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept} z {all} książek tutaj ({size}) · {total} w twojej chmurze"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Usunąć książki z tej przeglądarki?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Zostają w twojej bibliotece i pobiorą się ponownie po otwarciu."
   }
 }

@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Passage proche dans votre exemplaire"
+  },
+  "f_open_book_4236": {
+    "message": "Ouvrir le livre"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Ouverture du livre…"
+  },
+  "f_chapter_dd72": {
+    "message": "Chapitre {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Chapitre précédent"
+  },
+  "f_next_chapter_342d": {
+    "message": "Chapitre suivant"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "Dans ce navigateur"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Seulement dans le cloud"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Retirer de ce navigateur"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Garder dans ce navigateur"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Livres dans ce navigateur"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept} livres sur {all} ici ({size}) · {total} dans votre cloud"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Retirer les livres de ce navigateur ?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "Ils restent dans votre bibliothèque et sont retéléchargés à l’ouverture."
   }
 }

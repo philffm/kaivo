@@ -8800,5 +8800,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "Liknande ställe i ditt exemplar"
+  },
+  "f_open_book_4236": {
+    "message": "Öppna boken"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "Öppnar boken…"
+  },
+  "f_chapter_dd72": {
+    "message": "Kapitel {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "Föregående kapitel"
+  },
+  "f_next_chapter_342d": {
+    "message": "Nästa kapitel"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "I den här webbläsaren"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "Bara i molnet"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "Ta bort från webbläsaren"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "Behåll i webbläsaren"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "Böcker i den här webbläsaren"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{kept} av {all} böcker här ({size}) · {total} i ditt moln"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "Ta bort böckerna från webbläsaren?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "De finns kvar i ditt bibliotek och hämtas igen när du öppnar dem."
   }
 }

@@ -804,10 +804,10 @@ Status: beta · not in Figma yet
 
 The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).
 
-- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`
-- Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`
+- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`, `.book-reader`, `.book-head`, `.book-foot`, `.book-title`, `.book-chapters`, `.book-scroll`, `.book-text`, `.book-mark`, `.book-where`
+- Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`, `plugin/src/modules/bookReader.js`, `plugin/src/modules/bookStore.js`
 - Variants: State (Default / Selected / Adding)
-- Tokens: `--accent-subtle`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`
+- Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`, `--z-modal`
 - Accessibility:
   - Each cover is a button named after title and authors
   - Delete asks a second time on the same button

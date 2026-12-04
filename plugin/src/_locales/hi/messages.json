@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "आपकी प्रति में मिलता-जुलता अंश"
+  },
+  "f_open_book_4236": {
+    "message": "किताब खोलें"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "किताब खुल रही है…"
+  },
+  "f_chapter_dd72": {
+    "message": "अध्याय {n}"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "पिछला अध्याय"
+  },
+  "f_next_chapter_342d": {
+    "message": "अगला अध्याय"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "इस ब्राउज़र में"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "केवल क्लाउड में"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "इस ब्राउज़र से हटाएँ"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "इस ब्राउज़र में रखें"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "इस ब्राउज़र की किताबें"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{all} में से {kept} किताबें यहाँ ({size}) · क्लाउड में {total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "किताबें इस ब्राउज़र से हटाएँ?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "वे आपकी लाइब्रेरी में रहेंगी और खोलने पर फिर डाउनलोड होंगी।"
   }
 }

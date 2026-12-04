@@ -891,7 +891,11 @@
     </div>
     <p class="settings-card-note" data-t="txtNote">Keeps title, summary, tags, highlights and your statistics. Questions about the article then use the summary only. Starred articles and articles in a collection are skipped.</p>
     <div class="settings-divider"></div>
-    <div class="settings-action-row">
+    <div id="storageBooksRow" hidden class="settings-action-row">
+      <div class="settings-action-text"><strong data-t="bookTitle">Books kept in this browser</strong><span id="storageBooksHint"></span></div>
+      <button type="button" id="storageBooksButton" class="button-secondary btn-sm" data-t="bookBtn">Remove from this browser</button>
+    </div>
+      <div class="settings-action-row">
       <div class="settings-action-text"><strong data-t="revTitle">Review large, unopened articles</strong><span data-t="revHint">Duplicates and large, unopened articles. Pick what to trim or delete.</span></div>
       <button type="button" id="storageReviewButton" class="button-secondary btn-sm" data-t="revBtn">Review</button>
     </div>

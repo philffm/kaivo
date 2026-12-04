@@ -2445,11 +2445,22 @@
         ".book-ideas",
         ".book-quotes",
         ".book-quote",
-        ".book-quote-foot"
+        ".book-quote-foot",
+        ".book-reader",
+        ".book-head",
+        ".book-foot",
+        ".book-title",
+        ".book-chapters",
+        ".book-scroll",
+        ".book-text",
+        ".book-mark",
+        ".book-where"
       ],
       "source": [
         "plugin/src/modules/bookShelf.js",
-        "plugin/src/modules/bookBriefView.js"
+        "plugin/src/modules/bookBriefView.js",
+        "plugin/src/modules/bookReader.js",
+        "plugin/src/modules/bookStore.js"
       ],
       "variants": {
         "State": [
@@ -2470,7 +2481,9 @@
         "Take height from the article list when there are no books"
       ],
       "tokens": [
+        "--accent",
         "--accent-subtle",
+        "--bg-page",
         "--focus-ring",
         "--focus-ring-inset",
         "--focus-ring-width",
@@ -2479,7 +2492,8 @@
         "--outline-soft",
         "--outline-strong",
         "--radius-sm",
-        "--text-primary"
+        "--text-primary",
+        "--z-modal"
       ]
     }
   ]

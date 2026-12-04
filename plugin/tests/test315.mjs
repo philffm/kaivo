@@ -54,7 +54,10 @@ assert(old.found && old.close && old.text.includes('Dorf'), 'old spelling and so
 const card = { id: 'ab'.repeat(16), title: 'Wells', authors: ['Ada Quell', 'B. Rope'], language: 'de', cover: 'x' };
 const p = briefPrompt(card, 'English');
 assert(p.system.includes('"de"') && p.system.includes('in English'));
-assert.deepEqual(JSON.parse(p.user), { title: 'Wells', authors: card.authors, language: 'de' }, 'nothing but title, authors, language is sent');
+assert.deepEqual(JSON.parse(p.user), { title: 'Wells', authors: card.authors, editionLanguage: 'de' }, 'nothing but title, authors, language is sent');
+const { languageRule } = await imp('modules/languages.js');
+assert(briefPrompt(card, 'French', languageRule('fr')).system.includes('Réponds uniquement en français.'), 'a German book is told about in the language of the reader');
+assert(!p.system.includes('LANGUAGE RULE'));
 assert.deepEqual(parseBrief('{"known": false}'), { known: false });
 assert.equal(parseBrief('I think it is a nice book'), null);
 const reply = '```json\n{"known":true,"about":"On wells.","ideas":["draw water"],"audience":"the thirsty","quotes":["Water that is never drawn goes stale in the dark of the well."]}\n```';
@@ -82,3 +85,11 @@ const after = await cloud.setBriefing(card.id, made);
 assert.deepEqual([after.added, after.cover, after.briefing.about], [3, 'data:image/jpeg;base64,AA==', 'On wells.']);
 assert.equal((await cloud.add(new Blob(['epub']))).card.briefing.about, 'On wells.', 'read back from the library');
 await assert.rejects(cloud.setBriefing('cd'.repeat(16), made), (e) => e.kind === 'gone');
+
+// the chapter shown to read: only plain elements, nothing that runs or loads from outside
+const { chapterContent } = await imp('modules/bookReader.js');
+const dirty = parser.parseFromString('<html xmlns="http://www.w3.org/1999/xhtml"><body><section onclick="x()"><h1 style="color:red">T</h1><script>alert(1)</script><p>Hi <a href="https://evil.example/">there</a></p><img src="https://evil.example/p.png" alt="a"/><iframe src="x"/></section></body></html>', 'application/xhtml+xml').getElementsByTagName('body')[0];
+const clean = chapterContent(dirty, async (href) => (/^https?:/.test(href) ? null : 'data:image/png;base64,AA=='), w.document);
+await new Promise((r) => setTimeout(r, 20));
+assert.equal(clean.innerHTML, '<div><h1>T</h1><p>Hi <span>there</span></p></div>');
+assert.equal(await chapters[0].picture('https://evil.example/p.png'), null);

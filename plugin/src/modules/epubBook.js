@@ -104,15 +104,23 @@ async function openEpub(blob, parser) {
 }
 
 const TEXT_MAX = 40 * 1024 * 1024;   // unpacked chapters read at most
-/** The chapters in reading order → [{ title, body }]; `body` is an element, so passages can be found in it. */
+const PICTURE = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml' };
+const base64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s); };
+
+/** The chapters in reading order → [{ title, body, picture }]; `body` is an element, so passages can be found in it;
+ * picture(href as written in that chapter) → its data address, null when the book does not hold it. */
 export async function readChapters(blob, { parser = new DOMParser() } = {}) {
     const { zip, opf, opfPath } = await openEpub(blob, parser);
     const items = new Map(all(opf, 'item').map((i) => [i.getAttribute('id'), i]));
     const out = []; let read = 0;
+    // what the book itself says a file is; the ending only where it says nothing (some pictures carry none)
+    const declared = new Map(all(opf, 'item').map((i) => [joinPath(opfPath, i.getAttribute('href') || ''), i.getAttribute('media-type') || '']));
+    const typeOf = (path) => (Object.values(PICTURE).includes(declared.get(path)) ? declared.get(path) : PICTURE[path.split('.').pop().toLowerCase()]);
     for (const ref of all(opf, 'itemref')) {
         const item = items.get(ref.getAttribute('idref'));
         if (!item || !/html/.test(item.getAttribute('media-type') || '') || /(^|\s)nav(\s|$)/.test(item.getAttribute('properties') || '')) continue;
-        const entry = zip.get(joinPath(opfPath, item.getAttribute('href') || ''));
+        const path = joinPath(opfPath, item.getAttribute('href') || '');
+        const entry = zip.get(path);
         if (!entry || read + entry.size > TEXT_MAX) continue;
         read += entry.size;
         const source = new TextDecoder().decode(await zipRead(blob, entry));
@@ -121,7 +129,12 @@ export async function readChapters(blob, { parser = new DOMParser() } = {}) {
         const body = all(doc, 'body')[0];
         if (!body) continue;
         const head = [...body.getElementsByTagName('*')].find((el) => /^h[1-3]$/.test(el.localName) && el.textContent.trim()) || all(doc, 'title')[0];
-        out.push({ title: head ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '', body });
+        const picture = async (href) => {
+            if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href)) return null;   // nothing from outside the book
+            const found = joinPath(path, href), type = typeOf(found), file = type && zip.get(found);
+            return file ? `data:${type};base64,${base64(await zipRead(blob, file))}` : null;
+        };
+        out.push({ title: head ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '', body, picture });
     }
     return out;
 }

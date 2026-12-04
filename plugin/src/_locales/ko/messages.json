@@ -8500,5 +8500,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "내 책의 비슷한 구절"
+  },
+  "f_open_book_4236": {
+    "message": "책 열기"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "책 여는 중…"
+  },
+  "f_chapter_dd72": {
+    "message": "{n}장"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "이전 장"
+  },
+  "f_next_chapter_342d": {
+    "message": "다음 장"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "이 브라우저에 있음"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "클라우드에만 있음"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "이 브라우저에서 제거"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "이 브라우저에 보관"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "이 브라우저의 책"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{all}권 중 {kept}권이 여기에 있음({size}) · 클라우드 {total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "이 브라우저에서 책을 제거할까요?"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "책은 라이브러리에 남으며 열면 다시 내려받습니다."
   }
 }

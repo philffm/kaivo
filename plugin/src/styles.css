@@ -4963,6 +4963,7 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-detail { display: flex; flex-direction: column; gap: 4px; }
 .book-meta { color: var(--text-muted); font-size: var(--fs-sm); }
 .book-actions { display: flex; gap: 8px; }
+.book-where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .book-brief { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; overflow-wrap: anywhere; }
 .book-brief p { margin: 0; line-height: 1.45; }
 .book-ideas { margin: 0; padding-inline-start: 18px; }
@@ -4970,6 +4971,19 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-quote { background: var(--accent-subtle); border: 1px solid var(--outline-soft); border-radius: var(--radius-sm); padding: 8px 10px; }
 .book-quote blockquote { margin: 0 0 6px; }
 .book-quote-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+/* A book opened to be read: over the whole page, the text in a column of its own. */
+.book-reader { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-primary); }
+.book-head, .book-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.book-head { border-bottom: 1px solid var(--outline-soft); }
+.book-foot { border-top: 1px solid var(--outline-soft); justify-content: center; }
+.book-reader .book-head button, .book-reader .book-foot button { flex: 0 0 auto; width: auto; margin: 0; }
+.book-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.book-reader .book-chapters { flex: 0 1 360px; min-width: 0; width: auto; margin: 0; }
+.book-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 48px; }
+.book-text { max-width: 680px; margin-inline: auto; line-height: 1.65; overflow-wrap: break-word; }
+.book-text img { display: block; max-width: 100%; height: auto; margin: 12px auto; }
+.book-text mark { background: var(--accent-subtle); color: inherit; border-bottom: 2px solid var(--accent); cursor: pointer; }
+.book-reader .book-mark { position: absolute; left: 50%; transform: translateX(-50%); bottom: 60px; width: auto; margin: 0; }
 .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
 .detail-tags .tag-chip { font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: 4px; }
 .tag-x { border: 0; background: transparent; color: inherit; opacity: .55; cursor: pointer; font-size: var(--fs-xs); line-height: 1; padding: 0 0 0 2px; }

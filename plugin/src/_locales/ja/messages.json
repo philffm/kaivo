@@ -8518,5 +8518,44 @@
   },
   "f_similar_passage_in_your_copy_d775": {
     "message": "お手元の版の似た箇所"
+  },
+  "f_open_book_4236": {
+    "message": "本を開く"
+  },
+  "f_opening_the_book_d25d": {
+    "message": "本を開いています…"
+  },
+  "f_chapter_dd72": {
+    "message": "第{n}章"
+  },
+  "f_previous_chapter_6fed": {
+    "message": "前の章"
+  },
+  "f_next_chapter_342d": {
+    "message": "次の章"
+  },
+  "f_in_this_browser_abd2": {
+    "message": "このブラウザーにあります"
+  },
+  "f_only_in_the_cloud_20b0": {
+    "message": "クラウドのみ"
+  },
+  "f_remove_from_this_browser_6175": {
+    "message": "このブラウザーから削除"
+  },
+  "f_keep_in_this_browser_4e09": {
+    "message": "このブラウザーに保存"
+  },
+  "f_books_kept_in_this_browser_1df6": {
+    "message": "このブラウザーの本"
+  },
+  "f_of_books_here_in_your_cloud_d1f1": {
+    "message": "{all}冊中{kept}冊をここに保存（{size}）· クラウドは{total}"
+  },
+  "f_remove_the_books_from_this_b_d3c9": {
+    "message": "このブラウザーから本を削除しますか？"
+  },
+  "f_they_stay_in_your_library_an_8a92": {
+    "message": "本はライブラリに残り、開くと再びダウンロードされます。"
   }
 }
