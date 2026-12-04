@@ -4,7 +4,7 @@
       "surface": {
         "bg-page": {
           "$type": "color",
-          "$value": "{color.night.950}",
+          "$value": "{brand.tint.page-dark}",
           "$description": "Page background of every screen; the base all translucent surfaces are composited over."
         },
         "bg-page-gradient": {
@@ -19,7 +19,7 @@
         },
         "glass-base": {
           "$type": "color",
-          "$value": "{color.night.950}",
+          "$value": "{brand.tint.page-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.92
@@ -29,7 +29,7 @@
         },
         "glass-card": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.06
@@ -39,7 +39,7 @@
         },
         "glass-input": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.05
@@ -79,7 +79,7 @@
         },
         "surface-bar": {
           "$type": "color",
-          "$value": "{color.night.950}",
+          "$value": "{brand.tint.page-dark}",
           "$description": "Background of fixed bars (pane headers, toolbars) above scrolling content."
         },
         "surface-sheet": {
@@ -99,7 +99,7 @@
         },
         "surface-row": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.06
@@ -109,7 +109,7 @@
         },
         "surface-field": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.08
@@ -119,7 +119,7 @@
         },
         "surface-selected": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.16
@@ -129,7 +129,7 @@
         },
         "surface-control": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.06
@@ -139,7 +139,7 @@
         },
         "surface-track": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.12
@@ -314,7 +314,7 @@
       "status": {
         "tone-read-bg": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.veil-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.1

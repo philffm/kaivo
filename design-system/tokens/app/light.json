@@ -243,7 +243,7 @@
         },
         "glass-card": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.card-light}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.55
@@ -253,7 +253,7 @@
         },
         "glass-input": {
           "$type": "color",
-          "$value": "{color.black}",
+          "$value": "{brand.tint.ink-light}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.04
@@ -293,7 +293,7 @@
         },
         "surface-bar": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.card-light}",
           "$description": "Background of fixed bars (pane headers, toolbars) above scrolling content."
         },
         "surface-sheet": {
@@ -323,27 +323,27 @@
         },
         "surface-track": {
           "$type": "color",
-          "$value": "{color.slate.200}",
+          "$value": "{brand.tint.track-light}",
           "$description": "Unfilled part of progress bars, sliders and meters."
         },
         "surface-row": {
           "$type": "color",
-          "$value": "{color.neutral.50}",
+          "$value": "{brand.tint.row-light}",
           "$description": "Rows inside a sheet or list (send targets, list items)."
         },
         "surface-field": {
           "$type": "color",
-          "$value": "{color.neutral.150}",
+          "$value": "{brand.tint.field-light}",
           "$description": "Track of segmented controls and filled fields inside sheets."
         },
         "surface-selected": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.card-light}",
           "$description": "Background of a selected row."
         },
         "surface-control": {
           "$type": "color",
-          "$value": "{color.white}",
+          "$value": "{brand.tint.card-light}",
           "$description": "Selected segment of a segmented control (raised look)."
         }
       },
@@ -441,7 +441,7 @@
       "status": {
         "tone-read-bg": {
           "$type": "color",
-          "$value": "{color.neutral.200}",
+          "$value": "{brand.tint.read-light}",
           "$description": "Status “Read” badge background."
         },
         "tone-read-fg": {

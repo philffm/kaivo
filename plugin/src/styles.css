@@ -122,20 +122,20 @@
   --bg-page: #F6FAFA; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, hsla(187,50%,94%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(187,50%,90%,1) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
   --glass-base: rgba(238,243,244,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
-  --glass-card: rgba(255,255,255,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
-  --glass-input: rgba(0,0,0,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --glass-card: rgba(238,248,249,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(24,108,121,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
   --glass-border: rgba(255,255,255,0.55); /* Edge of glass cards and the input card. */
   --glass-border-strong: rgba(255,255,255,0.45); /* Stronger glass edge for floating panels and toasts. */
   --glass-inner-glow: inset 0 1px 0 rgba(255,255,255,0.45); /* 1px inner highlight at the top of glass surfaces. */
-  --surface-bar: #ffffff; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+  --surface-bar: #EEF8F9; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #EEF3F4; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
   --scrim: rgba(15,23,42,0.45); /* Dims the page behind a sheet or dialog. */
   --surface-floating: color-mix(in srgb, var(--surface-sheet) 96%, transparent); /* Floating player, popovers and menus that sit above content. */
-  --surface-track: #e2e8f0; /* Unfilled part of progress bars, sliders and meters. */
-  --surface-row: #fafafa; /* Rows inside a sheet or list (send targets, list items). */
-  --surface-field: #e9eaee; /* Track of segmented controls and filled fields inside sheets. */
-  --surface-selected: #ffffff; /* Background of a selected row. */
-  --surface-control: #ffffff; /* Selected segment of a segmented control (raised look). */
+  --surface-track: #C2E2E9; /* Unfilled part of progress bars, sliders and meters. */
+  --surface-row: #E5F3F5; /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: #D8EBEF; /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: #EEF8F9; /* Background of a selected row. */
+  --surface-control: #EEF8F9; /* Selected segment of a segmented control (raised look). */
   /* semantic · focus */
   --focus-ring: var(--accent); /* Keyboard focus ring. Sits outside the element (offset), so it is always drawn on the surrounding surface: ≥ 3:1 there in every brand × theme (gate). ADR 0005. */
   --focus-ring-width: 2px; /* Focus ring thickness (WCAG 2.4.13 asks for ≥ 2px). */
@@ -190,7 +190,7 @@
   --outline-soft: rgba(255,255,255,0.55); /* Very subtle border inside glass surfaces. */
   --outline-strong: #d5d8de; /* Border that must be seen: focused groups, dashed drop zones, high-contrast theme. */
   /* semantic · status */
-  --tone-read-bg: #e5e7eb; /* Status “Read” badge background. */
+  --tone-read-bg: #CAE3E7; /* Status “Read” badge background. */
   --tone-read-fg: #475569; /* Status “Read” badge text (≥ 5.4:1 on its background). */
   --tone-sent-bg: #CFECEF; /* Status “Sent” badge background. */
   --tone-sent-fg: #0B525E; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
@@ -345,9 +345,10 @@
   --swatch-kaivo: #1C7F8E; /* Colour dot of the Kaivo colour scheme. */
   --swatch-aish: #3B82F6; /* Colour dot of the Aish colour scheme. */
   --swatch-viola: #7445F8; /* Colour dot of the Viola colour scheme. */
+  --swatch-valencia: #E86A14; /* Colour dot of the Valencia colour scheme. */
   --swatch-graphite: #68655F; /* Colour dot of the Graphite colour scheme. */
 }
-/* colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes. */
+/* colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola, valencia). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes. */
 :root[data-scheme='aish'] {
   /* semantic · accent */
   --accent: #2563eb; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
@@ -357,10 +358,19 @@
   --bg-page: #faf8ff; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, hsla(217,100%,95%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(217,100%,92%,1) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
   --glass-base: rgba(241,241,241,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(242,248,255,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(50,111,209,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #F2F8FF; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #f1f1f1; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-track: #C5D5F8; /* Unfilled part of progress bars, sliders and meters. */
+  --surface-row: #EBF2FC; /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: #E0EAF8; /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: #F2F8FF; /* Background of a selected row. */
+  --surface-control: #F2F8FF; /* Selected segment of a segmented control (raised look). */
   /* semantic · text */
   --text-link: #1d4ed8; /* Links inside text. */
   /* semantic · status */
+  --tone-read-bg: #CCD8F4; /* Status “Read” badge background. */
   --tone-sent-bg: #dbeafe; /* Status “Sent” badge background. */
   --tone-sent-fg: #1d4ed8; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   /* semantic · inverse */
@@ -375,14 +385,50 @@
   --bg-page: #FBF9FF; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, hsla(256,100%,96%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(256,100%,93%,1) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
   --glass-base: rgba(242,240,248,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(246,243,255,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(99,59,211,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #F6F3FF; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #F2F0F8; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-track: #D6D0F8; /* Unfilled part of progress bars, sliders and meters. */
+  --surface-row: #F0EBFD; /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: #E6E1F9; /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: #F6F3FF; /* Background of a selected row. */
+  --surface-control: #F6F3FF; /* Selected segment of a segmented control (raised look). */
   /* semantic · text */
   --text-link: #4F24C9; /* Links inside text. */
   /* semantic · status */
+  --tone-read-bg: #DAD4F4; /* Status “Read” badge background. */
   --tone-sent-bg: #E5DCFF; /* Status “Sent” badge background. */
   --tone-sent-fg: #4F24C9; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   /* semantic · inverse */
   --link-inverse: #B49CFF; /* Action or link on surface-inverse (toast Undo). */
+}
+:root[data-scheme='valencia'] {
+  /* semantic · accent */
+  --accent: #AB4704; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+  --accent-light: #C25306; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+  --accent-subtle: #FFF3EA; /* Faint accent tint behind accent-coloured text (chips, badges). */
+  /* semantic · surface */
+  --bg-page: #FFFBF8; /* Page background of every screen; the base all translucent surfaces are composited over. */
+  --bg-page-gradient: radial-gradient(at 0% 0%, hsla(24,100%,96%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(24,100%,92%,1) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+  --glass-base: rgba(248,241,236,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(255,246,239,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(165,71,5,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #FFF6EF; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+  --surface-sheet: #F8F1EC; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-track: #F2D7C6; /* Unfilled part of progress bars, sliders and meters. */
+  --surface-row: #FDEFE5; /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: #F7E6DB; /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: #FFF6EF; /* Background of a selected row. */
+  --surface-control: #FFF6EF; /* Selected segment of a segmented control (raised look). */
+  /* semantic · text */
+  --text-link: #8A3903; /* Links inside text. */
+  /* semantic · status */
+  --tone-read-bg: #F1DACB; /* Status “Read” badge background. */
+  --tone-sent-bg: #FFE4D0; /* Status “Sent” badge background. */
+  --tone-sent-fg: #8A3903; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
+  /* semantic · inverse */
+  --link-inverse: #FFAB73; /* Action or link on surface-inverse (toast Undo). */
 }
 :root[data-scheme='graphite'] {
   /* semantic · accent */
@@ -393,7 +439,14 @@
   --bg-page: #F7F7F6; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, hsla(30,4%,95%,1) 0, transparent 50%), radial-gradient(at 100% 100%, hsla(30,4%,91%,1) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
   --glass-base: rgba(238,238,237,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(247,247,246,0.55); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(88,86,81,0.04); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #F7F7F6; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #EEEEED; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-row: #F2F1F0; /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: #E9E9E9; /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: #F7F7F6; /* Background of a selected row. */
+  --surface-control: #F7F7F6; /* Selected segment of a segmented control (raised look). */
   --scrim: rgba(29,28,28,0.45); /* Dims the page behind a sheet or dialog. */
   --surface-track: #EAE9E8; /* Unfilled part of progress bars, sliders and meters. */
   /* semantic · text */
@@ -402,6 +455,7 @@
   --text-secondary: #464442; /* Supporting text: labels, descriptions, inactive controls with text. */
   --text-muted: #686562; /* Least important readable text: hints, meta lines, timestamps, placeholders (≥ 4.5:1). */
   /* semantic · status */
+  --tone-read-bg: #DEDEDE; /* Status “Read” badge background. */
   --tone-sent-bg: #E9E8E6; /* Status “Sent” badge background. */
   --tone-sent-fg: #35332F; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   --tone-read-fg: #5B5855; /* Status “Read” badge text (≥ 5.4:1 on its background). */
@@ -542,6 +596,32 @@
   --tone-read-bg: #E7E2EB; /* Postil with a colour scheme, light: read badge on paper. */
   --tone-sent-bg: #E7E2EB; /* Postil with a colour scheme, light: sent badge on paper. */
 }
+/* Postil tinted with a colour scheme: the same paper and ink, a few percent of the brand colour in the surfaces and the brand accent (tools/postil-tints.mjs). */
+:root[data-design='postil'][data-scheme='valencia'] {
+  /* semantic · accent */
+  --accent: #7A3203; /* Postil with a colour scheme, light: the colour scheme's own accent. */
+  --accent-light: #7A3203; /* Postil with a colour scheme, light: same as accent, so primary buttons are flat (no gradient). */
+  --accent-subtle: #F6EDE5; /* Postil with a colour scheme, light: subtle accent surface. */
+  /* semantic · surface */
+  --bg-page: #FBF4EE; /* Postil with a colour scheme, light: off-white e-paper page. */
+  --bg-page-gradient: #FBF4EE; /* Postil with a colour scheme, light: flat paper, no glow. */
+  --glass-base: rgba(251,244,238,0.97); /* Postil with a colour scheme, light: sliding screens are paper too. */
+  --glass-card: #FEFAF5; /* Postil with a colour scheme, light: cards are an opaque lighter sheet. */
+  --surface-bar: #FEFAF5; /* Postil with a colour scheme, light: bottom dock. */
+  --surface-sheet: #F6EDE5; /* Postil with a colour scheme, light: sheets. */
+  --surface-track: #F0E5DA; /* Postil with a colour scheme, light: tracks. */
+  --surface-row: #FEFAF5; /* Postil with a colour scheme, light: rows. */
+  --surface-field: #F6EDE5; /* Postil with a colour scheme, light: fields. */
+  --surface-selected: #FEFAF5; /* Postil with a colour scheme, light: selected segment. */
+  --surface-control: #FEFAF5; /* Postil with a colour scheme, light: controls. */
+  /* semantic · text */
+  --text-link: #7A3203; /* Postil with a colour scheme, light: links in graphite. */
+  /* semantic · outline */
+  --outline-strong: #E4D8CC; /* Postil with a colour scheme, light: stronger edge. */
+  /* semantic · status */
+  --tone-read-bg: #F0E5DA; /* Postil with a colour scheme, light: read badge on paper. */
+  --tone-sent-bg: #F0E5DA; /* Postil with a colour scheme, light: sent badge on paper. */
+}
 :root[data-design='postil'][data-scheme='graphite'] {
   /* semantic · accent */
   --accent: #1F1D1A; /* Postil with a colour scheme, light: the colour scheme's own accent. */
@@ -570,22 +650,22 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     /* semantic · surface */
-    --bg-page: #0b0e14; /* Page background of every screen; the base all translucent surfaces are composited over. */
+    --bg-page: #0C161D; /* Page background of every screen; the base all translucent surfaces are composited over. */
     --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(168,221,227,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
-    --glass-base: rgba(11,14,20,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
-    --glass-card: rgba(255,255,255,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
-    --glass-input: rgba(255,255,255,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+    --glass-base: rgba(12,22,29,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+    --glass-card: rgba(157,216,223,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+    --glass-input: rgba(157,216,223,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
     --glass-border: rgba(255,255,255,0.1); /* Edge of glass cards and the input card. */
     --glass-border-strong: rgba(255,255,255,0.14); /* Stronger glass edge for floating panels and toasts. */
     --glass-inner-glow: inset 0 1px 0 rgba(255,255,255,0.06); /* 1px inner highlight at the top of glass surfaces. */
-    --surface-bar: #0b0e14; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+    --surface-bar: #0C161D; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
     --surface-sheet: #111D20; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
     --scrim: rgba(0,0,0,0.6); /* Dims the page behind a sheet or dialog. */
-    --surface-row: rgba(255,255,255,0.06); /* Rows inside a sheet or list (send targets, list items). */
-    --surface-field: rgba(255,255,255,0.08); /* Track of segmented controls and filled fields inside sheets. */
-    --surface-selected: rgba(255,255,255,0.16); /* Background of a selected row. */
-    --surface-control: rgba(255,255,255,0.06); /* Selected segment of a segmented control (raised look). */
-    --surface-track: rgba(255,255,255,0.12); /* Unfilled part of progress bars, sliders and meters. */
+    --surface-row: rgba(157,216,223,0.06); /* Rows inside a sheet or list (send targets, list items). */
+    --surface-field: rgba(157,216,223,0.08); /* Track of segmented controls and filled fields inside sheets. */
+    --surface-selected: rgba(157,216,223,0.16); /* Background of a selected row. */
+    --surface-control: rgba(157,216,223,0.06); /* Selected segment of a segmented control (raised look). */
+    --surface-track: rgba(157,216,223,0.12); /* Unfilled part of progress bars, sliders and meters. */
     /* semantic · text */
     --text-primary: #e8edf5; /* Body text, titles and icons: the strongest text colour (≥ 14:1 on cards). */
     --text-secondary: #b8c4d4; /* Supporting text: labels, descriptions, inactive controls with text. */
@@ -610,7 +690,7 @@
     --shadow-modal: 0 12px 40px rgba(0,0,0,0.55); /* Shadow of dialogs, menus and toasts. */
     --elevation-sheet: 0 -8px 30px rgba(0,0,0,0.55); /* Upward shadow of bottom sheets. */
     /* semantic · status */
-    --tone-read-bg: rgba(255,255,255,0.1); /* Status “Read” badge background. */
+    --tone-read-bg: rgba(157,216,223,0.1); /* Status “Read” badge background. */
     --tone-read-fg: #cbd5e1; /* Status “Read” badge text (≥ 5.4:1 on its background). */
     --tone-sent-bg: rgba(63,166,179,0.18); /* Status “Sent” badge background. */
     --tone-sent-fg: #7CCBD4; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
@@ -668,22 +748,22 @@
 }
 :root[data-theme='dark'] {
   /* semantic · surface */
-  --bg-page: #0b0e14; /* Page background of every screen; the base all translucent surfaces are composited over. */
+  --bg-page: #0C161D; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(168,221,227,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
-  --glass-base: rgba(11,14,20,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
-  --glass-card: rgba(255,255,255,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
-  --glass-input: rgba(255,255,255,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --glass-base: rgba(12,22,29,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(157,216,223,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(157,216,223,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
   --glass-border: rgba(255,255,255,0.1); /* Edge of glass cards and the input card. */
   --glass-border-strong: rgba(255,255,255,0.14); /* Stronger glass edge for floating panels and toasts. */
   --glass-inner-glow: inset 0 1px 0 rgba(255,255,255,0.06); /* 1px inner highlight at the top of glass surfaces. */
-  --surface-bar: #0b0e14; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+  --surface-bar: #0C161D; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #111D20; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
   --scrim: rgba(0,0,0,0.6); /* Dims the page behind a sheet or dialog. */
-  --surface-row: rgba(255,255,255,0.06); /* Rows inside a sheet or list (send targets, list items). */
-  --surface-field: rgba(255,255,255,0.08); /* Track of segmented controls and filled fields inside sheets. */
-  --surface-selected: rgba(255,255,255,0.16); /* Background of a selected row. */
-  --surface-control: rgba(255,255,255,0.06); /* Selected segment of a segmented control (raised look). */
-  --surface-track: rgba(255,255,255,0.12); /* Unfilled part of progress bars, sliders and meters. */
+  --surface-row: rgba(157,216,223,0.06); /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: rgba(157,216,223,0.08); /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: rgba(157,216,223,0.16); /* Background of a selected row. */
+  --surface-control: rgba(157,216,223,0.06); /* Selected segment of a segmented control (raised look). */
+  --surface-track: rgba(157,216,223,0.12); /* Unfilled part of progress bars, sliders and meters. */
   /* semantic · text */
   --text-primary: #e8edf5; /* Body text, titles and icons: the strongest text colour (≥ 14:1 on cards). */
   --text-secondary: #b8c4d4; /* Supporting text: labels, descriptions, inactive controls with text. */
@@ -708,7 +788,7 @@
   --shadow-modal: 0 12px 40px rgba(0,0,0,0.55); /* Shadow of dialogs, menus and toasts. */
   --elevation-sheet: 0 -8px 30px rgba(0,0,0,0.55); /* Upward shadow of bottom sheets. */
   /* semantic · status */
-  --tone-read-bg: rgba(255,255,255,0.1); /* Status “Read” badge background. */
+  --tone-read-bg: rgba(157,216,223,0.1); /* Status “Read” badge background. */
   --tone-read-fg: #cbd5e1; /* Status “Read” badge text (≥ 5.4:1 on its background). */
   --tone-sent-bg: rgba(63,166,179,0.18); /* Status “Sent” badge background. */
   --tone-sent-fg: #7CCBD4; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
@@ -766,8 +846,18 @@
 @media (prefers-color-scheme: dark) {
   :root[data-scheme='aish']:not([data-theme='light']) {
     /* semantic · surface */
+    --bg-page: #0E1624; /* Page background of every screen; the base all translucent surfaces are composited over. */
     --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(173,198,255,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+    --glass-base: rgba(14,22,36,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+    --glass-card: rgba(174,212,254,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+    --glass-input: rgba(174,212,254,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+    --surface-bar: #0E1624; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
     --surface-sheet: #141923; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+    --surface-row: rgba(174,212,254,0.06); /* Rows inside a sheet or list (send targets, list items). */
+    --surface-field: rgba(174,212,254,0.08); /* Track of segmented controls and filled fields inside sheets. */
+    --surface-selected: rgba(174,212,254,0.16); /* Background of a selected row. */
+    --surface-control: rgba(174,212,254,0.06); /* Selected segment of a segmented control (raised look). */
+    --surface-track: rgba(174,212,254,0.12); /* Unfilled part of progress bars, sliders and meters. */
     /* semantic · text */
     --text-link: #93c5fd; /* Links inside text. */
     /* semantic · accent */
@@ -780,6 +870,7 @@
     --accent-subtle: rgba(96,165,250,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
     --accent-selected: rgba(96,165,250,0.14); /* Accent tint of a selected card or row. */
     /* semantic · status */
+    --tone-read-bg: rgba(174,212,254,0.1); /* Status “Read” badge background. */
     --tone-sent-bg: rgba(96,165,250,0.18); /* Status “Sent” badge background. */
     --tone-sent-fg: #93c5fd; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
     /* semantic · inverse */
@@ -789,8 +880,18 @@
 @media (prefers-color-scheme: dark) {
   :root[data-scheme='viola']:not([data-theme='light']) {
     /* semantic · surface */
+    --bg-page: #121224; /* Page background of every screen; the base all translucent surfaces are composited over. */
     --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(205,189,255,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+    --glass-base: rgba(18,18,36,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+    --glass-card: rgba(199,181,255,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+    --glass-input: rgba(199,181,255,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+    --surface-bar: #121224; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
     --surface-sheet: #17132A; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+    --surface-row: rgba(199,181,255,0.06); /* Rows inside a sheet or list (send targets, list items). */
+    --surface-field: rgba(199,181,255,0.08); /* Track of segmented controls and filled fields inside sheets. */
+    --surface-selected: rgba(199,181,255,0.16); /* Background of a selected row. */
+    --surface-control: rgba(199,181,255,0.06); /* Selected segment of a segmented control (raised look). */
+    --surface-track: rgba(199,181,255,0.12); /* Unfilled part of progress bars, sliders and meters. */
     /* semantic · text */
     --text-link: #B49CFF; /* Links inside text. */
     /* semantic · accent */
@@ -803,6 +904,7 @@
     --accent-subtle: rgba(139,104,255,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
     --accent-selected: rgba(139,104,255,0.14); /* Accent tint of a selected card or row. */
     /* semantic · status */
+    --tone-read-bg: rgba(199,181,255,0.1); /* Status “Read” badge background. */
     --tone-sent-bg: rgba(139,104,255,0.18); /* Status “Sent” badge background. */
     --tone-sent-fg: #B49CFF; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
     /* semantic · inverse */
@@ -810,10 +912,51 @@
   }
 }
 @media (prefers-color-scheme: dark) {
+  :root[data-scheme='valencia']:not([data-theme='light']) {
+    /* semantic · surface */
+    --bg-page: #181313; /* Page background of every screen; the base all translucent surfaces are composited over. */
+    --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(255,201,163,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+    --glass-base: rgba(24,19,19,0.92); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+    --glass-card: rgba(255,192,150,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+    --glass-input: rgba(255,192,150,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+    --surface-bar: #181313; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+    --surface-sheet: #221710; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+    --surface-row: rgba(255,192,150,0.06); /* Rows inside a sheet or list (send targets, list items). */
+    --surface-field: rgba(255,192,150,0.08); /* Track of segmented controls and filled fields inside sheets. */
+    --surface-selected: rgba(255,192,150,0.16); /* Background of a selected row. */
+    --surface-control: rgba(255,192,150,0.06); /* Selected segment of a segmented control (raised look). */
+    --surface-track: rgba(255,192,150,0.12); /* Unfilled part of progress bars, sliders and meters. */
+    /* semantic · text */
+    --text-link: #FFAB73; /* Links inside text. */
+    /* semantic · accent */
+    --accent: #F97B26; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+    --accent-light: #C25306; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+    --accent-glow: rgba(249,123,38,0.18); /* Coloured glow under primary buttons. */
+    --on-accent: #2C1000; /* Text and icons on an accent fill (primary button, selected pill, active nav item). */
+    --accent-soft: rgba(249,123,38,0.14); /* Light accent tint for selected or hovered rows. */
+    --accent-soft-strong: rgba(249,123,38,0.26); /* Stronger accent tint for pressed or highlighted rows. */
+    --accent-subtle: rgba(249,123,38,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
+    --accent-selected: rgba(249,123,38,0.14); /* Accent tint of a selected card or row. */
+    /* semantic · status */
+    --tone-read-bg: rgba(255,192,150,0.1); /* Status “Read” badge background. */
+    --tone-sent-bg: rgba(249,123,38,0.18); /* Status “Sent” badge background. */
+    --tone-sent-fg: #FFAB73; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
+    /* semantic · inverse */
+    --link-inverse: #8A3903; /* Action or link on surface-inverse (toast Undo). */
+  }
+}
+@media (prefers-color-scheme: dark) {
   :root[data-scheme='graphite']:not([data-theme='light']) {
     /* semantic · surface */
     --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(213,211,207,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+    --glass-card: rgba(203,200,196,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+    --glass-input: rgba(203,200,196,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
     --surface-sheet: #1B1A19; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+    --surface-row: rgba(203,200,196,0.06); /* Rows inside a sheet or list (send targets, list items). */
+    --surface-field: rgba(203,200,196,0.08); /* Track of segmented controls and filled fields inside sheets. */
+    --surface-selected: rgba(203,200,196,0.16); /* Background of a selected row. */
+    --surface-control: rgba(203,200,196,0.06); /* Selected segment of a segmented control (raised look). */
+    --surface-track: rgba(203,200,196,0.12); /* Unfilled part of progress bars, sliders and meters. */
     --bg-page: #10100F; /* Page background of every screen; the base all translucent surfaces are composited over. */
     --glass-base: rgba(16,16,15,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
     --surface-bar: #10100F; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
@@ -832,6 +975,7 @@
     --accent-subtle: rgba(140,137,130,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
     --accent-selected: rgba(140,137,130,0.14); /* Accent tint of a selected card or row. */
     /* semantic · status */
+    --tone-read-bg: rgba(203,200,196,0.1); /* Status “Read” badge background. */
     --tone-sent-bg: rgba(140,137,130,0.18); /* Status “Sent” badge background. */
     --tone-sent-fg: #B9B6B0; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
     --tone-read-fg: #D7D6D5; /* Status “Read” badge text (≥ 5.4:1 on its background). */
@@ -848,8 +992,18 @@
 }
 :root[data-scheme='aish'][data-theme='dark'] {
   /* semantic · surface */
+  --bg-page: #0E1624; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(173,198,255,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+  --glass-base: rgba(14,22,36,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(174,212,254,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(174,212,254,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #0E1624; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #141923; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-row: rgba(174,212,254,0.06); /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: rgba(174,212,254,0.08); /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: rgba(174,212,254,0.16); /* Background of a selected row. */
+  --surface-control: rgba(174,212,254,0.06); /* Selected segment of a segmented control (raised look). */
+  --surface-track: rgba(174,212,254,0.12); /* Unfilled part of progress bars, sliders and meters. */
   /* semantic · text */
   --text-link: #93c5fd; /* Links inside text. */
   /* semantic · accent */
@@ -862,6 +1016,7 @@
   --accent-subtle: rgba(96,165,250,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
   --accent-selected: rgba(96,165,250,0.14); /* Accent tint of a selected card or row. */
   /* semantic · status */
+  --tone-read-bg: rgba(174,212,254,0.1); /* Status “Read” badge background. */
   --tone-sent-bg: rgba(96,165,250,0.18); /* Status “Sent” badge background. */
   --tone-sent-fg: #93c5fd; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   /* semantic · inverse */
@@ -869,8 +1024,18 @@
 }
 :root[data-scheme='viola'][data-theme='dark'] {
   /* semantic · surface */
+  --bg-page: #121224; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(205,189,255,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+  --glass-base: rgba(18,18,36,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(199,181,255,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(199,181,255,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #121224; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
   --surface-sheet: #17132A; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-row: rgba(199,181,255,0.06); /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: rgba(199,181,255,0.08); /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: rgba(199,181,255,0.16); /* Background of a selected row. */
+  --surface-control: rgba(199,181,255,0.06); /* Selected segment of a segmented control (raised look). */
+  --surface-track: rgba(199,181,255,0.12); /* Unfilled part of progress bars, sliders and meters. */
   /* semantic · text */
   --text-link: #B49CFF; /* Links inside text. */
   /* semantic · accent */
@@ -883,15 +1048,55 @@
   --accent-subtle: rgba(139,104,255,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
   --accent-selected: rgba(139,104,255,0.14); /* Accent tint of a selected card or row. */
   /* semantic · status */
+  --tone-read-bg: rgba(199,181,255,0.1); /* Status “Read” badge background. */
   --tone-sent-bg: rgba(139,104,255,0.18); /* Status “Sent” badge background. */
   --tone-sent-fg: #B49CFF; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   /* semantic · inverse */
   --link-inverse: #4F24C9; /* Action or link on surface-inverse (toast Undo). */
 }
+:root[data-scheme='valencia'][data-theme='dark'] {
+  /* semantic · surface */
+  --bg-page: #181313; /* Page background of every screen; the base all translucent surfaces are composited over. */
+  --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(255,201,163,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+  --glass-base: rgba(24,19,19,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
+  --glass-card: rgba(255,192,150,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(255,192,150,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
+  --surface-bar: #181313; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
+  --surface-sheet: #221710; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-row: rgba(255,192,150,0.06); /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: rgba(255,192,150,0.08); /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: rgba(255,192,150,0.16); /* Background of a selected row. */
+  --surface-control: rgba(255,192,150,0.06); /* Selected segment of a segmented control (raised look). */
+  --surface-track: rgba(255,192,150,0.12); /* Unfilled part of progress bars, sliders and meters. */
+  /* semantic · text */
+  --text-link: #FFAB73; /* Links inside text. */
+  /* semantic · accent */
+  --accent: #F97B26; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+  --accent-light: #C25306; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+  --accent-glow: rgba(249,123,38,0.18); /* Coloured glow under primary buttons. */
+  --on-accent: #2C1000; /* Text and icons on an accent fill (primary button, selected pill, active nav item). */
+  --accent-soft: rgba(249,123,38,0.14); /* Light accent tint for selected or hovered rows. */
+  --accent-soft-strong: rgba(249,123,38,0.26); /* Stronger accent tint for pressed or highlighted rows. */
+  --accent-subtle: rgba(249,123,38,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
+  --accent-selected: rgba(249,123,38,0.14); /* Accent tint of a selected card or row. */
+  /* semantic · status */
+  --tone-read-bg: rgba(255,192,150,0.1); /* Status “Read” badge background. */
+  --tone-sent-bg: rgba(249,123,38,0.18); /* Status “Sent” badge background. */
+  --tone-sent-fg: #FFAB73; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
+  /* semantic · inverse */
+  --link-inverse: #8A3903; /* Action or link on surface-inverse (toast Undo). */
+}
 :root[data-scheme='graphite'][data-theme='dark'] {
   /* semantic · surface */
   --bg-page-gradient: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent) 0, transparent 50%), radial-gradient(at 100% 100%, rgba(213,211,207,0.05) 0, transparent 50%); /* Soft accent glow painted over bg-page at the edges of the window. */
+  --glass-card: rgba(203,200,196,0.06); /* Card surface (article cards, settings rows, input card); translucent over bg-page. */
+  --glass-input: rgba(203,200,196,0.05); /* Field surface: inputs, chips, search fields, icon tiles. */
   --surface-sheet: #1B1A19; /* Bottom sheets and dialogs: opaque so text behind does not show through. */
+  --surface-row: rgba(203,200,196,0.06); /* Rows inside a sheet or list (send targets, list items). */
+  --surface-field: rgba(203,200,196,0.08); /* Track of segmented controls and filled fields inside sheets. */
+  --surface-selected: rgba(203,200,196,0.16); /* Background of a selected row. */
+  --surface-control: rgba(203,200,196,0.06); /* Selected segment of a segmented control (raised look). */
+  --surface-track: rgba(203,200,196,0.12); /* Unfilled part of progress bars, sliders and meters. */
   --bg-page: #10100F; /* Page background of every screen; the base all translucent surfaces are composited over. */
   --glass-base: rgba(16,16,15,0.82); /* Background of a screen that slides over another (settings, detail); nearly opaque. */
   --surface-bar: #10100F; /* Background of fixed bars (pane headers, toolbars) above scrolling content. */
@@ -910,6 +1115,7 @@
   --accent-subtle: rgba(140,137,130,0.14); /* Faint accent tint behind accent-coloured text (chips, badges). */
   --accent-selected: rgba(140,137,130,0.14); /* Accent tint of a selected card or row. */
   /* semantic · status */
+  --tone-read-bg: rgba(203,200,196,0.1); /* Status “Read” badge background. */
   --tone-sent-bg: rgba(140,137,130,0.18); /* Status “Sent” badge background. */
   --tone-sent-fg: #B9B6B0; /* Status “Sent” badge text (≥ 5.4:1 on its background). */
   --tone-read-fg: #D7D6D5; /* Status “Read” badge text (≥ 5.4:1 on its background). */
@@ -1116,6 +1322,39 @@
   }
 }
 @media (prefers-color-scheme: dark) {
+  :root[data-design='postil'][data-scheme='valencia']:not([data-theme='light']) {
+    /* semantic · accent */
+    --accent: #FFC9A3; /* Postil with a colour scheme, dark: soft off-white accent, the same in every brand. */
+    --accent-light: #FFC9A3; /* Postil with a colour scheme, dark: same as accent, so primary buttons are flat. */
+    --on-accent: #1F1812; /* Postil with a colour scheme, dark: text on the off-white accent. */
+    --accent-soft: rgba(255,201,163,0.1); /* Postil with a colour scheme, dark: soft accent wash. */
+    --accent-soft-strong: rgba(255,201,163,0.18); /* Postil with a colour scheme, dark: stronger accent wash. */
+    --accent-subtle: rgba(255,201,163,0.1); /* Postil with a colour scheme, dark: subtle accent surface. */
+    --accent-selected: rgba(255,201,163,0.12); /* Postil with a colour scheme, dark: selected row wash. */
+    /* semantic · surface */
+    --bg-page: #1F1812; /* Postil with a colour scheme, dark: charcoal page. */
+    --bg-page-gradient: #1F1812; /* Postil with a colour scheme, dark: flat charcoal, no glow. */
+    --glass-base: rgba(31,24,18,0.97); /* Postil with a colour scheme, dark: sliding screens are charcoal too. */
+    --glass-card: #281F18; /* Postil with a colour scheme, dark: cards are an opaque lighter sheet. */
+    --glass-input: #2F251E; /* Postil with a colour scheme, dark: input wells. */
+    --surface-bar: #281F18; /* Postil with a colour scheme, dark: bottom dock. */
+    --surface-sheet: #2F251E; /* Postil with a colour scheme, dark: sheets. */
+    --surface-track: #382D24; /* Postil with a colour scheme, dark: tracks. */
+    --surface-row: #281F18; /* Postil with a colour scheme, dark: rows. */
+    --surface-field: #2F251E; /* Postil with a colour scheme, dark: fields. */
+    --surface-selected: #382D24; /* Postil with a colour scheme, dark: selected segment. */
+    --surface-control: #382D24; /* Postil with a colour scheme, dark: controls. */
+    /* semantic · text */
+    --text-link: #FFC9A3; /* Postil with a colour scheme, dark: links in off-white. */
+    /* semantic · outline */
+    --outline-strong: #483B2F; /* Postil with a colour scheme, dark: stronger edge. */
+    /* semantic · status */
+    --tone-read-bg: #382D24; /* Postil with a colour scheme, dark: read badge on charcoal. */
+    --tone-sent-bg: #382D24; /* Postil with a colour scheme, dark: sent badge on charcoal. */
+    --tone-sent-fg: #FFC9A3; /* Postil with a colour scheme, dark: sent badge text. */
+  }
+}
+@media (prefers-color-scheme: dark) {
   :root[data-design='postil'][data-scheme='graphite']:not([data-theme='light']) {
     /* semantic · accent */
     --accent: #D5D3CF; /* Postil with a colour scheme, dark: soft off-white accent, the same in every brand. */
@@ -1240,6 +1479,37 @@
   --tone-read-bg: #312C3A; /* Postil with a colour scheme, dark: read badge on charcoal. */
   --tone-sent-bg: #312C3A; /* Postil with a colour scheme, dark: sent badge on charcoal. */
   --tone-sent-fg: #CDBDFF; /* Postil with a colour scheme, dark: sent badge text. */
+}
+:root[data-design='postil'][data-scheme='valencia'][data-theme='dark'] {
+  /* semantic · accent */
+  --accent: #FFC9A3; /* Postil with a colour scheme, dark: soft off-white accent, the same in every brand. */
+  --accent-light: #FFC9A3; /* Postil with a colour scheme, dark: same as accent, so primary buttons are flat. */
+  --on-accent: #1F1812; /* Postil with a colour scheme, dark: text on the off-white accent. */
+  --accent-soft: rgba(255,201,163,0.1); /* Postil with a colour scheme, dark: soft accent wash. */
+  --accent-soft-strong: rgba(255,201,163,0.18); /* Postil with a colour scheme, dark: stronger accent wash. */
+  --accent-subtle: rgba(255,201,163,0.1); /* Postil with a colour scheme, dark: subtle accent surface. */
+  --accent-selected: rgba(255,201,163,0.12); /* Postil with a colour scheme, dark: selected row wash. */
+  /* semantic · surface */
+  --bg-page: #1F1812; /* Postil with a colour scheme, dark: charcoal page. */
+  --bg-page-gradient: #1F1812; /* Postil with a colour scheme, dark: flat charcoal, no glow. */
+  --glass-base: rgba(31,24,18,0.97); /* Postil with a colour scheme, dark: sliding screens are charcoal too. */
+  --glass-card: #281F18; /* Postil with a colour scheme, dark: cards are an opaque lighter sheet. */
+  --glass-input: #2F251E; /* Postil with a colour scheme, dark: input wells. */
+  --surface-bar: #281F18; /* Postil with a colour scheme, dark: bottom dock. */
+  --surface-sheet: #2F251E; /* Postil with a colour scheme, dark: sheets. */
+  --surface-track: #382D24; /* Postil with a colour scheme, dark: tracks. */
+  --surface-row: #281F18; /* Postil with a colour scheme, dark: rows. */
+  --surface-field: #2F251E; /* Postil with a colour scheme, dark: fields. */
+  --surface-selected: #382D24; /* Postil with a colour scheme, dark: selected segment. */
+  --surface-control: #382D24; /* Postil with a colour scheme, dark: controls. */
+  /* semantic · text */
+  --text-link: #FFC9A3; /* Postil with a colour scheme, dark: links in off-white. */
+  /* semantic · outline */
+  --outline-strong: #483B2F; /* Postil with a colour scheme, dark: stronger edge. */
+  /* semantic · status */
+  --tone-read-bg: #382D24; /* Postil with a colour scheme, dark: read badge on charcoal. */
+  --tone-sent-bg: #382D24; /* Postil with a colour scheme, dark: sent badge on charcoal. */
+  --tone-sent-fg: #FFC9A3; /* Postil with a colour scheme, dark: sent badge text. */
 }
 :root[data-design='postil'][data-scheme='graphite'][data-theme='dark'] {
   /* semantic · accent */
@@ -1419,6 +1689,16 @@
   --accent-a08: #E5DCFF; /* Accent at 8%: tints for hover, selection and soft borders. Never as text. */
   color-scheme: light;
 }
+:root[data-design='contrast'][data-scheme='valencia'] {
+  /* semantic · text */
+  --text-link: #7A3203; /* Links inside text. */
+  /* semantic · accent */
+  --accent: #7A3203; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+  --accent-light: #7A3203; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+  --accent-a05: #FFF3EA; /* Accent at 5%: tints for hover, selection and soft borders. Never as text. */
+  --accent-a08: #FFE4D0; /* Accent at 8%: tints for hover, selection and soft borders. Never as text. */
+  color-scheme: light;
+}
 :root[data-design='contrast'][data-scheme='graphite'] {
   /* semantic · text */
   --text-link: #000000; /* Links inside text. */
@@ -1457,6 +1737,18 @@
   }
 }
 @media (prefers-color-scheme: dark) {
+  :root[data-design='contrast'][data-scheme='valencia']:not([data-theme='light']) {
+    /* semantic · text */
+    --text-link: #FFC9A3; /* Links inside text. */
+    /* semantic · accent */
+    --accent: #FFAB73; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+    --accent-light: #FFAB73; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+    --accent-a05: #2C1000; /* Accent at 5%: tints for hover, selection and soft borders. Never as text. */
+    --accent-a08: #2C1000; /* Accent at 8%: tints for hover, selection and soft borders. Never as text. */
+    color-scheme: dark;
+  }
+}
+@media (prefers-color-scheme: dark) {
   :root[data-design='contrast'][data-scheme='graphite']:not([data-theme='light']) {
     /* semantic · text */
     --text-link: #FFFFFF; /* Links inside text. */
@@ -1489,6 +1781,16 @@
   --accent-light: #B49CFF; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
   --accent-a05: #170647; /* Accent at 5%: tints for hover, selection and soft borders. Never as text. */
   --accent-a08: #170647; /* Accent at 8%: tints for hover, selection and soft borders. Never as text. */
+  color-scheme: dark;
+}
+:root[data-design='contrast'][data-scheme='valencia'][data-theme='dark'] {
+  /* semantic · text */
+  --text-link: #FFC9A3; /* Links inside text. */
+  /* semantic · accent */
+  --accent: #FFAB73; /* Brand action colour: primary buttons, selected states, links on controls, focus ring, progress. */
+  --accent-light: #FFAB73; /* Second stop of the accent gradient (primary button, nav blob, switch on). */
+  --accent-a05: #2C1000; /* Accent at 5%: tints for hover, selection and soft borders. Never as text. */
+  --accent-a08: #2C1000; /* Accent at 8%: tints for hover, selection and soft borders. Never as text. */
   color-scheme: dark;
 }
 :root[data-design='contrast'][data-scheme='graphite'][data-theme='dark'] {
@@ -4770,6 +5072,7 @@ html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-mo
 .scheme-dot[data-swatch='kaivo'] { background: var(--swatch-kaivo); }
 .scheme-dot[data-swatch='aish'] { background: var(--swatch-aish); }
 .scheme-dot[data-swatch='viola'] { background: var(--swatch-viola); }
+.scheme-dot[data-swatch='valencia'] { background: var(--swatch-valencia); }
 .scheme-dot[data-swatch='graphite'] { background: var(--swatch-graphite); }
 .a11y-seg--hug { display: inline-flex; }
 .a11y-seg--hug > button, .a11y-seg--hug > label { flex: 0 1 auto; }

@@ -140,7 +140,7 @@
           ]
         },
         {
-          "comment": "colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes.",
+          "comment": "colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola, valencia). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes.",
           "scheme": "aish",
           "selector": ":root[data-scheme='aish']",
           "sets": [
@@ -159,6 +159,14 @@
         {
           "scheme": "viola",
           "selector": ":root[data-scheme='viola']",
+          "sets": [
+            "app/base",
+            "app/light"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "selector": ":root[data-scheme='valencia']",
           "sets": [
             "app/base",
             "app/light"
@@ -210,6 +218,14 @@
           ]
         },
         {
+          "comment": "Postil tinted with a colour scheme: the same paper and ink, a few percent of the brand colour in the surfaces and the brand accent (tools/postil-tints.mjs).",
+          "tint": "valencia",
+          "selector": ":root[data-design='postil'][data-scheme='valencia']",
+          "sets": [
+            "app/postil-tint"
+          ]
+        },
+        {
           "tint": "graphite",
           "selector": ":root[data-design='postil'][data-scheme='graphite']",
           "sets": [
@@ -255,6 +271,14 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":root[data-scheme='valencia']:not([data-theme='light'])",
+          "sets": [
+            "app/dark"
+          ]
+        },
+        {
           "scheme": "graphite",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":root[data-scheme='graphite']:not([data-theme='light'])",
@@ -284,6 +308,14 @@
         {
           "scheme": "viola",
           "selector": ":root[data-scheme='viola'][data-theme='dark']",
+          "sets": [
+            "app/dark",
+            "app/dark-forced"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "selector": ":root[data-scheme='valencia'][data-theme='dark']",
           "sets": [
             "app/dark",
             "app/dark-forced"
@@ -345,6 +377,14 @@
           ]
         },
         {
+          "tint": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":root[data-design='postil'][data-scheme='valencia']:not([data-theme='light'])",
+          "sets": [
+            "app/postil-tint-dark"
+          ]
+        },
+        {
           "tint": "graphite",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":root[data-design='postil'][data-scheme='graphite']:not([data-theme='light'])",
@@ -369,6 +409,13 @@
         {
           "tint": "viola",
           "selector": ":root[data-design='postil'][data-scheme='viola'][data-theme='dark']",
+          "sets": [
+            "app/postil-tint-dark"
+          ]
+        },
+        {
+          "tint": "valencia",
+          "selector": ":root[data-design='postil'][data-scheme='valencia'][data-theme='dark']",
           "sets": [
             "app/postil-tint-dark"
           ]
@@ -441,6 +488,16 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "selector": ":root[data-design='contrast'][data-scheme='valencia']",
+          "sets": [
+            "app/contrast"
+          ],
+          "extra": [
+            "color-scheme: light"
+          ]
+        },
+        {
           "scheme": "graphite",
           "selector": ":root[data-design='contrast'][data-scheme='graphite']",
           "sets": [
@@ -479,6 +536,17 @@
           "scheme": "viola",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":root[data-design='contrast'][data-scheme='viola']:not([data-theme='light'])",
+          "sets": [
+            "app/contrast-dark"
+          ],
+          "extra": [
+            "color-scheme: dark"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":root[data-design='contrast'][data-scheme='valencia']:not([data-theme='light'])",
           "sets": [
             "app/contrast-dark"
           ],
@@ -531,6 +599,16 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "selector": ":root[data-design='contrast'][data-scheme='valencia'][data-theme='dark']",
+          "sets": [
+            "app/contrast-dark"
+          ],
+          "extra": [
+            "color-scheme: dark"
+          ]
+        },
+        {
           "scheme": "graphite",
           "selector": ":root[data-design='contrast'][data-scheme='graphite'][data-theme='dark']",
           "sets": [
@@ -572,7 +650,7 @@
           ]
         },
         {
-          "comment": "colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes.",
+          "comment": "colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola, valencia). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes.",
           "scheme": "aish",
           "selector": ":host([data-scheme='aish'])",
           "sets": [
@@ -591,6 +669,14 @@
         {
           "scheme": "viola",
           "selector": ":host([data-scheme='viola'])",
+          "sets": [
+            "app/base",
+            "app/light"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "selector": ":host([data-scheme='valencia'])",
           "sets": [
             "app/base",
             "app/light"
@@ -642,6 +728,14 @@
           ]
         },
         {
+          "comment": "Postil tinted with a colour scheme: the same paper and ink, a few percent of the brand colour in the surfaces and the brand accent (tools/postil-tints.mjs).",
+          "tint": "valencia",
+          "selector": ":host([data-design='postil'][data-scheme='valencia'])",
+          "sets": [
+            "app/postil-tint"
+          ]
+        },
+        {
           "tint": "graphite",
           "selector": ":host([data-design='postil'][data-scheme='graphite'])",
           "sets": [
@@ -687,6 +781,14 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":host([data-scheme='valencia']:not([data-theme='light']))",
+          "sets": [
+            "app/dark"
+          ]
+        },
+        {
           "scheme": "graphite",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":host([data-scheme='graphite']:not([data-theme='light']))",
@@ -716,6 +818,14 @@
         {
           "scheme": "viola",
           "selector": ":host([data-scheme='viola'][data-theme='dark'])",
+          "sets": [
+            "app/dark",
+            "app/dark-forced"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "selector": ":host([data-scheme='valencia'][data-theme='dark'])",
           "sets": [
             "app/dark",
             "app/dark-forced"
@@ -777,6 +887,14 @@
           ]
         },
         {
+          "tint": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":host([data-design='postil'][data-scheme='valencia']:not([data-theme='light']))",
+          "sets": [
+            "app/postil-tint-dark"
+          ]
+        },
+        {
           "tint": "graphite",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":host([data-design='postil'][data-scheme='graphite']:not([data-theme='light']))",
@@ -801,6 +919,13 @@
         {
           "tint": "viola",
           "selector": ":host([data-design='postil'][data-scheme='viola'][data-theme='dark'])",
+          "sets": [
+            "app/postil-tint-dark"
+          ]
+        },
+        {
+          "tint": "valencia",
+          "selector": ":host([data-design='postil'][data-scheme='valencia'][data-theme='dark'])",
           "sets": [
             "app/postil-tint-dark"
           ]
@@ -873,6 +998,16 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "selector": ":host([data-design='contrast'][data-scheme='valencia'])",
+          "sets": [
+            "app/contrast"
+          ],
+          "extra": [
+            "color-scheme: light"
+          ]
+        },
+        {
           "scheme": "graphite",
           "selector": ":host([data-design='contrast'][data-scheme='graphite'])",
           "sets": [
@@ -919,6 +1054,17 @@
           ]
         },
         {
+          "scheme": "valencia",
+          "media": "(prefers-color-scheme: dark)",
+          "selector": ":host([data-design='contrast'][data-scheme='valencia']:not([data-theme='light']))",
+          "sets": [
+            "app/contrast-dark"
+          ],
+          "extra": [
+            "color-scheme: dark"
+          ]
+        },
+        {
           "scheme": "graphite",
           "media": "(prefers-color-scheme: dark)",
           "selector": ":host([data-design='contrast'][data-scheme='graphite']:not([data-theme='light']))",
@@ -955,6 +1101,16 @@
         {
           "scheme": "viola",
           "selector": ":host([data-design='contrast'][data-scheme='viola'][data-theme='dark'])",
+          "sets": [
+            "app/contrast-dark"
+          ],
+          "extra": [
+            "color-scheme: dark"
+          ]
+        },
+        {
+          "scheme": "valencia",
+          "selector": ":host([data-design='contrast'][data-scheme='valencia'][data-theme='dark'])",
           "sets": [
             "app/contrast-dark"
           ],

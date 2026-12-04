@@ -29,7 +29,7 @@ for (const f of ['styles.css', 'inPage.css']) {
   assert(/\[data-design='contrast'\]:not\(\[data-theme='light'\]\)/.test(css), f + ': High contrast follows a dark system');
   assert(!/data-theme='contrast'\]/.test(css) && !/data-scheme='(blue|postil)'/.test(css), f + ': nothing keyed on the old values');
   // Postil with a colour scheme: tinted blocks, each light one before the Postil dark blocks and each dark one after them (so the dark ones win)
-  for (const sc of ['kaivo', 'aish', 'viola', 'graphite']) {
+  for (const sc of ['kaivo', 'aish', 'viola', 'valencia', 'graphite']) {
     const light = css.indexOf(`[data-design='postil'][data-scheme='${sc}'] {`) >= 0 ? css.indexOf(`[data-design='postil'][data-scheme='${sc}'] {`) : css.indexOf(`[data-design='postil'][data-scheme='${sc}']) {`);
     const postilDark = css.indexOf("[data-design='postil'][data-theme='dark']");
     const tintDark = css.indexOf(`[data-design='postil'][data-scheme='${sc}'][data-theme='dark']`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Postil with a light tint of a brand colour (Design Postil + Color scheme Kaivo / Aish / Viola).
+// Postil with a light tint of a brand colour (Design Postil + Color scheme Kaivo / Aish / Viola / Valencia).
 //   node design-system/postil-tints.mjs      (re-run after changing TINT below; the output is committed)
 // Writes, from the brand's own accent ramp and the Postil paper / charcoal scale:
 //   - brand.postil.* primitives in tokens/primitive/brand/<brand>.json (the tinted papers, charcoals and the accent)

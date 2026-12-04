@@ -404,7 +404,7 @@ function wireLook(initial) {
     menu.replaceChildren(
       seg(T('Brightness'), 'theme', [['system', T('Auto')], ['light', T('Light')], ['dark', T('Dark')]], n.theme),
       seg(T('Look'), 'design', [['standard', T('Standard')], ['postil', 'Postil'], ['contrast', T('High contrast')]], n.design),
-      seg(T('Color scheme'), 'colorScheme', [['default', T('Default')], ['kaivo', 'Kaivo'], ['aish', 'Aish'], ['viola', 'Viola'], ['graphite', T('Graphite')]], scheme, true),
+      seg(T('Color scheme'), 'colorScheme', [['default', T('Default')], ['kaivo', 'Kaivo'], ['aish', 'Aish'], ['viola', 'Viola'], ['valencia', 'Valencia'], ['graphite', T('Graphite')]], scheme, true),
       seg(T('Font'), 'fontStyle', [['serif', T('Serif')], ['sans', T('Sans-serif')]], cfg.fontStyle === 'sans' ? 'sans' : 'serif'),
       seg(T('Animations'), 'reduceMotion', [[false, T('On')], [true, T('Off')]], !!cfg.reduceMotion));   // the same setting as Settings › Accessibility › Reduce motion
     const size = el('div', 'hm-look-row'); size.append(el('span', 'hm-look-label-row', T('Text size')));

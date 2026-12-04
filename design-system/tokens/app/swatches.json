@@ -22,6 +22,11 @@
           "$value": "{color.scheme.viola}",
           "$description": "Colour dot of the Viola colour scheme."
         },
+        "swatch-valencia": {
+          "$type": "color",
+          "$value": "{color.scheme.valencia}",
+          "$description": "Colour dot of the Valencia colour scheme."
+        },
         "swatch-graphite": {
           "$type": "color",
           "$value": "{color.scheme.graphite}",

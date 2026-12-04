@@ -9,6 +9,7 @@ export const PALETTES = {
     kaivo: { name: 'Kaivo', light: { bg: 'faf8ff', accent: '0F6675', accent2: '1C7F8E', link: '0B525E', tint: 'E8F6F7' }, dark: { bg: '0b0e14', card: '111D20', accent: '3FA6B3', accent2: '1C7F8E', link: '7CCBD4' } },
     aish: { name: 'Aish', light: { bg: 'faf8ff', accent: '2563eb', accent2: '3b82f6', link: '1d4ed8', tint: 'eff6ff' }, dark: { bg: '0b0e14', card: '141923', accent: '60a5fa', accent2: '3b82f6', link: '93c5fd' } },
     viola: { name: 'Viola', light: { bg: 'FBF9FF', accent: '6233E8', accent2: '7445F8', link: '4F24C9', tint: 'F3EFFF' }, dark: { bg: '0b0e14', card: '141923', accent: '8B68FF', accent2: '7445F8', link: 'B49CFF' } },
+    valencia: { name: 'Valencia', light: { bg: 'FFFBF8', accent: 'AB4704', accent2: 'C25306', link: '8A3903', tint: 'FFF3EA' }, dark: { bg: '0b0e14', card: '141923', accent: 'F97B26', accent2: 'C25306', link: 'FFAB73' } },
     graphite: { name: 'Graphite', light: { bg: 'F7F7F6', accent: '46443F', accent2: '68655F', link: '35332F', tint: 'F5F5F4' }, dark: { bg: '10100F', card: '181816', accent: '8C8982', accent2: '68655F', link: 'B9B6B0' } },
 };
 export const SCHEME_IDS = Object.keys(PALETTES);

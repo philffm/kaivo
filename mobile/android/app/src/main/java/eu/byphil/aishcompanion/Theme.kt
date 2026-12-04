@@ -38,8 +38,8 @@ private val Dark = darkColorScheme(
     primary = Color(0xFF3FA6B3), onPrimary = Color(0xFF0B0E14),
     primaryContainer = Color(0xFF0B525E), onPrimaryContainer = Color(0xFFCFECEF),
     secondary = Color(0xFF3FA6B3), onSecondary = Color(0xFF0B0E14),   // dark text on the light teal: 6.7:1
-    background = Color(0xFF0B0E14), onBackground = Color(0xFFE8EDF5),
-    surface = Color(0xFF0B0E14), onSurface = Color(0xFFE8EDF5),
+    background = Color(0xFF0C161D), onBackground = Color(0xFFE8EDF5),
+    surface = Color(0xFF0C161D), onSurface = Color(0xFFE8EDF5),
     surfaceVariant = Color(0xFF172326), onSurfaceVariant = Color(0xFF94A3B8),
     outline = Color(0xFF64748B), outlineVariant = Color(0xFF27393D),
     error = Color(0xFFFCA5A5), onError = Color(0xFF0B0E14),

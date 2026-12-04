@@ -4,7 +4,7 @@
       "surface": {
         "glass-base": {
           "$type": "color",
-          "$value": "{color.night.950}",
+          "$value": "{brand.tint.page-dark}",
           "$extensions": {
             "eu.byphil.ds": {
               "alpha": 0.82
