@@ -8716,5 +8716,50 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "Tiivistetään taustalla: {n} – katso Historia",
     "description": "Placeholders: {n} (keep as is)"
+  },
+  "f_add_book_6931": {
+    "message": "Lisää kirja"
+  },
+  "f_adding_0386": {
+    "message": "Lisätään…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "Lisää EPUB tai vedä se mihin tahansa Kaivossa"
+  },
+  "f_really_delete_869e": {
+    "message": "Poistetaanko varmasti?"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "Kirjat vaativat kirjaston synkronoinnin. Ota se ensin käyttöön asetuksissa."
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "Tämä kirja on kopiosuojattu (DRM), eikä sitä voi lisätä."
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "Tämä kirja on liian suuri (enintään 15 Mt)."
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "Tämä tiedosto ei ole luettava EPUB."
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "Pilvessäsi ei ole enää tilaa."
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "Tämän kirjan tiedosto ei ole enää kirjastossa."
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "Se ei onnistunut: {reason}"
+  },
+  "f_adding_603a": {
+    "message": "Lisätään ”{name}”…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "”{name}” on jo kirjoissasi."
+  },
+  "f_is_in_your_library_8170": {
+    "message": "”{name}” on kirjastossasi."
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "Kaivo ottaa vastaan EPUB-kirjoja ja PDF-tiedostoja."
   }
 }

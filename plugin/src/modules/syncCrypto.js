@@ -61,6 +61,20 @@ export async function decryptJson(keys, bytes) {
     return JSON.parse(td.decode(await gunzip(new Uint8Array(plain))));
 }
 
+/** A file as it is (a book): version 1 | nonce | AES-GCM of the bytes, not gzipped (an EPUB is a zip already). The first byte
+ *  is the one Kaivo Cloud asks of every encrypted file; which kind it is, the path says. */
+export async function encryptBytes(keys, bytes, nonce = randomBytes(12)) {
+    const ct = new Uint8Array(await subtle().encrypt({ name: 'AES-GCM', iv: nonce }, keys.enc, bytes));
+    const out = new Uint8Array(13 + ct.length);
+    out[0] = FILE_VERSION; out.set(nonce, 1); out.set(ct, 13);
+    return out;
+}
+export async function decryptBytes(keys, file) {
+    if (!file || file.length < 29 || file[0] !== FILE_VERSION) throw new Error('This file is not a file this version understands.');
+    try { return new Uint8Array(await subtle().decrypt({ name: 'AES-GCM', iv: file.slice(1, 13) }, keys.enc, file.slice(13))); }
+    catch (_) { throw new Error('The file could not be decrypted: wrong passphrase or damaged file.'); }
+}
+
 /** Opaque, stable file name for a record: hex of HMAC(nameKey, "type:id"). */
 export async function nameOf(keys, type, id) {
     return toHex(new Uint8Array(await subtle().sign('HMAC', keys.name, te.encode(type + ':' + id))));

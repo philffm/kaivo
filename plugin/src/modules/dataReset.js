@@ -20,7 +20,7 @@ export const TRANSIENT_PREFIXES = [SYNC_STAMPS, SYNC_LEDGER, SYNC_FEEDLIST];
 
 export const CATEGORIES = {
     // the summaries and everything attached to them
-    articles: { keys: [SK.articlesIndex, SK.articlesSchema, SK.collIndex, SK.graphSim, SK.nativeSent], prefixes: [ARTICLE_REC, ARTICLE_REC_LEGACY, COLL_REC, SYNC_STAMPS, SYNC_LEDGER], extra: ['articles', 'articleHistory'] },
+    articles: { keys: [SK.bookCards, SK.articlesIndex, SK.articlesSchema, SK.collIndex, SK.graphSim, SK.nativeSent], prefixes: [ARTICLE_REC, ARTICLE_REC_LEGACY, COLL_REC, SYNC_STAMPS, SYNC_LEDGER], extra: ['articles', 'articleHistory'] },
     // yellow highlights and AI ghost highlights, all pages (one key per page + the index; hl:all is the old single list)
     highlights: { keys: [SK.hlIndex, SK.annotations], prefixes: [HL_PAGE], extra: [...SK_DEAD.filter((k) => k !== 'articleHistory'), 'annotations'] },
     // RSS: subscriptions, fetched items, recaps, mood snapshots, listening position, background processing state

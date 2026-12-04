@@ -8716,5 +8716,50 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "Meringkas {n} di latar belakang — lihat Riwayat",
     "description": "Placeholders: {n} (keep as is)"
+  },
+  "f_add_book_6931": {
+    "message": "Tambah buku"
+  },
+  "f_adding_0386": {
+    "message": "Menambahkan…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "Tambahkan EPUB, atau seret ke mana saja di Kaivo"
+  },
+  "f_really_delete_869e": {
+    "message": "Yakin ingin menghapus?"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "Buku memerlukan sinkronisasi pustaka. Atur dulu di Pengaturan."
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "Buku ini dilindungi dari penyalinan (DRM) dan tidak dapat ditambahkan."
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "Buku ini terlalu besar (batas 15 MB)."
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "File ini bukan EPUB yang dapat dibaca."
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "Tidak ada ruang tersisa di cloud Anda."
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "File buku ini sudah tidak ada di pustaka."
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "Tidak berhasil: {reason}"
+  },
+  "f_adding_603a": {
+    "message": "Menambahkan “{name}”…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "“{name}” sudah ada di buku Anda."
+  },
+  "f_is_in_your_library_8170": {
+    "message": "“{name}” ada di Pustaka Anda."
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "Kaivo menerima buku EPUB dan file PDF."
   }
 }

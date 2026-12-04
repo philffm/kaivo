@@ -8434,5 +8434,50 @@
   },
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "Resumindo {n} em segundo plano: veja o Histórico"
+  },
+  "f_add_book_6931": {
+    "message": "Adicionar livro"
+  },
+  "f_adding_0386": {
+    "message": "Adicionando…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "Adicione um EPUB ou arraste-o para qualquer lugar no Kaivo"
+  },
+  "f_really_delete_869e": {
+    "message": "Excluir mesmo?"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "Livros precisam da sincronização da biblioteca. Configure-a primeiro nas Configurações."
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "Este livro tem proteção contra cópia (DRM) e não pode ser adicionado."
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "Este livro é grande demais (limite de 15 MB)."
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "Este arquivo não é um EPUB legível."
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "Não há mais espaço na sua nuvem."
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "O arquivo deste livro não está mais na biblioteca."
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "Não deu certo: {reason}"
+  },
+  "f_adding_603a": {
+    "message": "Adicionando “{name}”…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "“{name}” já está nos seus livros."
+  },
+  "f_is_in_your_library_8170": {
+    "message": "“{name}” está na sua Biblioteca."
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "O Kaivo aceita livros EPUB e arquivos PDF."
   }
 }

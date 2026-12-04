@@ -8434,5 +8434,50 @@
   },
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "背景摘要 {n} 項，見「歷史」"
+  },
+  "f_add_book_6931": {
+    "message": "新增書籍"
+  },
+  "f_adding_0386": {
+    "message": "新增中…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "新增 EPUB，或拖曳到 Kaivo 中任意位置"
+  },
+  "f_really_delete_869e": {
+    "message": "確定要刪除嗎？"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "書籍需要資料庫同步。請先在設定中完成設定。"
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "這本書有防拷保護（DRM），無法新增。"
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "這本書太大了（上限 15 MB）。"
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "此檔案不是可讀取的 EPUB。"
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "你的雲端空間已滿。"
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "這本書的檔案已不在資料庫中。"
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "操作失敗：{reason}"
+  },
+  "f_adding_603a": {
+    "message": "正在新增「{name}」…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "「{name}」已在你的書籍中。"
+  },
+  "f_is_in_your_library_8170": {
+    "message": "「{name}」已加入你的資料庫。"
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "Kaivo 支援 EPUB 書籍和 PDF 檔案。"
   }
 }

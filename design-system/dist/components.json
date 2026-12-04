@@ -2426,6 +2426,53 @@
         "--text-muted",
         "--text-primary"
       ]
+    },
+    {
+      "name": "Book shelf",
+      "status": "beta",
+      "figmaPending": true,
+      "purpose": "The books above the Library list: add an EPUB, see the covers, download or delete one. Only with a library sync.",
+      "selectors": [
+        ".book-shelf",
+        ".book-add",
+        ".book-item",
+        ".book-cover",
+        ".book-detail"
+      ],
+      "source": [
+        "plugin/src/modules/bookShelf.js"
+      ],
+      "variants": {
+        "State": [
+          "Default",
+          "Selected",
+          "Adding"
+        ]
+      },
+      "props": {},
+      "a11y": [
+        "Each cover is a button named after title and authors",
+        "Delete asks a second time on the same button",
+        "Everything a drop does is also reachable with the Add button"
+      ],
+      "do": [
+        "Keep covers in one scrolling row"
+      ],
+      "dont": [
+        "Take height from the article list when there is no library sync"
+      ],
+      "tokens": [
+        "--accent-subtle",
+        "--focus-ring",
+        "--focus-ring-inset",
+        "--focus-ring-width",
+        "--fs-xs",
+        "--outline",
+        "--outline-soft",
+        "--outline-strong",
+        "--radius-sm",
+        "--text-primary"
+      ]
     }
   ]
 }

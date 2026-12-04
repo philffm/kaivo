@@ -448,14 +448,9 @@ export function initMainScreen(ui) {
         b.append(ic, lb);
         b.addEventListener('click', () => input.click());
         row.append(b, input);
-        // Drag & drop a PDF anywhere on the Summarize screen.
-        const screen = document.getElementById('mainScreen');
-        const hasPdf = (e) => e.dataTransfer && [...(e.dataTransfer.items || [])].some(i => i.kind === 'file');
-        if (screen) {
-            screen.addEventListener('dragover', (e) => { if (hasPdf(e)) { e.preventDefault(); screen.classList.add('drop-pdf'); } });
-            screen.addEventListener('dragleave', (e) => { if (e.target === screen) screen.classList.remove('drop-pdf'); });
-            screen.addEventListener('drop', (e) => { screen.classList.remove('drop-pdf'); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) { e.preventDefault(); attachPdf(f); } });
-        }
+        // Drag & drop is bookShelf.js's (anywhere in the window); a PDF comes back here.
+        if (ui) ui.attachPdf = attachPdf;
+
     };
     // The tab title is often empty, still "Loading…", or just the URL/host. Fall back to the page's own
     // og:title / twitter:title / h1 / <title> (read through scripting; restricted pages just keep the host).

@@ -167,6 +167,19 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
     return {
         placesNow, connectionsNow, statusNow,
 
+        /** The library's place, opened, for files that live beside its records (books): Kaivo Cloud first. null: no
+         *  library sync on this device. */
+        async openLibrary() {
+            const st = await load();
+            const places = st.places.filter((p) => p.mode === 'encrypted' && p.enabled !== false);
+            const cloud = (p) => st.connections.some((c) => c.id === p.connectionId && c.service === 'cloud');
+            const place = places.find(cloud) || places[0];
+            const connection = place && st.connections.find((c) => c.id === place.connectionId);
+            if (!connection) return null;
+            const { store, keys } = await openEncrypted(place, connection, st);
+            return { store, keys, place };
+        },
+
         /** The feed list of an encrypted place, for a caller that keeps its feeds elsewhere (the phone app): `local` is
          * joined with it and written back only with `mayWrite`. Without, it is only read. */
         async feedList(id, { local = [], mayWrite = false } = {}) {

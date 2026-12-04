@@ -32,6 +32,7 @@ const ttsEngine = globalThis.AISH_TTS ? globalThis.AISH_TTS.create({ send: (m) =
 const SK = {
     // articles (schema v2: lean index + one heavy record per article)
     articlesIndex: 'articles:index',
+    bookCards: 'books:cards',   // the shelf as last seen: file path → { etag, card }
     articlesSchema: 'articles:schema',
     // derived: per-article term vectors and nearest neighbours for the graph (graphSimilarityCache.js); rebuilt on demand, never backed up
     graphSim: 'graph:sim',

@@ -222,3 +222,5 @@ body.home { overflow: clip; min-height: 100dvh; }   /* the light of the topics c
 :root[data-design='contrast'] .hm-bubble circle { fill: var(--hm-solid) !important; opacity: 1; stroke: var(--outline); stroke-width: 2; }
 :root[data-design='contrast'] .hm-bubble:focus-visible circle { stroke: var(--focus-ring); stroke-width: 4; }
 :root[data-design='contrast'] .hm-bubble-label { fill: var(--text-primary); paint-order: stroke; stroke: var(--bg-page); stroke-width: 3px; }
+
+body.drop-file { outline: 2px dashed var(--outline-strong); outline-offset: -6px; }

@@ -15,7 +15,7 @@ so the server learns nothing about which book it is.
 
 - `<fingerprint>` is KOReader's `partialMD5` of the file: highlights a reader sends from "other books" carry the same id.
 - A device keeps the cards; it fetches the EPUB when the book is opened or briefed there, and keeps no other copy.
-- Only with an active cloud sync. Locked (DRM) books are refused. The place used and left is shown.
+- Only with a library sync (Kaivo Cloud, WebDAV, S3 or a folder). Locked (DRM) books are refused.
 - Deleting a book deletes both files.
 
 ## Briefing and quotes without sending the book
@@ -35,10 +35,11 @@ language only: what the book argues, its main ideas, who it is for, and a few we
 
 ## State
 
-1. Done: reading an EPUB (`plugin/src/modules/epubBook.js`; listed in `knip.json` entry until the library imports it).
-2. Open: book cards and EPUBs in `b/` through the cloud client, encrypted like the library. To confirm on the server:
-   it accepts that path, and 15 MB plus encryption stays under its 16 MB limit.
-3. Open: "Add book" in the Library, cover thumbnail, quota, delete.
+1. Done: reading an EPUB (`plugin/src/modules/epubBook.js`).
+2. Done: cards and EPUBs in `b/` (`bookCloud.js`), tried against a WebDAV test server. Open: confirm on the Kaivo Cloud
+   server that it accepts that path, and that 15 MB plus encryption stays under its 16 MB limit.
+3. Done: shelf above the Library list, "Add book", cover, download, delete, drop anywhere (`bookShelf.js`). Open: show the
+   space used and left.
 4. Open: briefing from title and authors; text of the chapters in `epubBook.js` and the local check of quotes.
 5. Open: KOReader download; later iOS.
 6. To check with a Kindle mounted: `bookFingerprint` equals `partial_md5_checksum` in a book's `.sdr/metadata.epub.lua`.

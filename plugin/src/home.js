@@ -24,6 +24,7 @@ import { createDockSheet } from './modules/dockSheet.js';
 import { mountCommandList } from './modules/commandPalette.js';
 import { externalCommands, externalArticleSearch } from './modules/paletteExternal.js';
 import { initRenameNotice } from './modules/renameNotice.js';
+import { fileKind, watchFileDrop } from './modules/bookShelf.js';
 import { dayLines, pickDayLine, dayOfYear, seeded } from './modules/dayLine.js';
 import { searchWeb, webSearchPossible } from './modules/webSearch.js';
 
@@ -447,6 +448,13 @@ async function init() {
   $('hmGreeting').textContent = { night: T('Good night'), morning: T('Good morning'), afternoon: T('Good afternoon'), evening: T('Good evening') }[greetingKey(hour)];
   bindSearchKeys();
   dock = createDockSheet({ host: $('hmDock'), startScreen: 'history', titles: SECTION, getPosition: () => dockPrefs.pos, savePosition: (p) => { dockPrefs.pos = p; savePrefs(); }, onChange: (isOpen, screen) => document.querySelectorAll('[data-screen]').forEach((b) => b.setAttribute('aria-pressed', String(isOpen && b.dataset.screen === screen))), getMode: () => dockPrefs.sheet, saveMode: (m) => { dockPrefs.sheet = m; savePrefs(); } });
+  watchFileDrop((file) => {
+    const kind = fileKind(file);
+    if (!kind) { const st = $('hmStatus'); st.textContent = T('Kaivo takes EPUB books and PDF files.'); st.hidden = false; setTimeout(() => { st.hidden = true; }, 6000); return; }
+    dock.open(kind === 'book' ? 'history' : 'main');
+    const hand = (tries) => { const w = $('hmDock').querySelector('.dsheet-frame')?.contentWindow; if (w?.aishTakeFile) w.aishTakeFile(file); else if (tries) setTimeout(() => hand(tries - 1), 150); };
+    setTimeout(() => hand(60), 300);
+  });
   document.querySelectorAll('[data-screen]').forEach((b) => b.addEventListener('click', () => dock.toggle(b.dataset.screen)));   // the rail and Settings: the same screen again closes the app
   await loadData();
   render(); mountSearch();

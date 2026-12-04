@@ -8434,5 +8434,50 @@
   },
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "后台摘要 {n} 项，见「历史」"
+  },
+  "f_add_book_6931": {
+    "message": "添加图书"
+  },
+  "f_adding_0386": {
+    "message": "正在添加…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "添加 EPUB，或将其拖到 Kaivo 中的任意位置"
+  },
+  "f_really_delete_869e": {
+    "message": "确定要删除吗？"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "图书需要资料库同步。请先在设置中配置。"
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "这本书有复制保护（DRM），无法添加。"
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "这本书太大了（上限 15 MB）。"
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "此文件不是可读取的 EPUB。"
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "你的云端空间已满。"
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "这本书的文件已不在资料库中。"
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "操作失败：{reason}"
+  },
+  "f_adding_603a": {
+    "message": "正在添加“{name}”…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "“{name}”已在你的图书中。"
+  },
+  "f_is_in_your_library_8170": {
+    "message": "“{name}”已加入你的资料库。"
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "Kaivo 支持 EPUB 图书和 PDF 文件。"
   }
 }

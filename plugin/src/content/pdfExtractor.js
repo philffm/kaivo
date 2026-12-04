@@ -45,6 +45,10 @@ function findEmbeddedPdfUrl() {
   return null;
 }
 
+/** A packaged library file. On the extension's own pages the plain address: with use_dynamic_url, getURL answers with a
+ *  one-off address that web pages (content scripts) need, but the extension pages' `script-src 'self'` refuses. */
+const libUrl = (file) => (/-extension:$/.test(globalThis.location?.protocol || '') ? `${location.protocol}//${location.host}/lib/${file}` : chrome.runtime.getURL('lib/' + file));
+
 /**
  * Lazy-load pdf.js via dynamic import(). Requires lib/pdf.mjs +
  * lib/pdf.worker.mjs (pdf.js's minified *legacy* ESM build, see
@@ -57,8 +61,8 @@ function findEmbeddedPdfUrl() {
 function loadPdfJs() {
   if (pdfJsModulePromise) return pdfJsModulePromise;
   // eslint-disable-next-line no-unsanitized/method -- reviewed: imports a file packaged with the extension (chrome.runtime.getURL)
-  pdfJsModulePromise = import(chrome.runtime.getURL('lib/pdf.mjs')).then((mod) => {
-    mod.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL('lib/pdf.worker.mjs');
+  pdfJsModulePromise = import(libUrl('pdf.mjs')).then((mod) => {
+    mod.GlobalWorkerOptions.workerSrc = libUrl('pdf.worker.mjs');
     return mod;
   });
   return pdfJsModulePromise;
@@ -118,7 +122,7 @@ export async function extractPdfBytes(input) {
       // JBIG2 (common in scans) and JPEG 2000 images are decoded by pdf.js's separate decoder modules.
       // The extension CSP has no 'wasm-unsafe-eval', so skip the .wasm attempt and load the plain-JS
       // fallbacks (lib/*_nowasm_fallback.js) from wasmUrl directly.
-      loadingTask = pdfjsLib.getDocument({ data: bytes, useWasm: false, wasmUrl: chrome.runtime.getURL('lib/') });
+      loadingTask = pdfjsLib.getDocument({ data: bytes, useWasm: false, wasmUrl: libUrl('') });
       pdf = await loadingTask.promise;
     } catch (e) {
       if (e && (e.name === 'PasswordException' || e.code === 1 || e.code === 2)) throw pdfError('PASSWORD', 'Password protected');

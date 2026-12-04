@@ -8434,5 +8434,50 @@
   },
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "تلخيص {n} في الخلفية — انظر «السجل»"
+  },
+  "f_add_book_6931": {
+    "message": "إضافة كتاب"
+  },
+  "f_adding_0386": {
+    "message": "جارٍ الإضافة…"
+  },
+  "f_add_an_epub_or_drop_it_anywh_360d": {
+    "message": "أضف ملف EPUB أو اسحبه إلى أي مكان في Kaivo"
+  },
+  "f_really_delete_869e": {
+    "message": "هل تريد الحذف فعلاً؟"
+  },
+  "f_books_need_a_library_sync_se_c2c3": {
+    "message": "تحتاج الكتب إلى مزامنة المكتبة. أعدّها أولاً في الإعدادات."
+  },
+  "f_this_book_is_copy_protected__02a8": {
+    "message": "هذا الكتاب محمي من النسخ (DRM) ولا يمكن إضافته."
+  },
+  "f_this_book_is_too_large_limit_496c": {
+    "message": "هذا الكتاب كبير جداً (الحد 15 ميغابايت)."
+  },
+  "f_this_file_is_not_a_readable__4fb7": {
+    "message": "هذا الملف ليس ملف EPUB قابلاً للقراءة."
+  },
+  "f_there_is_no_space_left_in_yo_d6d0": {
+    "message": "لم تعد هناك مساحة في سحابتك."
+  },
+  "f_the_file_of_this_book_is_not_e079": {
+    "message": "ملف هذا الكتاب لم يعد موجوداً في المكتبة."
+  },
+  "f_that_did_not_work_edbf": {
+    "message": "لم ينجح ذلك: {reason}"
+  },
+  "f_adding_603a": {
+    "message": "جارٍ إضافة «{name}»…"
+  },
+  "f_is_already_in_your_books_03ab": {
+    "message": "«{name}» موجود بالفعل في كتبك."
+  },
+  "f_is_in_your_library_8170": {
+    "message": "«{name}» في مكتبتك."
+  },
+  "f_kaivo_takes_epub_books_and_p_3f05": {
+    "message": "يقبل Kaivo كتب EPUB وملفات PDF."
   }
 }

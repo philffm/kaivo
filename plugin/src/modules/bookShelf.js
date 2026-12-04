@@ -1,0 +1,138 @@
+// modules/bookShelf.js — the books above the Library list, and files dropped anywhere into Kaivo: an EPUB becomes a book,
+// a PDF goes to Summarize. Books need a library sync; without one the shelf stays away.
+import { T } from './feedI18n.js';
+import { iconEl } from './icons.js';
+import { SK } from './storageKeys.js';
+import { createSyncService } from './syncService.js';
+import { makeStore } from './syncStores.js';
+import { createBookCloud } from './bookCloud.js';
+
+/** What a dropped file is for: 'book', 'pdf' or ''. */
+export const fileKind = (f) => (!f ? '' : /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' ? 'book' : /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf' ? 'pdf' : '');
+
+/** Files from outside, dropped anywhere on this page (drags inside Kaivo carry no files). */
+export function watchFileDrop(take, doc = document) {
+    const hasFiles = (e) => !!e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+    const mark = (on) => doc.body.classList.toggle('drop-file', on);
+    doc.addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault(); mark(true); } });
+    doc.addEventListener('dragleave', (e) => { if (!e.relatedTarget) mark(false); });
+    doc.addEventListener('drop', (e) => {
+        if (!hasFiles(e)) return;
+        e.preventDefault(); e.stopPropagation(); mark(false);
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) take(file);
+    }, true);
+}
+
+async function coverThumb({ bytes, type }) {
+    const img = await createImageBitmap(new Blob([bytes], { type }));
+    const w = 160, h = Math.max(1, Math.min(280, Math.round((img.height / img.width) * w)));
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    return canvas.toDataURL('image/jpeg', 0.78);
+}
+
+const sizeText = (n) => (n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1024 / 1024).toFixed(1) + ' MB');
+function why(e) {
+    if (e.kind === 'noLibrary') return T('Books need a library sync. Set one up in Settings first.');
+    if (e.kind === 'locked') return T('This book is copy protected (DRM) and cannot be added.');
+    if (e.kind === 'tooBig') return T('This book is too large (limit 15 MB).');
+    if (e.kind === 'notEpub') return T('This file is not a readable EPUB.');
+    if (e.status === 507) return T('There is no space left in your cloud.');
+    if (e.kind === 'gone') return T('The file of this book is not in the library any more.');
+    return T('That did not work: {reason}', { reason: e.message });
+}
+
+export function initBookShelf(ui, { attachPdf } = {}) {
+    const svc = createSyncService({ storage: chrome.storage.local, makeStore });
+    const cloud = createBookCloud({ open: () => svc.openLibrary(), thumbnail: coverThumb });
+    const say = (m) => ui.showToast(m, 4500);
+    const list = document.getElementById('articleList');
+    let books = [], known = {}, usable = false, busy = '', open = '', sure = false;
+
+    const shelf = document.createElement('section'); shelf.id = 'bookShelf'; shelf.className = 'book-shelf'; shelf.hidden = true; shelf.setAttribute('aria-label', T('Books'));
+    const input = document.createElement('input'); input.type = 'file'; input.accept = '.epub,application/epub+zip'; input.hidden = true; input.id = 'addBookInput';
+    input.addEventListener('change', () => { const f = input.files && input.files[0]; input.value = ''; if (f) addBook(f); });
+    if (list) list.before(shelf);
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const button = (label, cls, on) => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; };
+
+    function render() {
+        shelf.hidden = !usable || !list || list.style.display === 'none';
+        const row = el('div', 'book-row');
+        const add = button('', 'book-add', () => input.click());
+        add.append(iconEl('plus'), el('span', '', busy ? T('Adding…') : T('Add book'))); add.disabled = !!busy; add.title = busy || T('Add an EPUB, or drop it anywhere into Kaivo');
+        row.append(add);
+        for (const b of books) {
+            const item = button('', 'book-item', () => { open = open === b.id ? '' : b.id; sure = false; render(); });
+            item.title = [b.title, (b.authors || []).join(', ')].filter(Boolean).join(' · '); item.setAttribute('aria-expanded', String(open === b.id));
+            if (/^data:image\/jpeg;base64,/.test(b.cover || '')) { const img = el('img', 'book-cover'); img.src = b.cover; img.alt = ''; item.append(img); }
+            else item.append(el('span', 'book-cover book-cover--plain', b.title.slice(0, 40)));
+            item.append(el('span', 'book-sr', item.title));
+            row.append(item);
+        }
+        shelf.replaceChildren(row, input);
+        const b = books.find((x) => x.id === open);
+        if (!b) return;
+        const card = el('div', 'book-detail');
+        card.append(el('strong', '', b.title), el('span', 'book-meta', [(b.authors || []).join(', '), sizeText(b.size)].filter(Boolean).join(' · ')));
+        const actions = el('div', 'book-actions');
+        actions.append(button(T('Download'), 'button-primary btn-sm', () => download(b)),
+            button(sure ? T('Really delete?') : T('Delete'), 'button-danger-outline btn-sm', () => { if (!sure) { sure = true; render(); return; } removeBook(b); }));
+        card.append(actions); shelf.append(card);
+    }
+
+    async function remember() { await chrome.storage.local.set({ [SK.bookCards]: known }); }
+    async function refresh() {
+        try {
+            usable = !!(await svc.openLibrary());
+            if (!usable) { books = []; known = {}; render(); return; }
+            const kept = (await chrome.storage.local.get({ [SK.bookCards]: {} }))[SK.bookCards] || {};
+            books = Object.values(kept).map((k) => k.card).sort((a, b) => b.added - a.added); render();
+            ({ books, known } = await cloud.list(kept)); await remember(); render();
+        } catch (e) { render(); console.warn('[Books]', e.message); }
+    }
+    async function addBook(file) {
+        if (busy) return;
+        busy = file.name; render();
+        say(T('Adding “{name}”…', { name: file.name }));
+        try {
+            const { card, already } = await cloud.add(file);
+            say(already ? T('“{name}” is already in your books.', { name: card.title }) : T('“{name}” is in your Library.', { name: card.title }));
+            busy = ''; await refresh();
+        } catch (e) { say(why(e)); }
+        busy = ''; render();
+    }
+    async function download(b) {
+        try {
+            const url = URL.createObjectURL(new Blob([await cloud.fetchFile(b.id)], { type: 'application/epub+zip' }));
+            const a = el('a'); a.href = url; a.download = (b.title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'book') + '.epub'; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch (e) { say(why(e)); }
+    }
+    async function removeBook(b) {
+        try { await cloud.remove(b.id); open = ''; books = books.filter((x) => x.id !== b.id); await refresh(); }
+        catch (e) { say(why(e)); }
+    }
+
+    // the shelf belongs to the list: away while an article, the graph or the analytics take its place
+    if (list) new MutationObserver(() => { shelf.hidden = !usable || list.style.display === 'none'; }).observe(list, { attributes: true, attributeFilter: ['style'] });
+    // asked when the Library comes into view, at most once a minute
+    let asked = 0;
+    const history = document.getElementById('historyScreen');
+    if (history && typeof IntersectionObserver === 'function') new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting) && Date.now() - asked > 60000) { asked = Date.now(); refresh(); } }).observe(history);
+
+    function take(file) {
+        const kind = fileKind(file);
+        if (kind === 'book') { ui.showScreen('history'); addBook(file); }
+        else if (kind === 'pdf' && attachPdf) { ui.showScreen('main'); attachPdf(file); }
+        else say(T('Kaivo takes EPUB books and PDF files.'));
+    }
+    watchFileDrop(take);
+    // a file dropped on the home page is handed to the window it opens. Made again here: what an object of the other window
+    // reads is not an ArrayBuffer of this one, and the PDF reader tells them apart
+    window.aishTakeFile = (f) => take(new File([f], f.name, { type: f.type }));
+
+    return { refresh, addBook, take };
+}

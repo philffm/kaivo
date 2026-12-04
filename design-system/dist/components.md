@@ -797,3 +797,22 @@ A topic on the home page: click to see its articles, drag onto another bubble to
   - The line below names the pair being aimed at
 - Don't:
   - Dragging never merges tags by itself
+
+## Book shelf
+
+Status: beta · not in Figma yet
+
+The books above the Library list: add an EPUB, see the covers, download or delete one. Only with a library sync.
+
+- CSS: `.book-shelf`, `.book-add`, `.book-item`, `.book-cover`, `.book-detail`
+- Source: `plugin/src/modules/bookShelf.js`
+- Variants: State (Default / Selected / Adding)
+- Tokens: `--accent-subtle`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`
+- Accessibility:
+  - Each cover is a button named after title and authors
+  - Delete asks a second time on the same button
+  - Everything a drop does is also reachable with the Add button
+- Do:
+  - Keep covers in one scrolling row
+- Don't:
+  - Take height from the article list when there is no library sync
