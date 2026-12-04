@@ -12,7 +12,7 @@ export const ICON_EMOJI = {
     brain: '🧠', calendar: '📅', 'chart-column': '📊', check: '✓', 'chevron-down': '▾', 'chevron-right': '›', 'circle-alert': '⚠️',
     'circle-check': '✅', 'circle-plus': '🆕', 'circle-x': '❌', clipboard: '📋', 'clipboard-list': '📋', clock: '🕐', cloud: '☁️', copy: '📋', download: '📥', 'graduation-cap': '🎓', ellipsis: '⋯',
     eraser: '🧹', 'external-link': '↗', eye: '👀', 'file-text': '📄', folders: '🗂️', globe: '🌐', headphones: '🎧', heart: '💙', info: '💠',
-    laptop: '💻', layers: '📦', lightbulb: '💡', link: '🔗', loader: '⏳', lock: '🔒', 'message-square': '💬', network: '🕸️',
+    laptop: '💻', layers: '📦', library: '📚', lightbulb: '💡', link: '🔗', loader: '⏳', lock: '🔒', 'message-square': '💬', network: '🕸️',
     newspaper: '📰', palette: '🎨', paperclip: '📎', pause: '⏸', pencil: '✏️', pin: '📌', play: '▶', plus: '＋', 'radio': '📡', 'refresh-cw': '↻',
     ruler: '📏', save: '💾', search: '🔍', send: '📤', server: '🦙', settings: '⚙️', 'share-2': '🔗', 'sliders-horizontal': '🎚️',
     smartphone: '📱', smile: '😊', sparkles: '✨', 'square-check-big': '☑️', star: ['☆', '★'], 'sticky-note': '🗒️', tag: '🏷️', 'trash-2': '🗑️', zap: '⚡', minus: '−', maximize: '⤢', route: '↝',
