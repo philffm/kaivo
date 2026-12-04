@@ -12,6 +12,16 @@ class UIManager {
             notes: document.getElementById('notesScreen')
         };
 
+        // The header's look depends on whether a bar under it shows (styles.css). That is said with a class: a :has() that reads a
+        // style attribute makes WebKit check the whole page again on every style change anywhere, seconds per search in a library.
+        const Watch = document.defaultView?.MutationObserver || globalThis.MutationObserver;
+        for (const id of ['historyTopBar', 'detailTopBar']) {
+            const bar = document.getElementById(id);
+            if (!bar || !Watch) continue;
+            const said = () => bar.classList.toggle('bar-gone', bar.style.display === 'none');
+            new Watch(said).observe(bar, { attributes: true, attributeFilter: ['style'] }); said();
+        }
+
         // Safety net: if anything still scrolls the screen container sideways (focus/scrollIntoView on an
         // off-screen screen), snap it back so a neighbouring screen never stays half in view.
         const container = document.querySelector('.screen-container');

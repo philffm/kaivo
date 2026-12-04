@@ -5238,14 +5238,14 @@ html[data-motion='reduce'] *, html[data-motion='reduce'] *::before, html[data-mo
 /* While a topbar is showing under the header (top of the list, or scrolled up), the header is a normal frosted bar so nothing shows through
    and the fade does not wash over the topbar. With the topbar hidden (scrolling down) the header turns into the clean gradient fade. */
 body[data-screen="feeds"]:has(#feedControls:not(.scroll-hidden)) .header,
-body[data-screen="history"]:has(#historyTopBar:not(.scroll-hidden):not([style*="display: none"])) .header,
-body[data-screen="history"]:has(#detailTopBar:not(.scroll-hidden):not([style*="display: none"])) .header {
+body[data-screen="history"]:has(#historyTopBar:not(.scroll-hidden, .bar-gone)) .header,
+body[data-screen="history"]:has(#detailTopBar:not(.scroll-hidden, .bar-gone)) .header {
   background: var(--glass-base);
   backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
 }
 body[data-screen="feeds"]:has(#feedControls:not(.scroll-hidden)) .header::before,
-body[data-screen="history"]:has(#historyTopBar:not(.scroll-hidden):not([style*="display: none"])) .header::before,
-body[data-screen="history"]:has(#detailTopBar:not(.scroll-hidden):not([style*="display: none"])) .header::before { display: none; }
+body[data-screen="history"]:has(#historyTopBar:not(.scroll-hidden, .bar-gone)) .header::before,
+body[data-screen="history"]:has(#detailTopBar:not(.scroll-hidden, .bar-gone)) .header::before { display: none; }
 .header, .header::before { transition: background-color var(--duration-base) var(--easing-standard), opacity var(--duration-base) var(--easing-standard); }
 
 .sc-cut { margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: var(--radius-md); background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--text-primary); font-size: var(--fs-sm); line-height: 1.45; }

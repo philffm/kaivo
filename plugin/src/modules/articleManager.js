@@ -1330,6 +1330,7 @@ export function filterArticles() {
     }
 
     const cards = document.querySelectorAll('.article-card');
+    const byTs = new Map([...hist.archived, ...hist.cached].map(a => [String(a.timestamp), a]));   // not looked up card by card in the list
     cards.forEach(card => {
         if (!filterText) { card.style.display = 'block'; return; }
         const heading = card.querySelector('.article-header h4');
@@ -1337,7 +1338,7 @@ export function filterArticles() {
         const headerText = heading.textContent.toLowerCase();
         const tagText = Array.from(card.querySelectorAll('.tag-chip'))
             .map(chip => chip.textContent.toLowerCase()).join(' ');
-        const art = hist.cached.find(x => String(x.timestamp) === card.dataset.ts) || hist.archived.find(x => String(x.timestamp) === card.dataset.ts);
+        const art = byTs.get(card.dataset.ts);
         const cheapHit = headerText.includes(lowerFilter) || tagText.includes(lowerFilter) || (art ? paperSearchText(art).includes(lowerFilter) : false);
         const indexedHit = indexedMatchIds ? indexedMatchIds.has(card.dataset.ts) : false;
         card.style.display = (cheapHit || indexedHit) ? 'block' : 'none';
