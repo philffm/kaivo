@@ -53,6 +53,8 @@ struct ReaderView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .readingFullScreen()
+        // opened while the library is still being read: this one's text comes ahead of the rest
+        .task(id: "\(id)-\(library.articles.isEmpty)") { await library.fetch(id) }
         .task(id: "\(id)-\(library.loaded)") {
             guard library.loaded, let article = library.article(id) else { return }
             links = await library.links(of: article)
@@ -68,6 +70,10 @@ struct ReaderView: View {
         let folded = showReferences ? nil : references
         let shown = article.passages.enumerated().filter { !(folded?.contains($0.offset) ?? false) }.map(\.element)
         let spots = DepthTrack.spots(shown)
+        let rail = !spots.isEmpty || DepthTrack.long(shown)
+        // looked up once, not for every paragraph that comes into view
+        let places = Dictionary(article.passages.enumerated().map { ($0.element.id, $0.offset) }, uniquingKeysWith: { first, _ in first })
+        let hint = shown.first { $0.marks.contains(where: \.ai) }?.id
         let headings = article.passages.filter { $0.heading != nil }
         return ScrollViewReader { proxy in
         ScrollView {
@@ -108,8 +114,8 @@ struct ReaderView: View {
                 // lazy, so that a paragraph appearing means the reader got that far
                 LazyVStack(alignment: .leading, spacing: 18) {
                     ForEach(Array(shown.enumerated()), id: \.element.id) { index, passage in
-                        let at = article.passages.firstIndex { $0.id == passage.id } ?? index
-                        paragraph(passage, look: look, paper: paper, small: references?.contains(at) ?? false, hint: shown.first { $0.marks.contains(where: \.ai) }?.id)
+                        let at = places[passage.id] ?? index
+                        paragraph(passage, look: look, paper: paper, small: references?.contains(at) ?? false, hint: hint)
                             .modifier(AbstractBox(on: abstract?.contains(at) ?? false))
                             .id(passage.id)
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("reader")) } action: { frame in
@@ -140,19 +146,20 @@ struct ReaderView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .padding(20)
             .padding(.bottom, Self.buttonRoom)
-            .padding(.trailing, spots.isEmpty ? 0 : 14)   // room for the rail
+            .padding(.trailing, rail ? 14 : 0)   // room for the rail
             .frame(maxWidth: .infinity)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("reader")) } action: { position.scroll(content: $0, height: height) }
         }
         .scrollDismissesKeyboard(.interactively)
-        .scrollIndicators(spots.isEmpty ? .automatic : .hidden)   // the rail shows the position
+        .scrollIndicators(rail ? .hidden : .automatic)   // the rail shows the position
         .coordinateSpace(.named("reader"))
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
             height = value
             position.update(shown, height: value)
         }
         .overlay(alignment: .trailing) {
-            if !spots.isEmpty {
-                DepthRail(spots: spots, position: position) { spot in
+            if rail {
+                DepthRail(spots: spots, position: position, short: !DepthTrack.long(shown)) { spot in
                     jumpedAt = .now
                     withAnimation(.snappy) { proxy.scrollTo(spot.passage, anchor: .center) }
                 } seek: { fraction in
@@ -437,7 +444,7 @@ enum ArticlePicture {
 }
 
 /// The menu's size beside its button where there is room (iPad): the sheet on a phone is as high as it is, not at least this.
-private struct PopoverSize: ViewModifier {
+struct PopoverSize: ViewModifier {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     func body(content: Content) -> some View {

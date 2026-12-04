@@ -47,6 +47,22 @@ enum DepthTrack {
         return min(from, to)...min(1, max(from, to))
     }
 
+    /// The grip on the rail is always this high: a handle, not a measure of what happens to be on screen.
+    static let grip = 44.0
+
+    /// Where the grip's top lies on a rail this high: at the top at the start of the article, at the bottom at its end.
+    /// `scrolled`, the page's own scroll position, counts where the paragraphs cannot tell: when all of them are on screen,
+    /// and (`byPage`) on a short article, which is measured whole.
+    static func gripTop(_ window: ClosedRange<Double>, scrolled: Double, byPage: Bool = false, height: Double) -> Double {
+        let rest = 1 - (window.upperBound - window.lowerBound)
+        let along = !byPage && rest > 0.001 ? window.lowerBound / rest : scrolled
+        return max(0, min(1, along)) * max(0, height - grip)
+    }
+
+    /// An article of several screens gets the rail, with or without highlights: the system's indicator changes its size
+    /// while the paragraphs are still being measured.
+    static func long(_ passages: [Passage]) -> Bool { starts(passages).1 > 4000 }
+
     /// The passage that lies at a fraction of the article.
     static func index(_ passages: [Passage], at fraction: Double) -> Int? {
         guard !passages.isEmpty else { return nil }
@@ -59,6 +75,8 @@ enum DepthTrack {
 @Observable
 final class ReadingPosition {
     var window: ClosedRange<Double> = 0...0
+    /// How far the page is scrolled, 0 at its top and 1 at its end.
+    var scrolled = 0.0
     @ObservationIgnored var frames: [Int: CGRect] = [:]
     @ObservationIgnored private var measured: (count: Int, track: ([Double], Double))?
     /// The furthest this reading has come; handed to the library only when the scrolling rests.
@@ -81,6 +99,12 @@ final class ReadingPosition {
         if reached > 0 { save(reached) }
     }
 
+    func scroll(content: CGRect, height: CGFloat) {
+        let way = content.height - height
+        let next = way > 1 ? max(0, min(1, -content.minY / way)) : 0
+        if abs(next - scrolled) > 0.004 || (next != scrolled && (next == 0 || next == 1)) { scrolled = next }
+    }
+
     /// The first paragraph on screen.
     func top(height: CGFloat) -> Int? {
         frames.filter { $0.value.maxY > 0 && $0.value.minY < height }.keys.min()
@@ -101,6 +125,7 @@ final class ReadingPosition {
 struct DepthRail: View {
     let spots: [DepthTrack.Spot]
     let position: ReadingPosition
+    var short = false
     /// To a highlight.
     let show: (DepthTrack.Spot) -> Void
     /// To any place of the article.
@@ -121,8 +146,8 @@ struct DepthRail: View {
                 }
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.55), lineWidth: 1.5)
-                    .frame(width: 20, height: max(18, (position.window.upperBound - position.window.lowerBound) * height))
-                    .offset(y: min(position.window.lowerBound * height, height - 18))
+                    .frame(width: 20, height: DepthTrack.grip)
+                    .offset(y: DepthTrack.gripTop(position.window, scrolled: position.scrolled, byPage: short, height: height))
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
@@ -149,6 +174,7 @@ struct DepthRail: View {
             current = spots[next].id
             show(spots[next])
         }
+        .accessibilityHidden(spots.isEmpty)
     }
 
     private func distance(_ spot: DepthTrack.Spot, _ fraction: Double) -> Double {

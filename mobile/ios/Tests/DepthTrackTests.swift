@@ -27,4 +27,19 @@ final class DepthTrackTests: XCTestCase {
         XCTAssertEqual(DepthTrack.index(passages, at: 2), 2)
         XCTAssertNil(DepthTrack.index([], at: 0.5))
     }
+
+    func testTheGripKeepsItsSizeAndReachesBothEnds() {
+        func top(_ window: ClosedRange<Double>, scrolled: Double = 0, byPage: Bool = false) -> Double {
+            DepthTrack.gripTop(window, scrolled: scrolled, byPage: byPage, height: 600)
+        }
+        let end = 600 - DepthTrack.grip
+        XCTAssertEqual(top(0...0.1), 0)
+        XCTAssertEqual(top(0.9...1), end, accuracy: 0.001)
+        // more or fewer characters on screen: the grip moves little and is as high as before
+        XCTAssertEqual(top(0.45...0.55), end / 2, accuracy: 0.001)
+        XCTAssertEqual(top(0.4...0.6), end / 2, accuracy: 0.001)
+        // every paragraph on screen, or a short article: the page says how far it is
+        XCTAssertEqual(top(0...1, scrolled: 1), end, accuracy: 0.001)
+        XCTAssertEqual(top(0...0.6, scrolled: 0.5, byPage: true), end / 2, accuracy: 0.001)
+    }
 }

@@ -140,6 +140,19 @@ final class LibraryStore: @unchecked Sendable {
             .sorted { $0.savedAt > $1.savedAt }
     }
 
+    /// One article alone, without its highlights (they take the whole list to be gathered).
+    func article(_ id: String) async throws -> Article? {
+        let found = try await host.read { storage -> (entry: [String: Any], record: Data?, extra: Data?)? in
+            guard let found = try Self.listed(storage).first(where: { ($0.entry["id"] as? String) == id }) else { return nil }
+            let keys = [found.area + "articles:rec:" + id, Self.extraPrefix + id]
+            let data = try storage.data(keys)
+            return (found.entry, data[keys[0]], data[keys[1]])
+        }
+        guard let found else { return nil }
+        return LibraryRecords.article(entry: found.entry, record: Self.json(found.record) as? [String: Any] ?? [:], highlights: [],
+                                      extra: found.extra.flatMap { try? JSONDecoder().decode(LibraryRecords.Extra.self, from: $0) }, pictures: shared)
+    }
+
     /// The articles to show, the newest first. One page saved twice (here and on another device) appears once.
     func articles() async throws -> [Article] {
         let marks = try JSONDecoder().decode(Marks.self, from: try await host.run("return sync.library.marks();"))

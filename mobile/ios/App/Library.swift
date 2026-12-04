@@ -283,6 +283,13 @@ final class Library {
 
     func article(_ id: Article.ID) -> Article? { articles.first { $0.id == id } }
 
+    /// An article opened before the library has been read: its text alone. Its highlights come with the rest.
+    func fetch(_ id: Article.ID) async {
+        guard !loaded, let store, article(id)?.passages.isEmpty == true, let found = try? await store.article(id) else { return }
+        guard !loaded, let at = articles.firstIndex(where: { $0.id == id }), articles[at].passages.isEmpty else { return }
+        articles[at] = found
+    }
+
     /// The links in an article's text (none for samples, which have no saved page).
     func links(of article: Article) async -> [ArticleLink] {
         guard let store, !article.link.isEmpty else { return [] }
