@@ -102,6 +102,17 @@ const connection = { service: 'webdav', url: address, username: user, allowInsec
 const place = await service.add({ connection, secret: { password }, place: { mode: 'encrypted', direction: 'twoway', root: 'kaivo-test', passphrase: PASSPHRASE } });
 for (;;) { const r = (await service.syncNow(place.id))[place.id]; if (r.error || r.errors.length) throw new Error(JSON.stringify(r)); if (!r.more) break; }
 
+// --book=<file.epub>: a book on the shelf, with a briefing, put there by the extension's module
+if (arg('book', '')) {
+    const { createBookCloud } = await load('bookCloud.js');
+    const { bookFingerprint } = await load('epubBook.js');
+    const file = new Blob([fs.readFileSync(arg('book', ''))]);
+    const read = async () => ({ id: await bookFingerprint(file), title: 'Of Wells and Water', authors: ['Ada Quell'], language: 'en', size: file.size, cover: null });
+    const books = createBookCloud({ open: () => service.openLibrary(), read });
+    const { card } = await books.add(file);
+    await books.setBriefing(card.id, { known: true, at: 1, about: 'A short book on why what is kept must also be used.', ideas: ['Draw water or lose it', 'Small tools end large needs'], audience: 'For anyone who collects more than they read.', quotes: [{ text: 'Water that is never drawn goes stale in the dark of the well.', found: true, chapter: 'The first well' }] });
+}
+
 const records = await storage.get(index.map((e) => `articles:rec:${e.id}`));
 const expect = {
     articles: COUNT, highlights: marks.length,

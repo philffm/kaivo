@@ -8839,5 +8839,29 @@
   },
   "f_they_stay_in_your_library_an_8a92": {
     "message": "Buku tetap ada di pustaka Anda dan diunduh lagi saat dibuka."
+  },
+  "f_aish_hub_f57b": {
+    "message": "AISH Hub"
+  },
+  "f_pages_ab7f": {
+    "message": "Halaman"
+  },
+  "f_scroll_a54c": {
+    "message": "Gulir"
+  },
+  "f_previous_page_23a3": {
+    "message": "Halaman sebelumnya"
+  },
+  "f_next_page_c1e3": {
+    "message": "Halaman berikutnya"
+  },
+  "f_page_of_6a0f": {
+    "message": "Halaman {n} dari {total}"
+  },
+  "f_min_left_in_chapter_70fe": {
+    "message": "sisa {n} mnt di bab ini"
+  },
+  "f_no_highlights_yet_f91d": {
+    "message": "Belum ada sorotan."
   }
 }

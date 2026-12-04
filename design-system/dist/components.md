@@ -804,13 +804,15 @@ Status: beta · not in Figma yet
 
 The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).
 
-- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`, `.book-reader`, `.book-head`, `.book-foot`, `.book-title`, `.book-chapters`, `.book-scroll`, `.book-text`, `.book-mark`, `.book-where`
-- Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`, `plugin/src/modules/bookReader.js`, `plugin/src/modules/bookStore.js`
-- Variants: State (Default / Selected / Adding)
-- Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`, `--z-modal`
+- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`, `.book-reader`, `.book-head`, `.book-foot`, `.book-title`, `.book-scroll`, `.book-text`, `.book-mark`, `.book-where`, `.book-page`, `.book-body`, `.book-stage`, `.book-names`, `.book-chapter`, `.book-tool`, `.book-progress`, `.book-tally`, `.book-panel`, `.book-list`, `.book-entry`, `.book-menu`
+- Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`, `plugin/src/modules/bookReader.js`, `plugin/src/modules/bookPaging.js`, `plugin/src/modules/bookStore.js`
+- Variants: State (Default / Selected / Adding) · Reader (Pages / Scroll)
+- Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--elevation-2`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-lg`, `--fs-sm`, `--fs-xl`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-muted`, `--text-primary`, `--z-modal`
 - Accessibility:
   - Each cover is a button named after title and authors
   - Delete asks a second time on the same button
+  - The reader turns pages by arrow keys and Space, chapters by [ and ]; T and N open the contents and highlights, + and - size the text, H marks a selection, Escape closes the panel, then the book
+  - Keys typed into a field, or held with Cmd, Ctrl or Alt, keep their own meaning
 - Do:
   - Keep covers in one scrolling row
 - Don't:

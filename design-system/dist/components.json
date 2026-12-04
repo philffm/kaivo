@@ -2450,16 +2450,28 @@
         ".book-head",
         ".book-foot",
         ".book-title",
-        ".book-chapters",
         ".book-scroll",
         ".book-text",
         ".book-mark",
-        ".book-where"
+        ".book-where",
+        ".book-page",
+        ".book-body",
+        ".book-stage",
+        ".book-names",
+        ".book-chapter",
+        ".book-tool",
+        ".book-progress",
+        ".book-tally",
+        ".book-panel",
+        ".book-list",
+        ".book-entry",
+        ".book-menu"
       ],
       "source": [
         "plugin/src/modules/bookShelf.js",
         "plugin/src/modules/bookBriefView.js",
         "plugin/src/modules/bookReader.js",
+        "plugin/src/modules/bookPaging.js",
         "plugin/src/modules/bookStore.js"
       ],
       "variants": {
@@ -2467,12 +2479,18 @@
           "Default",
           "Selected",
           "Adding"
+        ],
+        "Reader": [
+          "Pages",
+          "Scroll"
         ]
       },
       "props": {},
       "a11y": [
         "Each cover is a button named after title and authors",
-        "Delete asks a second time on the same button"
+        "Delete asks a second time on the same button",
+        "The reader turns pages by arrow keys and Space, chapters by [ and ]; T and N open the contents and highlights, + and - size the text, H marks a selection, Escape closes the panel, then the book",
+        "Keys typed into a field, or held with Cmd, Ctrl or Alt, keep their own meaning"
       ],
       "do": [
         "Keep covers in one scrolling row"
@@ -2484,14 +2502,19 @@
         "--accent",
         "--accent-subtle",
         "--bg-page",
+        "--elevation-2",
         "--focus-ring",
         "--focus-ring-inset",
         "--focus-ring-width",
+        "--fs-lg",
+        "--fs-sm",
+        "--fs-xl",
         "--fs-xs",
         "--outline",
         "--outline-soft",
         "--outline-strong",
         "--radius-sm",
+        "--text-muted",
         "--text-primary",
         "--z-modal"
       ]

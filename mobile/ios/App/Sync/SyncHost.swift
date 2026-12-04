@@ -15,6 +15,8 @@ final class SyncHost: @unchecked Sendable {
     private let account: @Sendable () -> String?
     /// The chosen folder of a library in Files; nil where none can be.
     private let folder: PlaceFolder?
+    /// Where books taken down from the library are put; nil where none are.
+    private let books: URL?
     /// Reading waits for the file system and iCloud: not on the sync's own queue.
     private let files = DispatchQueue(label: "kaivo.sync.files", qos: .utility, attributes: .concurrent)
     private let queue = DispatchQueue(label: "kaivo.sync", qos: .utility)
@@ -28,9 +30,10 @@ final class SyncHost: @unchecked Sendable {
 
     /// Without `writeBack` runs only fetch; nothing on the server changes.
     init(storage: SyncStoring, writeBack: Bool = false, folder: PlaceFolder? = nil, bundle: Bundle = .main, network: URLSessionConfiguration = .ephemeral,
-         session account: @escaping @Sendable () -> String? = { nil }, cloudAPI: URL? = nil) throws {
+         session account: @escaping @Sendable () -> String? = { nil }, cloudAPI: URL? = nil, books: URL? = nil) throws {
         self.storage = storage
         self.folder = folder
+        self.books = books
         self.account = account
         guard let context = JSContext() else { throw Failure(description: "JavaScript is not available.") }
         self.context = context
@@ -234,6 +237,18 @@ final class SyncHost: @unchecked Sendable {
             requests[id]?.cancel()
         }
         offer("abort", abort)
+
+        let bookWrite: @convention(block) (String, JSValue) -> Bool = { [unowned self] id, bytes in
+            guard let books, let file = BookFiles.url(in: books, id: id), let data = Self.data(bytes) else { return false }
+            do {
+                try BookFiles.write(data, to: file)
+                return true
+            } catch {
+                Self.logger.error("\(String(describing: error), privacy: .public)")
+                return false
+            }
+        }
+        offer("bookWrite", bookWrite)
 
         let folderRead: @convention(block) (String, JSValue) -> Void = { [unowned self] path, answer in
             inFiles(answer, { try $0.read(path) }) { [unowned self] file in

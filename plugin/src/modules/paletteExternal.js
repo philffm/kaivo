@@ -18,7 +18,7 @@ export function externalCommands({ extra = [], home = true, openScreen = null } 
     const settings = settingsEntries().map((e) => ({ id: 'set:' + e.panel + ':' + (e.target || ''), group: set, title: e.title, keywords: e.kw, run: go('settings/' + e.panel + '/' + (e.target || '')) }));
     return [
         ...extra,
-        ...(home ? [{ id: 'home', group: nav, title: T('Home page'), keywords: 'start dashboard widgets', run: () => open(chrome.runtime.getURL('home.html')) }] : []),
+        ...(home ? [{ id: 'home', group: nav, title: T('AISH Hub'), keywords: 'home page start dashboard widgets', run: () => open(chrome.runtime.getURL('home.html')) }] : []),
         { id: 'go:main', group: nav, title: T('Summary'), keywords: 'home main', run: go('main') },
         { id: 'go:feeds', group: nav, title: T('Feeds'), keywords: 'rss sources news', run: go('feeds') },
         { id: 'go:history', group: nav, title: T('Library'), keywords: 'history articles saved', run: go('history') },

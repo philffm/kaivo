@@ -6,7 +6,7 @@ import { storeBuild } from './storeBuild.js';
 // Search index: one entry per control. `target` is the element id to scroll to
 // and flash after jumping to its panel; `kw` are extra match words.
 export const INDEX = [
-    ['home', N_('Home page'), 'openHomeButton', 'start page new tab dashboard widgets overview homepage startup chrome firefox safari edge brave'],
+    ['home', N_('AISH Hub'), 'openHomeButton', 'start page new tab dashboard widgets overview homepage startup chrome firefox safari edge brave'],
     ['account', N_('Account sync · sign in / log out'), 'otpEmail', 'login log in email magic code logout log out account'],
     ['account', N_('Pro license key'), 'licenseKey', 'activate plan upgrade pass pro subscription'],
     ['models', N_('Connection path'), 'modeCloud', 'cloud byphil own key bring your own'],
@@ -66,7 +66,7 @@ export const INDEX = [
 
 export const PANEL_TITLES = {
     account: N_('Account & Plan'), models: N_('Models & API'), prompts: N_('Prompts'), feeds: N_('Sources'), feedprefs: N_('Feed preferences'), reading: N_('Reading & Highlighting'),
-    send: N_('Send & Share'), home: N_('Home page'), appearance: N_('Appearance & Language'), accessibility: N_('Accessibility'), library: N_('Storage & cleanup'), sync: N_('Backup & sync'), mcp: N_('AI apps (MCP)'), about: N_('About & Tools')
+    send: N_('Send & Share'), home: N_('AISH Hub'), appearance: N_('Appearance & Language'), accessibility: N_('Accessibility'), library: N_('Storage & cleanup'), sync: N_('Backup & sync'), mcp: N_('AI apps (MCP)'), about: N_('About & Tools')
 };
 
 /** For the command palette: every panel and every searchable control as { panel, title, target, kw }. */

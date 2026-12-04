@@ -8557,5 +8557,29 @@
   },
   "f_they_stay_in_your_library_an_8a92": {
     "message": "Continuam na sua biblioteca e são descarregados de novo ao abri-los."
+  },
+  "f_aish_hub_f57b": {
+    "message": "AISH Hub"
+  },
+  "f_pages_ab7f": {
+    "message": "Páginas"
+  },
+  "f_scroll_a54c": {
+    "message": "Deslocamento"
+  },
+  "f_previous_page_23a3": {
+    "message": "Página anterior"
+  },
+  "f_next_page_c1e3": {
+    "message": "Página seguinte"
+  },
+  "f_page_of_6a0f": {
+    "message": "Página {n} de {total}"
+  },
+  "f_min_left_in_chapter_70fe": {
+    "message": "faltam {n} min no capítulo"
+  },
+  "f_no_highlights_yet_f91d": {
+    "message": "Ainda não há destaques."
   }
 }

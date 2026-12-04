@@ -4,6 +4,8 @@
 // would, on top of the Swift side (App/Sync).
 import { createStampStore } from '../../../plugin/src/modules/syncStampStore.js';
 import { createSyncService, cleanPlace, cleanConnection } from '../../../plugin/src/modules/syncService.js';
+import { createBookCloud } from '../../../plugin/src/modules/bookCloud.js';
+import { BOOK_HOST } from '../../../plugin/src/modules/pageKey.js';
 import { makeStore } from '../../../plugin/src/modules/syncStores.js';
 import { createCloudStore, CLOUD_CONNECTION } from '../../../plugin/src/modules/syncCloud.js';
 import { suggest } from '../../../plugin/src/modules/syncPassphrase.js';
@@ -56,6 +58,21 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     const writes = async () => !(await inFolder()) && (writeBack || (await storage.get({ [WRITE]: false }))[WRITE] === SCOPE);
     const setWriteBack = ({ on }) => storage.set({ [WRITE]: on === true ? SCOPE : false });
     const library = createLibrary({ storage, stampStore, writes });
+
+    // books lie beside the records in the library's place (plugin/formats/book-v1.md): the app lists their cards and takes a
+    // book down into a file of its own (Swift writes it: megabytes do not travel as JSON)
+    const cloud = createBookCloud({ open: () => service.openLibrary() });
+    const books = {
+        async list({ known = {} } = {}) {
+            if (!(await service.openLibrary())) return { known: {}, books: [] };
+            return cloud.list(known);
+        },
+        async fetch({ id }) {
+            const bytes = await cloud.fetchFile(id);
+            if (!__host.bookWrite(id, bytes)) throw new Error('The book could not be stored on this device.');
+            return { size: bytes.length };
+        },
+    };
 
     /**
      * Joins the library the browser made, from the code it shows for a phone. The app never makes one: a folder without a
@@ -241,7 +258,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return place ? library.waiting() : { articles: 0, summaries: 0 };
     }
 
-    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, joinCloud, createCloudLibrary, cloudLibrary, deleteCloud, suggestWords: () => suggest(), run, stop, state, leave, look, setWriteBack, waiting, library };
+    return { service, writing, stampStore, highlights: createHighlightStore({ storage }), join, joinFolder, joinCloud, createCloudLibrary, cloudLibrary, deleteCloud, suggestWords: () => suggest(), run, stop, state, leave, look, setWriteBack, waiting, library, books };
 }
 
 /** The extension's storage under names of its own, which none of its modules reads. */
@@ -542,6 +559,32 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
         }
     }
 
+    /** The highlights of a book (its page is books.invalid/<fingerprint>), and whether marks made here would travel. */
+    async function bookMarks({ id }) {
+        const page = pageKeyForUrl(BOOK_HOST + id);
+        const all = [...(await shared.highlights.forPage(page)), ...(await own.highlights.forPage(page))];
+        return { highlights: all.filter((h) => !h.dismissed), writes: await writes() };
+    }
+
+    /** Operations of the reading view on a book's highlights. Only where this app writes back: a mark that would never leave
+     * the phone is not offered. */
+    async function bookMark({ id, ops = [] }) {
+        if (!(await writes())) throw new Error('This device only reads the library.');
+        const page = pageKeyForUrl(BOOK_HOST + id);
+        const add = ops.filter((o) => o.op === 'add' && o.hl && pageKeyForUrl(o.hl.url) === page);
+        const rest = ops.filter((o) => ['remove', 'removeText', 'dismiss', 'patch'].includes(o.op)).map((o) => ({ ...o, page }));
+        if (add.length) { await shared.prepare(); await shared.highlights.apply(add); }
+        if (!rest.length) return { removed: [] };
+        const gone = [];
+        for (const area of [shared, own]) {
+            const result = await area.highlights.apply(rest);
+            if (area === shared && result.removed.length) await stampStore.markDeleted('hl', result.removed);
+            for (const hl of [...result.removed, ...rest.filter((o) => o.op === 'dismiss').map((o) => o.id)]) await area.notes.setComment(hl, { text: '', tags: [] });
+            gone.push(...result.removed);
+        }
+        return { removed: gone };
+    }
+
     const REMOVED = 'app:removed';
     /** Gone from this device, or (`gone` false) back again. Nothing is marked as deleted for the other devices. */
     async function hide({ id, gone }) {
@@ -585,10 +628,24 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
 
     // ── what is this device's own joins the library ──
     const FOREIGN = 'app:foreign', PROMOTED = 'app:promoted';
-    /** The articles of the library that is being left: they never travel into another one. */
+    /** The articles and books' highlights of the library that is being left: they never travel into another one. */
     async function disown() {
-        const ids = (await shared.index()).map((e) => e.id);
+        const ids = [...(await shared.index()).map((e) => e.id), ...[...(await bookHighlights(shared)), ...(await bookHighlights(own))].map((h) => h.id)];
         if (ids.length) await storage.set({ [FOREIGN]: [...new Set([...(await read(FOREIGN, [])), ...ids])] });
+    }
+
+    /** The highlights of books: a book has no article they could go with. */
+    const bookHighlights = async (area) => (await area.highlights.all({ dismissed: true })).filter((h) => h.id && isBookPage(h.url));
+
+    /** Highlights of books kept here (made, then writing back was switched off before they left) join the library again. */
+    async function promoteBookHighlights() {
+        const foreign = new Set(await read(FOREIGN, []));
+        const marked = (await bookHighlights(own)).filter((h) => !foreign.has(h.id));
+        if (!marked.length) return 0;
+        const became = await bring(shared, marked);
+        await own.highlights.apply(marked.map((h) => ({ op: 'removeId', id: h.id })));
+        await moveNotes(own, shared, { became });
+        return marked.length;
     }
 
     /** A page of the web: not the stand-in of an article without an address, and none of the samples' made-up ones. */
@@ -682,7 +739,7 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
         for (const { id, summary } of summaries) await writeSummary(id, summary);
         const questions = await questionsForTheLibrary();
         for (const one of questions) await writeQuestions(one.id, one.questions);
-        return articles.length + summaries.length + questions.length;
+        return articles.length + summaries.length + questions.length + await promoteBookHighlights();
     }
 
     /** Called on joining: what the synced keys hold of another library, or from before, becomes the app's own. */
@@ -740,7 +797,7 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
 
     /**
      * After everything has been fetched: only what the server knows stays in the synced keys (plus highlights made here on
-     * its articles); an article the app keeps that the library has too is folded into the library's; and a highlight made
+     * its articles and, where the app writes back, on its books); an article the app keeps that the library has too is folded into the library's; and a highlight made
      * here that the library already has is dropped, so that no other device shows it twice. Answers with how many things
      * were moved, so that the screens know to look again.
      */
@@ -751,12 +808,13 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
         const promoted = await read(PROMOTED, []);
         const onTheWay = promoted.filter((id) => !known.has('article:' + id));
         if (onTheWay.length !== promoted.length) await storage.set({ [PROMOTED]: onTheWay });
-        if (await writes()) for (const id of onTheWay) known.add('article:' + id);
+        const sends = await writes();
+        if (sends) for (const id of onTheWay) known.add('article:' + id);
         const index = await shared.index();
         const strangers = index.filter((e) => !known.has('article:' + e.id));
         const pagesKept = new Set(index.filter((e) => known.has('article:' + e.id)).map((e) => pageKeyForUrl(e.url || '')));
         const all = (await shared.highlights.all({ dismissed: true })).filter((h) => h.id);
-        const leaving = all.filter((h) => !known.has('hl:' + h.id) && !pagesKept.has(h.url));
+        const leaving = all.filter((h) => !known.has('hl:' + h.id) && !pagesKept.has(h.url) && !(sends && isBookPage(h.url)));
         const pagesLeaving = new Set(strangers.map((e) => pageKeyForUrl(e.url || '')).filter((p) => p && !pagesKept.has(p)));
         const idsLeaving = new Set(leaving.map((h) => h.id));
         const notesLeaving = (await shared.noteRecords()).filter((r) => !known.has('note:' + r.id)
@@ -969,7 +1027,7 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
         }));
     }
 
-    return { marks, take, change, mark, hide, enter, settle, tidy, note, editNote, removeNote, comment, stream, askPrompt, answer, quick, setSuggestions, setQuestion, disown, waiting, promote };
+    return { bookMarks, bookMark, marks, take, change, mark, hide, enter, settle, tidy, note, editNote, removeNote, comment, stream, askPrompt, answer, quick, setSuggestions, setQuestion, disown, waiting, promote };
 }
 
 export const API = {

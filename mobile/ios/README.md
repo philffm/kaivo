@@ -20,6 +20,11 @@ the encrypted feed sync, the items per device, `library.json`, and `widgets.json
 use the network). Feeds are https only (no App Transport Security exception). Made-up data appears only in debug builds
 started with `-KaivoSamples YES`.
 
+**Books.** The library's EPUBs (`plugin/formats/book-v1.md`) stand above the articles (`App/Books`). A book is taken down
+into `Application Support` when first read or asked for, and can be removed there. It is read in the extension's own
+reading view, in a web view that reaches only the app (`js/bookPage.js`). Highlights can be made where the app writes
+back. Books are added and briefed on the computer.
+
 **Strings.** Add translations with `scripts/add-strings.py` (or in Xcode); the catalog is the source.
 
 **Screenshots.** `-KaivoStartTab today|feeds|library|widgets` and `-KaivoStartArticle sleep-memory` open a screen in debug

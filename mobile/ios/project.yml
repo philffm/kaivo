@@ -29,6 +29,13 @@ targets:
       - path: js/host.js
         group: Sync
         buildPhase: resources
+      # the reading view of a book: the extension's own, in a web view (App/Books)
+      - path: js/book.html
+        group: Books
+        buildPhase: resources
+      - path: js/bookPage.js
+        group: Books
+        buildPhase: resources
       # the reader's typefaces and their licence, shared with the Android app
       - path: ../android/app/src/main/res/font/atkinson_hyperlegible.ttf
         group: Fonts
@@ -169,6 +176,10 @@ targets:
         buildPhase: resources
       # what the extension computes, and every other platform has to compute the same
       - path: ../../plugin/tests/fixtures/sync-vector.json
+        group: Tests
+        buildPhase: resources
+      # a book as the extension puts it into a library, shared with the KOReader plugin's test
+      - path: ../../koreader/tests/book-vector.json
         group: Tests
         buildPhase: resources
     dependencies:

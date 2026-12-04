@@ -210,6 +210,73 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(FakeDAV.count("PUT"), 0, "joining a place that is up to date writes nothing")
     }
 
+    func testTakesDownABookTheExtensionPutThere() async throws {
+        // read in JavaScript: the shared vector holds half a surrogate pair on purpose, which Foundation refuses
+        let crypto = try await answer(try device(), "return JSON.parse(input.text).crypto;", ["text": try fixture("sync-vector")])
+        let book = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(fixture("book-vector").utf8)) as? [String: String])
+        let id = try XCTUnwrap(book["id"]), name = try XCTUnwrap(book["name"])
+        FakeDAV.put("/files/kaivo-test/meta.json", try JSONSerialization.data(withJSONObject: try XCTUnwrap(crypto["meta"])))
+        FakeDAV.put("/files/kaivo-test/b/" + name, try XCTUnwrap(Data(base64Encoded: try XCTUnwrap(book["card"]))))
+        FakeDAV.put("/files/kaivo-test/b/" + name.replacingOccurrences(of: ".card", with: ".epub"), try XCTUnwrap(Data(base64Encoded: try XCTUnwrap(book["epub"]))))
+        let folder = FileManager.default.temporaryDirectory.appending(path: "books-" + UUID().uuidString)
+        folders.append(folder)
+        let network = URLSessionConfiguration.ephemeral
+        network.protocolClasses = [FakeDAV.self]
+        let phone = try SyncHost(storage: storage(), network: network, books: folder)
+        let result = try await answer(phone, Self.join + """
+        const bad = []; let checked = 0;
+        const check = (ok, what) => { checked++; if (!ok) bad.push(what); };
+        const shelf = await sync.books.list({});
+        check(shelf.books.length === 1 && shelf.books[0].id === input.id && /Brunnen/.test(shelf.books[0].title), 'the card ' + JSON.stringify(shelf.books));
+        check((await sync.books.fetch({ id: input.id })).size === 3000, 'the file');
+        // while the app only reads, no mark is taken
+        check((await sync.library.bookMarks({ id: input.id })).writes === false, 'reads only');
+        const url = 'https://books.invalid/' + input.id;
+        const hl = { id: 'hl_phone_1', url, text: 'a rope wears', type: 'user', timestamp: '2026-12-04T10:00:00.000Z', v: 2, book: { id: input.id, title: 'Wells', authors: 'Ada Quell' } };
+        let refused = false; try { await sync.library.bookMark({ id: input.id, ops: [{ op: 'add', hl }] }); } catch (_) { refused = true; }
+        check(refused, 'refused');
+        await sync.setWriteBack({ on: true });
+        await sync.library.bookMark({ id: input.id, ops: [{ op: 'add', hl }, { op: 'add', hl: { ...hl, id: 'x', url: 'https://elsewhere.test/' } }] });
+        const marks = await sync.library.bookMarks({ id: input.id });
+        check(marks.highlights.length === 1 && marks.highlights[0].book.title === 'Wells', 'the mark ' + JSON.stringify(marks));
+        await sync.library.comment({ highlightId: 'hl_phone_1', text: 'true of ropes', url });
+        // a whole run, as the app makes it: what is fetched is told apart from what is the phone's own before anything goes out
+        const here = async () => (await sync.highlights.all({})).map((h) => h.id).sort().join();
+        const sent = await sync.run({});
+        check(sent.pushed >= 2 && sent.errors.length === 0, 'it goes out with its comment ' + JSON.stringify(sent));
+        check(await here() === 'hl_phone_1', 'it stays with the library: ' + await here());
+        // made, and writing back switched off before it left: it goes out once that is on again
+        await sync.library.bookMark({ id: input.id, ops: [{ op: 'add', hl: { ...hl, id: 'hl_phone_2', text: 'the well is deep' } }] });
+        await sync.library.comment({ highlightId: 'hl_phone_2', text: 'later', url });
+        await sync.setWriteBack({ on: false });
+        check((await sync.run({})).pushed === 0, 'only reads');
+        check((await sync.library.bookMarks({ id: input.id })).highlights.length === 2, 'both still shown');
+        await sync.setWriteBack({ on: true });
+        const again = await sync.run({});
+        check(again.pushed >= 2 && again.errors.length === 0, 'the kept one goes out ' + JSON.stringify(again));
+        check(await here() === 'hl_phone_1,hl_phone_2', 'back with the library: ' + await here());
+        return { bad, checked };
+        """, ["passphrase": try XCTUnwrap(crypto["passphrase"] as? String), "id": id])
+        problems(result)
+        let words = ["passphrase": try XCTUnwrap(crypto["passphrase"] as? String)]
+        let other = try await answer(try device(), Self.join + """
+        const marks = await sync.highlights.all({});
+        const notes = await storage.get(['notes:rec:c_hl_phone_1', 'notes:rec:c_hl_phone_2']);
+        return { marks: marks.map((h) => h.id).sort(), notes: Object.keys(notes).length };
+        """, words)
+        XCTAssertEqual(other["marks"] as? [String], ["hl_phone_1", "hl_phone_2"])
+        XCTAssertEqual(other["notes"] as? Int, 2)
+        let removed = try await answer(phone, """
+        await sync.library.bookMark({ id: input.id, ops: [{ op: 'remove', id: 'hl_phone_1' }] });
+        await sync.run({});
+        return { left: (await sync.library.bookMarks({ id: input.id })).highlights.map((h) => h.id) };
+        """, ["id": id])
+        XCTAssertEqual(removed["left"] as? [String], ["hl_phone_2"])
+        let file = try XCTUnwrap(BookFiles.url(in: folder, id: id))
+        XCTAssertEqual(try Data(contentsOf: file), Data(base64Encoded: try XCTUnwrap(book["plain"])))
+        XCTAssertNil(BookFiles.url(in: folder, id: "../../library"))
+    }
+
     func testTwoDevicesAgree() async throws {
         let first = try device(), second = try device()
         let words = ["passphrase": "abandon ability able about above"]

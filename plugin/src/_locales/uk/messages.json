@@ -8839,5 +8839,29 @@
   },
   "f_they_stay_in_your_library_an_8a92": {
     "message": "Вони лишаться в бібліотеці й завантажаться знову, коли відкриєте."
+  },
+  "f_aish_hub_f57b": {
+    "message": "AISH Hub"
+  },
+  "f_pages_ab7f": {
+    "message": "Сторінки"
+  },
+  "f_scroll_a54c": {
+    "message": "Прокручування"
+  },
+  "f_previous_page_23a3": {
+    "message": "Попередня сторінка"
+  },
+  "f_next_page_c1e3": {
+    "message": "Наступна сторінка"
+  },
+  "f_page_of_6a0f": {
+    "message": "Сторінка {n} з {total}"
+  },
+  "f_min_left_in_chapter_70fe": {
+    "message": "до кінця розділу {n} хв"
+  },
+  "f_no_highlights_yet_f91d": {
+    "message": "Виділень ще немає."
   }
 }

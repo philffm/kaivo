@@ -291,6 +291,17 @@ struct LibrarySyncView: View {
                 }
             }
             }
+            if !sync.shelf.books.isEmpty {
+                Section {
+                    LabeledContent("Books on this iPhone") {
+                        Text(verbatim: "\(sync.shelf.here.count) / \(sync.shelf.books.count) · \(sync.shelf.bytesHere.formatted(.byteCount(style: .file)))")
+                    }
+                    Button("Remove all from this iPhone") { sync.shelf.removeAll() }
+                        .disabled(sync.shelf.here.isEmpty)
+                } footer: {
+                    Text("They stay in your library and are downloaded again when you open them.")
+                }
+            }
             Section {
                 Button("Disconnect…", role: .destructive) { asking = true }
                     .disabled(sync.fetching)

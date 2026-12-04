@@ -65,6 +65,12 @@ final class SyncModel {
     var shown = false
 
     @ObservationIgnored private let library: Library
+    /// The books of the library (App/Books).
+    @ObservationIgnored private(set) lazy var shelf = Shelf(sync: { [weak self] in self?.library.store?.sync }, changed: { [weak self] in
+        // a highlight made in a book: Notes shows it, and it goes to the library
+        self?.library.reload()
+        Task { await self?.changedHere() }
+    })
     private var sync: LibrarySync? { library.store?.sync }
     var available: Bool { sync != nil }
 
@@ -287,5 +293,6 @@ final class SyncModel {
         while fetching { try? await Task.sleep(for: .milliseconds(200)) }
         do { try await sync.leave() } catch { problem = Problem(error) }
         await refresh()
+        await shelf.refresh()
     }
 }

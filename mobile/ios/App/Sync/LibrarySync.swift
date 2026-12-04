@@ -70,8 +70,11 @@ struct LibrarySync {
         storage = try SyncStorage(url: folder.appending(path: "library.sqlite"))
         place = PlaceFolder(bookmark: folder.appending(path: "place.bookmark"))
         host = try SyncHost(storage: try GuardedStorage(storage, vault: vault), writeBack: writeBack, folder: place, network: network,
-                            session: session, cloudAPI: cloudAPI)
+                            session: session, cloudAPI: cloudAPI, books: folder.appending(path: "books", directoryHint: .isDirectory))
     }
+
+    /// The EPUBs taken down so far.
+    var booksFolder: URL { folder.appending(path: "books", directoryHint: .isDirectory) }
 
     /// Joins the library in a folder of Files. `bookmark` remembers the folder, `root` says where in it the library lies.
     /// Where joining fails, the folder remembered before stays.
@@ -167,5 +170,28 @@ struct LibrarySync {
 
     func leave() async throws {
         _ = try await host.run("return sync.leave();")
+        try? FileManager.default.removeItem(at: booksFolder)
+    }
+
+    // MARK: - Books
+
+    /// The cards of the library's books. `previous`: the last answer, so that only new cards are read.
+    func books(previous: Data?) async throws -> Data {
+        let before = previous.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }?["known"]
+        return try await host.run("return sync.books.list(input);", input: ["known": before ?? [String: Any]()])
+    }
+
+    /// Takes a book down into `booksFolder`.
+    func fetchBook(_ id: String) async throws {
+        _ = try await host.run("return sync.books.fetch(input);", input: ["id": id])
+    }
+
+    func bookMarks(_ id: String) async throws -> Data {
+        try await host.run("return sync.library.bookMarks(input);", input: ["id": id])
+    }
+
+    /// `ops`: the reading view's operations on a book's highlights, as JSON.
+    func bookMark(_ id: String, ops: Data) async throws -> Data {
+        try await host.run("return sync.library.bookMark(input);", input: ["id": id, "ops": try JSONSerialization.jsonObject(with: ops)])
     }
 }

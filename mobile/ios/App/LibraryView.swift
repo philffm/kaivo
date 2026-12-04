@@ -69,6 +69,7 @@ struct LibraryView: View {
             let scrubber = groups.count >= 4 && search.isEmpty
             return ScrollViewReader { proxy in
             List(selection: selection) {
+                if search.isEmpty && chosen.isEmpty { BooksSection(shelf: sync.shelf) }
                 if !library.articles.isEmpty {
                     Section {
                         Group {
@@ -175,6 +176,10 @@ struct LibraryView: View {
             .navigationTitle("Library")
             .toolbar { SyncToolbar(sync: sync) }
             .searchable(text: $search, prompt: "Words, topics, sources")
+            .task { await sync.shelf.refresh() }
+            .onChange(of: sync.fetching) { _, fetching in
+                if !fetching { Task { await sync.shelf.refresh() } }
+            }
             .searchSuggestions {
                 // before anything is typed: what was begun and not finished
                 if search.isEmpty {

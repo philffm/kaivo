@@ -442,7 +442,7 @@ async function init() {
   document.querySelectorAll('[data-screen]').forEach((b) => { const n = SECTION()[b.dataset.screen]; if (n) { b.setAttribute('aria-label', n); b.title = n; const l = b.querySelector('.dsheet-label'); if (l) l.textContent = n; } });
   { const l = document.querySelector('.hm-look-label'); if (l) l.textContent = T('Appearance'); const lk = $('hmLook'); if (lk) lk.title = T('Appearance'); const m = $('hmLookMenu'); if (m) m.setAttribute('aria-label', T('Appearance'));
     const aj = $('hmAdjust'); if (aj) { aj.title = T('Adjust'); aj.setAttribute('aria-label', T('Adjust')); } const am = $('hmAdjustMenu'); if (am) am.setAttribute('aria-label', T('Choose widgets'));
-    document.title = T('Home page'); document.querySelectorAll('.hm-appbar, .dsheet-nav').forEach((nav) => nav.setAttribute('aria-label', T('App'))); }
+    document.title = T('AISH Hub'); document.querySelectorAll('.hm-appbar, .dsheet-nav').forEach((nav) => nav.setAttribute('aria-label', T('App'))); }
   wireLook(appearance); wireAdjust();
   const hour = new Date().getHours();
   $('hmGreeting').textContent = { night: T('Good night'), morning: T('Good morning'), afternoon: T('Good afternoon'), evening: T('Good evening') }[greetingKey(hour)];

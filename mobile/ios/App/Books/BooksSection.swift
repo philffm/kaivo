@@ -1,0 +1,159 @@
+import SwiftUI
+
+/// The library's books above its articles: covers side by side. Nothing at all without books.
+struct BooksSection: View {
+    let shelf: Shelf
+    @State private var shown: BookCard?
+
+    var body: some View {
+        if !shelf.books.isEmpty {
+            Section {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(shelf.books) { book in
+                            Button { shown = book } label: { BookCover(book: book) }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("book-" + book.id)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                // the row runs from edge to edge, so that covers scroll out of the screen; at rest they line up with the text
+                .contentMargins(.horizontal, EdgeToEdge.inset, for: .scrollContent)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .sheet(item: $shown) { BookSheet(shelf: shelf, id: $0.id) }
+            } header: {
+                Text("Books").padding(.leading, EdgeToEdge.inset)
+            }
+            .modifier(EdgeToEdge())
+        }
+    }
+}
+
+/// A section without the list's side margins. Before iOS 26 the list keeps them, and its row ends where the others do.
+private struct EdgeToEdge: ViewModifier {
+    static var inset: CGFloat { if #available(iOS 26, *) { 20 } else { 0 } }
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) { content.listSectionMargins(.horizontal, 0) } else { content }
+    }
+}
+
+struct BookCover: View {
+    let book: BookCard
+
+    var body: some View {
+        Group {
+            if let data = book.picture, let image = UIImage(data: data) {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else {
+                Text(verbatim: book.title)
+                    .font(.system(.caption2, design: .serif))
+                    .multilineTextAlignment(.leading)
+                    .padding(6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .background(.quaternary)
+            }
+        }
+        .frame(width: 72, height: 104)
+        .clipShape(RoundedRectangle(cornerRadius: 6))
+        .accessibilityElement()
+        .accessibilityLabel(Text(verbatim: [book.title, book.byline].filter { !$0.isEmpty }.joined(separator: ", ")))
+    }
+}
+
+/// One book: read it, keep it here or not, and the briefing its card carries.
+private struct BookSheet: View {
+    let shelf: Shelf
+    let id: String
+    @State private var reading = false
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let book = shelf.books.first(where: { $0.id == id }) {
+                    Section {
+                        HStack(alignment: .top, spacing: 14) {
+                            BookCover(book: book)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(verbatim: book.title).font(.system(.headline, design: .serif))
+                                if !book.byline.isEmpty { Text(verbatim: book.byline).foregroundStyle(.secondary) }
+                                Text(verbatim: book.size.formatted(.byteCount(style: .file))).font(.footnote).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    Section {
+                        Button {
+                            Task { if await shelf.keep(book.id) { reading = true } }
+                        } label: {
+                            HStack {
+                                Label("Read", systemImage: "book")
+                                if shelf.loading.contains(book.id) { Spacer(); ProgressView() }
+                            }
+                        }
+                        .accessibilityIdentifier("book-read")
+                        if shelf.here.contains(book.id) {
+                            Button("Remove from this iPhone", systemImage: "iphone.slash") { shelf.remove(book.id) }
+                        } else {
+                            Button("Keep on this iPhone", systemImage: "arrow.down.circle") { Task { await shelf.keep(book.id) } }
+                                .disabled(shelf.loading.contains(book.id))
+                        }
+                    } footer: {
+                        if let problem = shelf.problem { Text(verbatim: problem).foregroundStyle(.red) }
+                    }
+                    if let briefing = book.briefing, briefing.known { BriefingSections(briefing: briefing) }
+                }
+            }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .navigationBarTitleDisplayMode(.inline)
+            .fullScreenCover(isPresented: $reading) {
+                if let book = shelf.books.first(where: { $0.id == id }) { BookReader(shelf: shelf, book: book) }
+            }
+        }
+    }
+}
+
+/// The briefing as the browser made it: read here, not asked for.
+private struct BriefingSections: View {
+    let briefing: BookCard.Briefing
+
+    var body: some View {
+        Section {
+            if let about = briefing.about { Text(verbatim: about) }
+            ForEach(briefing.ideas ?? [], id: \.self) { idea in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(verbatim: "•").foregroundStyle(.secondary)
+                    Text(verbatim: idea)
+                }
+            }
+            if let audience = briefing.audience, !audience.isEmpty { Text(verbatim: audience).font(.footnote).foregroundStyle(.secondary) }
+        } header: {
+            Text("Briefing")
+        } footer: {
+            Text("From the model’s knowledge, not from reading your copy.")
+        }
+        if let quotes = briefing.quotes, !quotes.isEmpty {
+            Section("Quotes") {
+                ForEach(quotes, id: \.text) { quote in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: quote.text).font(.system(.body, design: .serif))
+                        Group {
+                            if quote.found == true {
+                                if quote.close == true { Text("Similar passage in your copy") } else { Text("Found in your copy") }
+                            } else if quote.found == false {
+                                Text("Not found in your copy")
+                            } else {
+                                Text("Could not be checked in your copy")
+                            }
+                        }
+                        .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .textSelection(.enabled)
+                }
+            }
+        }
+    }
+}

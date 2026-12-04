@@ -8557,5 +8557,29 @@
   },
   "f_they_stay_in_your_library_an_8a92": {
     "message": "書籍仍在你的書庫中，開啟時會重新下載。"
+  },
+  "f_aish_hub_f57b": {
+    "message": "AISH Hub"
+  },
+  "f_pages_ab7f": {
+    "message": "分頁"
+  },
+  "f_scroll_a54c": {
+    "message": "捲動"
+  },
+  "f_previous_page_23a3": {
+    "message": "上一頁"
+  },
+  "f_next_page_c1e3": {
+    "message": "下一頁"
+  },
+  "f_page_of_6a0f": {
+    "message": "第 {n} / {total} 頁"
+  },
+  "f_min_left_in_chapter_70fe": {
+    "message": "本章尚餘 {n} 分鐘"
+  },
+  "f_no_highlights_yet_f91d": {
+    "message": "尚未有標示。"
   }
 }
