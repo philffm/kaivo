@@ -18,13 +18,18 @@ cd "$SCRIPT_DIR"
 
 # ── Arguments ──────────────────────────────────────────────────────────
 #   --version <x.y.z>   build THIS version (stamped into the manifests, current_version.json and popup.html) instead of the next patch
+#   --live              a local build with the real checkout. Without it every build outside CI asks for Stripe's TEST
+#                       checkout (--stripe-test); the release workflow runs in CI and is always live.
 # Everything else (platform names, --kaivo, --brand=<id>, --strict, ...) goes to scripts/build.js.
 TARGET_VERSION=""
 BUILD_ARGS=()
+LIVE="${CI:-}"
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --version)   [ "$#" -ge 2 ] || { echo "✗ --version needs a value, e.g. --version 2.3.0" >&2; exit 1; }; TARGET_VERSION="$2"; shift 2 ;;
     --version=*) TARGET_VERSION="${1#--version=}"; shift ;;
+    --live)      LIVE=1; shift ;;
+    --stripe-test) LIVE=""; shift ;;
     *)           BUILD_ARGS+=("$1"); shift ;;
   esac
 done
@@ -92,13 +97,18 @@ rm -f "$PROD_DIR"/*.zip   # only the zips of earlier builds: anything else kept 
 #   ./build.sh --brand=<id>    any other brand;  ./build.sh chrome  only one platform;  ./build.sh --kaivo --strict
 #   ./build.sh --version 2.3.0 build and stamp exactly that version (default: the next patch; KEEP_VERSION=1 keeps the current one)
 # Every dev/<brand>-extension-<platform> then becomes prod/<brand>-extension-<platform>-<version>.zip.
+ZIP_MARK=""
+if [ -z "$LIVE" ]; then
+  BUILD_ARGS+=(--stripe-test)
+  ZIP_MARK="-stripetest"   # a zip with the test checkout must not pass for a release
+fi
 node scripts/build.js ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 
 shopt -s nullglob
 ZIPS=0
 for dir in "$DEV_DIR"/*-extension-*; do
   name="$(basename "$dir")"
-  zip_file="$PROD_DIR/$name-$NEW_VERSION.zip"
+  zip_file="$PROD_DIR/$name-$NEW_VERSION$ZIP_MARK.zip"
   (cd "$dir" && zip -qr "$ROOT_DIR/$zip_file" . -x "*.DS_Store")
   echo "✅ $name built: $zip_file"
   ZIPS=$((ZIPS + 1))
