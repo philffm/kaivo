@@ -8717,14 +8717,8 @@
     "message": "Oppsummerer {n} i bakgrunnen – se Historikk",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Legg til bok"
-  },
   "f_adding_0386": {
     "message": "Legger til…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Legg til en EPUB, eller dra den inn hvor som helst i Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Vil du virkelig slette?"

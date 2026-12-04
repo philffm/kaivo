@@ -8435,14 +8435,8 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "{n}件をバックグラウンドで要約中。履歴を確認"
   },
-  "f_add_book_6931": {
-    "message": "本を追加"
-  },
   "f_adding_0386": {
     "message": "追加中…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "EPUBを追加するか、Kaivoのどこかにドラッグしてください"
   },
   "f_really_delete_869e": {
     "message": "本当に削除しますか？"

@@ -8884,14 +8884,8 @@
     "message": "Summarizing {n} in the background — see Library",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Add book"
-  },
   "f_adding_0386": {
     "message": "Adding…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Add an EPUB, or drop it anywhere into Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Really delete?"

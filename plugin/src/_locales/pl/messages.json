@@ -8717,14 +8717,8 @@
     "message": "Podsumowuję w tle: {n} — zobacz Historię",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Dodaj książkę"
-  },
   "f_adding_0386": {
     "message": "Dodawanie…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Dodaj plik EPUB lub przeciągnij go w dowolne miejsce w Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Na pewno usunąć?"

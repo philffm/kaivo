@@ -8717,14 +8717,8 @@
     "message": "Підсумовую у фоні: {n} — дивіться «Історію»",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Додати книжку"
-  },
   "f_adding_0386": {
     "message": "Додавання…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Додайте EPUB або перетягніть його будь-куди в Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Справді видалити?"

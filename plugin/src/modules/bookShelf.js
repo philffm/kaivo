@@ -1,7 +1,6 @@
-// modules/bookShelf.js — the books above the Library list, and files dropped anywhere into Kaivo: an EPUB becomes a book,
+// modules/bookShelf.js — files dropped anywhere into Kaivo, and the books above the Library list: an EPUB becomes a book,
 // a PDF goes to Summarize. Books need a library sync; without one the shelf stays away.
 import { T } from './feedI18n.js';
-import { iconEl } from './icons.js';
 import { SK } from './storageKeys.js';
 import { createSyncService } from './syncService.js';
 import { makeStore } from './syncStores.js';
@@ -51,19 +50,17 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     let books = [], known = {}, usable = false, busy = '', open = '', sure = false;
 
     const shelf = document.createElement('section'); shelf.id = 'bookShelf'; shelf.className = 'book-shelf'; shelf.hidden = true; shelf.setAttribute('aria-label', T('Books'));
-    const input = document.createElement('input'); input.type = 'file'; input.accept = '.epub,application/epub+zip'; input.hidden = true; input.id = 'addBookInput';
-    input.addEventListener('change', () => { const f = input.files && input.files[0]; input.value = ''; if (f) addBook(f); });
     if (list) list.before(shelf);
 
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
     const button = (label, cls, on) => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; };
 
+    // For now a feature one finds: nothing offers it. A book is added by dropping it into Kaivo, and only then (or when
+    // the library already holds books) is there a shelf.
     function render() {
-        shelf.hidden = !usable || !list || list.style.display === 'none';
+        shelf.hidden = !usable || !(books.length || busy) || !list || list.style.display === 'none';
         const row = el('div', 'book-row');
-        const add = button('', 'book-add', () => input.click());
-        add.append(iconEl('plus'), el('span', '', busy ? T('Adding…') : T('Add book'))); add.disabled = !!busy; add.title = busy || T('Add an EPUB, or drop it anywhere into Kaivo');
-        row.append(add);
+        if (busy) { const wait = el('span', 'book-wait', T('Adding…')); wait.title = busy; wait.setAttribute('role', 'status'); row.append(wait); }
         for (const b of books) {
             const item = button('', 'book-item', () => { open = open === b.id ? '' : b.id; sure = false; render(); });
             item.title = [b.title, (b.authors || []).join(', ')].filter(Boolean).join(' · '); item.setAttribute('aria-expanded', String(open === b.id));
@@ -72,7 +69,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
             item.append(el('span', 'book-sr', item.title));
             row.append(item);
         }
-        shelf.replaceChildren(row, input);
+        shelf.replaceChildren(row);
         const b = books.find((x) => x.id === open);
         if (!b) return;
         const card = el('div', 'book-detail');
@@ -95,7 +92,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     }
     async function addBook(file) {
         if (busy) return;
-        busy = file.name; render();
+        busy = file.name; usable = true; render();
         say(T('Adding “{name}”…', { name: file.name }));
         try {
             const { card, already } = await cloud.add(file);
@@ -117,7 +114,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     }
 
     // the shelf belongs to the list: away while an article, the graph or the analytics take its place
-    if (list) new MutationObserver(() => { shelf.hidden = !usable || list.style.display === 'none'; }).observe(list, { attributes: true, attributeFilter: ['style'] });
+    if (list) new MutationObserver(() => { shelf.hidden = !usable || !(books.length || busy) || list.style.display === 'none'; }).observe(list, { attributes: true, attributeFilter: ['style'] });
     // asked when the Library comes into view, at most once a minute
     let asked = 0;
     const history = document.getElementById('historyScreen');

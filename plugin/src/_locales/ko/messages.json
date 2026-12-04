@@ -8417,14 +8417,8 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "{n}개 백그라운드 요약 중 — 기록 확인"
   },
-  "f_add_book_6931": {
-    "message": "책 추가"
-  },
   "f_adding_0386": {
     "message": "추가하는 중…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "EPUB를 추가하거나 Kaivo 어디에나 끌어다 놓으세요"
   },
   "f_really_delete_869e": {
     "message": "정말 삭제할까요?"

@@ -8435,14 +8435,8 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "Резюме в фоне: {n} — см. «История»"
   },
-  "f_add_book_6931": {
-    "message": "Добавить книгу"
-  },
   "f_adding_0386": {
     "message": "Добавление…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Добавьте EPUB или перетащите его в любое место Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Точно удалить?"

@@ -8717,14 +8717,8 @@
     "message": "Meringkas {n} di latar belakang — lihat Riwayat",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Tambah buku"
-  },
   "f_adding_0386": {
     "message": "Menambahkan…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Tambahkan EPUB, atau seret ke mana saja di Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Yakin ingin menghapus?"

@@ -8435,14 +8435,8 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "背景摘要 {n} 項，見「歷史」"
   },
-  "f_add_book_6931": {
-    "message": "新增書籍"
-  },
   "f_adding_0386": {
     "message": "新增中…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "新增 EPUB，或拖曳到 Kaivo 中任意位置"
   },
   "f_really_delete_869e": {
     "message": "確定要刪除嗎？"

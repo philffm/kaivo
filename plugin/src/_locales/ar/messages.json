@@ -8435,14 +8435,8 @@
   "f_summarizing_in_the_backgroun_c2d1": {
     "message": "تلخيص {n} في الخلفية — انظر «السجل»"
   },
-  "f_add_book_6931": {
-    "message": "إضافة كتاب"
-  },
   "f_adding_0386": {
     "message": "جارٍ الإضافة…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "أضف ملف EPUB أو اسحبه إلى أي مكان في Kaivo"
   },
   "f_really_delete_869e": {
     "message": "هل تريد الحذف فعلاً؟"

@@ -8717,14 +8717,8 @@
     "message": "{n} samenvatten op de achtergrond — zie Geschiedenis",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Boek toevoegen"
-  },
   "f_adding_0386": {
     "message": "Toevoegen…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Voeg een EPUB toe of sleep hem ergens in Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Echt verwijderen?"

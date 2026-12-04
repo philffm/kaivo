@@ -4953,10 +4953,10 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-shelf { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--outline-soft); }
 .book-shelf[hidden] { display: none; }
 .book-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
-.book-shelf .book-add, .book-shelf .book-item { flex: 0 0 56px; width: 56px; height: 80px; margin: 0; padding: 0; border-radius: var(--radius-sm); overflow: hidden; color: var(--text-primary); }
-.book-shelf .book-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: transparent; border: 1px dashed var(--outline-strong); font-size: var(--fs-xs); }
+.book-shelf .book-item, .book-wait { flex: 0 0 56px; width: 56px; height: 80px; margin: 0; padding: 0; border-radius: var(--radius-sm); overflow: hidden; color: var(--text-primary); }
+.book-wait { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--outline-strong); font-size: var(--fs-xs); text-align: center; }
 .book-shelf .book-item { background: var(--accent-subtle); border: 1px solid var(--outline); }
-.book-shelf .book-add:focus-visible, .book-shelf .book-item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
+.book-shelf .book-item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
 .book-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .book-cover--plain { box-sizing: border-box; padding: 4px; font-size: var(--fs-xs); line-height: 1.2; text-align: start; overflow: hidden; }
 .book-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

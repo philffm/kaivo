@@ -8717,14 +8717,8 @@
     "message": "กำลังสรุป {n} รายการในเบื้องหลัง — ดูที่ ประวัติ",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "เพิ่มหนังสือ"
-  },
   "f_adding_0386": {
     "message": "กำลังเพิ่ม…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "เพิ่มไฟล์ EPUB หรือลากมาวางที่ใดก็ได้ใน Kaivo"
   },
   "f_really_delete_869e": {
     "message": "ลบจริงหรือ?"

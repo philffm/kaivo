@@ -8717,14 +8717,8 @@
     "message": "Tiivistetään taustalla: {n} – katso Historia",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Lisää kirja"
-  },
   "f_adding_0386": {
     "message": "Lisätään…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Lisää EPUB tai vedä se mihin tahansa Kaivossa"
   },
   "f_really_delete_869e": {
     "message": "Poistetaanko varmasti?"

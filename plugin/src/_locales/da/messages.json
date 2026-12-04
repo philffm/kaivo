@@ -8717,14 +8717,8 @@
     "message": "Resumerer {n} i baggrunden – se Historik",
     "description": "Placeholders: {n} (keep as is)"
   },
-  "f_add_book_6931": {
-    "message": "Tilføj bog"
-  },
   "f_adding_0386": {
     "message": "Tilføjer…"
-  },
-  "f_add_an_epub_or_drop_it_anywh_360d": {
-    "message": "Tilføj en EPUB, eller træk den ind hvor som helst i Kaivo"
   },
   "f_really_delete_869e": {
     "message": "Vil du virkelig slette?"

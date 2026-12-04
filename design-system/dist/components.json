@@ -969,6 +969,8 @@
         "--accent-a10",
         "--accent-a30",
         "--bg-page",
+        "--bottom-nav-gap",
+        "--bottom-nav-height",
         "--bottom-nav-space",
         "--button-working-bg",
         "--controls-bottom-gap",
@@ -991,6 +993,7 @@
         "--spacing-s-4",
         "--spacing-s-5",
         "--text-secondary",
+        "--z-bar",
         "--z-header",
         "--z-raised"
       ]
@@ -2431,10 +2434,10 @@
       "name": "Book shelf",
       "status": "beta",
       "figmaPending": true,
-      "purpose": "The books above the Library list: add an EPUB, see the covers, download or delete one. Only with a library sync.",
+      "purpose": "The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).",
       "selectors": [
         ".book-shelf",
-        ".book-add",
+        ".book-wait",
         ".book-item",
         ".book-cover",
         ".book-detail"
@@ -2452,14 +2455,13 @@
       "props": {},
       "a11y": [
         "Each cover is a button named after title and authors",
-        "Delete asks a second time on the same button",
-        "Everything a drop does is also reachable with the Add button"
+        "Delete asks a second time on the same button"
       ],
       "do": [
         "Keep covers in one scrolling row"
       ],
       "dont": [
-        "Take height from the article list when there is no library sync"
+        "Take height from the article list when there are no books"
       ],
       "tokens": [
         "--accent-subtle",

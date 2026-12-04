@@ -312,7 +312,7 @@ The Summarize input: chip row, page context, focus field, Summarize split button
 - CSS: `.input-card`, `.chip-row`, `.controls-bar`
 - Source: `plugin/src/popup.html`, `plugin/src/modules/composerState.js`, `plugin/src/modules/mainScreen.js`
 - Properties: Page (text)
-- Tokens: `--accent-a10`, `--accent-a30`, `--bg-page`, `--bottom-nav-space`, `--button-working-bg`, `--controls-bottom-gap`, `--duration-base`, `--easing-in-out`, `--easing-standard`, `--focus-ring`, `--focus-ring-offset`, `--focus-ring-width`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--nav-clearance`, `--on-solid`, `--outline`, `--radius-xl`, `--shadow-card`, `--spacing-s-1`, `--spacing-s-3`, `--spacing-s-4`, `--spacing-s-5`, `--text-secondary`, `--z-header`, `--z-raised`
+- Tokens: `--accent-a10`, `--accent-a30`, `--bg-page`, `--bottom-nav-gap`, `--bottom-nav-height`, `--bottom-nav-space`, `--button-working-bg`, `--controls-bottom-gap`, `--duration-base`, `--easing-in-out`, `--easing-standard`, `--focus-ring`, `--focus-ring-offset`, `--focus-ring-width`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--nav-clearance`, `--on-solid`, `--outline`, `--radius-xl`, `--shadow-card`, `--spacing-s-1`, `--spacing-s-3`, `--spacing-s-4`, `--spacing-s-5`, `--text-secondary`, `--z-bar`, `--z-header`, `--z-raised`
 - Accessibility:
   - The field has a visible label or aria-label
   - Chips are reachable before the button
@@ -802,17 +802,16 @@ A topic on the home page: click to see its articles, drag onto another bubble to
 
 Status: beta · not in Figma yet
 
-The books above the Library list: add an EPUB, see the covers, download or delete one. Only with a library sync.
+The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).
 
-- CSS: `.book-shelf`, `.book-add`, `.book-item`, `.book-cover`, `.book-detail`
+- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`
 - Source: `plugin/src/modules/bookShelf.js`
 - Variants: State (Default / Selected / Adding)
 - Tokens: `--accent-subtle`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`
 - Accessibility:
   - Each cover is a button named after title and authors
   - Delete asks a second time on the same button
-  - Everything a drop does is also reachable with the Add button
 - Do:
   - Keep covers in one scrolling row
 - Don't:
-  - Take height from the article list when there is no library sync
+  - Take height from the article list when there are no books
