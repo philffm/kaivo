@@ -2440,10 +2440,16 @@
         ".book-wait",
         ".book-item",
         ".book-cover",
-        ".book-detail"
+        ".book-detail",
+        ".book-brief",
+        ".book-ideas",
+        ".book-quotes",
+        ".book-quote",
+        ".book-quote-foot"
       ],
       "source": [
-        "plugin/src/modules/bookShelf.js"
+        "plugin/src/modules/bookShelf.js",
+        "plugin/src/modules/bookBriefView.js"
       ],
       "variants": {
         "State": [

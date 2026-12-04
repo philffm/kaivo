@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo EPUB किताबें और PDF फ़ाइलें लेता है।"
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "किताब के बारे में पूछा जा रहा है…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "आपकी प्रति में उद्धरण जाँचे जा रहे हैं…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "आपकी प्रति में मिला"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "आपकी प्रति में नहीं मिला"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "आपकी प्रति में जाँच नहीं हो सकी"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "हाइलाइट के रूप में सहेजें"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "मॉडल इस किताब को नहीं जानता।"
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "मॉडल की जानकारी से, आपकी प्रति पढ़कर नहीं।"
+  },
+  "f_ask_again_f1ce": {
+    "message": "फिर पूछें"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "इस किताब के बारे में पूछें"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "उत्तर पढ़ा नहीं जा सका। फिर कोशिश करें।"
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "केवल किताब का शीर्षक, लेखक और भाषा भेजे जाते हैं, {who} को।"
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "केवल किताब का शीर्षक, लेखक और भाषा भेजे जाते हैं।"
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "मॉडल ने इस किताब से कोई उद्धरण नहीं बताया।"
   }
 }

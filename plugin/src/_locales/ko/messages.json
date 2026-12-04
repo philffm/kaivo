@@ -8455,5 +8455,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo는 EPUB 책과 PDF 파일을 받습니다."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "책에 대해 묻는 중…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "내 책에서 인용문 확인 중…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "내 책에서 찾음"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "내 책에서 찾지 못함"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "내 책에서 확인할 수 없음"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "하이라이트로 저장"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "모델이 이 책을 알지 못합니다."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "모델의 지식에서 나온 것이며 내 책을 읽은 것이 아닙니다."
+  },
+  "f_ask_again_f1ce": {
+    "message": "다시 묻기"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "이 책에 대해 묻기"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "답변을 읽을 수 없습니다. 다시 시도하세요."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "책의 제목, 저자, 언어만 {who}(으)로 전송됩니다."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "책의 제목, 저자, 언어만 전송됩니다."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "모델이 이 책의 인용문을 제시하지 않았습니다."
   }
 }

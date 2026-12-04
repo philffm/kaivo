@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivoが受け付けるのはEPUBの本とPDFファイルです。"
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "本について問い合わせています…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "お手元の版で引用を確認しています…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "お手元の版にあります"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "お手元の版には見つかりません"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "お手元の版で確認できませんでした"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "ハイライトとして保存"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "モデルはこの本を知りません。"
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "モデルの知識に基づくもので、お手元の版は読んでいません。"
+  },
+  "f_ask_again_f1ce": {
+    "message": "もう一度聞く"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "この本について聞く"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "回答を読み取れませんでした。もう一度お試しください。"
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "送るのは書名、著者、本の言語だけです。送信先：{who}"
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "送るのは書名、著者、本の言語だけです。"
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "モデルはこの本の引用を挙げませんでした。"
   }
 }

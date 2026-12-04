@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo accetta libri EPUB e file PDF."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Domanda sul libro in corso…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Controllo delle citazioni nella tua copia…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Trovata nella tua copia"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Non trovata nella tua copia"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Impossibile controllare nella tua copia"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Salva come evidenziazione"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Il modello non conosce questo libro."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Dalle conoscenze del modello, senza leggere la tua copia."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Chiedi di nuovo"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Chiedi di questo libro"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Risposta illeggibile. Riprova."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Vengono inviati solo titolo, autore e lingua del libro, a {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Vengono inviati solo titolo, autore e lingua del libro."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Il modello non ha citato frasi di questo libro."
   }
 }

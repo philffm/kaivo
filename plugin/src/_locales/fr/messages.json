@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo accepte les livres EPUB et les fichiers PDF."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Question sur le livre en cours…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Vérification des citations dans votre exemplaire…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Trouvée dans votre exemplaire"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Absente de votre exemplaire"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Vérification impossible dans votre exemplaire"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Enregistrer comme surlignage"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Le modèle ne connaît pas ce livre."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "D’après les connaissances du modèle, sans lire votre exemplaire."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Redemander"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Interroger sur ce livre"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "La réponse est illisible. Réessayez."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Seuls le titre, l’auteur et la langue du livre sont envoyés, à {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Seuls le titre, l’auteur et la langue du livre sont envoyés."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Le modèle n’a cité aucune phrase de ce livre."
   }
 }

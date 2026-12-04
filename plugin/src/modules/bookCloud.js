@@ -50,6 +50,19 @@ export function createBookCloud({ open, read = readEpub, thumbnail = async () =>
         return decryptBytes(keys, got.bytes);
     }
 
+    /** The briefing is kept on the card: made once, not on every device. → the card as it is now. */
+    async function setBriefing(id, briefing) {
+        const { store, keys } = await need();
+        const at = await paths(keys, id);
+        const got = await store.get(at.card);
+        if (!got) throw Object.assign(new Error('gone'), { kind: 'gone' });
+        const card = await decryptJson(keys, got.bytes);
+        if (!isCard(card)) throw Object.assign(new Error('gone'), { kind: 'gone' });
+        const next = { ...card, briefing };
+        await store.put(at.card, await encryptJson(keys, next), { contentType: 'application/octet-stream' });
+        return next;
+    }
+
     /** Card first: a half-done removal leaves no book on a shelf that cannot be opened. */
     async function remove(id) {
         const { store, keys } = await need();
@@ -58,5 +71,5 @@ export function createBookCloud({ open, read = readEpub, thumbnail = async () =>
         await store.remove(at.epub);
     }
 
-    return { list, add, fetchFile, remove };
+    return { list, add, fetchFile, setBriefing, remove };
 }

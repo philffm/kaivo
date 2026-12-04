@@ -8755,5 +8755,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo ottaa vastaan EPUB-kirjoja ja PDF-tiedostoja."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Kysytään kirjasta…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Tarkistetaan lainauksia kappaleestasi…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Löytyi kappaleestasi"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Ei löytynyt kappaleestasi"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Ei voitu tarkistaa kappaleestasi"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Tallenna korostuksena"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Malli ei tunne tätä kirjaa."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Mallin tietämyksestä, ei luettu kappaleestasi."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Kysy uudelleen"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Kysy tästä kirjasta"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Vastausta ei voitu lukea. Yritä uudelleen."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Vain kirjan nimi, tekijä ja kieli lähetetään: {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Vain kirjan nimi, tekijä ja kieli lähetetään."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Malli ei maininnut yhtään lainausta tästä kirjasta."
   }
 }

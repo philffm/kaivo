@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo принимает книги EPUB и файлы PDF."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Спрашиваем о книге…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Проверяем цитаты в вашем экземпляре…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Найдено в вашем экземпляре"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "В вашем экземпляре не найдено"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Не удалось проверить в вашем экземпляре"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Сохранить как выделение"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Модель не знает эту книгу."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Из знаний модели, ваш экземпляр не читался."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Спросить снова"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Спросить об этой книге"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Ответ не удалось прочитать. Попробуйте ещё раз."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Отправляются только название, автор и язык книги: {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Отправляются только название, автор и язык книги."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Модель не назвала ни одной цитаты из этой книги."
   }
 }

@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "يقبل Kaivo كتب EPUB وملفات PDF."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "جارٍ السؤال عن الكتاب…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "جارٍ التحقق من الاقتباسات في نسختك…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "موجود في نسختك"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "غير موجود في نسختك"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "تعذّر التحقق منه في نسختك"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "حفظ كتظليل"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "النموذج لا يعرف هذا الكتاب."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "من معرفة النموذج، لا من قراءة نسختك."
+  },
+  "f_ask_again_f1ce": {
+    "message": "اسأل مجددًا"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "اسأل عن هذا الكتاب"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "تعذّرت قراءة الإجابة. حاول مجددًا."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "يُرسل عنوان الكتاب ومؤلفه ولغته فقط، إلى {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "يُرسل عنوان الكتاب ومؤلفه ولغته فقط."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "لم يذكر النموذج أي اقتباس من هذا الكتاب."
   }
 }

@@ -31,7 +31,7 @@ export async function aiAddress({ service = '', target = null } = {}) {
 }
 
 /** Who receives the text, in words a person can judge. */
-async function recipient(host) {
+export async function recipient(host) {
     if (host === outsideHost(StorageManager.getApiBase())) return T('byPhil Cloud, which passes it on to OpenRouter and the company behind the chosen model');
     const known = (await services()).find((s) => outsideHost(s.endpointUrl) === host);
     return known ? `${known.name} (${host})` : host;

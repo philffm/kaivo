@@ -804,8 +804,8 @@ Status: beta · not in Figma yet
 
 The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).
 
-- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`
-- Source: `plugin/src/modules/bookShelf.js`
+- CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`
+- Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`
 - Variants: State (Default / Selected / Adding)
 - Tokens: `--accent-subtle`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-primary`
 - Accessibility:

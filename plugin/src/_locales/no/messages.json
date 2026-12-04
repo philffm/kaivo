@@ -8755,5 +8755,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo tar imot EPUB-bøker og PDF-filer."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Spør om boken…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Sjekker sitatene i ditt eksemplar…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Funnet i ditt eksemplar"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Ikke funnet i ditt eksemplar"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Kunne ikke sjekkes i ditt eksemplar"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Lagre som markering"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Modellen kjenner ikke denne boken."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Fra modellens kunnskap, ikke lest fra ditt eksemplar."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Spør igjen"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Spør om denne boken"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Svaret kunne ikke leses. Prøv igjen."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Bare bokens tittel, forfatter og språk sendes, til {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Bare bokens tittel, forfatter og språk sendes."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Modellen nevnte ingen sitater fra boken."
   }
 }

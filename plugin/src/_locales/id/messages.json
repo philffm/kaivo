@@ -8755,5 +8755,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo menerima buku EPUB dan file PDF."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Menanyakan buku…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Memeriksa kutipan di salinan Anda…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Ditemukan di salinan Anda"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Tidak ditemukan di salinan Anda"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Tidak dapat diperiksa di salinan Anda"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Simpan sebagai sorotan"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Model tidak mengenal buku ini."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Dari pengetahuan model, bukan dari membaca salinan Anda."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Tanya lagi"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Tanya tentang buku ini"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Jawaban tidak terbaca. Coba lagi."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Hanya judul, penulis, dan bahasa buku yang dikirim, ke {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Hanya judul, penulis, dan bahasa buku yang dikirim."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Model tidak menyebut kutipan apa pun dari buku ini."
   }
 }

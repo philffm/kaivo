@@ -5,6 +5,7 @@ import { SK } from './storageKeys.js';
 import { createSyncService } from './syncService.js';
 import { makeStore } from './syncStores.js';
 import { createBookCloud } from './bookCloud.js';
+import { briefingView } from './bookBriefView.js';
 
 /** What a dropped file is for: 'book', 'pdf' or ''. */
 export const fileKind = (f) => (!f ? '' : /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' ? 'book' : /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf' ? 'pdf' : '');
@@ -38,6 +39,7 @@ function why(e) {
     if (e.kind === 'tooBig') return T('This book is too large (limit 15 MB).');
     if (e.kind === 'notEpub') return T('This file is not a readable EPUB.');
     if (e.status === 507) return T('There is no space left in your cloud.');
+    if (e.kind === 'unread') return T('The answer could not be read. Try again.');
     if (e.kind === 'gone') return T('The file of this book is not in the library any more.');
     return T('That did not work: {reason}', { reason: e.message });
 }
@@ -77,8 +79,17 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         const actions = el('div', 'book-actions');
         actions.append(button(T('Download'), 'button-primary btn-sm', () => download(b)),
             button(sure ? T('Really delete?') : T('Delete'), 'button-danger-outline btn-sm', () => { if (!sure) { sure = true; render(); return; } removeBook(b); }));
-        card.append(actions); shelf.append(card);
+        card.append(actions, brief.block(b)); shelf.append(card);
     }
+
+    const brief = briefingView({
+        cloud, say, why, redraw: () => render(),
+        keep(card) {
+            books = books.map((b) => (b.id === card.id ? card : b));
+            for (const k of Object.values(known)) if (k.card.id === card.id) { k.card = card; k.etag = ''; }   // read again at the next look
+            return remember();
+        },
+    });
 
     async function remember() { await chrome.storage.local.set({ [SK.bookCards]: known }); }
     async function refresh() {
@@ -86,7 +97,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
             usable = !!(await svc.openLibrary());
             if (!usable) { books = []; known = {}; render(); return; }
             const kept = (await chrome.storage.local.get({ [SK.bookCards]: {} }))[SK.bookCards] || {};
-            books = Object.values(kept).map((k) => k.card).sort((a, b) => b.added - a.added); render();
+            known = kept; books = Object.values(kept).map((k) => k.card).sort((a, b) => b.added - a.added); render();
             ({ books, known } = await cloud.list(kept)); await remember(); render();
         } catch (e) { render(); console.warn('[Books]', e.message); }
     }

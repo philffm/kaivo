@@ -8755,5 +8755,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo accepteert EPUB-boeken en PDF-bestanden."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Vraag over het boek loopt…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Citaten worden in jouw exemplaar gecontroleerd…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "Gevonden in jouw exemplaar"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "Niet gevonden in jouw exemplaar"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Kon niet in jouw exemplaar worden gecontroleerd"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Opslaan als markering"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Het model kent dit boek niet."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Uit de kennis van het model, niet uit jouw exemplaar gelezen."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Opnieuw vragen"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Vraag naar dit boek"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Het antwoord was niet leesbaar. Probeer het opnieuw."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Alleen titel, auteur en taal van het boek worden verzonden, naar {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Alleen titel, auteur en taal van het boek worden verzonden."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Het model heeft geen citaten uit dit boek genoemd."
   }
 }

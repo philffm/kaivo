@@ -8473,5 +8473,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo 支援 EPUB 書籍和 PDF 檔案。"
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "正在查詢這本書…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "正在你的版本中核對引文…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "在你的版本中找到"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "在你的版本中找不到"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "無法在你的版本中核對"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "儲存為標示"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "模型不認識這本書。"
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "內容來自模型的知識，並沒有閱讀你的版本。"
+  },
+  "f_ask_again_f1ce": {
+    "message": "再問一次"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "查詢這本書"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "無法讀取回答，請再試。"
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "只會傳送書名、作者和書籍語言，接收方：{who}。"
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "只會傳送書名、作者和書籍語言。"
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "模型沒有提供這本書的任何引文。"
   }
 }

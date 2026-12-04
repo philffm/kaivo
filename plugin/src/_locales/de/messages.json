@@ -8554,5 +8554,47 @@
   },
   "f_kaivo_takes_epub_books_and_p_3f05": {
     "message": "Kaivo nimmt EPUB-Bücher und PDF-Dateien."
+  },
+  "f_asking_about_the_book_6be1": {
+    "message": "Die KI wird zum Buch gefragt…"
+  },
+  "f_checking_the_quotes_in_your__2e58": {
+    "message": "Die Zitate werden in deiner Ausgabe geprüft…"
+  },
+  "f_found_in_your_copy_09d6": {
+    "message": "In deiner Ausgabe gefunden"
+  },
+  "f_not_found_in_your_copy_61fd": {
+    "message": "In deiner Ausgabe nicht gefunden"
+  },
+  "f_could_not_be_checked_in_your_eb10": {
+    "message": "Konnte in deiner Ausgabe nicht geprüft werden"
+  },
+  "f_save_as_highlight_be68": {
+    "message": "Als Markierung speichern"
+  },
+  "f_the_model_does_not_know_this_9713": {
+    "message": "Das Modell kennt dieses Buch nicht."
+  },
+  "f_from_the_model_s_knowledge_n_7926": {
+    "message": "Aus dem Wissen des Modells, nicht aus deiner Ausgabe gelesen."
+  },
+  "f_ask_again_f1ce": {
+    "message": "Erneut fragen"
+  },
+  "f_ask_about_this_book_08a6": {
+    "message": "Nach diesem Buch fragen"
+  },
+  "f_the_answer_could_not_be_read_6c12": {
+    "message": "Die Antwort war nicht lesbar. Versuch es noch einmal."
+  },
+  "f_only_the_title_author_and_la_458e": {
+    "message": "Nur Titel, Autor und Sprache des Buchs werden gesendet, an {who}."
+  },
+  "f_only_the_title_author_and_la_b483": {
+    "message": "Nur Titel, Autor und Sprache des Buchs werden gesendet."
+  },
+  "f_the_model_named_no_quotes_fr_e005": {
+    "message": "Das Modell hat keine Zitate aus diesem Buch genannt."
   }
 }

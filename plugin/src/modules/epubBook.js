@@ -92,12 +92,7 @@ function joinPath(base, href) {
     return out.join('/');
 }
 
-/**
- * → { id, size, title, authors: [], language, cover: { bytes, type } | null }
- * Throws EpubError: 'notEpub', 'locked' (DRM), 'tooBig'.
- */
-export async function readEpub(blob, { name = '', parser = new DOMParser() } = {}) {
-    if (blob.size > BOOK_MAX_BYTES) throw new EpubError('tooBig');
+async function openEpub(blob, parser) {
     const zip = await zipEntries(blob);
     const xml = async (path) => { const e = zip.get(path); if (!e) return null; return parser.parseFromString(new TextDecoder().decode(await zipRead(blob, e)), 'application/xml'); };
     const container = await xml('META-INF/container.xml');
@@ -105,6 +100,39 @@ export async function readEpub(blob, { name = '', parser = new DOMParser() } = {
     const opfPath = root && root.getAttribute('full-path');
     const opf = opfPath && await xml(opfPath);
     if (!opf) throw new EpubError('notEpub');
+    return { zip, xml, opf, opfPath };
+}
+
+const TEXT_MAX = 40 * 1024 * 1024;   // unpacked chapters read at most
+/** The chapters in reading order → [{ title, body }]; `body` is an element, so passages can be found in it. */
+export async function readChapters(blob, { parser = new DOMParser() } = {}) {
+    const { zip, opf, opfPath } = await openEpub(blob, parser);
+    const items = new Map(all(opf, 'item').map((i) => [i.getAttribute('id'), i]));
+    const out = []; let read = 0;
+    for (const ref of all(opf, 'itemref')) {
+        const item = items.get(ref.getAttribute('idref'));
+        if (!item || !/html/.test(item.getAttribute('media-type') || '') || /(^|\s)nav(\s|$)/.test(item.getAttribute('properties') || '')) continue;
+        const entry = zip.get(joinPath(opfPath, item.getAttribute('href') || ''));
+        if (!entry || read + entry.size > TEXT_MAX) continue;
+        read += entry.size;
+        const source = new TextDecoder().decode(await zipRead(blob, entry));
+        let doc = parser.parseFromString(source, 'application/xhtml+xml');
+        if (doc.getElementsByTagName('parsererror').length || !all(doc, 'body').length) doc = parser.parseFromString(source, 'text/html');   // many books are not well-formed
+        const body = all(doc, 'body')[0];
+        if (!body) continue;
+        const head = [...body.getElementsByTagName('*')].find((el) => /^h[1-3]$/.test(el.localName) && el.textContent.trim()) || all(doc, 'title')[0];
+        out.push({ title: head ? head.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '', body });
+    }
+    return out;
+}
+
+/**
+ * → { id, size, title, authors: [], language, cover: { bytes, type } | null }
+ * Throws EpubError: 'notEpub', 'locked' (DRM), 'tooBig'.
+ */
+export async function readEpub(blob, { name = '', parser = new DOMParser() } = {}) {
+    if (blob.size > BOOK_MAX_BYTES) throw new EpubError('tooBig');
+    const { zip, xml, opf, opfPath } = await openEpub(blob, parser);
     if (zip.has('META-INF/rights.xml')) throw new EpubError('locked');
     const enc = await xml('META-INF/encryption.xml');
     if (enc && all(enc, 'EncryptionMethod').some((m) => !FONT_ONLY.test(m.getAttribute('Algorithm') || ''))) throw new EpubError('locked');
