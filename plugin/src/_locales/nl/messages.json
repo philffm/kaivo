@@ -99,7 +99,7 @@
     "message": "Samenvatten"
   },
   "navHistory": {
-    "message": "Geschiedenis"
+    "message": "Bibliotheek"
   },
   "navFeeds": {
     "message": "Feeds"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Samengevat"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Samenvatten op de achtergrond — verschijnt straks onder Samenvatten en Geschiedenis"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Het open tabblad wordt samengevat — verschijnt straks onder Samenvatten en Geschiedenis"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "{n} samenvatten op de achtergrond — zie Geschiedenis",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Tags"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Terminal openen"
   },
-  "f_open_in_history_0990": {
-    "message": "Openen in Geschiedenis"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Openen in zijbalk"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI-spookmarkeringen"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Terug naar Geschiedenis"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Eigen sleutel gebruiken"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Geïnstalleerde modellen"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Bewaar in Geschiedenis, geen AI, niets verstuurd"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama is niet bereikbaar — stel het in via Instellingen"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "of"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Terug naar Geschiedenis"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Openen in Geschiedenis"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Bewaar in Geschiedenis, geen AI, niets verstuurd"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Samenvatten op de achtergrond — verschijnt straks onder Samenvatten en Geschiedenis"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Het open tabblad wordt samengevat — verschijnt straks onder Samenvatten en Geschiedenis"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "{n} samenvatten op de achtergrond — zie Geschiedenis",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

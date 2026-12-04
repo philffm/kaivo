@@ -99,7 +99,7 @@
     "message": "摘要"
   },
   "navHistory": {
-    "message": "历史记录"
+    "message": "资料库"
   },
   "navApps": {
     "message": "应用"
@@ -751,15 +751,6 @@
   },
   "f_summarized_415a": {
     "message": "已摘要"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "后台摘要中，完成后见「摘要」和「历史」"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "正在摘要当前页，完成后见「摘要」和「历史」"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "后台摘要 {n} 项，见「历史」"
   },
   "f_tags_a0c0": {
     "message": "标签"
@@ -2618,9 +2609,6 @@
   "f_open_terminal_8167": {
     "message": "打开终端"
   },
-  "f_open_in_history_0990": {
-    "message": "在历史记录中打开"
-  },
   "f_open_in_sidebar_648c": {
     "message": "在侧边栏中打开"
   },
@@ -3103,9 +3091,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI 幽灵高亮"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ 返回历史记录"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 使用自己的密钥"
@@ -3742,9 +3727,6 @@
   },
   "f_installed_models_a979": {
     "message": "已安装的模型"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "保留在历史记录中，不使用 AI，不发送任何内容"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "无法连接 Ollama——请在设置中配置"
@@ -8434,5 +8416,23 @@
   },
   "f_or_2984": {
     "message": "或"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ 返回历史记录"
+  },
+  "f_open_in_library_5d43": {
+    "message": "在历史记录中打开"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "保留在历史记录中，不使用 AI，不发送任何内容"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "后台摘要中，完成后见「摘要」和「历史」"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "正在摘要当前页，完成后见「摘要」和「历史」"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "后台摘要 {n} 项，见「历史」"
   }
 }

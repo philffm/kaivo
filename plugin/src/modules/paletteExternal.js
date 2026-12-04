@@ -21,7 +21,7 @@ export function externalCommands({ extra = [], home = true, openScreen = null } 
         ...(home ? [{ id: 'home', group: nav, title: T('Home page'), keywords: 'start dashboard widgets', run: () => open(chrome.runtime.getURL('home.html')) }] : []),
         { id: 'go:main', group: nav, title: T('Summary'), keywords: 'home main', run: go('main') },
         { id: 'go:feeds', group: nav, title: T('Feeds'), keywords: 'rss sources news', run: go('feeds') },
-        { id: 'go:history', group: nav, title: T('History'), keywords: 'library articles saved', run: go('history') },
+        { id: 'go:history', group: nav, title: T('Library'), keywords: 'history articles saved', run: go('history') },
         { id: 'go:notes', group: nav, title: T('Notes'), keywords: 'highlights annotations', run: go('notes') },
         { id: 'go:settings', group: nav, title: T('Settings'), keywords: 'preferences options', run: go('settings') },
         ...settings,

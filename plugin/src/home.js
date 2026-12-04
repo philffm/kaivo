@@ -52,7 +52,7 @@ function card(title, body, screen = '') {
   if (screen) { const a = el('button', 'hm-card-link'); a.type = 'button'; a.setAttribute('aria-label', T('Open {name}', { name: SECTION()[screen] })); a.title = a.getAttribute('aria-label'); a.append(document.createTextNode(SECTION()[screen]), el('span', '', ' →')); a.addEventListener('click', () => dock && dock.open(screen)); h.append(a); }
   c.append(h, body); return c;
 }
-const SECTION = () => ({ 'history/graph': T('Graph'), feeds: T('Feeds'), history: T('History'), notes: T('Notes'), settings: T('Settings'), 'history/stats': T('Stats') });
+const SECTION = () => ({ 'history/graph': T('Graph'), feeds: T('Feeds'), history: T('Library'), notes: T('Notes'), settings: T('Settings'), 'history/stats': T('Stats') });
 const fillers = [];   // one per lazy list: top up the lists that are taller than their first page
 const fillLists = () => (window.requestAnimationFrame || setTimeout)(() => fillers.forEach((f) => f()));
 

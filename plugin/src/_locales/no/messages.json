@@ -99,7 +99,7 @@
     "message": "Oppsummer"
   },
   "navHistory": {
-    "message": "Historikk"
+    "message": "Bibliotek"
   },
   "navFeeds": {
     "message": "Feeder"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Oppsummert"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Oppsummerer i bakgrunnen – det dukker opp under Oppsummer og Historikk"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Oppsummerer åpen fane – det dukker opp under Oppsummer og Historikk"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Oppsummerer {n} i bakgrunnen – se Historikk",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Tagger"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Åpne Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Åpne i Historikk"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Åpne i sidepanel"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI-ghost-markering"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Tilbake til Historikk"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Bruk din egen nøkkel"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Installerte modeller"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Behold i Historikk, ingen AI, ingenting sendt"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama er ikke tilgjengelig – sett den opp i Innstillinger"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "eller"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Tilbake til Historikk"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Åpne i Historikk"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Behold i Historikk, ingen AI, ingenting sendt"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Oppsummerer i bakgrunnen – det dukker opp under Oppsummer og Historikk"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Oppsummerer åpen fane – det dukker opp under Oppsummer og Historikk"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Oppsummerer {n} i bakgrunnen – se Historikk",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

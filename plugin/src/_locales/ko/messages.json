@@ -99,7 +99,7 @@
     "message": "요약"
   },
   "navHistory": {
-    "message": "기록"
+    "message": "라이브러리"
   },
   "navApps": {
     "message": "앱"
@@ -739,15 +739,6 @@
   },
   "f_summarized_415a": {
     "message": "요약됨"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "백그라운드에서 요약 중. 요약·기록에 표시돼요"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "열린 탭 요약 중. 요약·기록에 표시돼요"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "{n}개 백그라운드 요약 중 — 기록 확인"
   },
   "f_tags_a0c0": {
     "message": "태그"
@@ -2606,9 +2597,6 @@
   "f_open_terminal_8167": {
     "message": "터미널 열기"
   },
-  "f_open_in_history_0990": {
-    "message": "기록에서 열기"
-  },
   "f_open_in_sidebar_648c": {
     "message": "사이드바에서 열기"
   },
@@ -3091,9 +3079,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI 고스트 하이라이트"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ 기록으로 돌아가기"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 내 키 사용"
@@ -3724,9 +3709,6 @@
   },
   "f_installed_models_a979": {
     "message": "설치된 모델"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "기록에 보관, AI 없음, 아무것도 전송되지 않음"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama에 연결할 수 없습니다. 설정에서 구성하세요"
@@ -8416,5 +8398,23 @@
   },
   "f_or_2984": {
     "message": "또는"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ 기록으로 돌아가기"
+  },
+  "f_open_in_library_5d43": {
+    "message": "기록에서 열기"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "기록에 보관, AI 없음, 아무것도 전송되지 않음"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "백그라운드에서 요약 중. 요약·기록에 표시돼요"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "열린 탭 요약 중. 요약·기록에 표시돼요"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "{n}개 백그라운드 요약 중 — 기록 확인"
   }
 }

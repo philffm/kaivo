@@ -853,7 +853,7 @@ function openItem(item, summarize) {
             const st = sumBusy.get(item.id);
             if (st) { st.jobId = res.id == null ? null : res.id; st.queued = !!res.queued; if (st.queued) rearmSum(item.id, 60 * 60 * 1000); paintSum(item.id); }
             if (res.queued) toast(uiRef, T('Queued — it will start when the current summary is done'));
-            else toast(uiRef, T('Summarizing in the background — it will show up under Summarize and History'));
+            else toast(uiRef, T('Summarizing in the background — it will show up under Summarize and Library'));
         }
     });
 }
@@ -1178,7 +1178,7 @@ function initSearchAndViews() {
     if (els.graphBtn) els.graphBtn.addEventListener('click', () => setView('graph'));
     if (els.insightsBtn) els.insightsBtn.addEventListener('click', () => setView('insights'));
     if (els.graph) {
-        // Tag nodes → search for that tag; article nodes → open the item (the preview card's button says "Open in History").
+        // Tag nodes → search for that tag; article nodes → open the item (the preview card's button says "Open in Library").
         els.graph.addEventListener('filter-by-tag', (e) => { if (e.detail && e.detail.tag) setSearch(e.detail.tag, 'list'); });
         els.graph.addEventListener('open-article', (e) => { const it = e.detail && e.detail._item; if (it) openItem(it, false); });
         if (typeof MutationObserver !== 'undefined') new MutationObserver(() => {

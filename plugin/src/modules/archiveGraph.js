@@ -2063,7 +2063,7 @@ function showPreviewCard(container, article) {
     const card = document.createElement('div');
     card.className = 'graph-preview-card';
     // Flush to the bottom edge of the graph view: a scrollable content area + a pinned action row so
-    // "Open in History" stays reachable however long the summary/tag list is (styles.css: .graph-preview-card).
+    // "Open in Library" stays reachable however long the summary/tag list is (styles.css: .graph-preview-card).
     // eslint-disable-next-line no-unsanitized/property -- reviewed: tags are escaped where tagsHtml is built
     card.innerHTML = `
         <div class="graph-preview-head">
@@ -2076,7 +2076,7 @@ function showPreviewCard(container, article) {
             <div class="graph-preview-tags">${tags}</div>
         </div>
         <div class="graph-preview-foot">
-            <button type="button" class="graph-preview-open">${T('Open in History')}</button>
+            <button type="button" class="graph-preview-open">${T('Open in Library')}</button>
         </div>
     `;
 

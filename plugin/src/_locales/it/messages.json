@@ -99,7 +99,7 @@
     "message": "Riassumi"
   },
   "navHistory": {
-    "message": "Cronologia"
+    "message": "Libreria"
   },
   "navApps": {
     "message": "App"
@@ -664,15 +664,6 @@
   },
   "f_summarized_415a": {
     "message": "Riassunto"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Riassunto in background: lo troverai in Riassumi e Cronologia"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Riassunto della scheda aperta: lo troverai in Riassumi e Cronologia"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Riassunto di {n} in background: vedi Cronologia"
   },
   "f_tags_a0c0": {
     "message": "Tag"
@@ -2531,9 +2522,6 @@
   "f_open_terminal_8167": {
     "message": "Apri Terminale"
   },
-  "f_open_in_history_0990": {
-    "message": "Apri nella cronologia"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Apri nella barra laterale"
   },
@@ -3016,9 +3004,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ Evidenziazione fantasma con IA"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Torna alla cronologia"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Usa la tua chiave"
@@ -3742,9 +3727,6 @@
   },
   "f_installed_models_a979": {
     "message": "Modelli installati"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Tienilo nella cronologia, senza IA, non viene inviato nulla"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama non è raggiungibile: configuralo nelle Impostazioni"
@@ -8434,5 +8416,23 @@
   },
   "f_or_2984": {
     "message": "o"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Torna alla cronologia"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Apri nella cronologia"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Tienilo nella cronologia, senza IA, non viene inviato nulla"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Riassunto in background: lo troverai in Riassumi e Cronologia"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Riassunto della scheda aperta: lo troverai in Riassumi e Cronologia"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Riassunto di {n} in background: vedi Cronologia"
   }
 }

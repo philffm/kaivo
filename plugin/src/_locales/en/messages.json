@@ -99,7 +99,7 @@
     "message": "Summarize"
   },
   "navHistory": {
-    "message": "History"
+    "message": "Library"
   },
   "navFeeds": {
     "message": "Feeds"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Summarized"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Summarizing in the background — it will show up under Summarize and History"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Summarizing the open tab — it will show up under Summarize and History"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Summarizing {n} in the background — see History",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Tags"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Open Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Open in History"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Open in sidebar"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI Ghost Highlighting"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Back to History"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Bring your own key"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Installed models"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Keep it in History, no AI, nothing sent"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama is not reachable — set it up in Settings"
@@ -8883,5 +8864,24 @@
   },
   "f_or_2984": {
     "message": "or"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Back to Library"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Open in Library"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Keep it in the Library, no AI, nothing sent"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Summarizing in the background — it will show up under Summarize and Library"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Summarizing the open tab — it will show up under Summarize and Library"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Summarizing {n} in the background — see Library",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

@@ -99,7 +99,7 @@
     "message": "Resumir"
   },
   "navHistory": {
-    "message": "Histórico"
+    "message": "Biblioteca"
   },
   "navApps": {
     "message": "Aplicativos"
@@ -751,15 +751,6 @@
   },
   "f_summarized_415a": {
     "message": "Resumido"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Resumindo em segundo plano: aparecerá em Resumir e Histórico"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Resumindo a guia aberta: aparecerá em Resumir e Histórico"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Resumindo {n} em segundo plano: veja o Histórico"
   },
   "f_tags_a0c0": {
     "message": "Etiquetas"
@@ -2618,9 +2609,6 @@
   "f_open_terminal_8167": {
     "message": "Abrir o Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Abrir no Histórico"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Abrir na barra lateral"
   },
@@ -3103,9 +3091,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ Destaques fantasma da IA"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Voltar ao Histórico"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Use sua própria chave"
@@ -3742,9 +3727,6 @@
   },
   "f_installed_models_a979": {
     "message": "Modelos instalados"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Manter no histórico, sem IA, nada é enviado"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "O Ollama não está acessível — configure-o nas Configurações"
@@ -8434,5 +8416,23 @@
   },
   "f_or_2984": {
     "message": "ou"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Voltar ao Histórico"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Abrir no Histórico"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Manter no histórico, sem IA, nada é enviado"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Resumindo em segundo plano: aparecerá em Resumir e Histórico"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Resumindo a guia aberta: aparecerá em Resumir e Histórico"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Resumindo {n} em segundo plano: veja o Histórico"
   }
 }

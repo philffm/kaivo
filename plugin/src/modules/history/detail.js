@@ -816,7 +816,7 @@ function paintToolbarTray() {
 function enterToolbarEdit() { hist.toolbarEditing = true; layoutDetailActions(); paintToolbarTray(); document.querySelector('#detailTopActions .is-editable')?.focus(); }
 function exitToolbarEdit() { hist.toolbarEditing = false; layoutDetailActions(); paintToolbarTray(); }
 
-/** "Back to History" becomes "Back" (the full text stays as tooltip), and just the arrow in a very narrow pane. */
+/** "Back to Library" becomes "Back" (the full text stays as tooltip), and just the arrow in a very narrow pane. */
 function shortenBackLabel(back, mode) {   // mode: 'full' | 'short' | 'icon'
     if (!back) return;
     const tn = [...back.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim() !== '' || n.nodeType === 3 && back.dataset.fullLabel !== undefined);

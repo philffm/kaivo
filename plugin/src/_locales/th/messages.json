@@ -99,7 +99,7 @@
     "message": "สรุป"
   },
   "navHistory": {
-    "message": "ประวัติ"
+    "message": "คลัง"
   },
   "navFeeds": {
     "message": "ฟีด"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "สรุปแล้ว"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "กำลังสรุปในเบื้องหลัง — จะแสดงใน สรุป และ ประวัติ"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "กำลังสรุปแท็บที่เปิดอยู่ — จะแสดงใน สรุป และ ประวัติ"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "กำลังสรุป {n} รายการในเบื้องหลัง — ดูที่ ประวัติ",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "แท็ก"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "เปิด Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "เปิดในประวัติ"
-  },
   "f_open_in_sidebar_648c": {
     "message": "เปิดในแถบข้าง"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI ไฮไลต์จาง"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ กลับไปประวัติ"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 ใช้คีย์ของคุณเอง"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "โมเดลที่ติดตั้ง"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "เก็บไว้ในประวัติ ไม่ใช้ AI ไม่ส่งข้อมูลออก"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "เข้าถึง Ollama ไม่ได้ — ตั้งค่าในตั้งค่า"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "หรือ"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ กลับไปประวัติ"
+  },
+  "f_open_in_library_5d43": {
+    "message": "เปิดในประวัติ"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "เก็บไว้ในประวัติ ไม่ใช้ AI ไม่ส่งข้อมูลออก"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "กำลังสรุปในเบื้องหลัง — จะแสดงใน สรุป และ ประวัติ"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "กำลังสรุปแท็บที่เปิดอยู่ — จะแสดงใน สรุป และ ประวัติ"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "กำลังสรุป {n} รายการในเบื้องหลัง — ดูที่ ประวัติ",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

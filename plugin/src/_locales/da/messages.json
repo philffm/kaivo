@@ -99,7 +99,7 @@
     "message": "Resumér"
   },
   "navHistory": {
-    "message": "Historik"
+    "message": "Bibliotek"
   },
   "navFeeds": {
     "message": "Feeds"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Resumeret"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Resumerer i baggrunden – det dukker op under Resumér og Historik"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Resumerer den åbne fane – det dukker op under Resumér og Historik"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Resumerer {n} i baggrunden – se Historik",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Tags"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Åbn Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Åbn i Historik"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Åbn i sidepanel"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AI-skyggemarkering"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Tilbage til Historik"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Medbring din egen nøgle"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Installerede modeller"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Behold den i Historik, uden AI, intet sendes"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama kan ikke nås – opsæt den i Indstillinger"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "eller"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Tilbage til Historik"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Åbn i Historik"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Behold den i Historik, uden AI, intet sendes"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Resumerer i baggrunden – det dukker op under Resumér og Historik"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Resumerer den åbne fane – det dukker op under Resumér og Historik"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Resumerer {n} i baggrunden – se Historik",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

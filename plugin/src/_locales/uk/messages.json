@@ -99,7 +99,7 @@
     "message": "Підсумок"
   },
   "navHistory": {
-    "message": "Історія"
+    "message": "Бібліотека"
   },
   "navFeeds": {
     "message": "Стрічки"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Підсумовано"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Підсумовую у фоні — результат з’явиться в розділах «Підсумок» та «Історія»"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Підсумовую відкриту вкладку — результат з’явиться в розділах «Підсумок» та «Історія»"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Підсумовую у фоні: {n} — дивіться «Історію»",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Теги"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Відкрийте Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Відкрити в історії"
-  },
   "f_open_in_sidebar_648c": {
     "message": "У бічній панелі"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ Блякле виділення ШІ"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Назад до історії"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Власний ключ"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Встановлені моделі"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Зберегти в історії, без ШІ, нічого не надсилається"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama недоступна — налаштуйте її в налаштуваннях"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "або"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Назад до історії"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Відкрити в історії"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Зберегти в історії, без ШІ, нічого не надсилається"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Підсумовую у фоні — результат з’явиться в розділах «Підсумок» та «Історія»"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Підсумовую відкриту вкладку — результат з’явиться в розділах «Підсумок» та «Історія»"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Підсумовую у фоні: {n} — дивіться «Історію»",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

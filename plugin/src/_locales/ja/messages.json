@@ -99,7 +99,7 @@
     "message": "要約"
   },
   "navHistory": {
-    "message": "履歴"
+    "message": "ライブラリ"
   },
   "navApps": {
     "message": "アプリ"
@@ -757,15 +757,6 @@
   },
   "f_summarized_415a": {
     "message": "要約済み"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "バックグラウンドで要約中。要約と履歴に表示されます"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "開いているタブを要約中。要約と履歴に表示されます"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "{n}件をバックグラウンドで要約中。履歴を確認"
   },
   "f_tags_a0c0": {
     "message": "タグ"
@@ -2624,9 +2615,6 @@
   "f_open_terminal_8167": {
     "message": "ターミナルを開く"
   },
-  "f_open_in_history_0990": {
-    "message": "履歴で開く"
-  },
   "f_open_in_sidebar_648c": {
     "message": "サイドバーで開く"
   },
@@ -3109,9 +3097,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ AIゴーストハイライト"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ 履歴に戻る"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 自分のキーを使う"
@@ -3742,9 +3727,6 @@
   },
   "f_installed_models_a979": {
     "message": "インストール済みモデル"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "履歴に残します。AI なし、何も送信されません"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama に接続できません。設定でセットアップしてください"
@@ -8434,5 +8416,23 @@
   },
   "f_or_2984": {
     "message": "または"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ 履歴に戻る"
+  },
+  "f_open_in_library_5d43": {
+    "message": "履歴で開く"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "履歴に残します。AI なし、何も送信されません"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "バックグラウンドで要約中。要約と履歴に表示されます"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "開いているタブを要約中。要約と履歴に表示されます"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "{n}件をバックグラウンドで要約中。履歴を確認"
   }
 }

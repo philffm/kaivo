@@ -239,7 +239,7 @@ function paintSaving(id) {
         const on = saving.has(id);
         b.disabled = on; b.setAttribute('aria-busy', on ? 'true' : 'false');
         setRoundFace(b, on ? 'loader' : 'download', on ? T('Saving…') : T('Save only'));
-        if (!on) b.title = T('Keep it in History, no AI, nothing sent');
+        if (!on) b.title = T('Keep it in the Library, no AI, nothing sent');
     });
     document.querySelectorAll('.phone-card .feed-sum-btn').forEach((b) => { if (b.dataset.id === id && !sumBusy.has(id)) b.disabled = saving.has(id); });
 }
@@ -411,7 +411,7 @@ function phoneCard(entry) {
     const sum = button('', 'phone-act feed-sum-btn', (e) => { e.stopPropagation(); summarize(entry); });
     sum.dataset.id = entry.id; setRoundFace(sum, 'sparkles', T('✨ Summarize'));
     const save = button('', 'phone-act phone-inbox-save', (e) => { e.stopPropagation(); saveOnly(entry); });
-    save.dataset.id = entry.id; setRoundFace(save, 'download', T('Save only')); save.title = T('Keep it in History, no AI, nothing sent');
+    save.dataset.id = entry.id; setRoundFace(save, 'download', T('Save only')); save.title = T('Keep it in the Library, no AI, nothing sent');
     actions.append(save, sum);
     const row = document.createElement('div'); row.className = 'phone-row';
     row.append(meta, actions);

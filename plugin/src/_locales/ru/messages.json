@@ -99,7 +99,7 @@
     "message": "Резюме"
   },
   "navHistory": {
-    "message": "История"
+    "message": "Библиотека"
   },
   "navApps": {
     "message": "Приложения"
@@ -664,15 +664,6 @@
   },
   "f_summarized_415a": {
     "message": "В резюме"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Резюме готовится в фоне — появится в «Резюме» и «История»"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Резюме открытой вкладки — появится в «Резюме» и «История»"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Резюме в фоне: {n} — см. «История»"
   },
   "f_tags_a0c0": {
     "message": "Теги"
@@ -2531,9 +2522,6 @@
   "f_open_terminal_8167": {
     "message": "Открыть Терминал"
   },
-  "f_open_in_history_0990": {
-    "message": "Открыть в истории"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Открыть в боковой панели"
   },
@@ -3016,9 +3004,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ Призрачные выделения ИИ"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Назад к истории"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Свой ключ"
@@ -3742,9 +3727,6 @@
   },
   "f_installed_models_a979": {
     "message": "Установленные модели"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Оставить в истории, без ИИ, ничего не отправляется"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollama недоступна — настройте её в Настройках"
@@ -8434,5 +8416,23 @@
   },
   "f_or_2984": {
     "message": "или"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Назад к истории"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Открыть в истории"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Оставить в истории, без ИИ, ничего не отправляется"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Резюме готовится в фоне — появится в «Резюме» и «История»"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Резюме открытой вкладки — появится в «Резюме» и «История»"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Резюме в фоне: {n} — см. «История»"
   }
 }

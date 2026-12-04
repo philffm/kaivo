@@ -99,7 +99,7 @@
     "message": "Tiivistä"
   },
   "navHistory": {
-    "message": "Historia"
+    "message": "Kirjasto"
   },
   "navFeeds": {
     "message": "Syötteet"
@@ -758,16 +758,6 @@
   },
   "f_summarized_415a": {
     "message": "Tiivistetty"
-  },
-  "f_summarizing_in_the_backgroun_cfaa": {
-    "message": "Tiivistetään taustalla – näkyy kohdissa Tiivistä ja Historia"
-  },
-  "f_summarizing_the_open_tab_it__826e": {
-    "message": "Tiivistetään avointa välilehteä – näkyy kohdissa Tiivistä ja Historia"
-  },
-  "f_summarizing_in_the_backgroun_6f16": {
-    "message": "Tiivistetään taustalla: {n} – katso Historia",
-    "description": "Placeholders: {n} (keep as is)"
   },
   "f_tags_a0c0": {
     "message": "Tunnisteet"
@@ -2738,9 +2728,6 @@
   "f_open_terminal_8167": {
     "message": "Avaa Terminal"
   },
-  "f_open_in_history_0990": {
-    "message": "Avaa Historiassa"
-  },
   "f_open_in_sidebar_648c": {
     "message": "Avaa sivupaneelissa"
   },
@@ -3249,9 +3236,6 @@
   },
   "f_ai_ghost_highlighting_6c00": {
     "message": "✨ Tekoälyn haamukorostus"
-  },
-  "f_back_to_history_9fd8": {
-    "message": "⬅ Takaisin historiaan"
   },
   "f_bring_your_own_key_9713": {
     "message": "💻 Käytä omaa avainta"
@@ -3909,9 +3893,6 @@
   },
   "f_installed_models_a979": {
     "message": "Asennetut mallit"
-  },
-  "f_keep_it_in_history_no_ai_not_1052": {
-    "message": "Säilytä Historiassa, ei tekoälyä, mitään ei lähetetä"
   },
   "f_ollama_is_not_reachable_set__a39d": {
     "message": "Ollamaan ei saada yhteyttä – määritä se asetuksissa"
@@ -8716,5 +8697,24 @@
   },
   "f_or_2984": {
     "message": "tai"
+  },
+  "f_back_to_library_075b": {
+    "message": "⬅ Takaisin historiaan"
+  },
+  "f_open_in_library_5d43": {
+    "message": "Avaa Historiassa"
+  },
+  "f_keep_it_in_the_library_no_ai_80b6": {
+    "message": "Säilytä Historiassa, ei tekoälyä, mitään ei lähetetä"
+  },
+  "f_summarizing_in_the_backgroun_39fd": {
+    "message": "Tiivistetään taustalla – näkyy kohdissa Tiivistä ja Historia"
+  },
+  "f_summarizing_the_open_tab_it__1119": {
+    "message": "Tiivistetään avointa välilehteä – näkyy kohdissa Tiivistä ja Historia"
+  },
+  "f_summarizing_in_the_backgroun_c2d1": {
+    "message": "Tiivistetään taustalla: {n} – katso Historia",
+    "description": "Placeholders: {n} (keep as is)"
   }
 }

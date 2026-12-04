@@ -1243,7 +1243,7 @@ export function initMainScreen(ui) {
             };
             menu.append(
                 mk('sparkles', T('Summarize'), T('Read it with AI'), () => fetchSummaryButton.click()),
-                mk('download', T('Save only'), T('Keep it in History, no AI, nothing sent'), savePageOnly)
+                mk('download', T('Save only'), T('Keep it in the Library, no AI, nothing sent'), savePageOnly)
             );
             if (speedReadOn) menu.append(mk('zap', T('Speed-Read'), T('The summary word by word, then keep the page or close the tab'), speedReadPage));
             document.body.append(menu);
