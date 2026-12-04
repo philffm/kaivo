@@ -36,4 +36,15 @@ final class MonthGroupsTests: XCTestCase {
         let group = Months.group([article("a", "2026-11-20T10:00:00Z")], calendar: calendar)[0]
         XCTAssertEqual(calendar.dateComponents([.year, .month, .day], from: group.start!), DateComponents(year: 2026, month: 11, day: 1))
     }
+
+    func testTheFingerMovesThroughAMonthArticleByArticle() {
+        let groups = Months.group([article("a", "2026-11-20T10:00:00Z"), article("b", "2026-11-10T10:00:00Z"),
+                                   article("c", "2026-10-03T10:00:00Z")], calendar: calendar)
+        // three lines: the year, November, October
+        XCTAssertEqual(TimelineScrubber.spot(at: 0, in: groups).article, 0)
+        let early = TimelineScrubber.spot(at: 0.40, in: groups), late = TimelineScrubber.spot(at: 0.60, in: groups)
+        XCTAssertEqual([early.group, early.article, late.group, late.article], [0, 0, 0, 1])
+        XCTAssertEqual(early.within, 0.4, accuracy: 0.001)
+        XCTAssertEqual(TimelineScrubber.spot(at: 1.2, in: groups).group, 1)
+    }
 }

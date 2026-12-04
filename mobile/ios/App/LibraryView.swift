@@ -207,8 +207,10 @@ struct LibraryView: View {
             // the timeline has a strip of its own beside the list
             .safeAreaInset(edge: .trailing, spacing: 0) {
                 if scrubber {
-                    TimelineScrubber(groups: groups, visible: visibleRows) { group in
-                        if let first = group.articles.first { proxy.scrollTo(first.id, anchor: .top) }
+                    TimelineScrubber(groups: groups, visible: visibleRows) { article, within in
+                        // an anchor a little above the top takes the list part of the way into the row (a row is about an
+                        // eighth of the list): the next article is reached without a jump
+                        proxy.scrollTo(article.id, anchor: UnitPoint(x: 0.5, y: -within * 0.13))
                     }
                     .padding(.vertical, 90)
                     .padding(.trailing, 4)

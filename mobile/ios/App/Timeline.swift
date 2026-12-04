@@ -43,15 +43,19 @@ final class VisibleRows {
 }
 
 /// The edge of a long list that is filed by month. It shows what the list is made of: the years, and a letter for each month; the month
-/// the list is at is marked, and named for a moment while the list moves below the topics. Dragging along it takes the list to the month
-/// under the finger and names that month beside the finger; shortly after the finger lifts, the name goes back into the strip.
+/// the list is at is marked, and named for a moment while the list moves below the topics. Dragging along it moves the list with the
+/// finger, article by article and within an article, so that it does not jump from month to month; the month is named beside the finger,
+/// and shortly after the finger lifts, the name goes back into the strip.
 struct TimelineScrubber: View {
     let groups: [MonthGroup]
     let visible: VisibleRows
-    let pick: (MonthGroup) -> Void
+    /// An article to bring to the head of the list, and how far (0 up to 1) the finger is already past its beginning.
+    let pick: (Article, CGFloat) -> Void
     /// The month the finger last chose; the list's own position takes over when it scrolls.
     @State private var chosen: String?
     @State private var touch: CGFloat?
+    /// The last place asked of the list, so that a finger at rest asks for nothing.
+    @State private var asked = ""
     /// The list moved a moment ago: its month is named.
     @State private var moving = false
     @State private var lastTouching = false
@@ -67,7 +71,9 @@ struct TimelineScrubber: View {
         case month(Int)
     }
 
-    private var marks: [Mark] {
+    private var marks: [Mark] { Self.marks(groups) }
+
+    private static func marks(_ groups: [MonthGroup]) -> [Mark] {
         var out: [Mark] = []
         var year: Int?
         for (at, group) in groups.enumerated() {
@@ -92,11 +98,25 @@ struct TimelineScrubber: View {
             strip(marks, height: height)
                 .gesture(DragGesture(minimumDistance: 0)
                     .onChanged { drag in
-                        touch = min(max(0, drag.location.y), height)
-                        let group = group(at: drag.location.y, of: height, marks: marks)
-                        if group.id != chosen { chosen = group.id; pick(group) }
+                        let y = min(max(0, drag.location.y), height)
+                        touch = y
+                        let spot = Self.spot(at: y / max(1, height), in: groups)
+                        let group = groups[spot.group]
+                        if group.id != chosen { chosen = group.id }
+                        guard group.articles.indices.contains(spot.article) else { return }
+                        let article = group.articles[spot.article]
+                        let now = "\(article.id)·\(Int(spot.within * 24))"
+                        if now != asked { asked = now; pick(article, spot.within) }
                     }
-                    .onEnded { _ in touch = nil })
+                    .onEnded { _ in touch = nil; asked = "" })
+                // under the finger, without steps: the letters mark months, this marks the place
+                .overlay(alignment: .top) {
+                    if let touch {
+                        Capsule().fill(KaivoTokens.accent).frame(width: 30, height: 3)
+                            .offset(y: min(max(0, touch - 1.5), height - 3))
+                            .allowsHitTesting(false).accessibilityHidden(true)
+                    }
+                }
                 // an overlay, so that its width does not change the strip's: the strip is 30 points wide, the month's name is not
                 .overlay(alignment: .topTrailing) {
                     if let label = pillText {
@@ -135,7 +155,7 @@ struct TimelineScrubber: View {
             let at = groups.firstIndex { $0.id == active } ?? 0
             let next = min(max(0, at + (direction == .increment ? 1 : -1)), groups.count - 1)
             chosen = groups[next].id
-            pick(groups[next])
+            if let first = groups[next].articles.first { pick(first, 0) }
         }
     }
 
@@ -149,11 +169,18 @@ struct TimelineScrubber: View {
         return Self.title(group)
     }
 
-    private func group(at y: CGFloat, of height: CGFloat, marks: [Mark]) -> MonthGroup {
-        let row = min(marks.count - 1, max(0, Int(y / max(1, height) * CGFloat(marks.count))))
+    /// Where a finger at `fraction` of the strip stands: the month's line it is on, and how far down that line, spread over the
+    /// month's articles. A year's line is the beginning of its first month.
+    static func spot(at fraction: CGFloat, in groups: [MonthGroup]) -> (group: Int, article: Int, within: CGFloat) {
+        let marks = marks(groups)
+        let line = min(max(0, fraction), 0.999999) * CGFloat(marks.count)
+        let row = min(marks.count - 1, Int(line))
         switch marks[row] {
-        case .year(_, let before): return groups[before]
-        case .month(let at): return groups[at]
+        case .year(_, let before): return (before, 0, 0)
+        case .month(let at):
+            let along = (line - CGFloat(row)) * CGFloat(groups[at].articles.count)
+            let article = min(max(0, groups[at].articles.count - 1), Int(along))
+            return (at, article, min(max(0, along - CGFloat(article)), 1))
         }
     }
 
