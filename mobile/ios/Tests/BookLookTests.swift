@@ -25,4 +25,22 @@ final class BookLookTests: XCTestCase {
         XCTAssertEqual(look["ground"] as? String, "paper")
         XCTAssertEqual(look["mode"] as? String, "pages")
     }
+
+    /// A book carries the topics of its briefing; the chosen topics and the search narrow the books as they do the articles.
+    func testTopicsNarrowTheBooks() throws {
+        let cards = try JSONDecoder().decode([BookCard].self, from: Data("""
+        [{"id":"a","title":"Wells","authors":["Quell"],"size":1,"briefing":{"known":true,"tags":["Science","Water","🌐 en"]}},
+         {"id":"b","title":"Ropes","size":1}]
+        """.utf8))
+        XCTAssertEqual(cards[0].topics, ["Science", "Water"])
+        func left(_ chosen: [String], either: Bool = false, search: String = "") -> [String] {
+            BookCard.narrowed(cards, to: chosen, either: either, search: search).map(\.id)
+        }
+        XCTAssertEqual(left([]), ["a", "b"])
+        XCTAssertEqual(left(["Water"]), ["a"])
+        XCTAssertEqual(left(["Water", "Sand"]), [])
+        XCTAssertEqual(left(["Water", "Sand"], either: true), ["a"])
+        XCTAssertEqual(left([], search: "water"), ["a"])
+        XCTAssertEqual(left([], search: "rope"), ["b"])
+    }
 }

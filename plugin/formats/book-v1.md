@@ -31,6 +31,8 @@ language only: what the book argues, its main ideas, who it is for, and a few we
   `content/anchor.js`): found → shown with its chapter and usable as a highlight; not found → shown as "not found in your
   copy" (translated editions will often miss).
 - The briefing is stored on the book card: made once, not on every device.
+- It carries topics as articles do (`tags`: the category first, then up to four; `tagEn`: tag → English name). Every device
+  teaches the English names to its topic lexicon; the Library's topic pick and search narrow the books by them.
 - The briefing says that it comes from the model's knowledge, not from reading this copy.
 - Nothing of the book's text leaves the device unless one of these fallbacks is chosen.
 

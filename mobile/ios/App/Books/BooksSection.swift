@@ -3,14 +3,18 @@ import SwiftUI
 /// The library's books above its articles: covers side by side. Nothing at all without books.
 struct BooksSection: View {
     let shelf: Shelf
+    var chosen: [String] = []
+    var either = false
+    var search = ""
     @State private var shown: BookCard?
 
     var body: some View {
-        if !shelf.books.isEmpty {
+        let books = BookCard.narrowed(shelf.books, to: chosen, either: either, search: search)
+        if !books.isEmpty {
             Section {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 12) {
-                        ForEach(shelf.books) { book in
+                        ForEach(books) { book in
                             Button { shown = book } label: { BookCover(book: book) }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("book-" + book.id)
@@ -122,6 +126,10 @@ private struct BriefingSections: View {
 
     var body: some View {
         Section {
+            if let topics = briefing.tags?.filter({ !$0.hasPrefix("🌐") }), !topics.isEmpty {
+                Text(verbatim: topics.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("book-topics")
+            }
             if let about = briefing.about { Text(verbatim: about) }
             ForEach(briefing.ideas ?? [], id: \.self) { idea in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {

@@ -2440,7 +2440,7 @@
       "name": "Book shelf",
       "status": "beta",
       "figmaPending": true,
-      "purpose": "The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).",
+      "purpose": "The books above the Library list: covers, download, delete, and the briefing with its topic chips. Appears only with a library sync and at least one book; the picked topics and the search field narrow it, and it makes room when no book is left. Adding is by drop only for now (a hidden feature).",
       "selectors": [
         ".book-shelf",
         ".book-wait",
@@ -2493,6 +2493,7 @@
       },
       "props": {},
       "a11y": [
+        "The reader's appearance menu (size, typeface, line spacing, page colour) is shared with the read mode page; the chosen option of each row is pressed (aria-pressed)",
         "Each cover is a button named after title and authors",
         "Delete asks a second time on the same button",
         "The reader turns pages by arrow keys and Space, chapters by [ and ]; T and N open the contents and highlights, + and - size the text, H marks a selection, Escape closes the panel, then the book",

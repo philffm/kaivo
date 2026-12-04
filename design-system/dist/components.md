@@ -802,13 +802,14 @@ A topic on the home page: click to see its articles, drag onto another bubble to
 
 Status: beta · not in Figma yet
 
-The books above the Library list: covers, download, delete. Appears only with a library sync and at least one book; adding is by drop only for now (a hidden feature).
+The books above the Library list: covers, download, delete, and the briefing with its topic chips. Appears only with a library sync and at least one book; the picked topics and the search field narrow it, and it makes room when no book is left. Adding is by drop only for now (a hidden feature).
 
 - CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`, `.book-reader`, `.book-head`, `.book-foot`, `.book-title`, `.book-scroll`, `.book-text`, `.book-mark`, `.book-where`, `.book-page`, `.book-body`, `.book-stage`, `.book-names`, `.book-chapter`, `.book-tool`, `.book-progress`, `.book-tally`, `.book-panel`, `.book-list`, `.book-entry`, `.book-menu`
 - Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`, `plugin/src/modules/bookReader.js`, `plugin/src/modules/bookPaging.js`, `plugin/src/modules/bookStore.js`
 - Variants: State (Default / Selected / Adding) · Reader (Pages / Scroll)
 - Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--elevation-2`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--font-ui`, `--fs-sm`, `--fs-xl`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--reader-dark-accent`, `--reader-dark-bg`, `--reader-dark-line`, `--reader-dark-mark`, `--reader-dark-muted`, `--reader-dark-on-accent`, `--reader-dark-text`, `--reader-paper-accent`, `--reader-paper-bg`, `--reader-paper-line`, `--reader-paper-mark`, `--reader-paper-muted`, `--reader-paper-on-accent`, `--reader-paper-text`, `--reader-white-accent`, `--reader-white-bg`, `--reader-white-line`, `--reader-white-mark`, `--reader-white-muted`, `--reader-white-on-accent`, `--reader-white-text`, `--text-muted`, `--text-primary`, `--text-scale`, `--z-modal`
 - Accessibility:
+  - The reader's appearance menu (size, typeface, line spacing, page colour) is shared with the read mode page; the chosen option of each row is pressed (aria-pressed)
   - Each cover is a button named after title and authors
   - Delete asks a second time on the same button
   - The reader turns pages by arrow keys and Space, chapters by [ and ]; T and N open the contents and highlights, + and - size the text, H marks a selection, Escape closes the panel, then the book

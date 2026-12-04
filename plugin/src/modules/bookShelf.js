@@ -7,6 +7,10 @@ import { makeStore } from './syncStores.js';
 import { createBookCloud } from './bookCloud.js';
 import { briefingView } from './bookBriefView.js';
 import { openBookReader } from './bookReader.js';
+import { followPick, narrowBooks } from './topicPair.js';
+import { tagIdOf } from './graphGaps.js';
+import { tagMatches, learnTagPairs } from './topicConcepts.js';
+import { loadLexicon, saveLexicon } from './topicLexicon.js';
 import { createBookStore, bookFile, keepBooks } from './bookStore.js';
 import { storeBuild } from './storeBuild.js';
 
@@ -65,11 +69,20 @@ export function initBookShelf(ui, { attachPdf } = {}) {
 
     // For now a feature one finds: nothing offers it. A book is added by dropping it into Kaivo, and only then (or when
     // the library already holds books) is there a shelf.
+    const search = document.getElementById('searchInput');
+    let pick = null;
+    // the books the topics and the search leave; none left: the shelf makes room
+    const listed = () => narrowBooks(books, pick, search?.value, tagIdOf, tagMatches);
+    const away = () => !usable || !(busy || listed().length) || !list || list.style.display === 'none';
+    // topics of books are taught like those of articles: one topic for its names in several languages
+    async function learn() { await loadLexicon(); if (learnTagPairs(books.map((b) => b.briefing).filter(Boolean))) await saveLexicon(); }
+
     function render() {
-        shelf.hidden = !usable || !(books.length || busy) || !list || list.style.display === 'none';
+        shelf.hidden = away();
         const row = el('div', 'book-row');
         if (busy) { const wait = el('span', 'book-wait', T('Adding…')); wait.title = busy; wait.setAttribute('role', 'status'); row.append(wait); }
-        for (const b of books) {
+        const shown = listed();
+        for (const b of shown) {
             const item = button('', 'book-item', () => { open = open === b.id ? '' : b.id; sure = false; render(); });
             item.title = [b.title, (b.authors || []).join(', ')].filter(Boolean).join(' · '); item.setAttribute('aria-expanded', String(open === b.id));
             if (/^data:image\/jpeg;base64,/.test(b.cover || '')) { const img = el('img', 'book-cover'); img.src = b.cover; img.alt = ''; item.append(img); }
@@ -78,7 +91,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
             row.append(item);
         }
         shelf.replaceChildren(row);
-        const b = books.find((x) => x.id === open);
+        const b = shown.find((x) => x.id === open);
         if (!b) return;
         const card = el('div', 'book-detail');
         card.append(el('strong', '', b.title), el('span', 'book-meta', [(b.authors || []).join(', '), sizeText(b.size)].filter(Boolean).join(' · ')));
@@ -107,6 +120,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         cloud, file: (id) => fileOf(id), say, why, redraw: () => render(),
         keep(card) {
             books = books.map((b) => (b.id === card.id ? card : b));
+            learn().catch((e) => console.warn('[Books] topics:', e.message));
             for (const k of Object.values(known)) if (k.card.id === card.id) { k.card = card; k.etag = ''; }   // read again at the next look
             return remember();
         },
@@ -121,7 +135,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
             if (books.length) { usable = true; await look(); render(); }
             usable = !!(await svc.openLibrary());
             if (!usable) { books = []; known = {}; render(); return; }
-            ({ books, known } = await cloud.list(kept)); await remember(); await look(); render();
+            ({ books, known } = await cloud.list(kept)); await remember(); await learn(); await look(); render();
             keepAll();
         } catch (e) { render(); console.warn('[Books]', e.message); }
     }
@@ -158,7 +172,9 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     }
 
     // the shelf belongs to the list: away while an article, the graph or the analytics take its place
-    if (list) new MutationObserver(() => { shelf.hidden = !usable || !(books.length || busy) || list.style.display === 'none'; }).observe(list, { attributes: true, attributeFilter: ['style'] });
+    if (list) new MutationObserver(() => { shelf.hidden = away(); }).observe(list, { attributes: true, attributeFilter: ['style'] });
+    search?.addEventListener('input', () => { if (books.length) render(); });
+    followPick((p) => { pick = p; if (books.length) render(); });
     // asked when the Library comes into view, at most once a minute
     let asked = 0;
     const history = document.getElementById('historyScreen');

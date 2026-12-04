@@ -16,6 +16,7 @@ struct BookCard: Decodable, Identifiable, Equatable {
         let ideas: [String]?
         let audience: String?
         let quotes: [Quote]?
+        var tags: [String]? = nil
     }
     let id: String
     let title: String
@@ -26,6 +27,16 @@ struct BookCard: Decodable, Identifiable, Equatable {
     let briefing: Briefing?
 
     var byline: String { (authors ?? []).joined(separator: ", ") }
+    /// The briefing's topics, as an article's tags: the category first.
+    var topics: [String] { (briefing?.tags ?? []).filter { !$0.hasPrefix("🌐") } }
+
+    /// The books the chosen topics leave (all of them, or with `either` at least one) and the search finds.
+    static func narrowed(_ books: [BookCard], to chosen: [String], either: Bool = false, search: String = "") -> [BookCard] {
+        books.filter { book in
+            (chosen.isEmpty || (either ? chosen.contains(where: book.topics.contains) : chosen.allSatisfy(book.topics.contains)))
+                && (search.isEmpty || ([book.title, book.byline] + book.topics).contains { $0.localizedStandardContains(search) })
+        }
+    }
     var picture: Data? {
         guard let cover, cover.hasPrefix("data:image/"), let comma = cover.firstIndex(of: ",") else { return nil }
         return Data(base64Encoded: String(cover[cover.index(after: comma)...]))

@@ -1,6 +1,7 @@
 // modules/bookBriefView.js — the briefing under a book on the shelf (bookBrief.js makes it). Only asked for by a button,
 // which says who gets the title and author. What the model says is shown as plain text.
-import { T } from './feedI18n.js';
+import { T, uiLocale } from './feedI18n.js';
+import { topicLabel } from './topicConcepts.js';
 import { aiAddress, outsideHost, recipient } from './aiConsent.js';
 import { aiComplete, languageName } from './feedAi.js';
 import { readChapters } from './epubBook.js';
@@ -76,6 +77,7 @@ export function briefingView({ cloud, file, say, why, keep, redraw }) {
         const made = book.briefing;
         if (made && !made.known) box.append(el('p', 'book-meta', T('The model does not know this book.')));
         if (made && made.known) {
+            if ((made.tags || []).length) { const row = el('div', 'card-tags'); for (const name of new Set(made.tags.map((t) => topicLabel(t, uiLocale())))) row.append(el('span', 'tag-chip', name)); box.append(row); }
             box.append(el('p', 'book-about', made.about));
             if ((made.ideas || []).length) { const ul = el('ul', 'book-ideas'); for (const i of made.ideas) ul.append(el('li', '', i)); box.append(ul); }
             if (made.audience) box.append(el('p', 'book-meta', made.audience));

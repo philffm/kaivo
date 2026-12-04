@@ -19,3 +19,16 @@ export function parseTopicRoute(mode, list) {
     try { topics = String(list || '').split(',').filter(Boolean).slice(0, 2).map(decodeURIComponent); } catch (_) { return null; }
     return topics.length ? { mode: mode === 'or' ? 'or' : 'and', topics } : null;
 }
+
+// The pick is made in the article list; the books above it follow it.
+let current = null;
+const followers = new Set();
+export function announcePick(pick) { current = pick; for (const f of followers) f(pick); }
+export function followPick(f) { followers.add(f); f(current); }
+
+/** The books the pick and the search field leave. A book's topics are its briefing's; `matches(tag, text)` as for articles. */
+export function narrowBooks(books, pick, text, tagId, matches) {
+    const tagged = withTopics(books.map((book) => ({ book, tags: (book.briefing && book.briefing.tags) || [] })), pick, tagId);
+    const q = String(text || '').trim().toLowerCase();
+    return tagged.filter(({ book, tags }) => !q || [book.title, ...(book.authors || [])].join(' ').toLowerCase().includes(q) || tags.some((t) => matches(t, q))).map((t) => t.book);
+}

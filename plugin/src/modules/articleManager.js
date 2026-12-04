@@ -16,7 +16,7 @@ import { attachCardMenu } from './cardMenu.js';
 import { T, TN, locale, uiLocale } from './feedI18n.js';
 import { topicLabel } from './topicConcepts.js';
 import { tagMatches, learnTagPairs } from './topicConcepts.js';
-import { withTopics } from './topicPair.js';
+import { withTopics, announcePick } from './topicPair.js';
 import { tagIdOf, tagLabelOf } from './graphGaps.js';
 import { loadLexicon, saveLexicon } from './topicLexicon.js';
 import { paperState, paperChips, paperType, paperSearchText } from './paperInfo.js';
@@ -80,6 +80,7 @@ export async function setTopicPick(pick) {
     if (pick) await loadLexicon();   // the topic ids the bubbles were counted with
     topicPick = pick && pick.topics.length ? pick : null;
     paintSearchTags();
+    announcePick(topicPick);
     if (historyLoaded) { renderTab(); const f = document.getElementById('searchInput'); if (f && f.value.trim()) filterArticles(); }
 }
 

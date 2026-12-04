@@ -98,7 +98,7 @@ struct LibraryView: View {
                     .listRowSeparator(.hidden)
                 }
                 // the graph is the overview and stands first; the books follow it, and the articles with their own switch
-                if search.isEmpty && chosen.isEmpty { BooksSection(shelf: sync.shelf) }
+                BooksSection(shelf: sync.shelf, chosen: chosen, either: either, search: search)
                 if !library.articles.isEmpty {
                     Section {
                         Picker("Show", selection: $filter) {
@@ -124,7 +124,9 @@ struct LibraryView: View {
                     if !inText.isEmpty {
                         Section("In the text") { ForEach(inText, id: \.0.id) { row($0.0, snippet: $0.1) } }
                     }
-                    if listed.isEmpty && inText.isEmpty { ContentUnavailableView.search(text: search) }
+                    if listed.isEmpty && inText.isEmpty && BookCard.narrowed(sync.shelf.books, to: chosen, either: either, search: search).isEmpty {
+                        ContentUnavailableView.search(text: search)
+                    }
                 } else if groups.isEmpty {
                     Section {
                     if listed.isEmpty {
