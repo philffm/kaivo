@@ -22,11 +22,12 @@ const path = require('path'), fs = require('fs'), os = require('os'), assert = r
   const feeds = await look('feeds', '#feedDock #feedSearch', 'feeds');
   assert.deepEqual(history, notes, 'History');
   assert.deepEqual(feeds, notes, 'Feeds');
-  // a wide window: the field stands above its list, and is the same pill
+  // a wide window: the field stays at the bottom, and is the same pill
   await p.setViewportSize({ width: 1280, height: 800 });
   const flat = ({ height, radius, background, border, blur }) => ({ height, radius, background, border, blur });
   assert.deepEqual(flat(await look('history-wide', '#searchInput', 'history')), flat(notes), 'History, wide');
   assert.deepEqual(flat(await look('feeds-wide', '#feedSearch', 'feeds')), flat(notes), 'Feeds, wide');
+  for (const [n, sel, hash] of [['history-low', '#historyDock #searchInput', 'history'], ['feeds-low', '#feedDock #feedSearch', 'feeds']]) assert((await look(n, sel, hash)).top > 800 * 0.7, n + ': at the bottom');
   assert.deepEqual(errs, []);
   console.log('E2E search-pill OK', JSON.stringify(notes));
   await ctx.close();
