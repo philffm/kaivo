@@ -162,6 +162,19 @@
   function onOutside(e) { const h = document.getElementById(BAR_ID); if (h && !(e.composedPath && e.composedPath().includes(h))) hideBar(); }
   function onKey(e) { if (e.key === 'Escape') hideBar(); }
 
+  // the line icons of the full script's toolbar (content/inPageIcons.js, Lucide, ISC), as paths; test80 checks the parity
+  const ICONS = {
+    'pencil': ['M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z', 'm15 5 4 4'],
+    'message-square': ['M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z'],
+    'sticky-note': ['M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z', 'M15 3v5a1 1 0 0 0 1 1h5'],
+  };
+  const icon = (name) => {
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    for (const [k, v] of [['viewBox', '0 0 24 24'], ['width', '17'], ['height', '17'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['data-icon', name]]) svg.setAttribute(k, v);
+    for (const d of ICONS[name]) { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); svg.appendChild(p); }
+    return svg;
+  };
+
   function showBar(x, y) {
     hideBar();
     const host = document.createElement('div');
@@ -173,14 +186,14 @@
     // same look as the full script's toolbar (content/notesPopover.js), so nothing changes when it takes over
     css.textContent = ':host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}'
       + '.bar{position:absolute;display:flex;gap:2px;padding:3px;background:#111827;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}'
-      + '.bar button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 10px;font-size:15px;line-height:1;border-radius:8px;color:#fff}'
+      + '.bar button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 10px;line-height:0;border-radius:8px;color:#fff}'
       + '.bar button:hover,.bar button:focus-visible{background:#1f2937;outline:2px solid #60a5fa;outline-offset:-2px}'
       + '.bar[aria-busy="true"]{opacity:.7}';
     const bar = document.createElement('div');
     bar.className = 'bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Highlight, comment or note on the selection');
-    for (const [glyph, label, which] of [['✏️', 'Highlight', 'highlight'], ['💬', 'Highlight and comment', 'comment'], ['📝', 'Note with this quote', 'note']]) {
+    for (const [name, label, which] of [['pencil', 'Highlight', 'highlight'], ['message-square', 'Highlight and comment', 'comment'], ['sticky-note', 'Note with this quote', 'note']]) {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = glyph; b.title = label; b.setAttribute('aria-label', label);
+      b.type = 'button'; b.appendChild(icon(name)); b.title = label; b.setAttribute('aria-label', label);
       b.addEventListener('mousedown', (ev) => ev.preventDefault());   // keep the page's selection while pressing
       b.addEventListener('click', (ev) => {
         ev.preventDefault(); ev.stopPropagation();

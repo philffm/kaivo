@@ -92,6 +92,17 @@ p = await page('https://example.com/a/b');
 const el = p.w.document.getElementById('p');
 drag(p.w, el); await tick(30);
 assert(bar(p.w), 'a dragged selection shows the toolbar');
+// line icons, the very drawings of the full script's toolbar (content/inPageIcons.js)
+{
+  const lib = fs.readFileSync(SRC + '/content/inPageIcons.js', 'utf8');
+  const drawn = [...bar(p.w).querySelectorAll('button svg')];
+  assert.deepStrictEqual(drawn.map((s) => s.getAttribute('data-icon')), ['pencil', 'message-square', 'sticky-note']);
+  assert.strictEqual(bar(p.w).textContent, '', 'no emoji');
+  for (const s of drawn) {
+    const want = JSON.parse(lib.match(new RegExp(`^  '${s.getAttribute('data-icon')}': (\\[.*\\]),$`, 'm'))[1]).map(([, a]) => a.d);
+    assert.deepStrictEqual([...s.querySelectorAll('path')].map((e) => e.getAttribute('d')), want, s.getAttribute('data-icon'));
+  }
+}
 assert.deepEqual(p.sent, [], 'selecting alone injects nothing');
 let ran = null;
 p.w.__AISH_SELECTION_ACTION = (which, pos) => { ran = { which, pos }; };
