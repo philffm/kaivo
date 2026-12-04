@@ -4956,7 +4956,8 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
 .book-shelf .book-item, .book-wait { flex: 0 0 56px; width: 56px; height: 80px; margin: 0; padding: 0; border-radius: var(--radius-sm); overflow: hidden; color: var(--text-primary); }
 .book-wait { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--outline-strong); font-size: var(--fs-xs); text-align: center; }
-.book-shelf .book-item { background: var(--accent-subtle); border: 1px solid var(--outline); }
+/* positioned: the title for screen readers (.book-sr) stays inside its cover; loose, it widened the whole Library sideways */
+.book-shelf .book-item { position: relative; background: var(--accent-subtle); border: 1px solid var(--outline); }
 .book-shelf .book-item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
 .book-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .book-cover--plain { box-sizing: border-box; padding: 4px; font-size: var(--fs-xs); line-height: 1.2; text-align: start; overflow: hidden; }
