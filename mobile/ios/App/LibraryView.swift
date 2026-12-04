@@ -69,7 +69,6 @@ struct LibraryView: View {
             let scrubber = groups.count >= 4 && search.isEmpty
             return ScrollViewReader { proxy in
             List(selection: selection) {
-                if search.isEmpty && chosen.isEmpty { BooksSection(shelf: sync.shelf) }
                 if !library.articles.isEmpty {
                     Section {
                         Group {
@@ -95,6 +94,13 @@ struct LibraryView: View {
                         .listRowBackground(Color.clear)
                         .onAppear { visibleRows.topics = true }
                         .onDisappear { visibleRows.topics = false }
+                    }
+                    .listRowSeparator(.hidden)
+                }
+                // the graph is the overview and stands first; the books follow it, and the articles with their own switch
+                if search.isEmpty && chosen.isEmpty { BooksSection(shelf: sync.shelf) }
+                if !library.articles.isEmpty {
+                    Section {
                         Picker("Show", selection: $filter) {
                             ForEach(Filter.allCases) { Text($0.title).tag($0) }
                         }
