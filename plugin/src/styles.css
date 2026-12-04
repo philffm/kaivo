@@ -3339,7 +3339,8 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
 .account-who { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .account-email { font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .account-actions { display: flex; gap: 8px; }
-.account-actions > button { flex: 1; }
+/* side by side they are one height and one type size: the plain button has a fixed height of its own, the filled one a larger type */
+.account-actions > button { flex: 1; height: auto; min-height: 44px; margin: 0; padding: 10px 12px; font-size: var(--fs-base); }
 .auth-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
 .auth-section > div { display: flex; flex-direction: column; gap: 10px; }
 .auth-section > .flex-label-row { flex-direction: row; }
