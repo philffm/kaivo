@@ -1,4 +1,4 @@
-// Search dock: Feeds and History keep their field at the bottom, with its ✕; the split layout takes it back above the list;
+// Search dock: Feeds, History and Notes keep their field at the bottom, with its ✕, also in the split layout;
 // an open article hides History's.
 import { setup, imp, tick, SRC } from './harness.mjs'; import assert from 'assert'; import fs from 'fs'; import path from 'path';
 const { w } = setup({});
@@ -16,11 +16,13 @@ const input = $('feedSearch'); input.value = 'x'; input.dispatchEvent(new w.Even
 assert(!feed.querySelector('.search-clear').hidden); feed.querySelector('.search-clear').click(); assert.equal(input.value, '');
 assert.deepEqual([...hist.children].map((e) => e.id), ['searchInputWrap', 'graphToggleBtn', 'reportToggleBtn']);
 assert(d.body.dataset.dockFeeds && d.body.dataset.dockHistory);
-// split panes: back above the list, and down again
+// split panes: the fields stay at the bottom
 $('feedsScreen').classList.add('ws-active'); await tick(30);
-assert(!feed.children.length && $('feedToolbar').querySelector('.search-wrap > #feedSearch') && !d.body.dataset.dockFeeds);
+assert(feed.querySelector('#feedSearch') && d.body.dataset.dockFeeds, 'always at the bottom');
 $('feedsScreen').classList.remove('ws-active'); await tick(30);
-assert(feed.querySelector('#feedSearch') && d.body.dataset.dockFeeds);
+// the field of Notes, made when Notes is first drawn, leaves its screen (which carries a transform) as soon as it is there
+const field = d.createElement('div'); field.className = 'controls-bar notes-dock notes-composer'; $('notesRoot').append(field); await tick(30);
+assert.equal(field.parentElement, d.body);
 // an open article
 $('historyTopBar').style.display = 'none'; await tick(30); assert(d.body.classList.contains('history-detail'));
 $('historyTopBar').style.display = 'flex'; await tick(30); assert(!d.body.classList.contains('history-detail'));

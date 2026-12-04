@@ -1,6 +1,7 @@
-// searchDock.js — Feeds and History: the search field with Graph and Analytics sits at the bottom, above the dock, where
-// Summarize and Notes have their fields. The row only moves: the same elements with the same listeners. Where the screen is
-// split into panes (wide windows) it goes back above its list; the iPhone layout keeps its own bar (compactNav.js).
+// searchDock.js — the fields stand at the bottom, above the dock, also in the split view: the search of Feeds and the Library
+// with Graph and Analytics, and the field of Notes. They only move: the same elements with the same listeners. Outside the
+// screens, because those carry a transform and a fixed bar inside one scrolls along. The iPhone layout keeps its own bar
+// (compactNav.js).
 const DOCKS = [
     { screen: 'historyScreen', key: 'dockHistory', id: 'historyDock', home: 'historyTopRow', items: ['searchInputWrap', 'graphToggleBtn', 'reportToggleBtn'] },
     { screen: 'feedsScreen', key: 'dockFeeds', id: 'feedDock', home: 'feedToolbar', items: ['feedSearch', 'feedGraphBtn', 'feedInsightsBtn'] },
@@ -15,13 +16,14 @@ export function initSearchDocks(doc = document) {
         if (!screen || !home || !items().length || $(cfg.id)) continue;
         const dock = doc.createElement('div'); dock.id = cfg.id; dock.className = 'search-dock'; dock.setAttribute('role', 'search');
         doc.body.append(dock);   // outside the screens: those slide (a transform), and inside one a fixed bar would scroll along
-        const place = () => {
-            const down = !screen.classList.contains('ws-active'), what = items();
-            if (down === (what[0].parentElement === dock)) return;
-            (down ? dock : home).append(...what);
-            if (down) doc.body.dataset[cfg.key] = '1'; else delete doc.body.dataset[cfg.key];
-        };
-        new Observer(place).observe(screen, { attributes: true, attributeFilter: ['class'] });
+        dock.append(...items());
+        doc.body.dataset[cfg.key] = '1';
+    }
+    // the field of Notes is made when Notes is first drawn: it moves down as soon as it is there
+    const notes = $('notesRoot');
+    if (notes) {
+        const place = () => { const field = notes.querySelector(':scope > .notes-composer'); if (field) doc.body.append(field); };
+        new Observer(place).observe(notes, { childList: true });
         place();
     }
     // an open article has its own bar: History's search leaves with the list's top bar
