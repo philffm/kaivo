@@ -83,3 +83,22 @@ assert(!('_view' in kept['books:places']));
         assert(gone, 'closed'); assert.equal(old['books:places']._view, undefined); assert.equal(old['reader:prefs'].mode, 'scroll');
     }
 }
+// an app with bars of its own (the iPhone): it is told where the reader is, and asks for the lists and the look
+{
+    const mine = {}, st = { get: (d, cb) => cb({ ...d, ...mine }), set: (o) => Object.assign(mine, o) };
+    const told = [], taps = []; let turns = 0, gone = false;
+    const reader = await openBookReader({ id: 'z', title: 'Wells', authors: [], language: 'de' }, async () => epub, { storage: st, highlights: { forPage: async () => marks, apply: async () => ({ removed: [] }) }, onClose: () => { gone = true; },
+        host: { state: (now) => told.push(now), turned: () => turns++, tap: () => taps.push(1) } });
+    const view = w.document.querySelector('.book-reader'), text = view.querySelector('.book-scroll');
+    assert.deepEqual([view.dataset.host, text.lang, told.at(-1).chapter], ['app', 'de', 'One']);
+    assert.deepEqual(reader.toc().map((c) => [c.title, c.current]), [['One', true], ['Two', false]]);
+    assert.deepEqual(reader.marks(), [{ n: 0, text: 'Words about Two', chapter: 'Two' }]);
+    reader.jump(0); assert.equal(told.at(-1).chapter, 'Two');
+    reader.go(0); assert.equal(told.at(-1).chapter, 'One');
+    reader.turn(1); assert(turns >= 1, 'a turned page is said');
+    text.dispatchEvent(new w.MouseEvent('click', { bubbles: true, clientX: 0.5 })); assert.equal(taps.length, 1, 'a tap on bare text is the app’s');
+    reader.look({ mode: 'scroll', ground: 'dark', face: 'sans', spacing: 'airy', size: 1 });
+    assert.deepEqual([view.dataset.mode, view.dataset.ground, view.dataset.face], ['scroll', 'dark', 'sans']);
+    reader.close(); await later(); assert(gone && mine['books:places'].z, 'closing keeps the place');
+}
+

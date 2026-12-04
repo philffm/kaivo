@@ -2489,6 +2489,10 @@
         "Reader": [
           "Pages",
           "Scroll"
+        ],
+        "Host": [
+          "Browser",
+          "App (data-host=app: the app's own bar and menu; here only the text and its tally)"
         ]
       },
       "props": {},

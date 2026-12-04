@@ -5047,6 +5047,12 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-reader[data-ground="white"] .button-primary { background: var(--reader-white-accent); color: var(--reader-white-on-accent); box-shadow: none; }
 .book-reader[data-ground="dark"] { color-scheme: dark; --bg-page: var(--reader-dark-bg); --text-primary: var(--reader-dark-text); --text-muted: var(--reader-dark-muted); --outline-soft: var(--reader-dark-line); --accent: var(--reader-dark-accent); --accent-subtle: var(--reader-dark-mark); --glass-card: var(--reader-dark-bg); --glass-border: var(--reader-dark-line); }
 .book-reader[data-ground="dark"] .button-primary { background: var(--reader-dark-accent); color: var(--reader-dark-on-accent); box-shadow: none; }
+/* in the iPhone app the bars and menus are the app's own: here the text and one quiet line under it */
+.book-reader[data-host="app"] :is(.book-head, .book-progress, .book-menu, .book-foot button) { display: none; }
+.book-reader[data-host="app"] .book-foot { border-top: 0; }
+.book-reader[data-host="app"] .book-tally { justify-content: center; font-size: var(--fs-xs); }
+.book-reader[data-host="app"] .book-left { display: none; }
+.book-reader[data-host="app"] .book-text { -webkit-hyphens: auto; hyphens: auto; }
 .book-reader .book-menu button { flex: 1; width: auto; margin: 0; }
 .book-reader .book-menu button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .book-reader .book-menu .book-smaller { font-size: var(--fs-sm); }

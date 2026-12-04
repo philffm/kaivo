@@ -3,12 +3,23 @@ import UniformTypeIdentifiers
 import WebKit
 import os
 
-/// A book opened to be read: the extension's reading view (js/bookPage.js) in a web view that reaches nothing but the app.
+/// A book opened to be read. The text is the extension's reading view (js/bookPage.js) in a web view that reaches nothing
+/// but the app; the bar, the button and the menu around it are the app's, as at an article.
 struct BookReader: View {
     let shelf: Shelf
     let book: BookCard
+    @State private var page = BookPage()
     @State private var failed = false
+    @State private var menu = false
+    @State private var menuTab = BookMenu.Tab.text
+    private var stored = StoredReaderLook()
+    @AppStorage(BookLook.modeKey) private var mode = ""
     @Environment(\.dismiss) private var dismiss
+
+    init(shelf: Shelf, book: BookCard) {
+        self.shelf = shelf
+        self.book = book
+    }
 
     var body: some View {
         if failed {
@@ -18,19 +29,114 @@ struct BookReader: View {
                 Button("Done") { dismiss() }
             }
         } else {
-            BookWeb(shelf: shelf, book: book, close: { dismiss() }, fail: { failed = true })
-                .ignoresSafeArea()
+            NavigationStack {
+                BookWeb(shelf: shelf, book: book, page: page, close: { dismiss() }, fail: { failed = true })
+                    .ignoresSafeArea()
+                    // what the bar and the device's corners take, as measured while the bar shows
+                    .background { GeometryReader { inner in
+                        Color.clear.onChange(of: Room(width: inner.size.width, insets: inner.safeAreaInsets), initial: true) { _, now in page.measured(now) }
+                    } }
+                    .overlay(alignment: .bottomTrailing) { if page.chrome { menuButton } }
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            // through the page, which keeps the place first
+                            Button("Back", systemImage: "chevron.backward") { if page.ready { page.run("kaivoBook.close()") } else { dismiss() } }
+                                .accessibilityIdentifier("book-back")
+                        }
+                        ToolbarItem(placement: .principal) {
+                            VStack(spacing: 0) {
+                                Text(verbatim: book.title).font(.subheadline.weight(.semibold))
+                                Text(verbatim: page.chapter).font(.caption).foregroundStyle(.secondary)
+                            }
+                            .lineLimit(1)
+                        }
+                    }
+                    .toolbar(page.chrome ? .visible : .hidden, for: .navigationBar)
+            }
+            .statusBarHidden(!page.chrome)
+            .animation(.easeInOut(duration: 0.2), value: page.chrome)
+            .preferredColorScheme(stored.look.ground.scheme)
+            .onChange(of: stored.look) { _, _ in page.relook() }
+            .onChange(of: mode) { _, _ in page.relook() }
         }
     }
+
+    private var menuButton: some View {
+        Button { menu = true } label: {
+            Image(systemName: "ellipsis").font(.title2.weight(.bold)).frame(width: 56, height: 56).contentShape(Circle())
+                .foregroundStyle(KaivoTokens.accent)
+        }
+        .buttonStyle(.plain)
+        .modifier(FloatingGlass(shape: Circle()))
+        .accessibilityLabel("Reader menu")
+        .accessibilityIdentifier("reader-menu")
+        .padding(.trailing, 20)
+        .padding(.bottom, 8)
+        .popover(isPresented: $menu) {
+            BookMenu(page: page, tab: $menuTab) { menu = false }
+                .modifier(PopoverSize())
+                .presentationDetents([.medium, .large])
+                .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                .presentationDragIndicator(.visible)
+                // solid: the book behind it would show through the choices
+                .presentationBackground(Color(.secondarySystemBackground))
+        }
+    }
+}
+
+private struct Room: Equatable {
+    var width: CGFloat
+    var insets: EdgeInsets
+}
+
+/// The open page as the app's bars see it: where the reader is, whether the bars show, and what can be asked of it.
+@MainActor
+@Observable
+final class BookPage {
+    @ObservationIgnored weak var web: WKWebView?
+    @ObservationIgnored private(set) var room: [String: Double] = [:]
+    @ObservationIgnored private var width: CGFloat = 0
+    var ready = false
+    var chrome = true
+    var chapter = ""
+
+    func run(_ script: String, _ arguments: [String: Any] = [:]) {
+        Task { _ = await value(script, arguments) }
+    }
+
+    func value(_ script: String, _ arguments: [String: Any] = [:]) async -> Any? {
+        guard ready, let web else { return nil }
+        return try? await web.callAsyncJavaScript(script, arguments: arguments, contentWorld: .page)
+    }
+
+    func relook() { run("kaivoBook.look(look)", ["look": BookLook.read()]) }
+
+    /// The room the text keeps clear of. Only a new shape of the window or a taller bar moves it: hiding the bars must not.
+    fileprivate func measured(_ now: Room) {
+        guard chrome else { return }
+        let same = now.width == width
+        width = now.width
+        let next = ["top": max(Double(now.insets.top), same ? room["top"] ?? 0 : 0), "bottom": max(Double(now.insets.bottom), same ? room["bottom"] ?? 0 : 0),
+                    "left": Double(now.insets.leading), "right": Double(now.insets.trailing)]
+        guard next != room else { return }
+        room = next
+        run("kaivoBook.room(frame)", ["frame": next])
+    }
+
+    /// A page was turned: the bars step aside. Not under VoiceOver, which has no tap on bare text to bring them back.
+    func turned() { if !UIAccessibility.isVoiceOverRunning { chrome = false } }
+    func tapped() { chrome = UIAccessibility.isVoiceOverRunning || !chrome }
 }
 
 private struct BookWeb: UIViewRepresentable {
     let shelf: Shelf
     let book: BookCard
+    let page: BookPage
     let close: () -> Void
     let fail: () -> Void
 
-    func makeCoordinator() -> BookBridge { BookBridge(shelf: shelf, book: book, close: close, fail: fail) }
+    func makeCoordinator() -> BookBridge { BookBridge(shelf: shelf, book: book, page: page, close: close, fail: fail) }
 
     func makeUIView(context: Context) -> WKWebView {
         let setup = WKWebViewConfiguration()
@@ -42,6 +148,7 @@ private struct BookWeb: UIViewRepresentable {
         web.isOpaque = false
         web.backgroundColor = .systemBackground
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        page.web = web
         web.load(URLRequest(url: URL(string: BookFilesHandler.scheme + "://reader/book.html")!))
         return web
     }
@@ -95,13 +202,15 @@ enum BookLook {
 final class BookBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationDelegate {
     private let shelf: Shelf
     private let book: BookCard
+    private let page: BookPage
     private let close: () -> Void
     private let fail: () -> Void
     private static let places = "bookPlaces"
 
-    init(shelf: Shelf, book: BookCard, close: @escaping () -> Void, fail: @escaping () -> Void) {
+    init(shelf: Shelf, book: BookCard, page: BookPage, close: @escaping () -> Void, fail: @escaping () -> Void) {
         self.shelf = shelf
         self.book = book
+        self.page = page
         self.close = close
         self.fail = fail
     }
@@ -112,7 +221,19 @@ final class BookBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationD
             switch what {
             case "open":
                 let marks = try JSONSerialization.jsonObject(with: try await shelf.marks(book.id))
-                return (["card": ["id": book.id, "title": book.title, "authors": book.authors ?? []], "marks": marks, "sizes": BookLook.sizes()], nil)
+                return (["card": ["id": book.id, "title": book.title, "authors": book.authors ?? [], "language": book.language ?? ""], "marks": marks, "sizes": BookLook.sizes(), "frame": page.room], nil)
+            case "ready":
+                page.ready = true
+                return (true, nil)
+            case "state":
+                if let now = body["now"] as? [String: Any] { page.chapter = now["chapter"] as? String ?? "" }
+                return (true, nil)
+            case "turned":
+                page.turned()
+                return (true, nil)
+            case "tap":
+                page.tapped()
+                return (true, nil)
             case "look":
                 return (BookLook.read(), nil)
             case "keepLook":

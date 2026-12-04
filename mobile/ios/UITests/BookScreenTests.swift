@@ -67,27 +67,33 @@ final class BookScreenTests: XCTestCase {
         let counted = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Seite 2 '")).firstMatch
         app.webViews.firstMatch.swipeLeft()
         XCTAssertTrue(counted.waitForExistence(timeout: 5), "the swipe turned no page")
+        // a turned page puts the bar and the button away; a tap on the text brings them back
+        let menu = app.buttons["reader-menu"]
+        XCTAssertTrue(menu.waitForNonExistence(timeout: 5), "the bars stay while reading")
         shot("b5b-next", after: 1)
         app.webViews.firstMatch.swipeRight()
         XCTAssertTrue(app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Seite 1 '")).firstMatch.waitForExistence(timeout: 5))
-        press("Darstellung")
-        shot("b5c-menu")
-        // the two ways to read are toggle buttons: found by their label, whatever kind the system calls them
-        func choose(_ label: String) {
-            let one = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
-            XCTAssertTrue(one.waitForExistence(timeout: 10), "\(label) is missing")
-            one.tap()
-        }
-        choose("Scrollen")
-        shot("b5d-scroll")
-        // the menu stays open: back to pages
-        choose("Seiten")
-        press("Darstellung")
-        app.webViews.buttons["Zurück"].firstMatch.tap()
+        app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.82)).tap()
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "a tap brings no bars back")
+        shot("b5c-bars")
+        menu.tap()
+        shot("b5d-text")
+        press("Scrollen")
+        shot("b5e-scroll")
+        press("Seiten")
+        press("Markierungen")
+        shot("b5f-marks")
+        press("Inhalt")
+        shot("b5g-contents")
+        // a chapter of the list leads there and closes the menu
+        app.buttons.containing(NSPredicate(format: "label CONTAINS 'The first well'")).element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["book-back"].waitForExistence(timeout: 5))
+        shot("b5h-there")
+        app.buttons["book-back"].tap()
         XCTAssertTrue(app.buttons["book-read"].waitForExistence(timeout: 10), "back does not close the book")
         shot("b6-back")
         app.buttons["book-read"].tap()
-        XCTAssertTrue(app.webViews.buttons["Zurück"].firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(words.waitForExistence(timeout: 30), "the book does not open a second time")
         shot("b7-again", after: 3)
     }
 }

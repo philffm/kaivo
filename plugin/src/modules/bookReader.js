@@ -61,8 +61,10 @@ const plain = (s) => String(s || '').replace(/­/g, '').replace(/\s+/g, ' ').tri
 
 /** card = the book's card; file() → Blob of the EPUB. Resolves once the first chapter stands; throws when it cannot be read.
  * highlights: { forPage, apply } where they are not kept in `storage` (the iOS app); readOnly: marks are shown, none made;
- * onClose: after the view is gone and the place is kept; sizes: the app's own ladder of text sizes (px). */
-export async function openBookReader(card, file, { storage = globalThis.chrome?.storage?.local, tell = (m) => chrome.runtime.sendMessage(m, () => void chrome.runtime.lastError), highlights = null, readOnly = false, onClose = () => {}, sizes: ladder = SIZES } = {}) {
+ * onClose: after the view is gone and the place is kept; sizes: the app's own ladder of text sizes (px);
+ * host: an app with bars and menus of its own (the iPhone): this view then shows the text and a line under it, tells
+ * host.state() where the reader is, host.turned() when a page was turned and host.tap() when the text was only tapped. */
+export async function openBookReader(card, file, { storage = globalThis.chrome?.storage?.local, tell = (m) => chrome.runtime.sendMessage(m, () => void chrome.runtime.lastError), highlights = null, readOnly = false, onClose = () => {}, sizes: ladder = SIZES, host = null } = {}) {
     const chapters = (await readChapters(await file())).filter((c) => c.body.textContent.trim() || c.body.getElementsByTagName('*').length);
     if (!chapters.length) throw Object.assign(new Error('empty'), { kind: 'notEpub' });
     const store = highlights || createHighlightStore({ storage });
@@ -81,7 +83,9 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     const lengths = chapters.map((c) => c.body.textContent.length), whole = lengths.reduce((a, b) => a + b, 0) || 1;
 
     const view = el('div', 'book-reader'); view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-label', card.title); view.tabIndex = -1;
+    if (host) view.dataset.host = 'app';
     const scroll = el('div', 'book-scroll'); scroll.tabIndex = -1;
+    if (card.language) scroll.lang = card.language;   // words are broken at the ends of lines by its rules
     const sheet = el('div', 'book-page'); scroll.append(sheet);
     // `place`: characters of the chapter before what is at the top of the page; `leaf`: the page shown, of `leaves`
     let at = 0, text = null, map = null, place = 0, tail = false, laid = 0, leaf = 0, leaves = 1, step = 0, chosen = null, timer = 0, side = null;
@@ -166,6 +170,7 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
         left.textContent = T('{n} min left in chapter', { n: Math.max(1, Math.round((lengths[at] - (paged() ? startOfLeaf(leaf) : place)) / PER_MINUTE)) });
         const first = at === 0 && (paged() ? leaf === 0 : scroll.scrollTop < 2), last = at === chapters.length - 1 && (paged() ? leaf >= leaves - 1 : scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2);
         back.disabled = first; on.disabled = last;
+        host?.state({ chapter: titleOf(at), share, page: paged() ? leaf + 1 : 0, pages: paged() ? leaves : 0 });
     }
     /** to: { place } in the chapter, or { end: true } for its last page. */
     function show(i, to = {}) {
@@ -184,7 +189,7 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
         if (side === 'contents') fillPanel();
     }
     function turn(by) {
-        offer(null); tail = false;
+        offer(null); tail = false; host?.turned();
         if (!paged()) {
             const edge = by > 0 ? scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2 : scroll.scrollTop < 2;
             if (!edge) { scroll.scrollTop += by * Math.round(scroll.clientHeight * 0.9); laid = scroll.scrollTop; place = topPlace(); status(); keep(); return; }
@@ -280,9 +285,9 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     let held = false, touch = null, swiped = false, rolled = 0, wait = 0;
     scroll.addEventListener('pointerdown', () => { held = !!selectionIn(text) || !!chosen || !menu.hidden; menu.hidden = true; });
     scroll.addEventListener('click', (e) => {
-        if (!paged() || held || swiped || selectionIn(text) || e.target.closest('mark, button')) return;
+        if (held || swiped || selectionIn(text) || e.target.closest('mark, button')) return;
         const box = scroll.getBoundingClientRect(), x = (e.clientX - box.left) / (box.width || 1);
-        if (x < 0.25) turn(-1); else if (x > 0.75) turn(1);
+        if (paged() && x < 0.25) turn(-1); else if (paged() && x > 0.75) turn(1); else host?.tap();
     });
     scroll.addEventListener('touchstart', (e) => { swiped = false; const t = e.touches[0]; touch = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, when: Date.now() } : null; }, { passive: true });
     scroll.addEventListener('touchend', (e) => {
@@ -328,5 +333,15 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     document.fonts?.ready?.then(() => { if (view.isConnected) lay(); });
     document.addEventListener('selectionchange', selected); document.addEventListener('keydown', key, true);
     rest();
-    return { close, show, turn };
+    /** For a host's own bars and menus: what they list, where they lead, and the look they chose. */
+    const toc = () => chapters.map((_, i) => ({ i, title: titleOf(i), current: i === at }));
+    const marks = () => annotations.flatMap((a, n) => { if (a._gone) return []; const i = chapterOf(a); return [{ n, text: String(a.text || ''), chapter: i < 0 ? '' : titleOf(i) }]; });
+    function look(next) {
+        if (!view.isConnected) return;
+        if (!paged() && moved()) place = topPlace(); else if (paged() && step) place = startOfLeaf(leaf);
+        tail = false;
+        if (next) Object.assign(prefs, cleanLook(next, undefined, ladder));
+        press(); lay(); keep();
+    }
+    return { close, show, turn, go: chapter, jump, toc, marks, look };
 }

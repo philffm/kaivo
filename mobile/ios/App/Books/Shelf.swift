@@ -25,6 +25,8 @@ struct BookCard: Decodable, Identifiable, Equatable {
     /// A small picture as a data address; empty where the book has none.
     let cover: String?
     let briefing: Briefing?
+    /// The language of the edition, as the book says it: words are broken at the ends of lines by its rules.
+    var language: String? = nil
 
     var byline: String { (authors ?? []).joined(separator: ", ") }
     /// The briefing's topics, as an article's tags: the category first.
