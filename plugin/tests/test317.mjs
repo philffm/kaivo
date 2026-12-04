@@ -23,7 +23,6 @@ assert.equal(P.placeOf(map, box.querySelector('mark').firstChild), 3);
 const probe = (n) => (n === 6 ? null : n);
 for (let from = 0; from <= 11; from++) assert.equal(P.firstReached(11, probe, (n) => n >= from), from === 6 ? 7 : from, 'from ' + from);
 assert.equal(P.firstReached(11, () => null, () => true), 0);
-assert.deepEqual(P.cleanView(undefined), { mode: 'pages', size: 2 }); assert.deepEqual(P.cleanView({ mode: 'scroll', size: 99 }), { mode: 'scroll', size: 2 });
 
 // the reader itself, as far as it goes without layout
 w.getSelection = () => null; globalThis.window = w; globalThis.getComputedStyle = w.getComputedStyle.bind(w);
@@ -59,8 +58,14 @@ press('n'); assert.equal(q('.book-panel').hidden, false); assert.equal(w.documen
 q('.book-entry').click(); await later(); assert.equal(h1(), 'Two', 'a highlight leads to its chapter');
 assert(q('.book-panel').hidden, 'where there is no room beside the text, the panel closes'); press('t'); assert.equal(q('.book-panel').dataset.side, 'contents'); assert.equal(q('.book-entry[aria-current]').textContent, 'Two');
 press('Escape'); assert(q('.book-panel').hidden && q('.book-reader'), 'Escape closes the panel first');
-press('+'); [...w.document.querySelectorAll('.book-menu button[data-mode]')][1].click(); await later();
+press('+'); [...w.document.querySelectorAll('.book-menu button[data-field="mode"]')][1].click(); await later();
 assert.equal(q('.book-reader').dataset.mode, 'scroll');
 press('Escape'); await later();
 assert.equal(q('.book-reader'), null); assert.equal(closed, 1);
-assert.deepEqual([kept['books:places'].x.ch, kept['books:places']._view], [1, { mode: 'scroll', size: 3 }]);
+assert.deepEqual([kept['books:places'].x.ch, kept['reader:prefs'].mode, kept['reader:prefs'].size], [1, 'scroll', 3]);
+// the look is kept for articles and books alike, not beside the places
+await openBookReader({ id: 'x', title: 'Wells', authors: [] }, async () => epub, { storage, highlights: { forPage: async () => [], apply: async () => ({ removed: [] }) } });
+q('button[data-field="ground"][data-value="paper"]').click(); q('button[data-field="face"][data-value="easy"]').click(); await later();
+assert.deepEqual([q('.book-reader').dataset.ground, q('.book-reader').dataset.face, kept['reader:prefs'].ground, kept['reader:prefs'].face], ['paper', 'easy', 'paper', 'easy']);
+assert.equal(q('button[data-field="ground"][data-value="paper"]').getAttribute('aria-pressed'), 'true');
+assert(!('_view' in kept['books:places']));

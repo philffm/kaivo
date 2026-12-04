@@ -659,6 +659,78 @@
       "graphite": {
         "$value": "#68655F"
       }
+    },
+    "reading": {
+      "$description": "The page colours of the reader (paper, white, dark), the same words and values as in the iPhone app.",
+      "paper": {
+        "bg": {
+          "$value": "#f4ecd8"
+        },
+        "text": {
+          "$value": "#3b3226"
+        },
+        "muted": {
+          "$value": "#665943"
+        },
+        "line": {
+          "$value": "#ddd0b3"
+        },
+        "accent": {
+          "$value": "#8a4b08"
+        },
+        "on-accent": {
+          "$value": "#ffffff"
+        },
+        "mark": {
+          "$value": "#ead7a0"
+        }
+      },
+      "white": {
+        "bg": {
+          "$value": "#ffffff"
+        },
+        "text": {
+          "$value": "#111111"
+        },
+        "muted": {
+          "$value": "#545454"
+        },
+        "line": {
+          "$value": "#e2e2e2"
+        },
+        "accent": {
+          "$value": "#1a1917"
+        },
+        "on-accent": {
+          "$value": "#ffffff"
+        },
+        "mark": {
+          "$value": "#fff2a8"
+        }
+      },
+      "dark": {
+        "bg": {
+          "$value": "#121212"
+        },
+        "text": {
+          "$value": "#e6e6e6"
+        },
+        "muted": {
+          "$value": "#a8a8a8"
+        },
+        "line": {
+          "$value": "#333333"
+        },
+        "accent": {
+          "$value": "#e6e6e6"
+        },
+        "on-accent": {
+          "$value": "#121212"
+        },
+        "mark": {
+          "$value": "#4a4000"
+        }
+      }
     }
   }
 }

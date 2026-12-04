@@ -2,13 +2,6 @@
 // has, and where in its text the reader is. A place is a count of characters from the chapter's start: it stays the same when
 // pages, scrolling, the text size or the width of the window change. Marks do not change it, they only split text nodes.
 
-export const SIZES = [0.9, 1, 1.12, 1.25, 1.4, 1.6];
-export const DEFAULT_VIEW = { mode: 'pages', size: 2 };
-export const cleanView = (v) => ({
-    mode: v && v.mode === 'scroll' ? 'scroll' : 'pages',
-    size: v && Number.isInteger(v.size) && v.size >= 0 && v.size < SIZES.length ? v.size : DEFAULT_VIEW.size,
-});
-
 /** What a key means in the reader, or null: then it keeps its own meaning (scrolling, typing, pressing a button). */
 export function keyAction(e, mode) {
     if (e.key === 'Escape') return 'close';

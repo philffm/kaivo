@@ -8662,5 +8662,20 @@
   },
   "f_no_highlights_yet_f91d": {
     "message": "Noch keine Markierungen."
+  },
+  "f_tight_9d27": {
+    "message": "Eng"
+  },
+  "f_airy_774a": {
+    "message": "Weit"
+  },
+  "f_easy_to_read_e454": {
+    "message": "Leicht lesbar"
+  },
+  "f_white_2d06": {
+    "message": "Weiß"
+  },
+  "f_background_0abd": {
+    "message": "Hintergrund"
   }
 }

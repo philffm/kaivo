@@ -12,7 +12,7 @@ Start an action. Primary for the one main action on a screen (Summarize, Connect
 - Source: `plugin/src/popup.html`
 - Variants: Variant (Primary / Secondary / Ghost / Danger / Danger outline) · Size (L / M / S) · State (Default / Hover / Disabled / Focus)
 - Properties: Label (text), Icon (text), Show icon (boolean)
-- Tokens: `--accent`, `--accent-glow`, `--accent-light`, `--danger`, `--danger-text`, `--duration-fast`, `--easing-standard`, `--fs-base`, `--fs-lg`, `--fs-md`, `--fs-sm`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--glass-input`, `--on-accent`, `--on-solid`, `--outline`, `--radius-md`, `--spacing-s-3`, `--text-primary`
+- Tokens: `--accent`, `--accent-glow`, `--accent-light`, `--danger`, `--danger-text`, `--duration-fast`, `--easing-standard`, `--fs-base`, `--fs-lg`, `--fs-md`, `--fs-sm`, `--glass-border`, `--glass-card`, `--glass-inner-glow`, `--glass-input`, `--on-accent`, `--on-solid`, `--outline`, `--radius-md`, `--reader-dark-accent`, `--reader-dark-on-accent`, `--reader-paper-accent`, `--reader-paper-on-accent`, `--reader-white-accent`, `--reader-white-on-accent`, `--spacing-s-3`, `--text-primary`
 - Accessibility:
   - <button> (never a div); disabled is the native attribute, not only opacity
   - Focus: --focus-ring, offset 2px
@@ -807,7 +807,7 @@ The books above the Library list: covers, download, delete. Appears only with a 
 - CSS: `.book-shelf`, `.book-wait`, `.book-item`, `.book-cover`, `.book-detail`, `.book-brief`, `.book-ideas`, `.book-quotes`, `.book-quote`, `.book-quote-foot`, `.book-reader`, `.book-head`, `.book-foot`, `.book-title`, `.book-scroll`, `.book-text`, `.book-mark`, `.book-where`, `.book-page`, `.book-body`, `.book-stage`, `.book-names`, `.book-chapter`, `.book-tool`, `.book-progress`, `.book-tally`, `.book-panel`, `.book-list`, `.book-entry`, `.book-menu`
 - Source: `plugin/src/modules/bookShelf.js`, `plugin/src/modules/bookBriefView.js`, `plugin/src/modules/bookReader.js`, `plugin/src/modules/bookPaging.js`, `plugin/src/modules/bookStore.js`
 - Variants: State (Default / Selected / Adding) · Reader (Pages / Scroll)
-- Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--elevation-2`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--fs-lg`, `--fs-sm`, `--fs-xl`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--text-muted`, `--text-primary`, `--z-modal`
+- Tokens: `--accent`, `--accent-subtle`, `--bg-page`, `--elevation-2`, `--focus-ring`, `--focus-ring-inset`, `--focus-ring-width`, `--font-ui`, `--fs-sm`, `--fs-xl`, `--fs-xs`, `--outline`, `--outline-soft`, `--outline-strong`, `--radius-sm`, `--reader-dark-accent`, `--reader-dark-bg`, `--reader-dark-line`, `--reader-dark-mark`, `--reader-dark-muted`, `--reader-dark-on-accent`, `--reader-dark-text`, `--reader-paper-accent`, `--reader-paper-bg`, `--reader-paper-line`, `--reader-paper-mark`, `--reader-paper-muted`, `--reader-paper-on-accent`, `--reader-paper-text`, `--reader-white-accent`, `--reader-white-bg`, `--reader-white-line`, `--reader-white-mark`, `--reader-white-muted`, `--reader-white-on-accent`, `--reader-white-text`, `--text-muted`, `--text-primary`, `--text-scale`, `--z-modal`
 - Accessibility:
   - Each cover is a button named after title and authors
   - Delete asks a second time on the same button

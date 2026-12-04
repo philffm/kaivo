@@ -8563,5 +8563,20 @@
   },
   "f_no_highlights_yet_f91d": {
     "message": "아직 하이라이트가 없습니다."
+  },
+  "f_tight_9d27": {
+    "message": "좁게"
+  },
+  "f_airy_774a": {
+    "message": "넓게"
+  },
+  "f_easy_to_read_e454": {
+    "message": "읽기 쉬움"
+  },
+  "f_white_2d06": {
+    "message": "흰색"
+  },
+  "f_background_0abd": {
+    "message": "배경"
   }
 }

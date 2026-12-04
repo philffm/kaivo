@@ -8,7 +8,8 @@ import { BOOK_HOST } from './pageKey.js';
 import { readChapters } from './epubBook.js';
 import { createHighlightStore } from './highlightStore.js';
 import { createReaderHighlights, paintAll, selectionIn } from './readerHighlights.js';
-import { SIZES, cleanView, keyAction, pageCount, textMap, pointAt, placeOf, firstReached } from './bookPaging.js';
+import { SIZES, cleanLook } from './readerLook.js';
+import { keyAction, pageCount, textMap, pointAt, placeOf, firstReached } from './bookPaging.js';
 import { bp } from './breakpoints.js';
 
 const KEEP = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'blockquote', 'ul', 'ol', 'li', 'em', 'strong', 'i', 'b', 'u', 'sup', 'sub', 'br', 'hr', 'span', 'table', 'tbody', 'thead', 'tr', 'td', 'th', 'pre', 'code', 'figure', 'figcaption', 'dl', 'dt', 'dd']);
@@ -43,7 +44,7 @@ export function chapterContent(body, picture, doc = document) {
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 const button = (label, cls, on) => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; };
 
-const VIEW = '_view';   // in the stored places, beside the books' ids: how the reader wants to read
+const VIEW = '_view';   // in the stored places of earlier versions: { mode, size }
 const PER_MINUTE = 1200;   // characters read in a minute
 const ICONS = {
     contents: 'M4 6h16M4 12h16M4 18h10',
@@ -60,8 +61,8 @@ const plain = (s) => String(s || '').replace(/­/g, '').replace(/\s+/g, ' ').tri
 
 /** card = the book's card; file() → Blob of the EPUB. Resolves once the first chapter stands; throws when it cannot be read.
  * highlights: { forPage, apply } where they are not kept in `storage` (the iOS app); readOnly: marks are shown, none made;
- * onClose: after the view is gone and the place is kept. */
-export async function openBookReader(card, file, { storage = globalThis.chrome?.storage?.local, tell = (m) => chrome.runtime.sendMessage(m, () => void chrome.runtime.lastError), highlights = null, readOnly = false, onClose = () => {} } = {}) {
+ * onClose: after the view is gone and the place is kept; sizes: the app's own ladder of text sizes (px). */
+export async function openBookReader(card, file, { storage = globalThis.chrome?.storage?.local, tell = (m) => chrome.runtime.sendMessage(m, () => void chrome.runtime.lastError), highlights = null, readOnly = false, onClose = () => {}, sizes: ladder = SIZES } = {}) {
     const chapters = (await readChapters(await file())).filter((c) => c.body.textContent.trim() || c.body.getElementsByTagName('*').length);
     if (!chapters.length) throw Object.assign(new Error('empty'), { kind: 'notEpub' });
     const store = highlights || createHighlightStore({ storage });
@@ -69,9 +70,11 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     const annotations = (await store.forPage(page)).filter((h) => !h.dismissed);
     // a highlight made here says which book it belongs to, like one from a reader
     const marker = createReaderHighlights({ annotations, page, tell, store: { apply: (ops) => store.apply(ops.map((o) => (o.op === 'add' ? { ...o, hl: { ...o.hl, book } } : o))) } });
-    const places = async () => (await new Promise((r) => storage.get({ [SK.bookPlaces]: {} }, r)))[SK.bookPlaces] || {};
+    const read = async (key) => (await new Promise((r) => storage.get({ [key]: null }, r)))[key];
+    const places = async () => (await read(SK.bookPlaces)) || {};
     const kept = await places();
-    const prefs = cleanView(kept[VIEW]);
+    // the look is shared with the articles; what the book reader kept beside its places before counts until one is stored
+    const prefs = cleanLook(await read(SK.readerLook), kept[VIEW], ladder);
     const titleOf = (i) => chapters[i].title || T('Chapter {n}', { n: i + 1 });
     const lengths = chapters.map((c) => c.body.textContent.length), whole = lengths.reduce((a, b) => a + b, 0) || 1;
 
@@ -94,10 +97,16 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     act.addEventListener('touchend', (e) => { e.preventDefault(); act.click(); });   // a phone drops the selection on the way to a click
     const offer = (what) => { if (readOnly) what = null; chosen = what; act.hidden = !what; if (what) act.textContent = what.remove !== undefined ? T('Remove highlight') : T('Highlight'); };
     // read now, written after: on closing the view is gone before the stored places have come back
-    const keep = async () => { const now = { ch: at, at: place }, how = { ...prefs }, all = await places(); all[card.id] = now; all[VIEW] = how; storage.set({ [SK.bookPlaces]: all }); };
+    const keep = async () => { const now = { ch: at, at: place }, all = await places(); all[card.id] = now; delete all[VIEW]; storage.set({ [SK.bookPlaces]: all }); };
+    const keepLook = () => storage.set({ [SK.readerLook]: { ...prefs } });
+    /** Face, line spacing and page colour are the style sheet's; the size is a number it takes. */
+    function dress() {
+        Object.assign(view.dataset, { face: prefs.face, spacing: prefs.spacing, ground: prefs.ground });
+        view.style.setProperty('--book-size', ladder[prefs.size] + 'px');
+    }
 
     // ── where things are on the page ──
-    const paged = () => prefs.mode === 'pages';
+    const paged = () => prefs.mode !== 'scroll';
     /** The box of the character at `n`, or null for one that takes no room. */
     function boxAt(n) {
         const p = pointAt(map, n); if (!p) return null;
@@ -119,8 +128,8 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     /** Sizes the pages to the window (or lets the column scroll) and shows `place` again. */
     function lay() {
         if (!text) return;
-        view.dataset.mode = prefs.mode;
-        view.style.setProperty('--book-scale', String(SIZES[prefs.size]));
+        view.dataset.mode = paged() ? 'pages' : 'scroll';
+        dress();
         text.style.cssText = ''; sheet.style.cssText = ''; step = 0; leaves = 1; leaf = 0;
         if (paged()) {
             const css = getComputedStyle(scroll), px = (v) => parseFloat(v) || 0;
@@ -221,25 +230,35 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
         lay();
     }
     function resize(by) {
-        const next = Math.max(0, Math.min(SIZES.length - 1, prefs.size + by));
+        const next = Math.max(0, Math.min(ladder.length - 1, prefs.size + by));
         if (next === prefs.size) return;
-        prefs.size = next; lay(); keep();
+        prefs.size = next; lay(); keepLook(); keep();
     }
-    function mode(name) {
-        prefs.mode = name;
-        for (const b of modes.children) b.setAttribute('aria-pressed', String(b.dataset.mode === name));
-        lay(); rest(); keep();
+    function set(field, value) { prefs[field] = value; press(); lay(); keepLook(); keep(); }
+    /** The buttons of the menu show what is chosen. */
+    function press() {
+        const now = { ...prefs, mode: paged() ? 'pages' : 'scroll' };
+        for (const b of menu.querySelectorAll('button[data-field]')) b.setAttribute('aria-pressed', String(b.dataset.value === now[b.dataset.field]));
     }
-    const modes = el('div', 'book-menu-row'); modes.setAttribute('role', 'group');
-    for (const [name, label] of [['pages', T('Pages')], ['scroll', T('Scroll')]]) { const b = button(label, 'button-secondary btn-sm', () => mode(name)); b.dataset.mode = name; b.setAttribute('aria-pressed', String(prefs.mode === name)); modes.append(b); }
+    /** One row of the menu: the choices of one field. */
+    function choices(field, label, list) {
+        const row = el('div', 'book-menu-row'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', label);
+        for (const [value, name] of list) { const b = button(name, 'button-secondary btn-sm', () => { set(field, value); if (field === 'mode') rest(); }); Object.assign(b.dataset, { field, value }); row.append(b); }
+        return row;
+    }
     const sizes = el('div', 'book-menu-row'); sizes.setAttribute('role', 'group'); sizes.setAttribute('aria-label', T('Text size'));
     const smaller = button('A', 'button-secondary btn-sm book-smaller', () => resize(-1)); smaller.setAttribute('aria-label', T('Smaller text'));
     const bigger = button('A', 'button-secondary btn-sm book-bigger', () => resize(1)); bigger.setAttribute('aria-label', T('Larger text'));
-    sizes.append(smaller, bigger); menu.append(modes, sizes);
+    sizes.append(smaller, bigger);
+    menu.append(choices('mode', T('Appearance'), [['pages', T('Pages')], ['scroll', T('Scroll')]]), sizes,
+        choices('face', T('Font'), [['serif', 'Serif'], ['sans', 'Sans'], ['easy', T('Easy to read')]]),
+        choices('spacing', T('Line spacing'), [['tight', T('Tight')], ['normal', T('Normal')], ['airy', T('Airy')]]),
+        choices('ground', T('Background'), [['auto', T('Auto')], ['paper', T('Sepia')], ['white', T('White')], ['dark', T('Dark')]]));
+    press();
 
     const selected = () => { if (!text) return; const range = selectionIn(text); if (range) offer({ range: range.cloneRange() }); else if (chosen && chosen.range) offer(null); };
     const key = (e) => {
-        const action = keyAction(e, prefs.mode);
+        const action = keyAction(e, paged() ? 'pages' : 'scroll');
         if (!action || (action === 'mark' && !chosen)) return;
         e.preventDefault(); e.stopPropagation();
         if (action === 'close') { if (!menu.hidden) menu.hidden = true; else if (side) { toggle(null); rest(); } else close(); }

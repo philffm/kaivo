@@ -8863,5 +8863,20 @@
   },
   "f_no_highlights_yet_f91d": {
     "message": "Ei vielä korostuksia."
+  },
+  "f_tight_9d27": {
+    "message": "Tiivis"
+  },
+  "f_airy_774a": {
+    "message": "Väljä"
+  },
+  "f_easy_to_read_e454": {
+    "message": "Helppolukuinen"
+  },
+  "f_white_2d06": {
+    "message": "Valkoinen"
+  },
+  "f_background_0abd": {
+    "message": "Tausta"
   }
 }

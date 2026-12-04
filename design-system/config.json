@@ -1240,9 +1240,36 @@
   "contrast": {
     "$description": "Text/background pairs checked for WCAG 2.2 AA (4.5:1; 3:1 where marked large) in every brand × theme. A translucent background is composited over `over` first.",
     "app": [
-      { "fg": ["color-fg-on-accent"], "bg": ["color-bg-accent"], "over": "color-bg-default" },
-      { "fg": ["color-fg-on-inverse"], "bg": ["color-bg-inverse"], "over": "color-bg-default" },
-      { "fg": ["color-fg-default", "color-fg-muted", "color-fg-muted-subtle", "color-fg-danger"], "bg": ["color-bg-default"], "over": "color-bg-default" },
+      {
+        "fg": [
+          "color-fg-on-accent"
+        ],
+        "bg": [
+          "color-bg-accent"
+        ],
+        "over": "color-bg-default"
+      },
+      {
+        "fg": [
+          "color-fg-on-inverse"
+        ],
+        "bg": [
+          "color-bg-inverse"
+        ],
+        "over": "color-bg-default"
+      },
+      {
+        "fg": [
+          "color-fg-default",
+          "color-fg-muted",
+          "color-fg-muted-subtle",
+          "color-fg-danger"
+        ],
+        "bg": [
+          "color-bg-default"
+        ],
+        "over": "color-bg-default"
+      },
       {
         "fg": [
           "text-primary",
@@ -1387,6 +1414,93 @@
         ],
         "over": "bg-page",
         "min": 3
+      },
+      {
+        "fg": [
+          "reader-paper-text",
+          "reader-paper-muted",
+          "reader-paper-accent"
+        ],
+        "bg": [
+          "reader-paper-bg"
+        ],
+        "over": "reader-paper-bg"
+      },
+      {
+        "fg": [
+          "reader-paper-on-accent"
+        ],
+        "bg": [
+          "reader-paper-accent"
+        ],
+        "over": "reader-paper-bg"
+      },
+      {
+        "fg": [
+          "reader-paper-text"
+        ],
+        "bg": [
+          "reader-paper-mark"
+        ],
+        "over": "reader-paper-bg"
+      },
+      {
+        "fg": [
+          "reader-white-text",
+          "reader-white-muted",
+          "reader-white-accent"
+        ],
+        "bg": [
+          "reader-white-bg"
+        ],
+        "over": "reader-white-bg"
+      },
+      {
+        "fg": [
+          "reader-white-on-accent"
+        ],
+        "bg": [
+          "reader-white-accent"
+        ],
+        "over": "reader-white-bg"
+      },
+      {
+        "fg": [
+          "reader-white-text"
+        ],
+        "bg": [
+          "reader-white-mark"
+        ],
+        "over": "reader-white-bg"
+      },
+      {
+        "fg": [
+          "reader-dark-text",
+          "reader-dark-muted",
+          "reader-dark-accent"
+        ],
+        "bg": [
+          "reader-dark-bg"
+        ],
+        "over": "reader-dark-bg"
+      },
+      {
+        "fg": [
+          "reader-dark-on-accent"
+        ],
+        "bg": [
+          "reader-dark-accent"
+        ],
+        "over": "reader-dark-bg"
+      },
+      {
+        "fg": [
+          "reader-dark-text"
+        ],
+        "bg": [
+          "reader-dark-mark"
+        ],
+        "over": "reader-dark-bg"
       }
     ],
     "site": [

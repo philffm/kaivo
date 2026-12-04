@@ -746,6 +746,90 @@
      "tier": "component",
      "value": "#EBF2FC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #2563eb 5%, transparent)"
@@ -1887,6 +1971,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(174,212,254,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -3030,6 +3198,90 @@
      "tier": "component",
      "value": "#EBF2FC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#eff6ff"
@@ -4171,6 +4423,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -5314,6 +5650,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -6455,6 +6875,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(174,212,254,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -7598,6 +8102,90 @@
      "tier": "component",
      "value": "#F9FBFC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0033CC 5%, transparent)"
@@ -8739,6 +9327,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#1E2228"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -9882,6 +10554,90 @@
      "tier": "component",
      "value": "#EBF2FC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #2563eb 5%, transparent)"
@@ -11023,6 +11779,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(174,212,254,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -12166,6 +13006,90 @@
      "tier": "component",
      "value": "#EBF2FC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#eff6ff"
@@ -13307,6 +14231,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(174,212,254,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -18572,6 +19580,90 @@
      "tier": "component",
      "value": "#F2F1F0"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #46443F 5%, transparent)"
@@ -19713,6 +20805,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(203,200,196,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -20856,6 +22032,90 @@
      "tier": "component",
      "value": "#F2F1F0"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#F5F5F4"
@@ -21997,6 +23257,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -23140,6 +24484,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -24281,6 +25709,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(203,200,196,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -25424,6 +26936,90 @@
      "tier": "component",
      "value": "#FBFBF9"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F1D1A 5%, transparent)"
@@ -26565,6 +28161,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#21201E"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -27708,6 +29388,90 @@
      "tier": "component",
      "value": "#F2F1F0"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #46443F 5%, transparent)"
@@ -28849,6 +30613,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(203,200,196,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -29992,6 +31840,90 @@
      "tier": "component",
      "value": "#F2F1F0"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#F5F5F4"
@@ -31133,6 +33065,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(203,200,196,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -36398,6 +38414,90 @@
      "tier": "component",
      "value": "#E5F3F5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0F6675 5%, transparent)"
@@ -37539,6 +39639,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(157,216,223,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -38682,6 +40866,90 @@
      "tier": "component",
      "value": "#E5F3F5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#E8F6F7"
@@ -39823,6 +42091,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -40966,6 +43318,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -42107,6 +44543,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(157,216,223,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -43250,6 +45770,90 @@
      "tier": "component",
      "value": "#F7FBFA"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0A4650 5%, transparent)"
@@ -44391,6 +46995,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#1C2221"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -45534,6 +48222,90 @@
      "tier": "component",
      "value": "#E5F3F5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0F6675 5%, transparent)"
@@ -46675,6 +49447,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(157,216,223,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -47818,6 +50674,90 @@
      "tier": "component",
      "value": "#E5F3F5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#E8F6F7"
@@ -48959,6 +51899,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(157,216,223,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -54224,6 +57248,90 @@
      "tier": "component",
      "value": "#E4F3EC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F7A5A 5%, transparent)"
@@ -55365,6 +58473,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(188,234,216,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -56508,6 +59700,90 @@
      "tier": "component",
      "value": "#E4F3EC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#E6F4EE"
@@ -57649,6 +60925,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -58792,6 +62152,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -59933,6 +63377,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(188,234,216,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -61076,6 +64604,90 @@
      "tier": "component",
      "value": "#F7FBF7"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #14624A 5%, transparent)"
@@ -62217,6 +65829,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#1D231F"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -63360,6 +67056,90 @@
      "tier": "component",
      "value": "#E4F3EC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F7A5A 5%, transparent)"
@@ -64501,6 +68281,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(188,234,216,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -65644,6 +69508,90 @@
      "tier": "component",
      "value": "#E4F3EC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#E6F4EE"
@@ -66785,6 +70733,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(188,234,216,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -72050,6 +76082,90 @@
      "tier": "component",
      "value": "#FDEFE5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #AB4704 5%, transparent)"
@@ -73191,6 +77307,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(255,192,150,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -74334,6 +78534,90 @@
      "tier": "component",
      "value": "#FDEFE5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#FFF3EA"
@@ -75475,6 +79759,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -76618,6 +80986,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -77759,6 +82211,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(255,192,150,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -78902,6 +83438,90 @@
      "tier": "component",
      "value": "#FEFAF5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #7A3203 5%, transparent)"
@@ -80043,6 +84663,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#281F18"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -81186,6 +85890,90 @@
      "tier": "component",
      "value": "#FDEFE5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #AB4704 5%, transparent)"
@@ -82327,6 +87115,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(255,192,150,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -83470,6 +88342,90 @@
      "tier": "component",
      "value": "#FDEFE5"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#FFF3EA"
@@ -84611,6 +89567,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(255,192,150,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -89876,6 +94916,90 @@
      "tier": "component",
      "value": "#F0EBFD"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #6233E8 5%, transparent)"
@@ -91017,6 +96141,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(199,181,255,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -92160,6 +97368,90 @@
      "tier": "component",
      "value": "#F0EBFD"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#F3EFFF"
@@ -93301,6 +98593,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#FEFEFC"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -94444,6 +99820,90 @@
      "tier": "component",
      "value": "#1C1B19"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #CFCBC1 5%, transparent)"
@@ -95585,6 +101045,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(199,181,255,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -96728,6 +102272,90 @@
      "tier": "component",
      "value": "#FAF9FC"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F1BA6 5%, transparent)"
@@ -97869,6 +103497,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "#221E29"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -99012,6 +104724,90 @@
      "tier": "component",
      "value": "#F0EBFD"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #6233E8 5%, transparent)"
@@ -100153,6 +105949,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(199,181,255,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",
@@ -101296,6 +107176,90 @@
      "tier": "component",
      "value": "#F0EBFD"
     },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
+    },
     "--accent-a05": {
      "tier": "semantic",
      "value": "#F3EFFF"
@@ -102437,6 +108401,90 @@
     "--rsvp-context-bg": {
      "tier": "component",
      "value": "rgba(199,181,255,0.06)"
+    },
+    "--reader-paper-bg": {
+     "tier": "component",
+     "value": "#f4ecd8"
+    },
+    "--reader-paper-text": {
+     "tier": "component",
+     "value": "#3b3226"
+    },
+    "--reader-paper-muted": {
+     "tier": "component",
+     "value": "#665943"
+    },
+    "--reader-paper-line": {
+     "tier": "component",
+     "value": "#ddd0b3"
+    },
+    "--reader-paper-accent": {
+     "tier": "component",
+     "value": "#8a4b08"
+    },
+    "--reader-paper-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-paper-mark": {
+     "tier": "component",
+     "value": "#ead7a0"
+    },
+    "--reader-white-bg": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-text": {
+     "tier": "component",
+     "value": "#111111"
+    },
+    "--reader-white-muted": {
+     "tier": "component",
+     "value": "#545454"
+    },
+    "--reader-white-line": {
+     "tier": "component",
+     "value": "#e2e2e2"
+    },
+    "--reader-white-accent": {
+     "tier": "component",
+     "value": "#1a1917"
+    },
+    "--reader-white-on-accent": {
+     "tier": "component",
+     "value": "#ffffff"
+    },
+    "--reader-white-mark": {
+     "tier": "component",
+     "value": "#fff2a8"
+    },
+    "--reader-dark-bg": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-text": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-muted": {
+     "tier": "component",
+     "value": "#a8a8a8"
+    },
+    "--reader-dark-line": {
+     "tier": "component",
+     "value": "#333333"
+    },
+    "--reader-dark-accent": {
+     "tier": "component",
+     "value": "#e6e6e6"
+    },
+    "--reader-dark-on-accent": {
+     "tier": "component",
+     "value": "#121212"
+    },
+    "--reader-dark-mark": {
+     "tier": "component",
+     "value": "#4a4000"
     },
     "--accent-a05": {
      "tier": "semantic",

@@ -8581,5 +8581,20 @@
   },
   "f_no_highlights_yet_f91d": {
     "message": "Выделений пока нет."
+  },
+  "f_tight_9d27": {
+    "message": "Плотный"
+  },
+  "f_airy_774a": {
+    "message": "Свободный"
+  },
+  "f_easy_to_read_e454": {
+    "message": "Легко читать"
+  },
+  "f_white_2d06": {
+    "message": "Белый"
+  },
+  "f_background_0abd": {
+    "message": "Фон"
   }
 }

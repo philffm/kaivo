@@ -1044,6 +1044,218 @@
           "$value": "{app.semantic.surface.surface-row}",
           "$description": "Speed reader: the sentence or paragraph shown around the word."
         }
+      },
+      "reader": {
+        "reader-paper-bg": {
+          "$type": "color",
+          "$value": "{color.reading.paper.bg}",
+          "$description": "Reading page ‘paper’ chosen by the reader: bg.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-text": {
+          "$type": "color",
+          "$value": "{color.reading.paper.text}",
+          "$description": "Reading page ‘paper’ chosen by the reader: text.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-muted": {
+          "$type": "color",
+          "$value": "{color.reading.paper.muted}",
+          "$description": "Reading page ‘paper’ chosen by the reader: muted.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-line": {
+          "$type": "color",
+          "$value": "{color.reading.paper.line}",
+          "$description": "Reading page ‘paper’ chosen by the reader: line.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-accent": {
+          "$type": "color",
+          "$value": "{color.reading.paper.accent}",
+          "$description": "Reading page ‘paper’ chosen by the reader: accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-on-accent": {
+          "$type": "color",
+          "$value": "{color.reading.paper.on-accent}",
+          "$description": "Reading page ‘paper’ chosen by the reader: on-accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-paper-mark": {
+          "$type": "color",
+          "$value": "{color.reading.paper.mark}",
+          "$description": "Reading page ‘paper’ chosen by the reader: mark.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-bg": {
+          "$type": "color",
+          "$value": "{color.reading.white.bg}",
+          "$description": "Reading page ‘white’ chosen by the reader: bg.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-text": {
+          "$type": "color",
+          "$value": "{color.reading.white.text}",
+          "$description": "Reading page ‘white’ chosen by the reader: text.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-muted": {
+          "$type": "color",
+          "$value": "{color.reading.white.muted}",
+          "$description": "Reading page ‘white’ chosen by the reader: muted.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-line": {
+          "$type": "color",
+          "$value": "{color.reading.white.line}",
+          "$description": "Reading page ‘white’ chosen by the reader: line.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-accent": {
+          "$type": "color",
+          "$value": "{color.reading.white.accent}",
+          "$description": "Reading page ‘white’ chosen by the reader: accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-on-accent": {
+          "$type": "color",
+          "$value": "{color.reading.white.on-accent}",
+          "$description": "Reading page ‘white’ chosen by the reader: on-accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-white-mark": {
+          "$type": "color",
+          "$value": "{color.reading.white.mark}",
+          "$description": "Reading page ‘white’ chosen by the reader: mark.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-bg": {
+          "$type": "color",
+          "$value": "{color.reading.dark.bg}",
+          "$description": "Reading page ‘dark’ chosen by the reader: bg.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-text": {
+          "$type": "color",
+          "$value": "{color.reading.dark.text}",
+          "$description": "Reading page ‘dark’ chosen by the reader: text.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-muted": {
+          "$type": "color",
+          "$value": "{color.reading.dark.muted}",
+          "$description": "Reading page ‘dark’ chosen by the reader: muted.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-line": {
+          "$type": "color",
+          "$value": "{color.reading.dark.line}",
+          "$description": "Reading page ‘dark’ chosen by the reader: line.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-accent": {
+          "$type": "color",
+          "$value": "{color.reading.dark.accent}",
+          "$description": "Reading page ‘dark’ chosen by the reader: accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-on-accent": {
+          "$type": "color",
+          "$value": "{color.reading.dark.on-accent}",
+          "$description": "Reading page ‘dark’ chosen by the reader: on-accent.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        },
+        "reader-dark-mark": {
+          "$type": "color",
+          "$value": "{color.reading.dark.mark}",
+          "$description": "Reading page ‘dark’ chosen by the reader: mark.",
+          "$extensions": {
+            "eu.byphil.ds": {
+              "fixed": "a page colour the reader chose, the same in every theme and brand"
+            }
+          }
+        }
       }
     }
   }

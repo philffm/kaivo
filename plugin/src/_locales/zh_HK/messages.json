@@ -8581,5 +8581,20 @@
   },
   "f_no_highlights_yet_f91d": {
     "message": "尚未有標示。"
+  },
+  "f_tight_9d27": {
+    "message": "緊密"
+  },
+  "f_airy_774a": {
+    "message": "寬鬆"
+  },
+  "f_easy_to_read_e454": {
+    "message": "易讀"
+  },
+  "f_white_2d06": {
+    "message": "白色"
+  },
+  "f_background_0abd": {
+    "message": "背景"
   }
 }

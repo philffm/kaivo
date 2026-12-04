@@ -337,6 +337,28 @@
   --rsvp-pivot: var(--accent); /* Speed reader: the letter the eye anchors on (≥ 3:1 on the reader background). */
   --rsvp-bg: var(--surface-sheet); /* Speed reader: the reader card. */
   --rsvp-context-bg: var(--surface-row); /* Speed reader: the sentence or paragraph shown around the word. */
+  /* component · reader */
+  --reader-paper-bg: #f4ecd8; /* Reading page ‘paper’ chosen by the reader: bg. */
+  --reader-paper-text: #3b3226; /* Reading page ‘paper’ chosen by the reader: text. */
+  --reader-paper-muted: #665943; /* Reading page ‘paper’ chosen by the reader: muted. */
+  --reader-paper-line: #ddd0b3; /* Reading page ‘paper’ chosen by the reader: line. */
+  --reader-paper-accent: #8a4b08; /* Reading page ‘paper’ chosen by the reader: accent. */
+  --reader-paper-on-accent: #ffffff; /* Reading page ‘paper’ chosen by the reader: on-accent. */
+  --reader-paper-mark: #ead7a0; /* Reading page ‘paper’ chosen by the reader: mark. */
+  --reader-white-bg: #ffffff; /* Reading page ‘white’ chosen by the reader: bg. */
+  --reader-white-text: #111111; /* Reading page ‘white’ chosen by the reader: text. */
+  --reader-white-muted: #545454; /* Reading page ‘white’ chosen by the reader: muted. */
+  --reader-white-line: #e2e2e2; /* Reading page ‘white’ chosen by the reader: line. */
+  --reader-white-accent: #1a1917; /* Reading page ‘white’ chosen by the reader: accent. */
+  --reader-white-on-accent: #ffffff; /* Reading page ‘white’ chosen by the reader: on-accent. */
+  --reader-white-mark: #fff2a8; /* Reading page ‘white’ chosen by the reader: mark. */
+  --reader-dark-bg: #121212; /* Reading page ‘dark’ chosen by the reader: bg. */
+  --reader-dark-text: #e6e6e6; /* Reading page ‘dark’ chosen by the reader: text. */
+  --reader-dark-muted: #a8a8a8; /* Reading page ‘dark’ chosen by the reader: muted. */
+  --reader-dark-line: #333333; /* Reading page ‘dark’ chosen by the reader: line. */
+  --reader-dark-accent: #e6e6e6; /* Reading page ‘dark’ chosen by the reader: accent. */
+  --reader-dark-on-accent: #121212; /* Reading page ‘dark’ chosen by the reader: on-accent. */
+  --reader-dark-mark: #4a4000; /* Reading page ‘dark’ chosen by the reader: mark. */
 }
 /* The colour dots of Settings › Appearance › Color scheme: fixed colours (the Default dot is this build's own accent), so they do not change when a scheme is chosen. Not part of any theme. */
 :root {
@@ -4974,7 +4996,7 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-quote blockquote { margin: 0 0 6px; }
 .book-quote-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 /* A book opened to be read: over the whole page, the text in a column of its own. */
-.book-reader { --book-scale: 1; --book-page-h: 600px; position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-primary); }
+.book-reader { --book-size: 19px; --book-page-h: 600px; position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-primary); }
 .book-head, .book-foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
 .book-foot { border-top: 1px solid var(--outline-soft); justify-content: center; }
 .book-reader .book-head button, .book-reader .book-foot button { flex: 0 0 auto; width: auto; margin: 0; }
@@ -4991,7 +5013,13 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-reader[data-mode="pages"] .book-scroll { overflow: hidden; padding: 20px 24px 12px; touch-action: pan-y pinch-zoom; }
 .book-page { margin-inline: auto; max-width: 680px; }
 .book-reader[data-mode="pages"] .book-page { max-width: none; overflow: clip; }
-.book-text { font-size: calc(var(--fs-lg) * var(--book-scale)); line-height: 1.65; overflow-wrap: break-word; }
+.book-text { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-size: calc(var(--book-size) * var(--text-scale)); line-height: 1.65; overflow-wrap: break-word; }
+/* the look is the articles' too (modules/readerLook.js) */
+.book-reader[data-face="sans"] .book-text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.book-reader[data-face="easy"] .book-text { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.book-reader[data-face="hanken"] .book-text { font-family: var(--font-ui); }
+.book-reader[data-spacing="tight"] .book-text { line-height: 1.45; }
+.book-reader[data-spacing="airy"] .book-text { line-height: 1.95; }
 .book-reader[data-mode="pages"] .book-text { column-fill: auto; orphans: 2; widows: 2; }
 .book-reader[data-mode="pages"] .book-text :is(h1, h2, h3, h4) { break-after: avoid; }
 .book-text > :first-child > :first-child { margin-top: 0; }
@@ -5010,8 +5038,15 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-reader .book-entry:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-inset); }
 .book-entry-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .book-entry-where { color: var(--text-muted); font-size: var(--fs-sm); }
-.book-menu { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; z-index: 1; display: flex; flex-direction: column; gap: 8px; min-width: 200px; padding: 12px; background: var(--bg-page); border: 1px solid var(--outline-soft); border-radius: var(--radius-sm); box-shadow: var(--elevation-2); }
+.book-menu { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; z-index: 1; display: flex; flex-direction: column; gap: 8px; min-width: 260px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); overflow-y: auto; padding: 12px; background: var(--bg-page); border: 1px solid var(--outline-soft); border-radius: var(--radius-sm); box-shadow: var(--elevation-2); }
 .book-menu-row { display: flex; gap: 8px; }
+/* a page colour the reader chose stands in every theme: the reader's own tokens take the places of the app's */
+.book-reader[data-ground="paper"] { color-scheme: light; --bg-page: var(--reader-paper-bg); --text-primary: var(--reader-paper-text); --text-muted: var(--reader-paper-muted); --outline-soft: var(--reader-paper-line); --accent: var(--reader-paper-accent); --accent-subtle: var(--reader-paper-mark); --glass-card: var(--reader-paper-bg); --glass-border: var(--reader-paper-line); }
+.book-reader[data-ground="paper"] .button-primary { background: var(--reader-paper-accent); color: var(--reader-paper-on-accent); box-shadow: none; }
+.book-reader[data-ground="white"] { color-scheme: light; --bg-page: var(--reader-white-bg); --text-primary: var(--reader-white-text); --text-muted: var(--reader-white-muted); --outline-soft: var(--reader-white-line); --accent: var(--reader-white-accent); --accent-subtle: var(--reader-white-mark); --glass-card: var(--reader-white-bg); --glass-border: var(--reader-white-line); }
+.book-reader[data-ground="white"] .button-primary { background: var(--reader-white-accent); color: var(--reader-white-on-accent); box-shadow: none; }
+.book-reader[data-ground="dark"] { color-scheme: dark; --bg-page: var(--reader-dark-bg); --text-primary: var(--reader-dark-text); --text-muted: var(--reader-dark-muted); --outline-soft: var(--reader-dark-line); --accent: var(--reader-dark-accent); --accent-subtle: var(--reader-dark-mark); --glass-card: var(--reader-dark-bg); --glass-border: var(--reader-dark-line); }
+.book-reader[data-ground="dark"] .button-primary { background: var(--reader-dark-accent); color: var(--reader-dark-on-accent); box-shadow: none; }
 .book-reader .book-menu button { flex: 1; width: auto; margin: 0; }
 .book-reader .book-menu button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .book-reader .book-menu .book-smaller { font-size: var(--fs-sm); }

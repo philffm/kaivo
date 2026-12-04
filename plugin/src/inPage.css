@@ -337,6 +337,28 @@
   --rsvp-pivot: var(--accent); /* Speed reader: the letter the eye anchors on (≥ 3:1 on the reader background). */
   --rsvp-bg: var(--surface-sheet); /* Speed reader: the reader card. */
   --rsvp-context-bg: var(--surface-row); /* Speed reader: the sentence or paragraph shown around the word. */
+  /* component · reader */
+  --reader-paper-bg: #f4ecd8; /* Reading page ‘paper’ chosen by the reader: bg. */
+  --reader-paper-text: #3b3226; /* Reading page ‘paper’ chosen by the reader: text. */
+  --reader-paper-muted: #665943; /* Reading page ‘paper’ chosen by the reader: muted. */
+  --reader-paper-line: #ddd0b3; /* Reading page ‘paper’ chosen by the reader: line. */
+  --reader-paper-accent: #8a4b08; /* Reading page ‘paper’ chosen by the reader: accent. */
+  --reader-paper-on-accent: #ffffff; /* Reading page ‘paper’ chosen by the reader: on-accent. */
+  --reader-paper-mark: #ead7a0; /* Reading page ‘paper’ chosen by the reader: mark. */
+  --reader-white-bg: #ffffff; /* Reading page ‘white’ chosen by the reader: bg. */
+  --reader-white-text: #111111; /* Reading page ‘white’ chosen by the reader: text. */
+  --reader-white-muted: #545454; /* Reading page ‘white’ chosen by the reader: muted. */
+  --reader-white-line: #e2e2e2; /* Reading page ‘white’ chosen by the reader: line. */
+  --reader-white-accent: #1a1917; /* Reading page ‘white’ chosen by the reader: accent. */
+  --reader-white-on-accent: #ffffff; /* Reading page ‘white’ chosen by the reader: on-accent. */
+  --reader-white-mark: #fff2a8; /* Reading page ‘white’ chosen by the reader: mark. */
+  --reader-dark-bg: #121212; /* Reading page ‘dark’ chosen by the reader: bg. */
+  --reader-dark-text: #e6e6e6; /* Reading page ‘dark’ chosen by the reader: text. */
+  --reader-dark-muted: #a8a8a8; /* Reading page ‘dark’ chosen by the reader: muted. */
+  --reader-dark-line: #333333; /* Reading page ‘dark’ chosen by the reader: line. */
+  --reader-dark-accent: #e6e6e6; /* Reading page ‘dark’ chosen by the reader: accent. */
+  --reader-dark-on-accent: #121212; /* Reading page ‘dark’ chosen by the reader: on-accent. */
+  --reader-dark-mark: #4a4000; /* Reading page ‘dark’ chosen by the reader: mark. */
 }
 /* colour schemes: Settings › Appearance › Color scheme (data-scheme: aish, kaivo, viola, valencia). Brand schemes emit only the colours that differ from this build's brand; they come right after the light block so the dark blocks below still win. Design (data-design: postil, contrast) and brightness (data-theme: light, dark) are separate axes. */
 :host([data-scheme='aish']) {

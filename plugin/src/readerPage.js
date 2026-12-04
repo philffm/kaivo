@@ -17,17 +17,15 @@ import { bp } from './modules/breakpoints.js';
 import { createHighlightStore } from './modules/highlightStore.js';
 import { createReaderHighlights, selectionIn, paintAll } from './modules/readerHighlights.js';
 import { blockAtTop, placeOfBlock, blockOfPlace } from './modules/readerBookmark.js';
+import { SIZES, cleanLook, themeOfGround } from './modules/readerLook.js';
 import { createAppDock } from './modules/appDock.js';
 import { isKeptOpen, keepOpen } from './modules/foldState.js';
 import { openExternalPalette, bindPaletteKey } from './modules/paletteExternal.js';
 import { browserBookmarksPossible, ensureBookmarksAccess, saveBrowserBookmark, hasBrowserBookmark } from './modules/browserBookmark.js';
 
-const PREFS_KEY = 'reader:prefs';
-const SIZES = [15, 17, 19, 21, 24, 28];
-const DEFAULTS = { size: 2, font: 'serif', theme: 'auto' };
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
-let prefs = { ...DEFAULTS };
+let prefs = cleanLook(null);
 let appTheme = '';       // the app's own theme setting (Settings › Appearance): what "Auto" follows
 let raw = null;          // the stored article as it is (the display copy carries the pinned questions)
 
@@ -38,18 +36,22 @@ const clean = (html) => {
 };
 
 function applyPrefs() {
-  prefs.size = Math.min(SIZES.length - 1, Math.max(0, Number(prefs.size) || 0));
+  const theme = themeOfGround(prefs.ground);
   root.style.setProperty('--rp-size', SIZES[prefs.size] + 'px');
   root.style.setProperty('--rp-width', prefs.size >= 4 ? '46rem' : '40rem');
   // the plugin's tokens switch on data-theme: Light/Sepia are light, Dark is dark, Auto leaves it to the app setting / the system
-  const tk = prefs.theme === 'dark' ? 'dark' : (prefs.theme === 'light' || prefs.theme === 'sepia') ? 'light' : appTheme;
+  const tk = theme === 'dark' ? 'dark' : (theme === 'light' || theme === 'sepia') ? 'light' : appTheme;
   if (tk) root.setAttribute('data-theme', tk); else root.removeAttribute('data-theme');
-  root.dataset.rpFont = prefs.font; root.dataset.rpTheme = prefs.theme;
-  document.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === prefs.font)));
-  document.querySelectorAll('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === prefs.theme)));
+  root.dataset.rpFont = prefs.face; root.dataset.rpTheme = theme; root.dataset.rpSpacing = prefs.spacing;
+  document.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === prefs.face)));
+  document.querySelectorAll('[data-spacing]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.spacing === prefs.spacing)));
+  document.querySelectorAll('button[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
   $('rpSmaller').disabled = prefs.size === 0; $('rpLarger').disabled = prefs.size === SIZES.length - 1;
 }
-const setPref = (patch) => { prefs = { ...prefs, ...patch }; applyPrefs(); try { chrome.storage.local.set({ [PREFS_KEY]: prefs }); } catch (_) { /* optional */ } };
+const setPref = (patch) => {
+  const size = patch.size === undefined ? prefs.size : Math.min(SIZES.length - 1, Math.max(0, patch.size));
+  prefs = { ...prefs, ...patch, size }; applyPrefs(); try { chrome.storage.local.set({ [SK.readerLook]: prefs }); } catch (_) { /* optional */ }
+};
 
 // Toolbar buttons are icon + a label that is only shown where there is room: the full text is the tooltip and the accessible name
 function setText(btn, full, shown) {
@@ -72,7 +74,10 @@ function wireMenus() {
 function labelControls() {
   $('rpSmaller').setAttribute('aria-label', T('Smaller text')); $('rpLarger').setAttribute('aria-label', T('Larger text'));
   $('rpFontGroup').setAttribute('aria-label', T('Font')); $('rpThemeGroup').setAttribute('aria-label', T('Theme'));
-  const names = { serif: T('Serif font'), sans: T('Sans-serif font') };
+  const names = { serif: T('Serif font'), sans: T('Sans-serif font'), easy: T('Easy to read') };
+  $('rpSpacingGroup').setAttribute('aria-label', T('Line spacing'));
+  const gaps = { tight: T('Tight'), normal: T('Normal'), airy: T('Airy') };
+  document.querySelectorAll('[data-spacing]').forEach(b => { b.textContent = gaps[b.dataset.spacing]; });
   document.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-label', names[b.dataset.font]));
   const th = { auto: T('Auto'), light: T('Light'), sepia: T('Sepia'), dark: T('Dark') };
   document.querySelectorAll('button[data-theme]').forEach(b => { b.textContent = th[b.dataset.theme]; });
@@ -95,8 +100,9 @@ function wireControls() {
   $('rpLarger').addEventListener('click', () => setPref({ size: prefs.size + 1 }));
   $('rpPrint').addEventListener('click', () => window.print());
   $('rpClose').addEventListener('click', () => window.open(chrome.runtime.getURL('home.html'), '_self'));   // leaving the article leads home, in this tab
-  document.querySelectorAll('[data-font]').forEach(b => b.addEventListener('click', () => setPref({ font: b.dataset.font })));
-  document.querySelectorAll('button[data-theme]').forEach(b => b.addEventListener('click', () => setPref({ theme: b.dataset.theme })));
+  document.querySelectorAll('[data-font]').forEach(b => b.addEventListener('click', () => setPref({ face: b.dataset.font })));
+  document.querySelectorAll('[data-spacing]').forEach(b => b.addEventListener('click', () => setPref({ spacing: b.dataset.spacing })));
+  document.querySelectorAll('button[data-theme]').forEach(b => b.addEventListener('click', () => setPref({ ground: cleanLook({ theme: b.dataset.theme }).ground })));
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
     if (e.key === '+' || e.key === '=') setPref({ size: prefs.size + 1 });
@@ -498,7 +504,7 @@ async function wireListen() {
 // ── The app beside the text: popup.html docked on the right, the page makes room, the edge is draggable ──
 // On a window narrower than the "split" breakpoint there is no room for both: the app floats over the text instead.
 function wireApp() {
-  createAppDock({ button: $('rpApp'), labels: { open: T('App'), openFull: T('Open app'), close: T('Close'), closeFull: T('Close app') }, getWidth: () => prefs.dock, saveWidth: (w) => { prefs.dock = w; try { chrome.storage.local.set({ [PREFS_KEY]: prefs }); } catch (_) { /* optional */ } } });
+  createAppDock({ button: $('rpApp'), labels: { open: T('App'), openFull: T('Open app'), close: T('Close'), closeFull: T('Close app') }, getWidth: () => prefs.dock, saveWidth: (w) => { prefs.dock = w; try { chrome.storage.local.set({ [SK.readerLook]: prefs }); } catch (_) { /* optional */ } } });
 }
 
 // Ask about this article: a row with the same question box as the article view's Ask section (modules/articleAsk.js).
@@ -553,8 +559,8 @@ function wirePalette() {
 
 async function init() {
   let cfg = {};
-  try { cfg = await chrome.storage.local.get(PREFS_KEY); } catch (_) { /* defaults */ }
-  prefs = { ...DEFAULTS, ...(cfg[PREFS_KEY] || {}) };
+  try { cfg = await chrome.storage.local.get([SK.readerLook, SK.bookPlaces]); } catch (_) { /* defaults */ }
+  prefs = cleanLook(cfg[SK.readerLook], cfg[SK.bookPlaces]?._view);
   ({ appTheme } = await bootPage());
   labelControls(); wireControls(); wireMenus(); applyPrefs();
   wirePalette();

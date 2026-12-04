@@ -25,7 +25,7 @@ assert(d.querySelector('.rp-content mark'), 'highlight marked in the text');
 assert(d.querySelector('.rp-toc'), 'contents for 3+ headings');
 d.getElementById('rpLarger').click(); d.querySelector('[data-theme="dark"]').click();
 assert.equal(d.documentElement.dataset.rpTheme, 'dark');
-assert.equal(store['reader:prefs'].size, 3); assert.equal(store['reader:prefs'].theme, 'dark');
+assert.equal(store['reader:prefs'].size, 3); assert.equal(store['reader:prefs'].ground, 'dark');
 // the summary is a row that folds open above the text; Ask is the next one
 assert(!d.querySelector('[data-view]'), 'no view switch any more');
 const sumHead = d.querySelector('.rp-summary .rp-fold-head'), sumBody = d.getElementById('rpSumBody');
