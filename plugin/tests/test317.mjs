@@ -69,3 +69,17 @@ q('button[data-field="ground"][data-value="paper"]').click(); q('button[data-fie
 assert.deepEqual([q('.book-reader').dataset.ground, q('.book-reader').dataset.face, kept['reader:prefs'].ground, kept['reader:prefs'].face], ['paper', 'easy', 'paper', 'easy']);
 assert.equal(q('button[data-field="ground"][data-value="paper"]').getAttribute('aria-pressed'), 'true');
 assert(!('_view' in kept['books:places']));
+
+// what the reader chose before the look was shared stays chosen after places are kept without it
+{
+    const old = { 'books:places': { _view: { mode: 'scroll', size: 1 } }, 'reader:prefs': { size: 3, face: 'serif' } };
+    const st = { get: (d, cb) => cb({ ...d, ...old }), set: (o) => Object.assign(old, o) };
+    for (const time of ['first', 'second']) {
+        let gone = false;
+        await openBookReader({ id: 'y', title: 'Wells', authors: [] }, async () => epub, { storage: st, highlights: { forPage: async () => [], apply: async () => ({ removed: [] }) }, onClose: () => { gone = true; } });
+        const view = w.document.querySelector('.book-reader');
+        assert.equal(view.dataset.mode, 'scroll', time + ' opening keeps the old choice');
+        press('Escape'); await later();
+        assert(gone, 'closed'); assert.equal(old['books:places']._view, undefined); assert.equal(old['reader:prefs'].mode, 'scroll');
+    }
+}

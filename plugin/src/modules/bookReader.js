@@ -75,6 +75,8 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     const kept = await places();
     // the look is shared with the articles; what the book reader kept beside its places before counts until one is stored
     const prefs = cleanLook(await read(SK.readerLook), kept[VIEW], ladder);
+    // taken into the look at once: keeping a place drops the old record
+    if (kept[VIEW]) storage.set({ [SK.readerLook]: { ...prefs } });
     const titleOf = (i) => chapters[i].title || T('Chapter {n}', { n: i + 1 });
     const lengths = chapters.map((c) => c.body.textContent.length), whole = lengths.reduce((a, b) => a + b, 0) || 1;
 
