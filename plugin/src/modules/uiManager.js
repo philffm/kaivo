@@ -160,11 +160,15 @@ class UIManager {
         // Force reflow
         void document.body.offsetHeight;
 
+        // on an iPhone (Safari's sheet) the slide is shorter and a screen fills while it comes in: waiting for the end read as slow
+        const phone = document.documentElement.dataset.compact === '1';
+        const slide = phone ? '0.25s' : '0.35s', fill = phone ? 30 : 350;
+
         // Phase 2: Animate to final positions (with transition)
         this.screenOrder.forEach((name, i) => {
             const el = this.screens[name];
             if (!el) return;
-            el.style.transition = 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
+            el.style.transition = `transform ${slide} cubic-bezier(0.4, 0, 0.2, 1)`;
             if (i === targetIdx) {
                 el.style.transform = 'translateX(0)';
             } else {
@@ -174,7 +178,7 @@ class UIManager {
 
         this._currentScreenIdx = targetIdx;
 
-        // Side effects per screen (delayed to let animation play)
+        // Side effects per screen (after the slide; on a phone right after it has begun)
         if (screenName === 'history') {
             const since = Date.now();   // a Graph/Analytics view opened during the animation stays open
             setTimeout(async () => {
@@ -184,13 +188,13 @@ class UIManager {
                 } catch (e) {
                     // Ignore if extension context was invalidated (popup closed)
                 }
-            }, 350);
+            }, fill);
         }
 
         if (screenName === 'notes') {
             setTimeout(async () => {
                 try { const { onNotesScreenShown } = await import('./notesView.js'); onNotesScreenShown(); } catch (e) { /* the popup was closed */ }
-            }, 350);
+            }, fill);
         }
 
         if (screenName === 'feeds') {
@@ -201,7 +205,7 @@ class UIManager {
                 } catch (e) {
                     // Ignore if extension context was invalidated (popup closed)
                 }
-            }, 350);
+            }, fill);
         }
 
         // Re-poll account status whenever the user opens the Settings screen,
@@ -215,7 +219,7 @@ class UIManager {
                 } catch (e) {
                     // Ignore if extension context was invalidated (popup closed)
                 }
-            }, 350);
+            }, fill);
         }
     }
 
