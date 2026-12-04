@@ -1,0 +1,44 @@
+# Books in the library (EPUB) — format v1, in progress
+
+Books are not articles: a library record is held on every device, encrypted and synced whole, and the cloud takes files of
+up to 16 MB. So a book is two things.
+
+| Part | Where | Size |
+| --- | --- | --- |
+| Book card: title, authors, language, size, added, cover thumbnail, briefing | cloud `b/<name>.card`, encrypted | about 20–30 KB |
+| The EPUB itself | cloud `b/<name>.epub`, encrypted | as it is, up to 15 MB |
+
+**Not a sync record.** Engines that exist today (extension, KOReader, and the apps already shipped) accept only
+`article`, `hl`, `coll`, `note` below `r/`; any other type is reported as "not a record" on every sync. Both engines list
+only `r/`, so a folder of its own (`b/`) is invisible to them. `<name>` is an HMAC of the fingerprint, as record names are,
+so the server learns nothing about which book it is.
+
+- `<fingerprint>` is KOReader's `partialMD5` of the file: highlights a reader sends from "other books" carry the same id.
+- A device keeps the cards; it fetches the EPUB when the book is opened or briefed there, and keeps no other copy.
+- Only with an active cloud sync. Locked (DRM) books are refused. The place used and left is shown.
+- Deleting a book deletes both files.
+
+## Briefing and quotes without sending the book
+
+A whole book costs far too many tokens. The briefing asks the model for what it already knows, from title, authors and
+language only: what the book argues, its main ideas, who it is for, and a few well-known quotes.
+
+- The model may say it does not know the book; then nothing is made up, and the offer is to brief from the table of
+  contents and the opening pages instead (small, shown as such, with the size before sending).
+- Only when asked for, with a button that names the provider: title and author already tell it what is being read.
+- Models misquote. Every quote is searched for in the EPUB on this device (fetched again if needed; matched with
+  `content/anchor.js`): found → shown with its chapter and usable as a highlight; not found → shown as "not found in your
+  copy" (translated editions will often miss).
+- The briefing is stored on the book card: made once, not on every device.
+- The briefing says that it comes from the model's knowledge, not from reading this copy.
+- Nothing of the book's text leaves the device unless one of these fallbacks is chosen.
+
+## State
+
+1. Done: reading an EPUB (`plugin/src/modules/epubBook.js`; listed in `knip.json` entry until the library imports it).
+2. Open: book cards and EPUBs in `b/` through the cloud client, encrypted like the library. To confirm on the server:
+   it accepts that path, and 15 MB plus encryption stays under its 16 MB limit.
+3. Open: "Add book" in the Library, cover thumbnail, quota, delete.
+4. Open: briefing from title and authors; text of the chapters in `epubBook.js` and the local check of quotes.
+5. Open: KOReader download; later iOS.
+6. To check with a Kindle mounted: `bookFingerprint` equals `partial_md5_checksum` in a book's `.sdr/metadata.epub.lua`.
