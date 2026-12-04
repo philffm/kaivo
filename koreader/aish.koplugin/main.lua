@@ -110,11 +110,16 @@ function AISH:init()
     self.data_dir = DataStorage:getDataDir() .. "/aish"
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
+    if not shared.desk_offered then
+        shared.desk_offered = true   -- once per start of KOReader
+        UIManager:scheduleIn(1, function() self:deskAtStart() end)
+    end
 end
 
 function AISH:onDispatcherRegisterActions()
     Dispatcher:registerAction("aish_sync", { category = "none", event = "AishSync", title = _("Kaivo: sync library"), general = true })
     Dispatcher:registerAction("aish_newest", { category = "none", event = "AishOpenNewest", title = _("Kaivo: open newest unread"), general = true })
+    Dispatcher:registerAction("aish_desk", { category = "none", event = "AishShowDesk", title = _("Kaivo: writing desk"), general = true })
     Dispatcher:registerAction("aish_inbox", { category = "none", event = "AishShowInbox", title = _("Kaivo: show Inbox"), general = true })
 end
 
@@ -238,6 +243,18 @@ function AISH:addToMainMenu(menu_items)
                 text = _("Go to Kaivo folder"),
                 enabled_func = function() return lfs.attributes(self:outDir(), "mode") == "directory" end,
                 callback = function() self:goToFolder() end,
+            },
+            {
+                text = _("Writing desk"),
+                enabled_func = function() return self:isConnected() end,
+                callback = function() self:onAishShowDesk() end,
+            },
+            {
+                text = _("Writing desk at start"),
+                help_text = _("Opens the writing desk when KOReader starts. “Close” on the desk leads to KOReader as usual."),
+                enabled_func = function() return self:isConnected() end,
+                checked_func = function() return self.settings:isTrue("desk_at_start") end,
+                callback = function() self.settings:saveSetting("desk_at_start", not self.settings:isTrue("desk_at_start")); self:save() end,
             },
             {
                 text = _("Drafts"),
@@ -575,6 +592,72 @@ function AISH:draftEntries()
     return entries
 end
 
+-- ── the writing desk (aishlib/desk.lua, deskview.lua) ───────────────────────
+local AUTOSAVE_S = 2.5
+function AISH:deskModel()
+    local D = require("aishlib.desk")
+    local lib = self:library()
+    local list = self:drafts(lib).list()
+    local words, streak = D.stats(self.settings:readSetting("writing"), os.date("%Y-%m-%d"))
+    local latest = list[1]
+    local inDraft = latest and D.words(self:drafts(lib).read(latest.id)) or 0
+    local part = D.partOfDay(tonumber(os.date("%H")))
+    local battery
+    pcall(function() battery = require("device"):getPowerDevice():getCapacity() .. " %" end)
+    local unread = self:newestUnread()
+    return {
+        date = os.date("%a %d %B"), battery = battery,
+        greeting = part == "morning" and _("Good morning.") or part == "day" and _("Good day.") or _("Good evening."),
+        stats = { { tostring(words), _("words today") }, { tostring(streak), _("days in a row") }, { tostring(inDraft), _("in the draft") } },
+        draft = latest and { id = latest.id, title = latest.title, line = T(_("%1 words"), inDraft) } or nil,
+        quote = D.quote(lib, math.random),
+        reading = unread and (unread:match("([^/]+)$"):gsub("%.%w+$", ""):gsub("%s*%[%w+%]$", "")) or nil,
+    }
+end
+
+function AISH:onAishShowDesk()
+    if not self:isConnected() then notify(_("Connect the Kaivo library first."), 3); return true end
+    if self:isLocked() then notify(_("Unlock the Kaivo library first (Kaivo menu)."), 3); return true end
+    local ok, err = pcall(function()
+        local o = self:deskModel()
+        local back = function() self:onAishShowDesk() end
+        o.new = function() self:editDraft(nil, nil, back) end
+        o.resume = function() self:editDraft(o.draft.id, nil, back) end
+        o.drafts = function() self:showDraftList() end
+        o.read = function() self:onAishOpenNewest() end
+        o.sync = function() self:syncNow() end
+        require("aishlib.deskview").show(o)
+    end)
+    if not ok then logger.err("Kaivo: writing desk failed", err); notify(_("The writing desk could not be opened."), 3) end
+    return true
+end
+
+--- The desk at start, when asked for. A desk that took KOReader down with it must not do so at every start: a mark is
+--- set before showing and taken away a few seconds later; found at the next start, the setting is switched off.
+function AISH:deskAtStart()
+    if not self.settings:isTrue("desk_at_start") or not self:isConnected() or self:isLocked() then return end
+    if self.settings:isTrue("desk_starting") then
+        self.settings:saveSetting("desk_at_start", false); self.settings:delSetting("desk_starting"); self:save()
+        notify(_("The writing desk was not opened: KOReader did not get through it last time. “Writing desk at start” is off."), 6)
+        return
+    end
+    self.settings:saveSetting("desk_starting", true); self:save()
+    self:onAishShowDesk()
+    UIManager:scheduleIn(6, function() self.settings:delSetting("desk_starting"); self:save() end)
+end
+
+function AISH:showDraftList()
+    local Menu = require("ui/widget/menu")
+    local menu, chosen
+    local items = {}
+    for __, d in ipairs(self:drafts(self:library()).list()) do
+        items[#items + 1] = { text = d.title, callback = function() chosen = true; UIManager:close(menu); self:editDraft(d.id, nil, function() self:showDraftList() end) end }
+    end
+    menu = Menu:new{ title = _("Drafts"), item_table = items, covers_fullscreen = true, is_borderless = true, is_popout = false,
+        close_callback = function() UIManager:close(menu); if not chosen then self:onAishShowDesk() end end }
+    UIManager:show(menu)
+end
+
 local function refreshDrafts(self, touchmenu)
     if not (touchmenu and touchmenu.updateItems) then return end
     touchmenu.item_table = self:draftEntries()
@@ -585,31 +668,62 @@ end
 function AISH:saveDraft(id, text)
     assert(not shared.syncing, "a sync is running")   -- the two would write over each other's list of changes
     local lib = self:library()
+    local D = require("aishlib.desk")
+    local before = id and D.words(self:drafts(lib).read(id)) or 0
     id = self:drafts(lib).write(id, text)
     lib.flush()
+    self.settings:saveSetting("writing", D.count(self.settings:readSetting("writing"), os.date("%Y-%m-%d"), D.words(text) - before))
     self.settings:saveSetting("pending", lib.pendingCount()); self:save()
     return id
 end
 
-function AISH:editDraft(id, touchmenu)
+function AISH:editDraft(id, touchmenu, after)
     if shared.syncing then notify(_("Wait until the sync has finished."), 3); return end
+    local D = require("aishlib.desk")
     local text = id and self:drafts(self:library()).read(id) or ""
-    local dialog
+    local dialog, tick
+    local saved_text, seen = text, text
     shared.editing_draft = id or "new"   -- no sync while the editor is open
+    local function heading(s, saved) return T(saved and _("%1 words · saved") or _("%1 words"), D.words(s)) end
+    local function save(content)
+        local ok, res = pcall(function() return self:saveDraft(id, content) end)
+        if not ok then logger.err("Kaivo: draft not saved", res); return false end
+        id, saved_text = res, content; shared.editing_draft = id
+        return true
+    end
+    -- saved by itself once the typing pauses: two looks in a row with the same, unsaved text
+    tick = function()
+        local now = dialog:getInputText()
+        if now == seen and now ~= saved_text and now:match("%S") and save(now) then
+            if dialog._input_widget then dialog._input_widget.is_text_edited = false end
+            if dialog._buttons_edit_callback then dialog._buttons_edit_callback(false) end
+        end
+        if now ~= seen or dialog.shown_words ~= heading(now, now == saved_text) then
+            dialog.shown_words = heading(now, now == saved_text)
+            if dialog.title_bar then dialog.title_bar:setTitle(dialog.shown_words) end
+        end
+        seen = now
+        UIManager:scheduleIn(AUTOSAVE_S, tick)
+    end
     dialog = InputDialog:new{
-        title = _("Draft"),
+        title = heading(text, id ~= nil),
         input = text,
+        input_face = require("ui/font"):getFace("NotoSerif-Regular.ttf", 22),
         fullscreen = true, condensed = true, allow_newline = true, cursor_at_end = true, add_nav_bar = true,
         save_callback = function(content)
-            local ok, saved = pcall(function() return self:saveDraft(id, content) end)
-            if not ok then logger.err("Kaivo: draft not saved", saved); return false, _("The draft could not be saved.") end
-            id = saved; shared.editing_draft = id
+            if not save(content) then return false, _("The draft could not be saved.") end
             return true, _("Draft saved.")
         end,
-        close_callback = function() shared.editing_draft = nil; refreshDrafts(self, touchmenu) end,
+        close_callback = function()
+            UIManager:unschedule(tick)
+            shared.editing_draft = nil
+            refreshDrafts(self, touchmenu)
+            if after then after() end
+        end,
     }
     UIManager:show(dialog)
     dialog:onShowKeyboard()
+    UIManager:scheduleIn(AUTOSAVE_S, tick)
 end
 
 function AISH:deleteDraft(d, touchmenu)

@@ -41,7 +41,7 @@ mod("docsettings", { updateLocation = function() end,
         return { readSetting = function(_, k) return d[k] end, saveSetting = function(_, k, v) d[k] = v end, flush = saveSidecars } end })
 mod("ui/event", { new = function(_, name, args) return { name = name, args = args } end })
 mod("ui/widget/infomessage", widget("info")); mod("ui/widget/inputdialog", widget("input")); mod("ui/widget/confirmbox", widget("confirm"))
-mod("ui/widget/textviewer", widget("viewer")); local wrapped = false   -- as KOReader's: true inside wrap (a sync wraps itself once)
+mod("ui/widget/textviewer", widget("viewer")); mod("ui/font", { getFace = function() return {} end }); local wrapped = false   -- as KOReader's: true inside wrap (a sync wraps itself once)
 mod("ui/trapper", { wrap = function(_, f) local was = wrapped; wrapped = true; f(); wrapped = was; return true end, isWrapped = function() return wrapped end,
     info = function() return true end, setPausedText = function() end, reset = function() end }); mod("ui/widget/multiinputdialog", widget("multi")); mod("luasettings", LuaSettings); mod("ui/widget/qrmessage", widget("qr"))
 -- pressing a button of the last dialog that has it, with what was typed
@@ -63,7 +63,8 @@ local function press(label, input)
 end
 mod("ui/network/manager", { runWhenOnline = function(_, cb) cb() end, isOnline = function() return true end })
 mod("ui/uimanager", { show = function(_, w) shown[#shown + 1] = w end, close = function() end, forceRePaint = function() end,
-    nextTick = function(_, cb) cb() end, scheduleIn = function(_, _t, cb) cb() end, setDirty = function() end })
+    nextTick = function(_, cb) cb() end, scheduleIn = function(_, t, cb) if t == 2.5 then return end; cb() end,   -- 2.5: the editor's autosave, which never ends by itself
+    unschedule = function() end, setDirty = function() end })
 mod("ui/widget/container/widgetcontainer", { extend = function(_, o) o.__index = o; return setmetatable(o, {}) end })
 mod("ffi/util", { template = function(s, ...) local a = { ... }; return (s:gsub("%%(%d)", function(i) return tostring(a[tonumber(i)]) end)) end,
     realpath = function(p) return p end, purgeDir = function(d) os.execute("rm -rf '" .. d .. "'") end })
@@ -247,16 +248,16 @@ if phase == "plugin2" then
     os.exit(0)
 end
 local function entries() return menu.aish_library.sub_item_table_func() end
-assert(menu.aish_library and #entries() == 22, "menu")
-assert(entries()[6].text_func() == "Not connected")
+assert(menu.aish_library and #entries() == 24, "menu")
+assert(entries()[8].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 fsu.write(home .. "/aish-library.txt", "Here is my code:\naish-library://v1?k=webdav&u=" .. enc(os.getenv("AISH_URL")) .. "&n=phil&p=" .. enc("app pass/ü") .. "&r=" .. enc("My Library") .. "&w=" .. enc("orbit lemon tunnel paper river cloud") .. "\n")
-assert(#entries() == 23 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
+assert(#entries() == 25 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
 assert(fsu.exists(home .. "/aish-library.txt"), "looking for it removes nothing")
 local offered = entries()
 offered[1].callback()
-assert(#offered == 22 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
+assert(#offered == 24 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
 assert(last.kind == "info" and last.text:find("Kaivo library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
@@ -285,8 +286,23 @@ plugin:onAishOpenNewest()
 assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true), "newest unread opened")
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
-assert(entries()[6].text_func():find("2 articles"), "status line")
-assert(#entries() == 22, "connected: no offer for a code file")
+assert(entries()[8].text_func():find("2 articles"), "status line")
+assert(#entries() == 24, "connected: no offer for a code file")
+-- the writing desk: its numbers and actions (the widgets themselves are KOReader's)
+local desk
+package.loaded["aishlib.deskview"] = { show = function(o) desk = o end }
+plugin:onAishShowDesk()
+assert(desk and desk.greeting and #desk.stats == 3 and desk.new and desk.sync, "the writing desk gets its model")
+local before = #shown
+desk.new()
+assert(#shown == before + 1 and shown[#shown].kind == "input" and shown[#shown].title == "0 words", "New opens an empty draft: " .. tostring(shown[#shown].title))
+shown[#shown].close_callback()
+-- at start: only when asked for, and never twice into a start that did not come through
+desk = nil; plugin:deskAtStart(); assert(not desk, "off by default")
+plugin.settings:saveSetting("desk_at_start", true); plugin:deskAtStart()
+assert(desk and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
+desk = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
+assert(not desk and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}
