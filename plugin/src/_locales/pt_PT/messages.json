@@ -8515,5 +8515,8 @@
   },
   "f_the_model_named_no_quotes_fr_e005": {
     "message": "O modelo não citou nenhuma frase deste livro."
+  },
+  "f_similar_passage_in_your_copy_d775": {
+    "message": "Passagem semelhante no seu exemplar"
   }
 }

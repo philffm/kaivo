@@ -8515,5 +8515,8 @@
   },
   "f_the_model_named_no_quotes_fr_e005": {
     "message": "モデルはこの本の引用を挙げませんでした。"
+  },
+  "f_similar_passage_in_your_copy_d775": {
+    "message": "お手元の版の似た箇所"
   }
 }

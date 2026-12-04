@@ -40,7 +40,7 @@ language only: what the book argues, its main ideas, who it is for, and a few we
    server that it accepts that path, and that 15 MB plus encryption stays under its 16 MB limit.
 3. Done: shelf above the Library list, "Add book", cover, download, delete, drop anywhere (`bookShelf.js`). Open: show the
    space used and left.
-4. Done: briefing from title and authors (`bookBrief.js`, `bookBriefView.js`), chapters in `epubBook.js`, quotes checked on
+4. Done: briefing from title and authors (`bookBrief.js`, `bookBriefView.js`), chapters in `epubBook.js`, quotes checked (also near matches, marked as such) on
    the device; a found quote can be saved as a highlight of the book (id `bb_…`; it shows in Notes, it is not sent into the
    book on a reader). A model that does not know the book says so. Not built: the fallback from contents and opening pages.
 5. Done: KOReader (`aishlib/shelf.lua`): a sync that is asked for puts new books into the folder `Kaivo Books`, beside the

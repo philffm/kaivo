@@ -8497,5 +8497,8 @@
   },
   "f_the_model_named_no_quotes_fr_e005": {
     "message": "모델이 이 책의 인용문을 제시하지 않았습니다."
+  },
+  "f_similar_passage_in_your_copy_d775": {
+    "message": "내 책의 비슷한 구절"
   }
 }

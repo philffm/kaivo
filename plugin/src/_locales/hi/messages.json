@@ -8515,5 +8515,8 @@
   },
   "f_the_model_named_no_quotes_fr_e005": {
     "message": "मॉडल ने इस किताब से कोई उद्धरण नहीं बताया।"
+  },
+  "f_similar_passage_in_your_copy_d775": {
+    "message": "आपकी प्रति में मिलता-जुलता अंश"
   }
 }

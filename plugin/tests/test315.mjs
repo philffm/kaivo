@@ -39,6 +39,18 @@ assert(q[0].sel.exact && q[0].sel.prefix, 'anchored like a highlight of a page')
 assert.deepEqual([q[1].found, q[1].chapter], [true, 'The second well']); assert(q[1].text.endsWith('worth a great deal to anyone.'), 'the book’s wording, not the model’s: ' + q[1].text);
 assert.equal(q[2].found, false); assert.equal(q[3].found, false, 'a short line in two chapters is no one passage');
 
+assert(q[1].close && !q[0].close, 'a differing wording is marked');
+const loose = checkQuotes(chapters, [
+    'Yet water which is never drawn goes stale, in the dark of a well!',
+    'The thirst a bucket ends is worth a great deal, and it costs little.',
+    'Water is a thing that the dark never lets anyone draw from a stale sea.',
+]);
+assert.deepEqual([loose[0].found, loose[0].close, loose[0].text], [true, true, 'Water that is never drawn goes stale in the dark of the well.'], 'other first words, other commas: the book’s sentence');
+assert.equal(loose[2].found, false, 'the same words in another order are another sentence');
+assert(!loose[1].found || loose[1].text.startsWith('A bucket'), 'never a passage that is not the one');
+const de = parser.parseFromString('<html xmlns="http://www.w3.org/1999/xhtml"><body><p>Er wu\u00adßte, daß das Dorf nie wieder so still sein würde.</p></body></html>', 'application/xhtml+xml').getElementsByTagName('body')[0];
+const [old] = checkQuotes([{ title: 'Eins', body: de }], ['Er wusste, dass das Dorf nie wieder so still sein würde.']);
+assert(old.found && old.close && old.text.includes('Dorf'), 'old spelling and soft hyphens');
 const card = { id: 'ab'.repeat(16), title: 'Wells', authors: ['Ada Quell', 'B. Rope'], language: 'de', cover: 'x' };
 const p = briefPrompt(card, 'English');
 assert(p.system.includes('"de"') && p.system.includes('in English'));

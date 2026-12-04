@@ -33,7 +33,69 @@ export function parseBrief(raw) {
 
 const bare = (q) => q.replace(/^[\s"'“”„«»‚‘’]+|[\s"'“”„«»‚‘’]+$/g, '');
 
-/** chapters = [{ title, body }] → per quote { text, found, chapter?, sel? }. Found: the book's own words, at one place. */
+// ── a passage that says nearly the same ──
+// Word by word, without punctuation, soft hyphens or case, and ß as ss: how much of the quote a sentence of the book (or two
+// in a row) holds in the same order. What is shown is always the book's text, so a near match cannot put words into it.
+const NEAR = { words: 5, share: 0.7, density: 0.5, run: 3, long: 2 };
+const wordsOf = (text) => [...text.matchAll(/[\p{L}\p{N}\u00AD]+/gu)].map((m) => ({ w: m[0].replace(/\u00AD/g, '').toLowerCase().replace(/ß/g, 'ss'), start: m.index, end: m.index + m[0].length })).filter((t) => t.w);
+const BLOCK = 'p,div,li,h1,h2,h3,h4,h5,h6,blockquote,td,th,pre,figcaption,dd,dt,section,article,body';
+/** The text block by block (a heading is not the start of the paragraph under it) → [{ start, end }] in idx.text. */
+function blocksOf(idx) {
+    const out = []; let block = null;
+    for (const e of idx.entries) {
+        const own = e.node.parentElement.closest(BLOCK);
+        if (own !== block || !out.length) { out.push({ start: e.nStart, end: e.nEnd }); block = own; } else out[out.length - 1].end = e.nEnd;
+    }
+    return out;
+}
+/** → per block its sentences, each as its words with their places in idx.text. */
+function sentencesOf(idx) {
+    return blocksOf(idx).map((b) => split(idx.text.slice(b.start, b.end)).map((words) => words.map((t) => ({ ...t, start: t.start + b.start, end: t.end + b.start }))));
+}
+function split(text) {
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) return [...new Intl.Segmenter(undefined, { granularity: 'sentence' }).segment(text)].map((s) => wordsOf(s.segment).map((t) => ({ ...t, start: t.start + s.index, end: t.end + s.index })));
+    return [...text.matchAll(/[^.!?]+[.!?]*/g)].map((m) => wordsOf(m[0]).map((t) => ({ ...t, start: t.start + m.index, end: t.end + m.index })));
+}
+/** Longest common subsequence of two word lists → { n, run (longest unbroken part), long (matched words of 5+ letters) }. */
+function shared(a, b) {
+    const t = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+    const r = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+    let run = 0;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+        if (a[i - 1] === b[j - 1]) { t[i][j] = t[i - 1][j - 1] + 1; r[i][j] = r[i - 1][j - 1] + 1; run = Math.max(run, r[i][j]); } else t[i][j] = Math.max(t[i - 1][j], t[i][j - 1]);
+    }
+    let long = 0;
+    for (let i = a.length, j = b.length; i && j;) { if (a[i - 1] === b[j - 1]) { if (a[i - 1].length >= 5) long++; i--; j--; } else if (t[i - 1][j] >= t[i][j - 1]) i--; else j--; }
+    return { n: t[a.length][b.length], run, long };
+}
+function nearest(indexed, claimed) {
+    const q = wordsOf(claimed).map((t) => t.w);
+    if (q.length < NEAR.words || q.length > 120) return null;
+    const wanted = new Set(q);
+    let best = null;
+    for (const c of indexed) {
+        c.blocks = c.blocks || sentencesOf(c.idx);
+        for (const sentences of c.blocks) sentences.forEach((first, i) => {
+            for (const span of [first, first.concat(sentences[i + 1] || [])]) {
+                if (!span.length || span.length > q.length * 3) continue;
+                if (span.filter((t) => wanted.has(t.w)).length < q.length * NEAR.share) continue;
+                const s = shared(q, span.map((t) => t.w));
+                const share = s.n / q.length, density = s.n / span.length;
+                if (share < NEAR.share || density < NEAR.density || s.run < NEAR.run || s.long < NEAR.long) continue;
+                const score = share + density;
+                if (!best || score > best.score) {
+                    let end = span[span.length - 1].end;
+                    while (end < c.idx.text.length && /[^\s\p{L}\p{N}]/u.test(c.idx.text[end])) end++;   // its full stop, its closing mark
+                    best = { score, c, start: span[0].start, length: end - span[0].start };
+                }
+            }
+        });
+    }
+    return best;
+}
+
+/** chapters = [{ title, body }] → per quote { text, found, close?, chapter?, sel? }. Found: the book's own words, at one place;
+ * close: the model's wording differs from them. */
 export function checkQuotes(chapters, quotes) {
     const indexed = chapters.map((c) => ({ title: c.title, idx: ancBuildIndex(c.body) }));
     const at = (c, start, length, claimed) => {
@@ -49,10 +111,13 @@ export function checkQuotes(chapters, quotes) {
         // a short line that stands in several places does not say which passage was meant
         if (hits.length) return hits.length === 1 || exact.split(' ').length >= UNIQUE_WORDS ? at(hits[0].c, hits[0].start, exact.length, claimed) : missing;
         // the model changed the end of the sentence: the book's own sentences around the same beginning, if only one place has it
-        const near = indexed.map((c) => ({ c, own: ancRecoverQuote(c.idx, bare(claimed)) })).filter((x) => x.own);
-        if (near.length !== 1) return missing;
-        const start = ancOccurrences(near[0].c.idx, near[0].own)[0];
-        return start === undefined ? missing : at(near[0].c, start, near[0].own.length, claimed);
+        const own = indexed.map((c) => ({ c, text: ancRecoverQuote(c.idx, bare(claimed)) })).filter((x) => x.text);
+        if (own.length === 1) {
+            const start = ancOccurrences(own[0].c.idx, own[0].text)[0];
+            if (start !== undefined) return { ...at(own[0].c, start, own[0].text.length, claimed), close: true };
+        }
+        const near = nearest(indexed, bare(claimed));
+        return near ? { ...at(near.c, near.start, near.length, claimed), close: true } : missing;
     });
 }
 

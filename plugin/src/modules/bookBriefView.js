@@ -51,7 +51,7 @@ export function briefingView({ cloud, say, why, keep, redraw }) {
         const row = el('li', 'book-quote');
         row.append(el('blockquote', '', q.text));
         const foot = el('div', 'book-quote-foot');
-        const where = q.found ? [T('Found in your copy'), q.chapter].filter(Boolean).join(' · ') : q.found === false ? T('Not found in your copy') : T('Could not be checked in your copy');
+        const where = q.found ? [q.close ? T('Similar passage in your copy') : T('Found in your copy'), q.chapter].filter(Boolean).join(' · ') : q.found === false ? T('Not found in your copy') : T('Could not be checked in your copy');
         foot.append(el('span', 'book-meta', where));
         if (q.found) {
             const have = saved.get(book.id).has(quoteHighlight(book, q).id);
