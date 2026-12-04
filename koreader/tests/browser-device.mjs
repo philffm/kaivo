@@ -3,7 +3,7 @@
 // JSON file and loaded again, so one "browser" can sync several times across test steps.
 import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { fileURLToPath, pathToFileURL } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), SRC = path.resolve(here, '../../plugin/src');
-const imp = (m) => import(pathToFileURL(path.join(SRC, m)).href);
+export const imp = (m) => import(pathToFileURL(path.join(SRC, m)).href);
 export const { SK, articleRecKey, collRecKey, noteRecKey } = await imp('modules/storageKeys.js');
 const { createStampStore } = await imp('modules/syncStampStore.js'), { createDataAdapter } = await imp('modules/syncDataAdapter.js');
 const { syncEncryptedPlace } = await imp('modules/syncEngine.js'), { createMeta, openMeta } = await imp('modules/syncCrypto.js');

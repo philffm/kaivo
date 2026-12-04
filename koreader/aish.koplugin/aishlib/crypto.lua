@@ -241,6 +241,39 @@ function M.decryptFile(keys, bytes)
     return text
 end
 
+--- A file that was encrypted as it is (a book, not gzipped) → writes it in pieces, so that it is not held twice in memory.
+--- → true, or nil, reason; what was written before a nil is not to be used (the check of the whole comes last).
+function M.decryptBytesTo(keys, bytes, write)
+    if type(bytes) ~= "string" or #bytes < 29 or bytes:byte(1) ~= M.FILE_VERSION then
+        return nil, "This file is not a file this version understands."
+    end
+    local nonce, tag, total = bytes:sub(2, 13), bytes:sub(-16), #bytes - 29
+    local ctx = libcrypto.EVP_CIPHER_CTX_new()
+    if ctx == nil then return nil, "The file could not be decrypted." end
+    local PIECE = 256 * 1024
+    local out = ffi.new("unsigned char[?]", PIECE + 16)
+    local len, tagbuf = ffi.new("int[1]"), ffi.new("unsigned char[16]")
+    ffi.copy(tagbuf, tag, 16)
+    local base = ffi.cast("const unsigned char *", bytes) + 13
+    local ran, good = pcall(function()
+        if not (libcrypto.EVP_DecryptInit_ex(ctx, libcrypto.EVP_aes_256_gcm(), nil, nil, nil) == 1
+            and libcrypto.EVP_CIPHER_CTX_ctrl(ctx, 0x9, #nonce, nil) == 1
+            and libcrypto.EVP_DecryptInit_ex(ctx, nil, nil, keys.enc, nonce) == 1) then return false end
+        local at = 0
+        while at < total do
+            local n = math.min(PIECE, total - at)
+            if libcrypto.EVP_DecryptUpdate(ctx, out, len, base + at, n) ~= 1 then return false end
+            write(ffi.string(out, len[0]))
+            at = at + n
+        end
+        return libcrypto.EVP_CIPHER_CTX_ctrl(ctx, 0x11, 16, tagbuf) == 1 and libcrypto.EVP_DecryptFinal_ex(ctx, out, len) == 1
+    end)
+    libcrypto.EVP_CIPHER_CTX_free(ctx)
+    if not ran then return nil, tostring(good) end
+    if not good then return nil, "The file could not be decrypted: wrong passphrase or damaged file." end
+    return true
+end
+
 --- Opaque file name of a record: hex of HMAC(nameKey, "type:id").
 function M.nameOf(keys, typ, id)
     return M.toHex(M.hmac(keys.name, typ .. ":" .. id))

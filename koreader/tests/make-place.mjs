@@ -5,7 +5,7 @@
 // Passphrase: "orbit lemon tunnel paper river cloud", 1000 key rounds (the real places use 600,000).
 // <outDir>/browser.json is the browser's storage afterwards (browser-step.mjs syncs it again).
 import fs from 'fs'; import path from 'path';
-import { makeDevice, SK, articleRecKey, collRecKey, noteRecKey } from './browser-device.mjs';
+import { makeDevice, imp, dirStore, PASSPHRASE, SK, articleRecKey, collRecKey, noteRecKey } from './browser-device.mjs';
 
 const out = path.resolve(process.argv[2] || 'place-out'), place = path.join(out, 'live');
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
@@ -36,6 +36,15 @@ await area.set({
   [noteRecKey('n-1')]: { id: 'n-1', kind: 'note', text: 'Read again before the exam.', tags: ['exam'], url: 'https://science.example/sleep', title: 'Why we sleep', created: '2026-11-02T11:00:00.000Z', updated: '2026-11-02T11:00:00.000Z' },
 });
 let r = await sync(); console.log('snap1 pushed', r.pushed);
+// a book added to the library in the browser, with the extension's own code (not a record: it lies in b/)
+{
+  const { openMeta } = await imp('modules/syncCrypto.js'), { createBookCloud } = await imp('modules/bookCloud.js'), { bookFingerprint } = await imp('modules/epubBook.js');
+  const { keys } = await openMeta(JSON.parse(fs.readFileSync(path.join(place, 'meta.json'), 'utf8')), { passphrase: PASSPHRASE });
+  const store = dirStore(place); fs.mkdirSync(path.join(place, 'b'), { recursive: true });
+  const blob = new Blob([new Uint8Array(4000).map((_, i) => (i * 7) & 255)]), id = await bookFingerprint(blob);
+  await createBookCloud({ open: async () => ({ store, keys }), read: async () => ({ id, title: 'Wells', authors: ['Ada Quell'], language: 'en', size: blob.size, cover: null }) })
+    .add({ name: 'wells.epub', arrayBuffer: () => blob.arrayBuffer() });
+}
 snap('snap1');
 
 // the browser changes things: k-a2 deleted, a new highlight on k-a1, the note edited, k-a3 retitled

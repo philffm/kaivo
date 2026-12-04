@@ -926,6 +926,7 @@ function AISH:wipeAll()
         local lib = self:library()
         for __, f in ipairs(lib.files()) do self:removeArticle(f) end
     end)
+    pcall(function() for __, f in ipairs(self:shelf().files()) do self:removeArticle(f) end end)
     pcall(function()
         local RC = require("readcollection")
         local gone = {}
@@ -1173,21 +1174,56 @@ function AISH:library(store)
 end
 
 local function beforeRequest() socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT) end
+local function beforeBook() socketutil:set_timeout(30, 600) end   -- up to 15 MB over a reader's Wi-Fi
 local function afterRequest() socketutil:reset_timeout() end
 
 --- Kaivo Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
-function AISH:cloud(token, root)
+function AISH:cloud(token, root, before)
     return require("aishlib.cloud").new({ token = token, root = root, base = self.cloud_api, http = require("socket.http"),
-        beforeRequest = beforeRequest, afterRequest = afterRequest })
+        beforeRequest = before or beforeRequest, afterRequest = afterRequest })
 end
 
-function AISH:makeStore()
+function AISH:makeStore(before)
     local c = self:conn()
-    if c.kind == "cloud" then return self:cloud(self:secret("password"), c.root) end
+    if c.kind == "cloud" then return self:cloud(self:secret("password"), c.root, before) end
     return require("aishlib.webdav").new({
         url = c.url, root = c.root, username = c.username, password = self:secret("password") or "", http = require("socket.http"),
-        beforeRequest = beforeRequest, afterRequest = afterRequest,
+        beforeRequest = before or beforeRequest, afterRequest = afterRequest,
     })
+end
+
+--- Books lie beside the Kaivo folder, not in it: they are the reader's own books (their highlights go to Kaivo).
+function AISH:booksDir() return self:outDir() .. " Books" end
+
+function AISH:shelf(keys)
+    return require("aishlib.shelf").new({
+        store = keys and self:makeStore(beforeBook), keys = keys, crypto = require("aishlib.crypto"), json = require("aishlib.json"), fs = fs,
+        dir = self:booksDir(), index = self.data_dir .. "/shelf.json",
+        fingerprint = function(file) return util.partialMD5(file) end,
+        log = function(...) logger.info(...) end,
+    })
+end
+
+--- The EPUBs added to the library in the browser → the books folder. Never fails the sync. → lines for the report
+function AISH:syncShelf(keys)
+    local ok, res, why = pcall(function()
+        return self:shelf(keys).pull(function(i, n, title)
+            return self:progress(T(_("Downloading book %1 of %2:\n%3"), i, n, title))
+        end)
+    end)
+    if not ok or not res then
+        local reason = tostring(ok and why or res)
+        logger.warn("Kaivo: books failed", reason)
+        -- books are for those who add them: without one on this reader, a library that cannot list them says nothing
+        if not lfs.attributes(self.data_dir .. "/shelf.json", "mode") then return {} end
+        return { T(_("Books could not be read from the library: %1"), reason) }
+    end
+    local lines = {}
+    if #res.fetched > 0 then lines[#lines + 1] = T(_("%1 new books in the folder %2."), #res.fetched, self:booksDir():match("[^/]+$")) end
+    if res.waiting > 0 then lines[#lines + 1] = T(_("%1 more books follow at the next sync."), res.waiting) end
+    for __, f in ipairs(res.failed) do logger.warn("Kaivo: book not fetched", f.name, f.reason) end
+    if #res.failed > 0 then lines[#lines + 1] = T(_("%1 books could not be downloaded: %2"), #res.failed, res.failed[1].reason) end
+    return lines
 end
 
 --- No library in the folder every new one gets: one from before the rename lies in the old folder, and the connection
@@ -1387,6 +1423,7 @@ function AISH:pullAndWrite(store, meta, keys)
             end
             self:progress(_("Removing the articles from this reader…"))
             lib.reset(function(path) self:removeArticle(path) end)
+            os.remove(self.data_dir .. "/shelf.json")   -- books deleted on this reader come again
             self:updateCollections({ tabs = { inbox = {}, read = {}, archive = {} }, collections = {}, tags = {} }, {})
             for __, k in ipairs({ "reconciled", "finished_sent" }) do self.settings:delSetting(k) end
             self:save()
@@ -1399,6 +1436,10 @@ function AISH:pullAndWrite(store, meta, keys)
         for __, f in ipairs(m2.written) do m.written[#m.written + 1] = f end   -- written at the second try
         self:updateCollections(m2, lib.files())
         lap("collections")
+        -- books only in a sync that was asked for: a download of many megabytes holds the reader
+        local books = not self.quiet and not self.stop_requested and self:syncShelf(keys) or {}
+        self.stop_requested = nil
+        if not self.quiet then lap("books") end
         if #m.written > 0 then self:pruneCovers() end
         logger.info("Kaivo: sync took", table.concat(times, ", "))
         self.settings:saveSetting("last_sync", { time = os.time(), articles = m2.articles, pending = lib.pendingCount() })
@@ -1419,6 +1460,7 @@ function AISH:pullAndWrite(store, meta, keys)
         if sent.pushed > 0 or hl.added > 0 then
             text = text .. "\n" .. T(_("Highlights and notes: %1 sent, %2 placed in articles."), sent.pushed, hl.added)
         end
+        for __, line in ipairs(books) do text = text .. "\n" .. line end
         if fromBooks and fromBooks.new + fromBooks.changed + fromBooks.removed > 0 then
             text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
         end

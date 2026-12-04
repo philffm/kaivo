@@ -78,7 +78,7 @@ local opened = {}
 mod("apps/reader/readerui", { showReader = function(_, f) opened[#opened + 1] = f end })
 mod("logger", { info = function() end, warn = print, err = print, dbg = function() end })
 mod("socketutil", { set_timeout = function() end, reset_timeout = function() end, FILE_BLOCK_TIMEOUT = 15, FILE_TOTAL_TIMEOUT = 60 })
-mod("util", { makePath = fsu.mkdirp, trim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end })
+mod("util", { makePath = fsu.mkdirp, partialMD5 = function() return "none" end, trim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end })
 mod("gettext", function(s) return s end)
 local RC = { coll = {}, writes = 0 }
 function RC:addCollection(n) self.coll[n] = {} end
@@ -161,6 +161,9 @@ if phase == "plugin3" then
     assert(shown[#shown].text == "Wrong PIN." and fresh:isLocked())
     fresh:syncNow(); press("Unlock", "123456")
     assert(shown[#shown].text and shown[#shown].text:find("Kaivo library: 2 articles", 1, true), "synced after the PIN: " .. tostring(shown[#shown].text))
+    local books = fsu.ls(home .. "/Kaivo Books")
+    assert(#books == 1 and books[1]:find("^Wells %- Ada Quell %(%x+%)%.epub$"), "the book added in the browser is on the reader: " .. table.concat(books, ", "))
+    assert(#fsu.read(home .. "/Kaivo Books/" .. books[1]) == 4000)
     -- the reader's own Nextcloud login by QR code (the PIN stays on: the new login is sealed too)
     shown = {}
     fresh:connectWithNextcloud()
@@ -179,6 +182,7 @@ if phase == "plugin3" then
     fresh:syncNow()
     assert(fakeCalls[#fakeCalls - 1] == "wipe? revoked" and fakeCalls[#fakeCalls] == "wiped revoked", table.concat(fakeCalls, ", "))
     assert(#fsu.ls(home .. "/Kaivo") == 0, "articles and drafts deleted")
+    assert(#fsu.ls(home .. "/Kaivo Books") == 0, "downloaded books deleted")
     st = settingsStore[settingsFile]
     assert(not st.connection and not st.sealed and not st.master and not AISH._shared.secrets, "login, key and seal deleted")
     assert(not fsu.exists(work .. "/data/aish/index.json"), "library data deleted")

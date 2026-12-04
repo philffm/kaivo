@@ -41,5 +41,7 @@ language only: what the book argues, its main ideas, who it is for, and a few we
 3. Done: shelf above the Library list, "Add book", cover, download, delete, drop anywhere (`bookShelf.js`). Open: show the
    space used and left.
 4. Open: briefing from title and authors; text of the chapters in `epubBook.js` and the local check of quotes.
-5. Open: KOReader download; later iOS.
+5. Done: KOReader (`aishlib/shelf.lua`): a sync that is asked for puts new books into the folder `Kaivo Books`, beside the
+   Kaivo folder, so their highlights count as those of other books. A book comes once; removing it in Kaivo keeps the file.
+   Not yet seen on a device. Later iOS.
 6. To check with a Kindle mounted: `bookFingerprint` equals `partial_md5_checksum` in a book's `.sdr/metadata.epub.lua`.
