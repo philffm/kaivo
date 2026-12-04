@@ -82,7 +82,7 @@ Colours are written as CSS colour strings (`#2563eb`, `hsl(…)`) rather than th
 hand-editable; the generator parses both.
 
 A context token's CSS name is its last key: `{app.semantic.text.text-primary}` → `--text-primary`. The names are the ones the
-code already used. Colours are moving to one grammar, `--color-{role}-{bg|fg|border}`: the new names exist as aliases, new
+code already used. Colours are moving to one grammar, `--color-{fg|bg|border}-{role}[-{strength}][-{state}]`: the new names exist as aliases, new
 code uses them (see `adr/0006`).
 
 ## Add or change a token

@@ -10,30 +10,28 @@
 :root,
 :root[data-theme='light'] {
   /* semantic · color */
-  --color-bg-page: var(--bg-page); /* The page behind everything. The new name for --bg-page (ADR 0006). */
-  --color-bg-sheet: var(--surface-sheet); /* Opaque plate of sheets, menus and popovers. The new name for --surface-sheet (ADR 0006). */
-  --color-bg-bar: var(--surface-bar); /* Bars at the edge of a window. The new name for --surface-bar (ADR 0006). */
-  --color-bg-field: var(--surface-field); /* Input fields. The new name for --surface-field (ADR 0006). */
-  --color-bg-glass-card: var(--glass-card); /* Translucent card on the page; never for anything floating over content. The new name for --glass-card (ADR 0006). */
-  --color-bg-glass-field: var(--glass-input); /* Translucent field or hover plate on the page. The new name for --glass-input (ADR 0006). */
-  --color-bg-inverse: var(--surface-inverse); /* Inverse bar, like a native text menu. The new name for --surface-inverse (ADR 0006). */
-  --color-fg-default: var(--text-primary); /* Body text and headings. The new name for --text-primary (ADR 0006). */
-  --color-fg-secondary: var(--text-secondary); /* Supporting text. The new name for --text-secondary (ADR 0006). */
-  --color-fg-muted: var(--text-muted); /* Metadata and hints. The new name for --text-muted (ADR 0006). */
-  --color-fg-link: var(--text-link); /* Links. The new name for --text-link (ADR 0006). */
-  --color-fg-inverse: var(--text-inverse); /* Text on an inverse background. The new name for --text-inverse (ADR 0006). */
-  --color-fg-accent: var(--accent); /* Accent used as text or icon colour. The new name for --accent (ADR 0006). */
-  --color-accent-bg: var(--accent); /* Accent fill of primary actions and selection. The new name for --accent (ADR 0006). */
-  --color-accent-fg: var(--on-accent); /* Text and icons on the accent fill. The new name for --on-accent (ADR 0006). */
-  --color-accent-bg-subtle: var(--accent-subtle); /* Faintest accent tint behind content. The new name for --accent-subtle (ADR 0006). */
-  --color-accent-bg-soft: var(--accent-soft); /* Accent tint of a chosen or hovered item. The new name for --accent-soft (ADR 0006). */
-  --color-border-default: var(--outline); /* Borders and dividers. The new name for --outline (ADR 0006). */
-  --color-border-subtle: var(--outline-soft); /* Quiet dividers. The new name for --outline-soft (ADR 0006). */
-  --color-border-strong: var(--outline-strong); /* Borders that must be seen. The new name for --outline-strong (ADR 0006). */
-  --color-danger-bg: var(--danger); /* Fill of destructive or failed states. The new name for --danger (ADR 0006). */
-  --color-danger-fg: var(--danger-text); /* Error and delete text. The new name for --danger-text (ADR 0006). */
-  --color-success-bg: var(--ok); /* Fill of success states. The new name for --ok (ADR 0006). */
-  --color-warning-bg: var(--warn); /* Fill of warnings. The new name for --warn (ADR 0006). */
+  --color-bg-default: var(--bg-page); /* The neutral page behind everything. Same value as --bg-page (ADR 0006). */
+  --color-bg-inverse: var(--surface-inverse); /* Inverse bar, like a native text menu. Same value as --surface-inverse (ADR 0006). */
+  --color-fg-on-inverse: var(--text-inverse); /* Text and icons on color-bg-inverse. Same value as --text-inverse (ADR 0006). */
+  --color-fg-default: var(--text-primary); /* Body text and headings on neutral backgrounds. Same value as --text-primary (ADR 0006). */
+  --color-fg-muted: var(--text-secondary); /* Supporting text on neutral backgrounds. Same value as --text-secondary (ADR 0006). */
+  --color-fg-muted-subtle: var(--text-muted); /* Metadata and hints, the quietest text. Same value as --text-muted (ADR 0006). */
+  --color-fg-interactive: var(--text-link); /* Links only. Same value as --text-link (ADR 0006). */
+  --color-fg-accent: var(--accent); /* Accent as text or icon colour on neutral backgrounds. Same value as --accent (ADR 0006). */
+  --color-bg-accent: var(--accent); /* Accent fill of primary actions and selection. Same value as --accent (ADR 0006). */
+  --color-fg-on-accent: var(--on-accent); /* Text and icons on color-bg-accent. Same value as --on-accent (ADR 0006). */
+  --color-bg-accent-subtle: var(--accent-subtle); /* Faintest accent tint behind content. Same value as --accent-subtle (ADR 0006). */
+  --color-bg-accent-muted: var(--accent-soft); /* Accent tint of a chosen or hovered item. Same value as --accent-soft (ADR 0006). */
+  --color-border-default: var(--outline); /* Borders and dividers. Same value as --outline (ADR 0006). */
+  --color-border-default-subtle: var(--outline-soft); /* Quiet dividers. Same value as --outline-soft (ADR 0006). */
+  --color-border-default-strong: var(--outline-strong); /* Borders that must be seen. Same value as --outline-strong (ADR 0006). */
+  --color-bg-danger: var(--danger); /* Fill of destructive or failed states. Same value as --danger (ADR 0006). */
+  --color-fg-on-danger: var(--on-solid); /* Text and icons on color-bg-danger. Same value as --on-solid (ADR 0006). */
+  --color-fg-danger: var(--danger-text); /* Error and delete text on neutral backgrounds. Same value as --danger-text (ADR 0006). */
+  --color-bg-positive: var(--ok); /* Fill of success states. Same value as --ok (ADR 0006). */
+  --color-fg-on-positive: var(--on-solid); /* Text and icons on color-bg-positive. Same value as --on-solid (ADR 0006). */
+  --color-bg-warning: var(--warn); /* Fill of warnings. Same value as --warn (ADR 0006). */
+  --color-fg-on-warning: var(--on-warn); /* Text and icons on color-bg-warning. Same value as --on-warn (ADR 0006). */
   /* semantic · scale */
   --radius-xs: 6px; /* Corner radius 6px: tags, small chips */
   --radius-sheet: 20px; /* Corner radius 20px: top corners of bottom sheets */
@@ -1643,7 +1641,10 @@ h3 {
 /* The mark is inline SVG painted with the theme's own tokens, so it follows the colour scheme (Default, Blue, Viola, Postil) and the theme. */
 .brand-mark { flex: none; display: block; }
 .brand-mark .bm-bg { fill: var(--accent); }
-.brand-mark .bm-glyph { fill: none; stroke: var(--on-accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark .bm-book { fill: var(--color-fg-on-accent); }
+.brand-mark .bm-wave { fill: none; stroke: color-mix(in srgb, var(--color-fg-on-accent) 75%, transparent); stroke-width: 56; stroke-linecap: round; }
+.brand-mark .bm-links { fill: none; stroke: color-mix(in srgb, var(--color-fg-on-accent) 50%, transparent); stroke-width: 28; stroke-linecap: round; }
+.brand-mark .bm-dots { fill: color-mix(in srgb, var(--color-fg-on-accent) 50%, transparent); }
 .logoheader .brand-mark { width: 28px; height: 28px; }
 
 .logoheader h2 {

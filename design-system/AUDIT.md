@@ -45,27 +45,9 @@ values**, and **what the contrast gate cannot see**.
 text at only 3.4:1 (light theme 4.7:1). The gate does not look at gradients. The reader's menu uses the flat accent now; the
 other primary buttons still need a decision (darker second stop, or no gradient).
 
-## Grammar (accepted, ADR 0006): category, role, property, state
+## Grammar
 
-`--color-{role}-{bg|fg|border}[-{variant}][-{state}]`
-
-| Today | Proposed |
-| --- | --- |
-| `bg-page` | `color-bg-page` |
-| `surface-sheet`, `surface-bar`, `surface-field` | `color-bg-sheet`, `color-bg-bar`, `color-bg-field` |
-| `glass-card`, `glass-input` | `color-bg-glass-card`, `color-bg-glass-field` (never floating) |
-| `text-primary`, `text-secondary`, `text-muted` | `color-fg-default`, `color-fg-secondary`, `color-fg-muted` |
-| `text-link`, `text-inverse` | `color-fg-link`, `color-fg-inverse` |
-| `accent`, `on-accent` | `color-accent-bg`, `color-accent-fg` (text on it) |
-| accent used as text colour | `color-fg-accent` |
-| `accent-soft`, `accent-subtle`, `accent-aNN` | `color-accent-bg-subtle`, `-bg-soft`, `-bg-hover` |
-| `outline`, `outline-soft`, `outline-strong` | `color-border-default`, `-subtle`, `-strong` |
-| `danger`, `danger-text` | `color-danger-bg`, `color-danger-fg` |
-| `ok`, `warn`, `caution-*` | `color-success-*`, `color-warning-*` |
-| `annotation-ai-{bg,fg,bar}`, `tone-*-{bg,fg}` | already in the grammar: add the `color-` prefix |
-
-Usages in CSS and JS today: text 607, surfaces and backgrounds 299, accent 484, outline 224, status 125. A codemod does the
-renaming; the old names stay as generated aliases for one release.
+See `adr/0006-bg-fg-border-grammar.md`: `color-{fg|bg|border}-{role}[-{strength}][-{state}]`.
 
 ## Order of work
 

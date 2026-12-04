@@ -173,6 +173,20 @@ function checkTiers() {
     }
     // every token a later set overrides must exist in the base of that context
 }
+// ADR 0006: semantic colours named color-… follow category-element-role[-strength][-state], and every coloured background
+// has its on-colour.
+const ROLES = 'default|muted|accent|accent-2|interactive|inverse|media|positive|warning|danger|info';
+const GRAMMAR = new RegExp(`^color-(fg|bg|border)-(on-)?(${ROLES})(-(subtle|strong|muted|normal))?(-(hover|active|focus|disabled|selected|visited))?$`);
+const NEUTRAL = ['default', 'muted'], COLOURED = ['accent', 'accent-2', 'inverse', 'positive', 'warning', 'danger', 'info'];
+function checkGrammar() {
+    const names = new Set(Object.values(SETS).flatMap((s) => [...s.values()]).filter((t) => tierOf(t.path) === 'semantic' && t.name.startsWith('color-')).map((t) => t.name));
+    for (const n of names) {
+        const m = n.match(GRAMMAR);
+        if (!m) { problems.push(`--${n}: not color-{fg|bg|border}-{role}[-{strength}][-{state}] (ADR 0006)`); continue; }
+        if (m[2] && (m[1] !== 'fg' || NEUTRAL.includes(m[3]))) problems.push(`--${n}: "on-" belongs to fg on a coloured background (ADR 0006)`);
+        if (m[1] === 'bg' && !m[4] && COLOURED.includes(m[3]) && !names.has(`color-fg-on-${m[3]}`)) problems.push(`--${n}: has no --color-fg-on-${m[3]} (ADR 0006)`);
+    }
+}
 function checkComponentCss(file, regions, ctx) {
     const raw = fs.readFileSync(path.join(REPO, file), 'utf8');
     let body = raw;
@@ -422,7 +436,7 @@ function iosExport(resolved) {
 try {
     const brand = opt('brand') || CONFIG.defaultBrand;
     if (!brandIds.includes(brand)) throw new Error(`unknown brand ${brand} (have: ${brandIds.join(', ')})`);
-    checkTiers();
+    checkTiers(); checkGrammar();
     const into = opt('into');
     if (into) {   // brand build: rewrite the regions of an already built copy
         const ctx = opt('context');

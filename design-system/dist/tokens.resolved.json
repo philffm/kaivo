@@ -2,71 +2,51 @@
  "aish": {
   "app": {
    "light": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#faf8ff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#f1f1f1"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#334155"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#566274"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#1d4ed8"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#2563eb"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#2563eb"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#eff6ff"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #2563eb 10%, transparent)"
     },
@@ -74,29 +54,41 @@
      "tier": "semantic",
      "value": "rgba(100,116,139,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -1152,71 +1144,51 @@
     }
    },
    "dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#0b0e14"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#141923"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#0b0e14"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#b8c4d4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#94a3b8"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#93c5fd"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#60a5fa"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#60a5fa"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#001a3d"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
@@ -1224,29 +1196,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -2302,27 +2286,7 @@
     }
    },
    "contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#f1f1f1"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -2330,43 +2294,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#1f2933"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0033CC"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#eff6ff"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0033CC 10%, transparent)"
     },
@@ -2374,29 +2338,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -3452,71 +3428,51 @@
     }
    },
    "postil": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FAF9F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#2E2C28"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F2F1ED"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F3C37 10%, transparent)"
     },
@@ -3524,29 +3480,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D3D1C9"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -4602,71 +4570,51 @@
     }
    },
    "postil-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151413"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222120"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CFCBC1"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151413"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
@@ -4674,29 +4622,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -5752,27 +5712,7 @@
     }
    },
    "contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#141923"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -5780,43 +5720,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#ADC6FF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#93c5fd"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#93c5fd"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
@@ -5824,29 +5764,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -6902,71 +6854,51 @@
     }
    },
    "postil-tint": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F3F6F8"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#ECEFF2"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#F9FBFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#ECEFF2"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#F9FBFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0033CC"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#ECEFF2"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0033CC 10%, transparent)"
     },
@@ -6974,29 +6906,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D6DBDD"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -8052,71 +7996,51 @@
     }
    },
    "postil-tint-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#171B21"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#242931"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1E2228"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#242931"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1E2228"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#242931"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#ADC6FF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#ADC6FF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#ADC6FF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#171B21"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(173,198,255,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(173,198,255,0.1)"
     },
@@ -8124,29 +8048,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3F47"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -9202,71 +9138,51 @@
     }
    },
    "graphite": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#faf8ff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#f1f1f1"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#464442"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#686562"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#1d4ed8"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#2563eb"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#2563eb"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#eff6ff"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #2563eb 10%, transparent)"
     },
@@ -9274,29 +9190,41 @@
      "tier": "semantic",
      "value": "rgba(123,120,116,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -10352,71 +10280,51 @@
     }
    },
    "graphite-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#10100F"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#141923"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#10100F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#10100F"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#C8C6C4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#A9A6A3"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#93c5fd"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#10100F"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#60a5fa"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#60a5fa"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#001a3d"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
@@ -10424,29 +10332,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -11502,27 +11422,7 @@
     }
    },
    "graphite-contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#f1f1f1"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -11530,43 +11430,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#2A2928"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0033CC"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0033CC"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#eff6ff"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0033CC 10%, transparent)"
     },
@@ -11574,29 +11474,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -12652,27 +12564,7 @@
     }
    },
    "graphite-contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#141923"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -12680,43 +12572,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#ADC6FF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#93c5fd"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#93c5fd"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(96,165,250,0.14)"
     },
@@ -12724,29 +12616,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -17924,71 +17828,51 @@
  "graphite": {
   "app": {
    "light": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F7F7F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEEEED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#334155"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#566274"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#35332F"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#46443F"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#46443F"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F5F5F4"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #46443F 10%, transparent)"
     },
@@ -17996,29 +17880,41 @@
      "tier": "semantic",
      "value": "rgba(100,116,139,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -19074,71 +18970,51 @@
     }
    },
    "dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#0b0e14"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#1B1A19"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#0b0e14"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#b8c4d4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#94a3b8"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#B9B6B0"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#8C8982"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#8C8982"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#121110"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
@@ -19146,29 +19022,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -20224,27 +20112,7 @@
     }
    },
    "contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEEEED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -20252,43 +20120,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
-     "value": "#1f2933"
-    },
-    "--color-fg-link": {
-     "tier": "semantic",
      "value": "#000000"
     },
-    "--color-fg-inverse": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#1f2933"
+    },
+    "--color-fg-interactive": {
+     "tier": "semantic",
+     "value": "#000000"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F5F5F4"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #000000 10%, transparent)"
     },
@@ -20296,29 +20164,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -21374,71 +21254,51 @@
     }
    },
    "postil": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FAF9F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#2E2C28"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F2F1ED"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F3C37 10%, transparent)"
     },
@@ -21446,29 +21306,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D3D1C9"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -22524,71 +22396,51 @@
     }
    },
    "postil-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151413"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222120"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CFCBC1"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151413"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
@@ -22596,29 +22448,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -23674,27 +23538,7 @@
     }
    },
    "contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#1B1A19"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -23702,43 +23546,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#FFFFFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#FFFFFF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#FFFFFF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
@@ -23746,29 +23590,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -24824,71 +24680,51 @@
     }
    },
    "postil-tint": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F6F5F2"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EFEEEB"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FBFBF9"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#EFEEEB"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FBFBF9"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#1F1D1A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#1F1D1A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#1F1D1A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#EFEEEB"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F1D1A 10%, transparent)"
     },
@@ -24896,29 +24732,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#DBDAD4"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -25974,71 +25822,51 @@
     }
    },
    "postil-tint-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#1A1918"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#282625"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#21201E"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#282625"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#21201E"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#282625"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#D5D3CF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#D5D3CF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#D5D3CF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#1A1918"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(213,211,207,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(213,211,207,0.1)"
     },
@@ -26046,29 +25874,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3F3D38"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -27124,71 +26964,51 @@
     }
    },
    "graphite": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F7F7F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEEEED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#464442"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#686562"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#35332F"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#46443F"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#46443F"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F5F5F4"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #46443F 10%, transparent)"
     },
@@ -27196,29 +27016,41 @@
      "tier": "semantic",
      "value": "rgba(123,120,116,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -28274,71 +28106,51 @@
     }
    },
    "graphite-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#10100F"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#1B1A19"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#10100F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#10100F"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#C8C6C4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#A9A6A3"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#B9B6B0"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#10100F"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#8C8982"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#8C8982"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#121110"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
@@ -28346,29 +28158,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -29424,27 +29248,7 @@
     }
    },
    "graphite-contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEEEED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -29452,43 +29256,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
-     "value": "#2A2928"
-    },
-    "--color-fg-link": {
-     "tier": "semantic",
      "value": "#000000"
     },
-    "--color-fg-inverse": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#2A2928"
+    },
+    "--color-fg-interactive": {
+     "tier": "semantic",
+     "value": "#000000"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F5F5F4"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #000000 10%, transparent)"
     },
@@ -29496,29 +29300,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -30574,27 +30390,7 @@
     }
    },
    "graphite-contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#1B1A19"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -30602,43 +30398,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#FFFFFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#FFFFFF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#FFFFFF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(140,137,130,0.14)"
     },
@@ -30646,29 +30442,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -35846,71 +35654,51 @@
  "kaivo": {
   "app": {
    "light": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F6FAFA"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F4"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#334155"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#566274"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0B525E"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0F6675"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0F6675"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8F6F7"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0F6675 10%, transparent)"
     },
@@ -35918,29 +35706,41 @@
      "tier": "semantic",
      "value": "rgba(100,116,139,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -36996,71 +36796,51 @@
     }
    },
    "dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#0b0e14"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#111D20"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#0b0e14"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#b8c4d4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#94a3b8"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#7CCBD4"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3FA6B3"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3FA6B3"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#04262C"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
@@ -37068,29 +36848,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -38146,27 +37938,7 @@
     }
    },
    "contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F4"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -38174,43 +37946,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#1f2933"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0A4650"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8F6F7"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0A4650 10%, transparent)"
     },
@@ -38218,29 +37990,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -39296,71 +39080,51 @@
     }
    },
    "postil": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FAF9F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#2E2C28"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F2F1ED"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F3C37 10%, transparent)"
     },
@@ -39368,29 +39132,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D3D1C9"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -40446,71 +40222,51 @@
     }
    },
    "postil-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151413"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222120"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CFCBC1"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151413"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
@@ -40518,29 +40274,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -41596,27 +41364,7 @@
     }
    },
    "contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#111D20"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -41624,43 +41372,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#A8DDE3"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#7CCBD4"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#7CCBD4"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
@@ -41668,29 +41416,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -42746,71 +42506,51 @@
     }
    },
    "postil-tint": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F1F6F4"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#E8F0EE"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#F7FBFA"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#E8F0EE"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#F7FBFA"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0A4650"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8F0EE"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0A4650 10%, transparent)"
     },
@@ -42818,29 +42558,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D1DBD7"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -43896,71 +43648,51 @@
     }
    },
    "postil-tint-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151A1A"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222929"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C2221"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222929"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C2221"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222929"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#A8DDE3"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#A8DDE3"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#A8DDE3"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151A1A"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(168,221,227,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(168,221,227,0.1)"
     },
@@ -43968,29 +43700,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#373F3D"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -45046,71 +44790,51 @@
     }
    },
    "graphite": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F6FAFA"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F4"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#464442"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#686562"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0B525E"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0F6675"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0F6675"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8F6F7"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0F6675 10%, transparent)"
     },
@@ -45118,29 +44842,41 @@
      "tier": "semantic",
      "value": "rgba(123,120,116,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -46196,71 +45932,51 @@
     }
    },
    "graphite-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#10100F"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#111D20"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#10100F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#10100F"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#C8C6C4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#A9A6A3"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#7CCBD4"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#10100F"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3FA6B3"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3FA6B3"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#04262C"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
@@ -46268,29 +45984,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -47346,27 +47074,7 @@
     }
    },
    "graphite-contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F4"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -47374,43 +47082,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#2A2928"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#0A4650"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#0A4650"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8F6F7"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #0A4650 10%, transparent)"
     },
@@ -47418,29 +47126,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -48496,27 +48216,7 @@
     }
    },
    "graphite-contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#111D20"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -48524,43 +48224,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#A8DDE3"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#7CCBD4"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#7CCBD4"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(63,166,179,0.14)"
     },
@@ -48568,29 +48268,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -53768,71 +53480,51 @@
  "koru": {
   "app": {
    "light": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F7FAF6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F0"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#334155"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#566274"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#14624A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#1F7A5A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#1F7A5A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E6F4EE"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F7A5A 10%, transparent)"
     },
@@ -53840,29 +53532,41 @@
      "tier": "semantic",
      "value": "rgba(100,116,139,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -54918,71 +54622,51 @@
     }
    },
    "dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#0b0e14"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#14211D"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#0b0e14"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#b8c4d4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#94a3b8"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#A6E3CB"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#5CC9A0"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#5CC9A0"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#0F3D33"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
@@ -54990,29 +54674,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -56068,27 +55764,7 @@
     }
    },
    "contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F0"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -56096,43 +55772,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#1f2933"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#14624A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E6F4EE"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #14624A 10%, transparent)"
     },
@@ -56140,29 +55816,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -57218,71 +56906,51 @@
     }
    },
    "postil": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FAF9F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#2E2C28"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F2F1ED"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F3C37 10%, transparent)"
     },
@@ -57290,29 +56958,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D3D1C9"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -58368,71 +58048,51 @@
     }
    },
    "postil-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151413"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222120"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CFCBC1"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151413"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
@@ -58440,29 +58100,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -59518,27 +59190,7 @@
     }
    },
    "contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#14211D"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -59546,43 +59198,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#C3EBDB"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#A6E3CB"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#A6E3CB"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
@@ -59590,29 +59242,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -60668,71 +60332,51 @@
     }
    },
    "postil-tint": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F0F6F1"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#E8EFE9"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#F7FBF7"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#E8EFE9"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#F7FBF7"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#14624A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E8EFE9"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #14624A 10%, transparent)"
     },
@@ -60740,29 +60384,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D1DBD1"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -61818,71 +61474,51 @@
     }
    },
    "postil-tint-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#171C19"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#232A26"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1D231F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#232A26"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1D231F"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#232A26"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#C3EBDB"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#C3EBDB"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#C3EBDB"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#171C19"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(195,235,219,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(195,235,219,0.1)"
     },
@@ -61890,29 +61526,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#39413A"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -62968,71 +62616,51 @@
     }
    },
    "graphite": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F7FAF6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F0"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#464442"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#686562"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#14624A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#1F7A5A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#1F7A5A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E6F4EE"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #1F7A5A 10%, transparent)"
     },
@@ -63040,29 +62668,41 @@
      "tier": "semantic",
      "value": "rgba(123,120,116,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -64118,71 +63758,51 @@
     }
    },
    "graphite-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#10100F"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#14211D"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#10100F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#10100F"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#C8C6C4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#A9A6A3"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#A6E3CB"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#10100F"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#5CC9A0"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#5CC9A0"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#0F3D33"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
@@ -64190,29 +63810,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -65268,27 +64900,7 @@
     }
    },
    "graphite-contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEF3F0"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -65296,43 +64908,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#2A2928"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#14624A"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#14624A"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#E6F4EE"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #14624A 10%, transparent)"
     },
@@ -65340,29 +64952,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -66418,27 +66042,7 @@
     }
    },
    "graphite-contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#14211D"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -66446,43 +66050,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#C3EBDB"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#A6E3CB"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#A6E3CB"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(92,201,160,0.14)"
     },
@@ -66490,29 +66094,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -71690,71 +71306,51 @@
  "viola": {
   "app": {
    "light": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FBF9FF"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F0F8"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#334155"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#566274"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#4F24C9"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#6233E8"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#6233E8"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F3EFFF"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #6233E8 10%, transparent)"
     },
@@ -71762,29 +71358,41 @@
      "tier": "semantic",
      "value": "rgba(100,116,139,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -72840,71 +72448,51 @@
     }
    },
    "dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#0b0e14"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#17132A"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#0b0e14"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#b8c4d4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#94a3b8"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#B49CFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#8B68FF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#8B68FF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#170647"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
@@ -72912,29 +72500,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -73990,27 +73590,7 @@
     }
    },
    "contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F0F8"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -74018,43 +73598,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#1f2933"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#3F1BA6"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F3EFFF"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F1BA6 10%, transparent)"
     },
@@ -74062,29 +73642,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -75140,71 +74732,51 @@
     }
    },
    "postil": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FAF9F6"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#F2F1ED"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FEFEFC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#2E2C28"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F3C37"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F2F1ED"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F3C37 10%, transparent)"
     },
@@ -75212,29 +74784,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#D3D1C9"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -76290,71 +75874,51 @@
     }
    },
    "postil-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#151413"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#222120"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#1C1B19"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#222120"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CFCBC1"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CFCBC1"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#151413"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(207,203,193,0.1)"
     },
@@ -76362,29 +75926,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -77440,27 +77016,7 @@
     }
    },
    "contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#17132A"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -77468,43 +77024,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CDBDFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#B49CFF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#B49CFF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
@@ -77512,29 +77068,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -78590,71 +78158,51 @@
     }
    },
    "postil-tint": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#F5F3F8"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#EEEBF2"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#FAF9FC"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#EEEBF2"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#FAF9FC"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#0f172a"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1A1917"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#3A3834"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#615E58"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#3F1BA6"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#EEEBF2"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F1BA6 10%, transparent)"
     },
@@ -78662,29 +78210,41 @@
      "tier": "semantic",
      "value": "rgba(26,25,23,0.16)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#DAD5DE"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -79740,71 +79300,51 @@
     }
    },
    "postil-tint-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#1B1721"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#292431"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#221E29"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#292431"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#221E29"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "#292431"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#e8edf5"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#0b0e14"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#E4E1D9"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#B3AFA5"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#9C988E"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CDBDFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#CDBDFF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#CDBDFF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#1B1721"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(205,189,255,0.1)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(205,189,255,0.1)"
     },
@@ -79812,29 +79352,41 @@
      "tier": "semantic",
      "value": "rgba(228,225,217,0.14)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(228,225,217,0.08)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#403948"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -80890,71 +80442,51 @@
     }
    },
    "graphite": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#FBF9FF"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F0F8"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.55)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(0,0,0,0.04)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#1D1C1C"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#464442"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#686562"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#4F24C9"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#6233E8"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#6233E8"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F3EFFF"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #6233E8 10%, transparent)"
     },
@@ -80962,29 +80494,41 @@
      "tier": "semantic",
      "value": "rgba(123,120,116,0.25)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -82040,71 +81584,51 @@
     }
    },
    "graphite-dark": {
-    "--color-bg-page": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#10100F"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#17132A"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#10100F"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.06)"
-    },
-    "--color-bg-glass-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.05)"
     },
     "--color-bg-inverse": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
+    "--color-fg-on-inverse": {
+     "tier": "semantic",
+     "value": "#10100F"
+    },
     "--color-fg-default": {
      "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-secondary": {
+    "--color-fg-muted": {
      "tier": "semantic",
      "value": "#C8C6C4"
     },
-    "--color-fg-muted": {
+    "--color-fg-muted-subtle": {
      "tier": "semantic",
      "value": "#A9A6A3"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#B49CFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#10100F"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#8B68FF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#8B68FF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#170647"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
@@ -82112,29 +81636,41 @@
      "tier": "semantic",
      "value": "rgba(255,255,255,0.1)"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -83190,27 +82726,7 @@
     }
    },
    "graphite-contrast": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#F2F0F8"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "#e9eaee"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#ffffff"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
@@ -83218,43 +82734,43 @@
      "tier": "semantic",
      "value": "#0f172a"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#000000"
+     "value": "#ffffff"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#000000"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#2A2928"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#3F1BA6"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#ffffff"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#3F1BA6"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "#F3EFFF"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "color-mix(in srgb, #3F1BA6 10%, transparent)"
     },
@@ -83262,29 +82778,41 @@
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.55)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "#d5d8de"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#b91c1c"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
@@ -84340,27 +83868,7 @@
     }
    },
    "graphite-contrast-dark": {
-    "--color-bg-page": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-sheet": {
-     "tier": "semantic",
-     "value": "#17132A"
-    },
-    "--color-bg-bar": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-field": {
-     "tier": "semantic",
-     "value": "rgba(255,255,255,0.08)"
-    },
-    "--color-bg-glass-card": {
-     "tier": "semantic",
-     "value": "#000000"
-    },
-    "--color-bg-glass-field": {
+    "--color-bg-default": {
      "tier": "semantic",
      "value": "#000000"
     },
@@ -84368,43 +83876,43 @@
      "tier": "semantic",
      "value": "#e8edf5"
     },
-    "--color-fg-default": {
+    "--color-fg-on-inverse": {
      "tier": "semantic",
-     "value": "#ffffff"
+     "value": "#0b0e14"
     },
-    "--color-fg-secondary": {
+    "--color-fg-default": {
      "tier": "semantic",
      "value": "#ffffff"
     },
     "--color-fg-muted": {
      "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-muted-subtle": {
+     "tier": "semantic",
      "value": "#EFEFEE"
     },
-    "--color-fg-link": {
+    "--color-fg-interactive": {
      "tier": "semantic",
      "value": "#CDBDFF"
-    },
-    "--color-fg-inverse": {
-     "tier": "semantic",
-     "value": "#0b0e14"
     },
     "--color-fg-accent": {
      "tier": "semantic",
      "value": "#B49CFF"
     },
-    "--color-accent-bg": {
+    "--color-bg-accent": {
      "tier": "semantic",
      "value": "#B49CFF"
     },
-    "--color-accent-fg": {
+    "--color-fg-on-accent": {
      "tier": "semantic",
      "value": "#000000"
     },
-    "--color-accent-bg-subtle": {
+    "--color-bg-accent-subtle": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
-    "--color-accent-bg-soft": {
+    "--color-bg-accent-muted": {
      "tier": "semantic",
      "value": "rgba(139,104,255,0.14)"
     },
@@ -84412,29 +83920,41 @@
      "tier": "semantic",
      "value": "#ffffff"
     },
-    "--color-border-subtle": {
+    "--color-border-default-subtle": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.05)"
     },
-    "--color-border-strong": {
+    "--color-border-default-strong": {
      "tier": "semantic",
      "value": "rgba(255,255,255,0.12)"
     },
-    "--color-danger-bg": {
+    "--color-bg-danger": {
      "tier": "semantic",
      "value": "#dc2626"
     },
-    "--color-danger-fg": {
+    "--color-fg-on-danger": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-fg-danger": {
      "tier": "semantic",
      "value": "#fca5a5"
     },
-    "--color-success-bg": {
+    "--color-bg-positive": {
      "tier": "semantic",
      "value": "#15803d"
     },
-    "--color-warning-bg": {
+    "--color-fg-on-positive": {
+     "tier": "semantic",
+     "value": "#ffffff"
+    },
+    "--color-bg-warning": {
      "tier": "semantic",
      "value": "#ca8a04"
+    },
+    "--color-fg-on-warning": {
+     "tier": "semantic",
+     "value": "#422006"
     },
     "--radius-xs": {
      "tier": "semantic",
