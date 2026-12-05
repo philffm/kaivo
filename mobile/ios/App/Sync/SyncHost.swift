@@ -2,6 +2,56 @@ import Foundation
 import JavaScriptCore
 import os
 
+/// The thread a JavaScript engine is made on, and where its own housekeeping timers run. An engine keeps the run loop of
+/// the thread that made it: made on the main thread, its timers waited there for a long run to let go of the engine, the
+/// screen stood still, and the system ended the app (0x8BADF00D, 5 Dec 2026). Each engine has its own: a timer that waits
+/// for a busy engine must not hold up the making of the next one.
+private final class JSHome: Thread, @unchecked Sendable {
+    private let started = DispatchSemaphore(value: 0)
+    private var loop: CFRunLoop?
+
+    override init() {
+        super.init()
+        name = "kaivo.sync.engine"
+        qualityOfService = .userInitiated
+        start()
+        started.wait()
+    }
+
+    override func main() {
+        loop = CFRunLoopGetCurrent()
+        // something to wait for, or the loop would end at once
+        RunLoop.current.add(NSMachPort(), forMode: .default)
+        started.signal()
+        while !isCancelled { autoreleasepool { _ = RunLoop.current.run(mode: .default, before: .distantFuture) } }
+    }
+
+    private func perform(_ work: @escaping () -> Void) {
+        guard let loop else { return }
+        CFRunLoopPerformBlock(loop, CFRunLoopMode.defaultMode.rawValue, work)
+        CFRunLoopWakeUp(loop)
+    }
+
+    /// The engine, made here.
+    func context() -> JSContext? {
+        let made = OSAllocatedUnfairLock<JSContext?>(uncheckedState: nil)
+        let done = DispatchSemaphore(value: 0)
+        perform {
+            let context = JSContext()
+            made.withLockUnchecked { $0 = context }
+            done.signal()
+        }
+        done.wait()
+        return made.withLockUnchecked { $0 }
+    }
+
+    /// Ends the thread, once its engine is no longer used.
+    func end() {
+        cancel()
+        perform { CFRunLoopStop(CFRunLoopGetCurrent()) }
+    }
+}
+
 /// Runs the extension's sync modules (app-sync.js) in JavaScriptCore, on the library in `storage`. js/host.js gives them
 /// what a browser would; this is its other half. One queue owns the context: calls, timers and the network all come back
 /// to it, which also makes it the only writer of the library.
@@ -20,6 +70,7 @@ final class SyncHost: @unchecked Sendable {
     /// Reading waits for the file system and iCloud: not on the sync's own queue.
     private let files = DispatchQueue(label: "kaivo.sync.files", qos: .utility, attributes: .concurrent)
     private let queue = DispatchQueue(label: "kaivo.sync", qos: .utility)
+    private let home = JSHome()
     private let context: JSContext
     private let session: URLSession
     private var timers: [Int: DispatchWorkItem] = [:]
@@ -35,7 +86,7 @@ final class SyncHost: @unchecked Sendable {
         self.folder = folder
         self.books = books
         self.account = account
-        guard let context = JSContext() else { throw Failure(description: "JavaScript is not available.") }
+        guard let context = home.context() else { throw Failure(description: "JavaScript is not available.") }
         self.context = context
         // nothing of the system comes along with a request: no cookies, no cache, no saved logins
         network.httpCookieStorage = nil
@@ -66,6 +117,7 @@ final class SyncHost: @unchecked Sendable {
     deinit {
         timers.values.forEach { $0.cancel() }
         session.invalidateAndCancel()
+        home.end()
     }
 
     /// Runs the body of an async JavaScript function. `sync`, `storage` and `AISH_APP` are there, and what is passed in
