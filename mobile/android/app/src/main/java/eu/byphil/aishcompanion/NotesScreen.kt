@@ -89,6 +89,7 @@ import java.time.Instant
 @Composable
 fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
     val context = LocalContext.current
+    val view = androidx.compose.ui.platform.LocalView.current
     val scope = rememberCoroutineScope()
     var notes by remember { mutableStateOf(model.notes.list()) }
     var draft by remember { mutableStateOf("") }
@@ -167,7 +168,7 @@ fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
                     onEdit = { editing = n.id; editText = (listOf(n.text) + n.tags.map { "#$it" }).joinToString(" ") },
                     onSave = { if (model.notes.update(n.id, editText)) { editing = ""; reload(); syncQuietly() } },
                     onCancel = { editing = "" },
-                    onDelete = { if (deleting == n.id) { model.notes.delete(n.id); deleting = ""; reload(); syncQuietly() } else deleting = n.id },
+                    onDelete = { if (deleting == n.id) { Haptic.removed(view); model.notes.delete(n.id); deleting = ""; reload(); syncQuietly() } else deleting = n.id },
                     onKeep = { deleting = "" })
             }
             if (!bySource) items(shown, key = { it.kind.name + it.id }) { card(it, false) }
@@ -187,7 +188,7 @@ fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(draft, { draft = it }, Modifier.weight(1f), placeholder = { Text("Write a note… end with #tags") }, maxLines = 5)
-            Button(onClick = { if (model.notes.add(draft) != null) { draft = ""; if (filter != NoteFilter.ALL && filter != NoteFilter.NOTES) filter = NoteFilter.NOTES; reload(); syncQuietly() } }, enabled = draft.isNotBlank()) { Text("Add") }
+            Button(onClick = { if (model.notes.add(draft) != null) { Haptic.done(view); draft = ""; if (filter != NoteFilter.ALL && filter != NoteFilter.NOTES) filter = NoteFilter.NOTES; reload(); syncQuietly() } }, enabled = draft.isNotBlank()) { Text("Add") }
         }
     }
 }

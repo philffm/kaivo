@@ -384,6 +384,7 @@ private fun FeedItemDetail(model: AppModel, e: FeedEntryRef, onOpenWeb: (String)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val item = e.stored.item
+    val view = androidx.compose.ui.platform.LocalView.current
     var sent by remember(item.id) { mutableStateOf(false) }
     val voice = remember(item.id) { ReadAloud(context, model.store.ttsRate) { model.store.ttsRate = it } }
     androidx.compose.runtime.DisposableEffect(item.id) { onDispose { voice.shutdown() } }
@@ -421,7 +422,7 @@ private fun FeedItemDetail(model: AppModel, e: FeedEntryRef, onOpenWeb: (String)
         val play = item.audio.isNotEmpty()
         val read = if (item.link.isNotEmpty()) BarAction(Icons.Filled.OpenInBrowser, "Read page") { onOpenWeb(item.link) } else null
         val playAct = if (play) BarAction(Icons.Filled.PlayArrow, "Play episode" + (if (item.duration > 0) ", " + PodcastTime.format(item.duration * 1000) else "")) { PodcastPlayer.play(context, Episode(item.audio, item.title, e.feed.name)) } else null
-        val toBrowser = if (item.link.isNotEmpty() && model.library.isConnected()) BarAction(Icons.AutoMirrored.Filled.Send, if (sent) "Queued for the browser" else "Send to the browser", enabled = !sent) { LinkQueue.send(context, item.link); sent = true } else null
+        val toBrowser = if (item.link.isNotEmpty() && model.library.isConnected()) BarAction(Icons.AutoMirrored.Filled.Send, if (sent) "Queued for the browser" else "Send to the browser", enabled = !sent) { LinkQueue.send(context, item.link); sent = true; Haptic.done(view) } else null
         val saved = if (play) PodcastDownloads.has(context, item.audio) else false
         val fetching = if (play) PodcastDownloads.active[item.audio] else null
         val offline = if (!play) null else when {
@@ -550,10 +551,11 @@ private fun RecapCard(model: AppModel, onRefresh: () -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SwipeableCard(e: FeedEntryRef, enabled: Boolean, onRead: () -> Unit, onFav: () -> Unit, content: @Composable () -> Unit) {
+    val view = androidx.compose.ui.platform.LocalView.current
     val state = androidx.compose.material3.rememberSwipeToDismissBoxState(confirmValueChange = { v ->
         when (v) {
-            androidx.compose.material3.SwipeToDismissBoxValue.StartToEnd -> onRead()
-            androidx.compose.material3.SwipeToDismissBoxValue.EndToStart -> onFav()
+            androidx.compose.material3.SwipeToDismissBoxValue.StartToEnd -> { Haptic.light(view); onRead() }
+            androidx.compose.material3.SwipeToDismissBoxValue.EndToStart -> { Haptic.done(view); onFav() }
             else -> {}
         }
         false

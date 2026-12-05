@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -90,6 +92,11 @@ fun AskCard(model: AppModel, article: Article) {
     val waiting = Asking.now?.takeIf { it.article == article.id }
     val installed = remember(open) { LocalLlm.installed(context) }
     val scheme = MaterialTheme.colorScheme
+    // an answer or a failure that arrives while the article is open is felt
+    val view = LocalView.current
+    val seen = remember(article.id) { Asking.answered to Asking.failure }
+    LaunchedEffect(Asking.answered) { if (Asking.answered != seen.first) Haptic.done(view) }
+    LaunchedEffect(Asking.failure) { if (Asking.failure != null && Asking.failure !== seen.second) Haptic.failed(view) }
     val send = { q: String -> Asking.send(context, model.articles, article, q); draft = "" }
 
     AishCard(Modifier.fillMaxWidth(), tone = CardTone.Summary) {

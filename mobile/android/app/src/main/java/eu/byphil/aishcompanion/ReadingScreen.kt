@@ -130,7 +130,8 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
     val chosen = remember(chosenText) { chosenText.split('\u001f').filter { it.isNotEmpty() } }
     var eitherChosen by rememberSaveable { mutableStateOf(false) }
     val either = eitherChosen && chosen.size == 2
-    val choose: (List<String>) -> Unit = { chosenText = it.joinToString("\u001f"); eitherChosen = false }
+    val buzz = androidx.compose.ui.platform.LocalView.current
+    val choose: (List<String>) -> Unit = { Haptic.chosen(buzz); chosenText = it.joinToString("\u001f"); eitherChosen = false }
     val join: (List<String>, Boolean) -> Unit = { pair, any -> choose(pair); eitherChosen = any }
     val shown = remember(base, chosen, either) { base.filter { Topics.carries(it.tags, chosen, either) } }
 
@@ -221,6 +222,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                     if (query.isNotBlank()) "No match" else if (view == ReadingView.ARCHIVED) "Archive is empty" else if (view == ReadingView.UNREAD) "All read" else "Nothing here",
                                     if (query.isNotBlank()) "Nothing in this view matches “$query”. Try another word, or switch the filter above."
                                     else if (view == ReadingView.ARCHIVED) "Swipe an article to the left to archive it. It stays on the phone, out of the way."
+                                    else if (chosen.size > 1 && !either) "No article here carries all of these topics. Choose Either, or go back a step."
                                     else "Switch the filter above to see the rest.",
                                 )
                             } else PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { snackbar.showSnackbar(model.syncLibrary()) } }, modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -234,8 +236,8 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                         val inArchive = view == ReadingView.ARCHIVED
                                         val dismiss = rememberSwipeToDismissBoxState(confirmValueChange = { v ->
                                             when (v) {
-                                                SwipeToDismissBoxValue.EndToStart -> { if (inArchive) deleteWithUndo(a.id) else archiveWithUndo(a.id); true }
-                                                SwipeToDismissBoxValue.StartToEnd -> { model.toggleRead(a.id); false }
+                                                SwipeToDismissBoxValue.EndToStart -> { if (inArchive) { Haptic.removed(buzz); deleteWithUndo(a.id) } else { Haptic.light(buzz); archiveWithUndo(a.id) }; true }
+                                                SwipeToDismissBoxValue.StartToEnd -> { Haptic.light(buzz); model.toggleRead(a.id); false }
                                                 else -> false
                                             }
                                         })
@@ -310,6 +312,7 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
     val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
     val voice = remember(id) { ReadAloud(context, model.store.ttsRate) { model.store.ttsRate = it } }
     DisposableEffect(id) { onDispose { voice.shutdown() } }
+    val readerView = androidx.compose.ui.platform.LocalView.current
     val summarize: () -> Unit = {
         if (!summarizing) {
             val a = article
@@ -320,8 +323,8 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
                     val result = withContext(Dispatchers.Default) {
                         runCatching { PageSummary.summarize(context, page, progress = { i, n -> summaryNote = if (n > 1) "Part $i of $n…" else "Summarizing on this phone…" }) }.getOrNull()
                     }
-                    if (result != null && model.articles.setSummary(id, result.text, result.passages)) { version++; summaryNote = "" }
-                    else summaryNote = "The model could not summarize this article."
+                    if (result != null && model.articles.setSummary(id, result.text, result.passages)) { version++; summaryNote = ""; Haptic.done(readerView) }
+                    else { summaryNote = "The model could not summarize this article."; Haptic.failed(readerView) }
                     summarizing = false
                 }
             }
