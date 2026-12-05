@@ -22,7 +22,7 @@ so the server learns nothing about which book it is.
 ## Briefing and quotes without sending the book
 
 A whole book costs far too many tokens. The briefing asks the model for what it already knows, from title, authors and
-language only: what the book argues, its main ideas, who it is for, and a few well-known quotes.
+language only: what the book argues, its main ideas, who it is for, and a few well-known quotes, each from a single place.
 
 - The model may say it does not know the book; then nothing is made up, and the offer is to brief from the table of
   contents and the opening pages instead (small, shown as such, with the size before sending).

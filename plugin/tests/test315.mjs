@@ -52,6 +52,19 @@ const de = parser.parseFromString('<html xmlns="http://www.w3.org/1999/xhtml"><b
 const [old] = checkQuotes([{ title: 'Eins', body: de }], ['Er wusste, dass das Dorf nie wieder so still sein würde.']);
 assert(old.found && old.close && old.text.includes('Dorf'), 'old spelling and soft hyphens');
 const card = { id: 'ab'.repeat(16), title: 'Wells', authors: ['Ada Quell', 'B. Rope'], language: 'de', cover: 'x' };
+// a passage over paragraphs or list items whose wording differs a little: found as the book has it
+{
+    const parts = ['The bloated, sluggish feeling that results from efforts to keep up with the neighbours.', 'An epidemic of stress, overwork, waste and debt caused by the dogged pursuit of more.', 'An unsustainable addiction to economic growth.'];
+    const claimed = `1. ${parts[0]} 2. ${parts[1].replace('dogged', 'hectic')} 3. ${parts[2]}`;
+    for (const html of [parts.map((x) => `<p>${x}</p>`).join(''), '<ol>' + parts.map((x) => `<li>${x}</li>`).join('') + '</ol>']) {
+        const body = parser.parseFromString(`<html xmlns="http://www.w3.org/1999/xhtml"><body><h2>Words</h2>${html}<p>Something else follows here.</p></body></html>`, 'application/xhtml+xml').getElementsByTagName('body')[0];
+        const [r] = checkQuotes([{ title: 'W', body }], [claimed]);
+        assert.deepEqual([r.found, r.close, r.text], [true, true, parts.join(' ')]);
+    }
+    // the same words strewn over pages are no passage
+    const strewn = parser.parseFromString('<html xmlns="http://www.w3.org/1999/xhtml"><body>' + parts.join(' ').split(' ').map((x) => `<p>${x} and then a great many other things were said by all of them</p>`).join('') + '</body></html>', 'application/xhtml+xml').getElementsByTagName('body')[0];
+    assert.equal(checkQuotes([{ title: 'S', body: strewn }], [claimed])[0].found, false);
+}
 const p = briefPrompt(card, 'English');
 assert(p.system.includes('"de"') && p.system.includes('in English'));
 assert.deepEqual(JSON.parse(p.user), { title: 'Wells', authors: card.authors, editionLanguage: 'de' }, 'nothing but title, authors, language is sent');

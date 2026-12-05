@@ -18,7 +18,8 @@ export function briefPrompt(card, language, rule = '') {
         'If you do not clearly know this very book, answer exactly {"known": false}. Never guess and never make anything up.',
         `Otherwise answer with JSON only: {"known": true, "about": "two or three sentences on what the book argues or tells", "ideas": ["its main ideas, at most ${LIST_MAX}"], "audience": "one sentence on who it is for", "quotes": ["at most ${LIST_MAX} well-known quotes"], "tags": "the topics of this book on one line, separated by commas: ${TAG_INSTRUCTION}"}.`,
         `Write "about", "ideas", "audience" and the topic tags in ${language}, whatever language the book or its edition is in; the category and the English names stay English.`,
-        `Quotes: name the sentences and phrases from the book that you remember best (famous lines, the opening sentence, much-cited passages), word for word as printed in the edition named by the language code "${card.language || 'unknown'}", never translated. Each one is checked against the reader's copy and marked when it is not there, so give your best candidates even if you are not certain of every word. Never write a sentence of your own and present it as a quote.`,
+        `Quotes: aim for 3 to ${LIST_MAX}. Each is one sentence or one short passage from a single place in the book, best a distinctive one of eight words or more; never join separate sentences, definitions or numbered points into one quote.`,
+        `Name the sentences from the book that you remember best (famous lines, the opening sentence, much-cited passages), word for word as printed in the edition named by the language code "${card.language || 'unknown'}", never translated. Each one is checked against the reader's copy and marked when it is not there, so give your best candidates even if you are not certain of every word. Never write a sentence of your own and present it as a quote.`,
         rule && `${rule} This holds for "about", "ideas", "audience" and the topic tags; the JSON keys, the category and the English names stay as written above and only "quotes" stay in the edition's language.`,
     ].filter(Boolean).join('\n');
     return { system, user: JSON.stringify({ title: card.title, authors: card.authors || [], editionLanguage: card.language || '' }) };
@@ -78,6 +79,26 @@ function shared(a, b) {
     for (let i = a.length, j = b.length; i && j;) { if (a[i - 1] === b[j - 1]) { if (a[i - 1].length >= 5) long++; i--; j--; } else if (t[i - 1][j] >= t[i][j - 1]) i--; else j--; }
     return { n: t[a.length][b.length], run, long };
 }
+// A passage over more than a sentence or two (a definition in a list, verses, a thought over two paragraphs) is a run of
+// sentences, across blocks too. It is held tighter than a single place: both ends must belong to the quote.
+const RUN = { blocks: 6, length: 1.5, density: 0.7 };
+/** → the candidate spans of a chapter for a quote: each sentence, with the next one of its block, and the longer runs. */
+function* spansOf(blocks, wanted, size) {
+    const all = blocks.flatMap((sentences, block) => sentences.map((words) => ({ words, block, hits: words.filter((t) => wanted.has(t.w)).length })));
+    for (let i = 0; i < all.length; i++) {
+        const first = all[i], next = all[i + 1], pair = next && next.block === first.block;
+        yield { words: first.words, hits: first.hits };
+        if (pair) yield { words: first.words.concat(next.words), hits: first.hits + next.hits };
+        if (first.hits * 2 < first.words.length) continue;
+        let length = first.words.length, hits = first.hits;
+        for (let j = i + 1; j < all.length && all[j].block - first.block < RUN.blocks; j++) {
+            length += all[j].words.length; hits += all[j].hits;
+            if (length > size * RUN.length) break;
+            if (j === i + 1 && pair) continue;   // given above
+            if (all[j].hits * 2 >= all[j].words.length && hits >= size * NEAR.share) yield { words: all.slice(i, j + 1).flatMap((s) => s.words), hits, run: true };
+        }
+    }
+}
 function nearest(indexed, claimed) {
     const q = wordsOf(claimed).map((t) => t.w);
     if (q.length < NEAR.words || q.length > 120) return null;
@@ -85,21 +106,18 @@ function nearest(indexed, claimed) {
     let best = null;
     for (const c of indexed) {
         c.blocks = c.blocks || sentencesOf(c.idx);
-        for (const sentences of c.blocks) sentences.forEach((first, i) => {
-            for (const span of [first, first.concat(sentences[i + 1] || [])]) {
-                if (!span.length || span.length > q.length * 3) continue;
-                if (span.filter((t) => wanted.has(t.w)).length < q.length * NEAR.share) continue;
-                const s = shared(q, span.map((t) => t.w));
-                const share = s.n / q.length, density = s.n / span.length;
-                if (share < NEAR.share || density < NEAR.density || s.run < NEAR.run || s.long < NEAR.long) continue;
-                const score = share + density;
-                if (!best || score > best.score) {
-                    let end = span[span.length - 1].end;
-                    while (end < c.idx.text.length && /[^\s\p{L}\p{N}]/u.test(c.idx.text[end])) end++;   // its full stop, its closing mark
-                    best = { score, c, start: span[0].start, length: end - span[0].start };
-                }
+        for (const { words: span, hits, run } of spansOf(c.blocks, wanted, q.length)) {
+            if (!span.length || span.length > q.length * 3 || hits < q.length * NEAR.share) continue;
+            const s = shared(q, span.map((t) => t.w));
+            const share = s.n / q.length, density = s.n / span.length;
+            if (share < NEAR.share || density < (run ? RUN.density : NEAR.density) || s.run < NEAR.run || s.long < NEAR.long) continue;
+            const score = share + density;
+            if (!best || score > best.score) {
+                let end = span[span.length - 1].end;
+                while (end < c.idx.text.length && /[^\s\p{L}\p{N}]/u.test(c.idx.text[end])) end++;   // its full stop, its closing mark
+                best = { score, c, start: span[0].start, length: end - span[0].start };
             }
-        });
+        }
     }
     return best;
 }
