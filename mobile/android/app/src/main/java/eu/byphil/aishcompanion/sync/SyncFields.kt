@@ -62,7 +62,7 @@ object SyncFields {
      * other field, with its stamp, stays as it is. For records other devices write to as well: [stampRecord] takes a field it is not given
      * for removed. A record with a deletion marker stays dead.
      */
-    fun edit(prev: JSONObject, changes: JSONObject, clock: SyncClock, now: Long): Stamped {
+    fun edit(prev: JSONObject, changes: JSONObject, clock: SyncClock, now: Long, remove: List<String> = emptyList()): Stamped {
         if (prev.optBoolean("deleted", false)) return Stamped(prev, false)
         val f = JSONObject(prev.optJSONObject("f")?.toString() ?: "{}")
         val values = JSONObject(prev.optJSONObject("values")?.toString() ?: "{}")
@@ -72,6 +72,12 @@ object SyncFields {
             if (f.optJSONObject(name)?.optString("h") == h) continue
             if (t == 0L) t = clock.tick(now)
             f.put(name, JSONObject().put("t", t).put("h", h)); values.put(name, changes.get(name))
+        }
+        // a field taken away keeps its stamp, so that the removal wins elsewhere too
+        for (name in remove) {
+            if (!values.has(name)) continue
+            if (t == 0L) t = clock.tick(now)
+            f.put(name, JSONObject().put("t", t).put("h", hashValue(SyncStamps.Undefined))); values.remove(name)
         }
         if (t == 0L) return Stamped(prev, false)
         var top = 0L; for (n in f.keys()) top = maxOf(top, f.getJSONObject(n).optLong("t"))

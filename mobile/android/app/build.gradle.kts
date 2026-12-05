@@ -63,3 +63,22 @@ dependencies {
     testImplementation("org.json:json:20240303")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 }
+
+// Books are read in the extension's own reading view: the Kaivo build of the extension is made (plugin/scripts/build.js, needs node)
+// and what the view loads is copied into the app's assets, under reader/. The page that opens it is src/main/assets/bookpage.
+val repo = rootProject.projectDir.resolve("../..")
+val readerAssets = layout.buildDirectory.dir("reader-assets")
+val buildExtension = tasks.register<Exec>("buildExtensionForReader") {
+    workingDir = repo
+    commandLine("node", "plugin/scripts/build.js", "ios", "--kaivo")   // the store build (no prices or checkout), which the iPhone app carries too
+}
+val bundleReader = tasks.register<Sync>("bundleReader") {
+    dependsOn(buildExtension)
+    from(repo.resolve("plugin/dev/kaivo-extension-ios")) { include("modules/**", "content/**", "_locales/**", "fonts/**", "styles.css") }
+    into(readerAssets.map { it.dir("reader") })
+    // assets whose folder begins with "_" are left out of an APK: the translations travel as locales/
+    eachFile { if (path.startsWith("_locales/")) path = path.removePrefix("_") }
+    includeEmptyDirs = false
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.get().asFile.resolve("reader-assets"))
+tasks.named("preBuild") { dependsOn(bundleReader) }

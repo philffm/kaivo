@@ -65,6 +65,14 @@ object SyncCrypto {
         return String(gunzip(plain), Charsets.UTF_8)
     }
 
+    /** A file as it is (a book): version 1 | nonce | AES-GCM of the bytes, not gzipped (the extension's encryptBytes). */
+    fun decryptBytes(keys: Keys, file: ByteArray): ByteArray {
+        if (file.size < 29 || file[0].toInt() != FILE_VERSION) throw WrongKey("This file is not a file this version understands.")
+        return try {
+            Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.DECRYPT_MODE, SecretKeySpec(keys.enc, "AES"), GCMParameterSpec(128, file.copyOfRange(1, 13))) }.doFinal(file, 13, file.size - 13)
+        } catch (_: Exception) { throw WrongKey("The file could not be decrypted: wrong passphrase or damaged file.") }
+    }
+
     /** Opaque, stable file name for a record: hex of HMAC(nameKey, "type:id"). */
     fun nameOf(keys: Keys, type: String, id: String): String = hmac(keys.name, "$type:$id".toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 

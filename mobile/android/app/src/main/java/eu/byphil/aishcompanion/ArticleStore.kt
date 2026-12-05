@@ -73,9 +73,9 @@ class ArticleStore(context: Context) {
 
     fun delete(id: String) {
         if (!ID.matches(id)) return
-        File(dir, "$id.json").delete(); File(dir, "$id.meta").delete(); File(dir, "$id.hl").delete(); File(dir, "$id.hlp").delete()
+        File(dir, "$id.json").delete(); File(dir, "$id.meta").delete(); File(dir, "$id.hl").delete(); File(dir, "$id.hlp").delete(); File(dir, "$id.qa").delete()
         pictureDir(id).deleteRecursively()
-        prefs.edit().remove(id).remove("arch:$id").apply()
+        prefs.edit().remove(id).remove("arch:$id").remove("at:$id").apply()
     }
 
     init {
@@ -102,22 +102,33 @@ class ArticleStore(context: Context) {
     /** Takes the article out of the list but keeps it in a bin until [purge] or [restore] (for "Undo"). One level: a newer trash replaces nothing, ids are separate files. */
     fun trash(id: String): Boolean {
         if (!ID.matches(id) || !File(dir, "$id.json").exists()) return false
-        File(dir, "$id.json").renameTo(File(trashDir, "$id.json")); File(dir, "$id.meta").renameTo(File(trashDir, "$id.meta")); File(dir, "$id.hl").renameTo(File(trashDir, "$id.hl")); File(dir, "$id.hlp").renameTo(File(trashDir, "$id.hlp"))
+        File(dir, "$id.json").renameTo(File(trashDir, "$id.json")); File(dir, "$id.meta").renameTo(File(trashDir, "$id.meta")); File(dir, "$id.hl").renameTo(File(trashDir, "$id.hl")); File(dir, "$id.hlp").renameTo(File(trashDir, "$id.hlp")); File(dir, "$id.qa").renameTo(File(trashDir, "$id.qa"))
         return true
     }
 
     fun restore(id: String): Boolean {
         if (!ID.matches(id) || !File(trashDir, "$id.json").exists()) return false
-        File(trashDir, "$id.json").renameTo(File(dir, "$id.json")); File(trashDir, "$id.meta").renameTo(File(dir, "$id.meta")); File(trashDir, "$id.hl").renameTo(File(dir, "$id.hl")); File(trashDir, "$id.hlp").renameTo(File(dir, "$id.hlp"))
+        File(trashDir, "$id.json").renameTo(File(dir, "$id.json")); File(trashDir, "$id.meta").renameTo(File(dir, "$id.meta")); File(trashDir, "$id.hl").renameTo(File(dir, "$id.hl")); File(trashDir, "$id.hlp").renameTo(File(dir, "$id.hlp")); File(trashDir, "$id.qa").renameTo(File(dir, "$id.qa"))
         return true
     }
 
     /** Deletes a trashed article for good (and forgets that it was read). */
     fun purge(id: String) {
         if (!ID.matches(id)) return
-        File(trashDir, "$id.json").delete(); File(trashDir, "$id.meta").delete(); File(trashDir, "$id.hl").delete(); File(trashDir, "$id.hlp").delete()
+        File(trashDir, "$id.json").delete(); File(trashDir, "$id.meta").delete(); File(trashDir, "$id.hl").delete(); File(trashDir, "$id.hlp").delete(); File(trashDir, "$id.qa").delete()
         if (!File(dir, "$id.json").exists()) pictureDir(id).deleteRecursively()
-        prefs.edit().remove(id).remove("arch:$id").apply()
+        prefs.edit().remove(id).remove("arch:$id").remove("at:$id").apply()
+    }
+
+    /** The article's topics as the reader set them. */
+    fun setTags(id: String, tags: List<String>): Boolean {
+        if (!ID.matches(id)) return false
+        return runCatching {
+            for (name in listOf("$id.json", "$id.meta")) {
+                val f = File(dir, name); val o = JSONObject(f.readText()); o.put("tags", org.json.JSONArray(tags)); f.writeText(o.toString())
+            }
+            true
+        }.getOrDefault(false)
     }
 
     /** Words and passages the user marked on this phone (select text in the reader). One small file per article. */
@@ -165,6 +176,18 @@ class ArticleStore(context: Context) {
     fun setArchived(id: String, on: Boolean) {
         if (!ID.matches(id)) return
         prefs.edit().apply { if (on) putBoolean("arch:$id", true) else remove("arch:$id") }.apply()
+    }
+
+    /** Questions asked about an article on this phone, with their answers. */
+    fun asked(id: String): List<Turn> = if (!ID.matches(id)) emptyList() else runCatching { Ask.read(org.json.JSONArray(File(dir, "$id.qa").readText())) }.getOrDefault(emptyList())
+    fun addAsked(id: String, turn: Turn) {
+        if (ID.matches(id) && File(dir, "$id.json").exists()) File(dir, "$id.qa").writeText(Ask.write(Ask.together(asked(id), listOf(turn))).toString())
+    }
+
+    /** How far an article was read on this phone, 0 to 1. Reading only ever moves forward. */
+    fun progress(id: String): Float = prefs.getFloat("at:$id", 0f)
+    fun reached(id: String, fraction: Float) {
+        if (ID.matches(id) && fraction > progress(id)) prefs.edit().putFloat("at:$id", fraction.coerceAtMost(1f)).apply()
     }
 
     fun isRead(id: String): Boolean = prefs.getBoolean(id, false)

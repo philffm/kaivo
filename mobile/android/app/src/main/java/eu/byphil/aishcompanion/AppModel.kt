@@ -24,6 +24,8 @@ class AppModel(context: Context) {
     private val app = context.applicationContext
     val store = Store(app)
     val articles = ArticleStore(app)
+    /** The library's books. */
+    val shelf = Shelf(app)
     /** The encrypted library of the browser, joined from Settings → Library sync. */
     val library = libraryOf(app)
     val notes = eu.byphil.aishcompanion.sync.NotesRepo(library)
@@ -39,6 +41,14 @@ class AppModel(context: Context) {
         }
         val madeHere = PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).ownKeys().filter { it.startsWith("hl:") }.toSet()
         return NoteStream.build(library.records, notes.list(), marks, madeHere)
+    }
+
+    /** What "Notes" showed last: kept while the app runs, so that coming back to the tab shows everything at once. Null before the first read. */
+    var noteStream by mutableStateOf<List<NoteEntry>?>(null)
+        private set
+
+    suspend fun readNotes() {
+        withContext(Dispatchers.IO) { runCatching { noteEntries() }.getOrNull() }?.let { noteStream = it }
     }
 
     /** Turns what the library synced into reading-list articles (and removes what the browser deleted); the list on screen follows. Call off the main thread. */
@@ -116,7 +126,24 @@ class AppModel(context: Context) {
         if (subscribed != feeds) { feeds = subscribed; entries = feedStore.everything() }
     }
 
+    /** Sets an article's topics, here and in the library. */
+    fun setArticleTags(id: String, text: String) {
+        val tags = Topics.clean(parseTags(text))
+        val article = articles.load(id) ?: return
+        if (!articles.setTags(id, tags)) return
+        // its record: the one it came from, or the one this phone made of it
+        val mine = PhoneUploader(library.records, { System.currentTimeMillis() }, File(app.filesDir, "sync/uploaded.json")).keyOf(id)
+        for (key in listOfNotNull(article.aid.ifEmpty { null }?.let { "article:$it" }, mine)) {
+            val record = library.records.get(key) ?: continue
+            val clock = library.clock()
+            val edit = eu.byphil.aishcompanion.sync.TagFields.edit(record, tags, clock, System.currentTimeMillis())
+            if (edit.changed) { library.records.put(key, edit.record); library.saveClock(clock); TouchedKeys(editedKeysFile(app)).add(key); syncLibrarySoon(app) }
+        }
+        articleList = articles.list()
+    }
+
     fun reload() {
+        SmallWidget.refresh(app)
         feeds = feedStore.feeds()
         entries = feedStore.everything()
         articleList = articles.list()

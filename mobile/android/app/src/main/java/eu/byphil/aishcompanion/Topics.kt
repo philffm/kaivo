@@ -30,6 +30,13 @@ object Topics {
 
     fun all(articles: List<List<String>>): List<Topic> = ranked(articles.flatten())
 
+    /** Whether an article with these [tags] stays listed: with every chosen topic, or (`either`) with at least one of them. */
+    fun carries(tags: List<String>, chosen: List<String>, either: Boolean): Boolean =
+        chosen.isEmpty() || if (either) chosen.any { it in tags } else chosen.all { it in tags }
+
+    /** "a or b", the two named in the same order as together. */
+    fun eitherNames(chosen: List<String>): String = together(chosen).joinToString(" or ")
+
     /** The topics that come together with all of [chosen], counted in articles, the most shared first. */
     fun related(articles: List<List<String>>, chosen: List<String>): List<Topic> =
         ranked(articles.filter { tags -> chosen.all { it in tags } }.flatMap { tags -> tags.toSet() - chosen.toSet() })
@@ -93,4 +100,52 @@ object NetLayout {
     fun radius(count: Int, of: Int): Float = SMALL + (LARGE - SMALL) * sqrt(count.toFloat() / max(1, of))
 
     private fun distance(a: NetSpot, b: NetSpot) = hypot(a.x - b.x, a.y - b.y)
+}
+
+/** Places circles close together without overlap, wider than tall. The same input always gives the same picture. As on the iPhone. */
+object CirclePacking {
+    /** Area follows how often a topic is used; a small taper keeps equally used topics from looking like a row of coins. */
+    fun radii(counts: List<Int>): List<Float> {
+        val most = max(1, counts.maxOrNull() ?: 1).toFloat()
+        return counts.mapIndexed { i, c -> max(0.5f, sqrt(c / most) - 0.07f * i) }
+    }
+
+    fun centers(radii: List<Float>, gap: Float): List<NetSpot> {
+        val placed = ArrayList<NetSpot>()
+        radii.forEachIndexed { index, radius ->
+            if (index == 0) { placed.add(NetSpot(0f, 0f)); return@forEachIndexed }
+            var best: NetSpot? = null; var cost = Float.MAX_VALUE
+            // candidates: touching one of the circles already there, all the way round
+            for (other in 0 until index) {
+                val distance = radii[other] + radius + gap
+                for (step in 0 until 72) {
+                    val angle = step * PI / 36
+                    val p = NetSpot(placed[other].x + (cos(angle) * distance).toFloat(), placed[other].y + (sin(angle) * distance).toFloat())
+                    val free = (0 until index).all { hypot(p.x - placed[it].x, p.y - placed[it].y) >= radii[it] + radius + gap - 0.0001f }
+                    // height costs more than width, so the cluster spreads sideways
+                    val c = hypot(p.x, p.y * 2.2f)
+                    if (free && c < cost) { best = p; cost = c }
+                }
+            }
+            placed.add(best ?: NetSpot(placed.maxOf { it.x } + 2 + gap, 0f))
+        }
+        return placed
+    }
+
+    /** The cluster fitted into a room [width] wide and at most [maxHeight] high: where each circle lies, its radius, and the height taken. */
+    fun fit(radii: List<Float>, width: Float, maxHeight: Float): Triple<List<NetSpot>, List<Float>, Float> {
+        if (radii.isEmpty()) return Triple(emptyList(), emptyList(), 0f)
+        val c = centers(radii, 0.05f)
+        val left = c.indices.minOf { c[it].x - radii[it] }; val right = c.indices.maxOf { c[it].x + radii[it] }
+        val top = c.indices.minOf { c[it].y - radii[it] }; val bottom = c.indices.maxOf { c[it].y + radii[it] }
+        // room for the ring around the outer bubbles
+        val scale = min((width - 12) / (right - left), (maxHeight - 12) / (bottom - top))
+        val start = (width - (right - left) * scale) / 2
+        return Triple(c.map { NetSpot(start + (it.x - left) * scale, 6 + (it.y - top) * scale) }, radii.map { it * scale }, (bottom - top) * scale + 12)
+    }
+
+    /** The circle under [point], other than [except]. */
+    fun target(point: NetSpot, centers: List<NetSpot>, radii: List<Float>, except: Int): Int? =
+        centers.indices.filter { it != except && hypot(point.x - centers[it].x, point.y - centers[it].y) < radii[it] }
+            .minByOrNull { hypot(point.x - centers[it].x, point.y - centers[it].y) }
 }

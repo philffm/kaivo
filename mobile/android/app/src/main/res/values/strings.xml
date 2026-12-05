@@ -10,4 +10,14 @@
     <string name="widget_title">TODAY IN YOUR FEEDS</string>
     <string name="widget_description">The day recap from your feeds</string>
     <string name="widget_empty">No recap yet. Open Kaivo and tap Recap in Feeds to write one.</string>
+    <string name="widget_headlines">NEW IN YOUR FEEDS</string>
+    <string name="widget_headlines_description">The newest headlines from your feeds</string>
+    <string name="widget_continue">CONTINUE READING</string>
+    <string name="widget_continue_description">The article you were reading</string>
+    <string name="widget_highlight">WORTH REMEMBERING</string>
+    <string name="widget_highlight_description">One of your highlights, a new one every day</string>
+    <string name="widget_nothing">Nothing here yet.</string>
+    <string name="widget_headlines_name">Headlines</string>
+    <string name="widget_continue_name">Continue reading</string>
+    <string name="widget_highlight_name">Highlight of the day</string>
 </resources>

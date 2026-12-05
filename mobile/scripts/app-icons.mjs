@@ -1,4 +1,4 @@
-// App icons for the Android and iOS apps from brands/kaivo/icons/icon.svg.
+// App icons for the Android app (from the layers of mobile/ios/App/AppIcon.icon) and the iOS app's picture sets (from brands/kaivo/icons/icon.svg).
 //   node mobile/scripts/app-icons.mjs [android] [ios]        (default: both)
 // Needs Playwright with a Chromium: `npm i --no-save playwright && npx playwright install chromium`, or the copy in videos/.
 // PLAYWRIGHT_FROM=<dir with node_modules> and CHROME_PATH=<browser> override both.
@@ -56,13 +56,22 @@ const full = `<rect width="128" height="128" fill="${BG}"/>`;
 
 if (want('android')) {
     const MAIN = path.join(REPO, 'mobile', 'android', 'app', 'src', 'main');
+    // the app's icon is the iPhone's: its layers (book, wave, knowledge net on water) drawn flat from AppIcon.icon
+    const layer = (name) => fs.readFileSync(path.join(REPO, 'mobile', 'ios', 'App', 'AppIcon.icon', 'Assets', name + '.svg'), 'utf8').replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '');
+    const art = ['graph', 'wave', 'book'].map(layer).join('');
+    // themed icons take one colour; the system supplies it
+    const mono = art.replace(/(fill|stroke)="#[0-9a-fA-F]{6}"/g, '$1="#ffffff"');
+    const water = (size) => `<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C7F8E"/><stop offset="1" stop-color="#0B525E"/></linearGradient></defs><rect width="${size}" height="${size}" fill="url(#w)"/>`;
+    // `k` scales the 1024 drawing; its middle (512, 546) lands in the middle of the canvas
+    const set = (canvas, k, inner = art) => `<g transform="translate(${canvas / 2 - 512 * k} ${canvas / 2 - 546 * k}) scale(${k})">${inner}</g>`;
     // adaptive icon: 432 px canvas, 288 px visible, 264 px safe circle
-    await shot(`${MAIN}/res/drawable-nodpi/ic_launcher_background.png`, 432, root(432, 432, `<rect width="432" height="432" fill="${BG}"/>`), false);
-    await shot(`${MAIN}/res/drawable-nodpi/ic_launcher_foreground.png`, 432, root(432, 432, placed(432, 156)), true);
-    await shot(`${MAIN}/ic_launcher-playstore.png`, 512, root(512, 128, full + placed(128, 68)), false);
+    await shot(`${MAIN}/res/drawable-nodpi/ic_launcher_background.png`, 432, root(432, 432, water(432)), false);
+    await shot(`${MAIN}/res/drawable-nodpi/ic_launcher_foreground.png`, 432, root(432, 432, set(432, 0.27)), true);
+    await shot(`${MAIN}/res/drawable-nodpi/ic_launcher_monochrome.png`, 432, root(432, 432, set(432, 0.27, mono)), true);
+    await shot(`${MAIN}/ic_launcher-playstore.png`, 512, root(512, 1024, water(1024) + set(1024, 0.94)), false);
     for (const [dpi, size] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) {
-        await shot(`${MAIN}/res/mipmap-${dpi}/ic_launcher.png`, size, root(size, 128, `<rect width="128" height="128" rx="33" fill="${BG}"/>` + placed(128, 68)), true);
-        await shot(`${MAIN}/res/mipmap-${dpi}/ic_launcher_round.png`, size, root(size, 128, `<circle cx="64" cy="64" r="64" fill="${BG}"/>` + placed(128, 68)), true);
+        await shot(`${MAIN}/res/mipmap-${dpi}/ic_launcher.png`, size, root(size, 1024, `<clipPath id="c"><rect width="1024" height="1024" rx="264"/></clipPath><g clip-path="url(#c)">${water(1024)}</g>` + set(1024, 0.86)), true);
+        await shot(`${MAIN}/res/mipmap-${dpi}/ic_launcher_round.png`, size, root(size, 1024, `<clipPath id="c"><circle cx="512" cy="512" r="512"/></clipPath><g clip-path="url(#c)">${water(1024)}</g>` + set(1024, 0.8)), true);
     }
 }
 if (want('ios')) {

@@ -13,7 +13,7 @@ import java.time.Instant
 /** What the uploader needs to know about one article on this phone. */
 data class PhoneArticle(
     val id: String, val url: String, val title: String, val at: Long, val blocks: List<Pair<String, String>>, val summary: String,
-    val userHighlights: List<String>, val local: Boolean, val aid: String,
+    val userHighlights: List<String>, val local: Boolean, val aid: String, val tags: List<String> = emptyList(),
 )
 
 /** The articles of the reading list, without tying the uploader to the Android file store. */
@@ -22,7 +22,7 @@ interface PhoneArticles { fun all(): List<PhoneArticle> }
 class StorePhoneArticles(private val store: ArticleStore) : PhoneArticles {
     override fun all(): List<PhoneArticle> = store.list().mapNotNull { m ->
         val a = store.load(m.id) ?: return@mapNotNull null
-        PhoneArticle(m.id, a.url, a.title, m.receivedAt, a.blocks.filter { it.type != "img" }.map { it.type to it.text }, a.summary, store.userHighlights(m.id), m.local, a.aid)
+        PhoneArticle(m.id, a.url, a.title, m.receivedAt, a.blocks.filter { it.type != "img" }.map { it.type to it.text }, a.summary, store.userHighlights(m.id), m.local, a.aid, a.tags)
     }
 }
 
@@ -41,6 +41,8 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
     class Result(var articles: Int = 0, var highlights: Int = 0, var removed: Int = 0, var links: Int = 0)
 
     private fun loadState() = runCatching { JSONObject(stateFile.readText()) }.getOrDefault(JSONObject())
+    /** The record this phone made of its article [id], if it made one. */
+    fun keyOf(id: String): String? = loadState().optJSONObject("articles")?.optString(id)?.ifEmpty { null }
     /** The keys of every record this phone made (the engine may upload them; the reading list must not turn them into articles again). */
     fun ownKeys(): Set<String> {
         val s = loadState(); val out = HashSet<String>()
@@ -93,6 +95,7 @@ class PhoneUploader(private val records: RecordStore, private val now: () -> Lon
                 val f = JSONObject().put("id", "ph_${a.id}").put("url", a.url).put("title", a.title.ifBlank { a.blocks.first().second.take(120) })
                     .put("timestamp", Instant.ofEpochMilli(a.at).toString()).put("content", BlocksHtml.fromBlocks(a.blocks))
                 if (a.summary.isNotBlank()) f.put("summaryBase", BlocksHtml.fromSummary(a.summary))
+                for (tag in a.tags) f.put(SyncFields.TAG + tag.lowercase(), tag)
                 if (put(key, f)) out.articles++
                 upArticles.put(a.id, key)
             }

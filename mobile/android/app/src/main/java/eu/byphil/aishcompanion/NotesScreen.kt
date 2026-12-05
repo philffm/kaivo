@@ -34,8 +34,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.AssistChip
@@ -102,12 +104,10 @@ fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
     // the sources opened or closed by hand, and those shown whole; the first one is open by itself
     var opened by rememberSaveable { mutableStateOf(HashMap<String, Boolean>()) }
     var whole by rememberSaveable { mutableStateOf(ArrayList<String>()) }
-    // highlights and questions come from many files: read beside the screen, null until the first read is done
-    var others by remember { mutableStateOf<List<NoteEntry>?>(null) }
+    // highlights and questions come from many files: what was read last stands at once, and is read again beside the screen
+    val others = model.noteStream
     var version by remember { mutableIntStateOf(0) }
-    LaunchedEffect(version, model.articleList) {
-        others = withContext(Dispatchers.IO) { runCatching { model.noteEntries() }.getOrDefault(emptyList()) }
-    }
+    LaunchedEffect(version, model.articleList) { model.readNotes() }
 
     fun reload() { notes = model.notes.list(); version++ }
     fun syncQuietly() {
@@ -154,8 +154,9 @@ fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
         val shown = all.filter { filter.holds(it) }.sortedByDescending { it.created }
         // where an article of the reading list holds the page an entry belongs to
         val pages = remember(model.articleList) { model.articleList.associate { ArticleIdentity.key(it.url) to it.id } - "" }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (shown.isEmpty()) item { Text(if (others == null && filter != NoteFilter.NOTES) "Loading…" else emptyText(filter), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        // cards side by side where there is room for two (an unfolded phone, a tablet); a phone has one column
+        LazyVerticalStaggeredGrid(StaggeredGridCells.Adaptive(260.dp), Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(16.dp), verticalItemSpacing = 10.dp, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (shown.isEmpty()) item(span = StaggeredGridItemSpan.FullLine) { Text(if (others == null && filter != NoteFilter.NOTES) "Loading…" else emptyText(filter), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             val card: @Composable (NoteEntry, Boolean) -> Unit = { entry, grouped ->
                 val n = entry.note
                 if (n == null) {
@@ -172,15 +173,15 @@ fun NotesScreen(model: AppModel, onOpenArticle: (String) -> Unit = {}) {
             if (!bySource) items(shown, key = { it.kind.name + it.id }) { card(it, false) }
             else NoteStream.sources(shown).forEachIndexed { i, source ->
                 val open = opened[source.id] ?: (i == 0)
-                item(key = "source:" + source.id) { SourceHeading(source, open) { opened = HashMap(opened).apply { put(source.id, !open) } } }
+                item(key = "source:" + source.id, span = StaggeredGridItemSpan.FullLine) { SourceHeading(source, open) { opened = HashMap(opened).apply { put(source.id, !open) } } }
                 if (open) {
                     val part = if (source.id in whole) source.items else source.items.take(SHOWN_OF_A_SOURCE)
                     items(part, key = { it.kind.name + it.id }) { card(it, true) }
-                    if (part.size < source.items.size) item(key = "more:" + source.id) {
+                    if (part.size < source.items.size) item(key = "more:" + source.id, span = StaggeredGridItemSpan.FullLine) {
                         TextButton(onClick = { whole = ArrayList(whole).apply { add(source.id) } }) { Text("Show ${source.items.size - part.size} more") }
                     }
                     val article = source.items.firstNotNullOfOrNull { pages[ArticleIdentity.key(it.url)] }
-                    if (article != null) item(key = "open:" + source.id) { TextButton(onClick = { onOpenArticle(article) }) { Text("Open article") } }
+                    if (article != null) item(key = "open:" + source.id, span = StaggeredGridItemSpan.FullLine) { TextButton(onClick = { onOpenArticle(article) }) { Text("Open article") } }
                 }
             }
         }

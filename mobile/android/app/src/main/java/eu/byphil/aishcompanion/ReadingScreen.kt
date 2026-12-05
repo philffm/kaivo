@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.SmallFloatingActionButton
@@ -100,6 +101,7 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.mutableIntStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -126,8 +128,11 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
     // the topic chosen in the net (kept as one text so that it survives a rotation); the list shows what carries every chosen topic
     var chosenText by rememberSaveable { mutableStateOf("") }
     val chosen = remember(chosenText) { chosenText.split('\u001f').filter { it.isNotEmpty() } }
-    val choose: (List<String>) -> Unit = { chosenText = it.joinToString("\u001f") }
-    val shown = remember(base, chosen) { if (chosen.isEmpty()) base else base.filter { m -> chosen.all { it in m.tags } } }
+    var eitherChosen by rememberSaveable { mutableStateOf(false) }
+    val either = eitherChosen && chosen.size == 2
+    val choose: (List<String>) -> Unit = { chosenText = it.joinToString("\u001f"); eitherChosen = false }
+    val join: (List<String>, Boolean) -> Unit = { pair, any -> choose(pair); eitherChosen = any }
+    val shown = remember(base, chosen, either) { base.filter { Topics.carries(it.tags, chosen, either) } }
 
     LaunchedEffect(Unit) { model.reload() }
 
@@ -166,7 +171,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
         topBar = {
             FoldingBar(
                 large, folding,
-                { if (isWide() || current == null) Text("Reading list", fontWeight = FontWeight.Bold) },
+                { if (isWide() || current == null) Text("Library", fontWeight = FontWeight.Bold) },
                 { if (!isWide() && current != null) IconButton(onClick = { onSelect("") }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
                 {
                     if (isWide() && current != null) FocusToggle(model.focusReading) { model.focusReading = !model.focusReading }
@@ -184,7 +189,8 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                 onBackToList = { onSelect("") },
                 focus = model.focusReading, onExitFocus = { model.focusReading = false },
                 list = {
-                    if (model.articleList.isEmpty()) {
+                    if (model.articleList.isEmpty()) Column(Modifier.fillMaxSize()) {
+                        Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { BooksRow(model, "", emptyList()) { scope.launch { snackbar.showSnackbar(it) } } }
                         EmptyState(
                             "Nothing to read yet",
                             if (joined) "Articles you save in the browser arrive with the next library sync. Tap refresh to sync now."
@@ -209,7 +215,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                 modifier = Modifier.padding(horizontal = 20.dp).semantics { liveRegion = LiveRegionMode.Polite },
                             )
                             // a chosen topic that the view leaves empty must still be a way back
-                            if (shown.isEmpty() && chosen.isNotEmpty()) Box(Modifier.padding(horizontal = 16.dp)) { TopicSection(base, shown, chosen, choose) }
+                            if (shown.isEmpty() && chosen.isNotEmpty()) Box(Modifier.padding(horizontal = 16.dp)) { TopicSection(base, shown, chosen, choose, either, join) }
                             if (shown.isEmpty()) Box(Modifier.weight(1f).fillMaxWidth()) {
                                 EmptyState(
                                     if (query.isNotBlank()) "No match" else if (view == ReadingView.ARCHIVED) "Archive is empty" else if (view == ReadingView.UNREAD) "All read" else "Nothing here",
@@ -219,7 +225,9 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                 )
                             } else PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { snackbar.showSnackbar(model.syncLibrary()) } }, modifier = Modifier.weight(1f).fillMaxWidth()) {
                                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    item(key = "topics") { TopicSection(base, shown, chosen, choose) }
+                                    // the topics are the overview and stand first, as on the iPhone; the books follow, then the articles
+                                    item(key = "topics") { TopicSection(base, shown, chosen, choose, either, join) }
+                                    if (view == ReadingView.ALL) item(key = "books") { BooksRow(model, query, chosen, either) { scope.launch { snackbar.showSnackbar(it) } } }
                                     itemsIndexed(shown, key = { _, a -> a.id }) { row, a ->
                                         val shape = groupShape(row, shown.size)
                                         val unread = model.readTick >= 0 && !model.articles.isRead(a.id)
@@ -273,7 +281,9 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                         }
                     }
                 },
-                detail = { current?.let { ArticleReader(model, it.id, onDelete = deleteWithUndo, onArchive = archiveWithUndo, onOpenWeb = onOpenWeb) } },
+                detail = { current?.let { ArticleReader(model, it.id, onDelete = deleteWithUndo, onArchive = archiveWithUndo, onOpenWeb = onOpenWeb,
+                    // back to the list, narrowed down to the topic
+                    onTopic = { topic -> choose(listOf(topic)); view = ReadingView.ALL; query = ""; searching = false; model.focusReading = false; onSelect("") }) } },
                 empty = { EmptyState("Pick an article", "Choose an article from the list to read it here.") },
             )
         }
@@ -282,7 +292,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Unit, onArchive: (String) -> Unit, onOpenWeb: (String) -> Unit) {
+private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Unit, onArchive: (String) -> Unit, onOpenWeb: (String) -> Unit, onTopic: (String) -> Unit) {
     val context = LocalContext.current
     var sent by remember(id) { mutableStateOf(false) }
     var speedReading by remember(id) { mutableStateOf(false) }
@@ -293,6 +303,7 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
     var summaryNote by remember(id) { mutableStateOf("") }
     var remindMenu by remember(id) { mutableStateOf(false) }
     var menu by rememberSaveable(id) { mutableStateOf(false) }
+    var editingTags by rememberSaveable(id) { mutableStateOf(false) }
     var menuPage by rememberSaveable { mutableStateOf(ReaderPage.SUMMARY) }
     var recommending by remember(id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -337,7 +348,7 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
         val list = androidx.compose.foundation.lazy.rememberLazyListState()
         val spots = remember(article, placed) { DepthTrack.spots(article.blocks, placed) }
         // the items above the first block: title, sender, summary, divider
-        val leading = 2 + (if (article.summary.isNotBlank()) 1 else 0) + (if (article.recommendation != null) 1 else 0)
+        val leading = 3 + (if (article.summary.isNotBlank()) 1 else 0) + (if (article.recommendation != null) 1 else 0)
         val onScreen by remember(article) {
             androidx.compose.runtime.derivedStateOf {
                 val info = list.layoutInfo
@@ -348,6 +359,13 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
         }
         val scroll = androidx.compose.runtime.rememberCoroutineScope()
         val still = LocalReduceMotion.current
+        // how far the reader got, once they have scrolled: the last block on screen
+        LaunchedEffect(id, article) {
+            androidx.compose.runtime.snapshotFlow {
+                if (list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0) null
+                else list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it - leading + 1 }
+            }.collect { seen -> if (seen != null && article.blocks.isNotEmpty()) model.articles.reached(id, seen.toFloat() / article.blocks.size) }
+        }
         androidx.compose.foundation.layout.Box(Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(Modifier.fillMaxSize(), state = list, verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(start = 20.dp, end = if (spots.isEmpty()) 20.dp else 36.dp, top = 12.dp, bottom = 104.dp)) {
             item {
@@ -355,6 +373,13 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
                     Text(article.title.ifBlank { article.url }, style = MaterialTheme.typography.headlineMedium, fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     val meta = listOf(article.byline, article.site).filter { it.isNotBlank() }.joinToString(" · ")
                     if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        article.tags.forEach { tag ->
+                            androidx.compose.material3.SuggestionChip(onClick = { onTopic(tag) }, label = { Text(tag, maxLines = 1) }, modifier = Modifier.semantics { contentDescription = "Show articles with the topic $tag" })
+                        }
+                        androidx.compose.material3.AssistChip(onClick = { editingTags = true }, label = { Text(if (article.tags.isEmpty()) "Add topics" else "Edit") },
+                            leadingIcon = { Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)) }, modifier = Modifier.semantics { contentDescription = "Edit topics" })
+                    }
                 }
             }
             article.recommendation?.let { sent -> item { RecommendationCard(sent) } }
@@ -366,6 +391,7 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
                     }
                 }
             }
+            item { AskCard(model, article) }
             item { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
             items(article.blocks.size) { i ->
                 val block = article.blocks[i]
@@ -444,6 +470,15 @@ private fun ArticleReader(model: AppModel, id: String, onDelete: (String) -> Uni
             onListen = { if (voice.state != ReadAloud.State.IDLE) voice.toggle() else voice.start(ReadAloudUnits.article(article.title, article.blocks), article.lang) },
             onSpeedRead = { menu = false; voice.stop(); speedReading = true },
             actions = actions, onDismiss = { menu = false; remindMenu = false },
+        )
+    }
+    if (editingTags) {
+        var text by rememberSaveable { mutableStateOf(article.tags.joinToString(", ")) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { editingTags = false }, title = { Text("Edit topics") },
+            text = { OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text("Topics, separated by commas") }) },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { editingTags = false; model.setArticleTags(id, text); version++ }) { Text("Save") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { editingTags = false }) { Text("Cancel") } },
         )
     }
     // only the reader's own marks go along, never the AI's suggestions

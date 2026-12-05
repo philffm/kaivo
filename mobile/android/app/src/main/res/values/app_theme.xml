@@ -1,0 +1,7 @@
+<resources>
+    <!-- What shows before the first frame is drawn (and behind the splash icon): the app's own ground, light or dark with the system. -->
+    <color name="ground">#FFF6FAFA</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+    </style>
+</resources>

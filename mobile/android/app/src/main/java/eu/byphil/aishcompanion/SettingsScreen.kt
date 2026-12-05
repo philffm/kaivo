@@ -74,7 +74,7 @@ import kotlinx.coroutines.launch
 /** The settings of the app. The link to the browser is the library: joined and synced under Library sync. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPanel: String = "") {
+fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPanel: String = "", onClose: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var error by remember { mutableStateOf<String?>(null) }
@@ -85,6 +85,7 @@ fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPa
     var query by rememberSaveable { mutableStateOf("") }
     val wide = isWide()
     BackHandler(enabled = !wide && panel != null) { panel = null }
+    BackHandler(enabled = wide || panel == null) { onClose() }
     // On a wide screen (the Fold unfolded, tablets) the list stays on the left and a panel is always open on the right.
     val cur = if (wide) (panel ?: "account") else panel
 
@@ -135,13 +136,15 @@ fun SettingsScreen(model: AppModel, onScan: ((String?) -> Unit) -> Unit, startPa
     val bigTitle = !wide && panel == null   // the home list: a medium title that collapses while scrolling
     Scaffold(
         modifier = if (bigTitle) Modifier.nestedScroll(scroll.nestedScrollConnection) else Modifier,
+        containerColor = if (bigTitle) groupGround() else MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
-            if (bigTitle) androidx.compose.material3.MediumTopAppBar(title = { Text(title) }, scrollBehavior = scroll)
+            if (bigTitle) FoldingBar(true, scroll, title = { Text(title, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
+                navigationIcon = { IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } })
             else TopAppBar(
                 title = { Text(title) },
-                navigationIcon = { if (!wide && panel != null) IconButton(onClick = { panel = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
+                navigationIcon = { IconButton(onClick = { if (!wide && panel != null) panel = null else onClose() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
             )
         },
     ) { padding ->
@@ -171,7 +174,8 @@ private class SettingsRow(val id: String, val group: String, val icon: androidx.
 /** One row of the settings home, as in the extension: emoji, title with a live subtitle, chevron. */
 @Composable
 private fun NavRow(r: SettingsRow, selected: Boolean = false, onClick: () -> Unit) {
-    SettingsCard {
+    // white on the grey ground, as the rows of the other screens are
+    AishCard(Modifier.fillMaxWidth(), container = groupRow()) {
         Row(Modifier.background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent).clickable(onClick = onClick).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             LeadingIcon(r.icon)
             Column(Modifier.weight(1f)) {

@@ -31,6 +31,8 @@ data class Article(
     val recommendation: Recommendation? = null,
     /** Its topics: the tags the library keeps for it (see [Topics.clean]). */
     val tags: List<String> = emptyList(),
+    /** What was asked about it elsewhere, and the questions prepared for it. */
+    val asked: List<Turn> = emptyList(), val ideas: List<Turn> = emptyList(),
 )
 
 /**
@@ -87,6 +89,7 @@ object ArticleCodec {
             truncated = o.optBoolean("truncated", false), highlights = marks, local = o.optBoolean("local", false),
             recommendation = o.optJSONObject("rec")?.let { Recommendation.from(it) },
             aid = o.optString("aid").takeIf { AID.matches(it) } ?: "",
+            asked = Ask.read(o.optJSONArray("qa")), ideas = Ask.read(o.optJSONArray("ideas")),
             tags = o.optJSONArray("tags")?.let { t -> Topics.clean((0 until t.length()).map { t.optString(it) }) } ?: emptyList(),
         )
     }

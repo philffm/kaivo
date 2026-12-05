@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -50,7 +51,7 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
 /**
- * AI Summary Helper (AISH) on the phone: Feeds, Reading list and Settings, like the extension's Feeds · Summarize · History bar.
+ * Kaivo on the phone: Today, Feeds, Library and Notes, as on the iPhone.
  * Join the library of the browser once (Settings → Library sync) to read what you saved there and to send links back. The layout follows the window width, so it also fits foldables: the Fold's inner screen shows
  * a side rail and list + detail side by side. The activity handles size changes itself (see the manifest), so folding and
  * unfolding keeps the open article and the scroll position.
@@ -134,6 +135,12 @@ class MainActivity : ComponentActivity() {
         appModel?.let { runCatching { it.reload() } }
     }
 
+    /** Leaving the app: what was read and marked goes to the home screen. */
+    override fun onStop() {
+        super.onStop()
+        SmallWidget.refresh(this)
+    }
+
     /** A reminder tapped while the app is already open (singleTop). */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -155,9 +162,11 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** The four tabs of the iPhone; Settings is a screen of its own, behind the gear on Today. */
 private enum class Tab(val label: String, val icon: ImageVector) {
+    Today("Today", Icons.Outlined.WbSunny),
     Feeds("Feeds", Icons.Outlined.RssFeed),
-    Reading("Reading", Icons.AutoMirrored.Outlined.MenuBook),
+    Reading("Library", Icons.AutoMirrored.Outlined.MenuBook),
     Notes("Notes", Icons.AutoMirrored.Outlined.Notes),
     Settings("Settings", Icons.Outlined.Settings),
 }
@@ -166,13 +175,16 @@ private enum class Tab(val label: String, val icon: ImageVector) {
 private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: () -> Unit, startUrl: String = "", startSummarize: Boolean = false) {
     androidx.compose.runtime.LaunchedEffect(Unit) { onReady() }
     // All of this is saved, so it also survives the system restarting the activity; it is not touched by folding or unfolding.
-    var tab by rememberSaveable { mutableIntStateOf(Tab.Feeds.ordinal) }
+    var tab by rememberSaveable { mutableIntStateOf(Tab.Today.ordinal) }
+    // the tab Settings was opened from: where its Back leads
+    var before by rememberSaveable { mutableIntStateOf(Tab.Today.ordinal) }
     var feedSource by rememberSaveable { mutableStateOf("all") }
     var feedSel by rememberSaveable { mutableStateOf("") }
     var articleSel by rememberSaveable { mutableStateOf("") }
     var settingsPanel by rememberSaveable { mutableStateOf("") }
     var webUrl by rememberSaveable { mutableStateOf(startUrl) }
     var autoSummarize by rememberSaveable { mutableStateOf(startSummarize) }
+    val openSettings = { panel: String -> if (tab != Tab.Settings.ordinal) before = tab; settingsPanel = panel; tab = Tab.Settings.ordinal }
 
     // Links shared while a page is open wait in a queue ("S|url" = summarize it, "O|url" = just open it) instead of replacing the page or getting lost.
     var queue by rememberSaveable { mutableStateOf(ArrayList<String>()) }
@@ -180,6 +192,8 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
         if (queue.isEmpty()) { webUrl = ""; autoSummarize = false }
         else { val n = queue[0]; queue = ArrayList(queue.drop(1)); webUrl = n.substring(2); autoSummarize = n.startsWith("S|") }
     }
+    // read ahead, so that Notes is complete the first time it is opened
+    androidx.compose.runtime.LaunchedEffect(Unit) { model.readNotes() }
     androidx.compose.runtime.LaunchedEffect(model.pendingShare) {
         model.pendingShare?.let { (u, sum) ->
             if (webUrl.isEmpty()) { webUrl = u; autoSummarize = sum }
@@ -222,7 +236,9 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
     androidx.compose.runtime.LaunchedEffect(wide, tab) { model.focusReading = false }
     val feedUnread = model.entries.count { !it.stored.read }
     val readingUnread = model.articleList.count { !model.articles.isRead(it.id) }
-    val badge = mapOf(Tab.Feeds to feedUnread, Tab.Reading to readingUnread, Tab.Notes to 0, Tab.Settings to 0)
+    val badge = mapOf(Tab.Feeds to feedUnread, Tab.Reading to readingUnread)
+    val bar = Tab.entries.filter { it != Tab.Settings }
+    val lit = if (tab == Tab.Settings.ordinal) before else tab
 
     @Composable
     fun TabIcon(t: Tab) {
@@ -236,7 +252,7 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
         bottomBar = {
             // Android's own navigation bar; a wide window has the rail instead
             if (!wide) NavigationBar {
-                Tab.entries.forEach { t -> NavigationBarItem(selected = tab == t.ordinal, onClick = { tab = t.ordinal }, icon = { TabIcon(t) }, label = { Text(t.label) }) }
+                bar.forEach { t -> NavigationBarItem(selected = lit == t.ordinal, onClick = { tab = t.ordinal }, icon = { TabIcon(t) }, label = { Text(t.label) }) }
             }
         },
     ) { padding ->
@@ -244,16 +260,22 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
             if (wide && !model.focusReading) NavigationRail {
                 // The items sit in the vertical middle of the rail, not at the top: equal spacers above and below.
                 Spacer(Modifier.weight(1f))
-                Tab.entries.forEach { t -> NavigationRailItem(selected = tab == t.ordinal, onClick = { tab = t.ordinal }, icon = { TabIcon(t) }, label = { Text(t.label) }) }
+                bar.forEach { t -> NavigationRailItem(selected = lit == t.ordinal, onClick = { tab = t.ordinal }, icon = { TabIcon(t) }, label = { Text(t.label) }) }
                 Spacer(Modifier.weight(1f))
             }
             androidx.compose.foundation.layout.Column(Modifier.weight(1f).fillMaxSize()) {
                 Box(Modifier.weight(1f).fillMaxSize()) {
                     when (Tab.entries[tab]) {
-                        Tab.Feeds -> FeedsScreen(model, feedSource, { feedSource = it }, feedSel, { feedSel = it }, onOpenWeb = { webUrl = it }, onOpenSettings = { settingsPanel = it; tab = Tab.Settings.ordinal })
+                        Tab.Today -> TodayScreen(
+                            model, onSettings = openSettings, onFeeds = { tab = Tab.Feeds.ordinal },
+                            onItem = { feedSource = "all"; feedSel = it; tab = Tab.Feeds.ordinal },
+                            onListen = { model.briefingAsked = true; tab = Tab.Feeds.ordinal },
+                            onArticle = { articleSel = it; tab = Tab.Reading.ordinal },
+                        )
+                        Tab.Feeds -> FeedsScreen(model, feedSource, { feedSource = it }, feedSel, { feedSel = it }, onOpenWeb = { webUrl = it }, onOpenSettings = openSettings)
                         Tab.Reading -> ReadingScreen(model, articleSel, { articleSel = it }, onOpenWeb = { webUrl = it })
                         Tab.Notes -> NotesScreen(model, onOpenArticle = { id -> articleSel = id; tab = Tab.Reading.ordinal })
-                        Tab.Settings -> SettingsScreen(model, onScan, startPanel = settingsPanel)
+                        Tab.Settings -> SettingsScreen(model, onScan, startPanel = settingsPanel, onClose = { tab = before })
                     }
                 }
                 MiniPlayer()

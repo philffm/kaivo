@@ -23,8 +23,16 @@ folder or an S3 bucket), end-to-end encrypted:
 * **Reader comfort:** typeface (app font Hanken Grotesk, serif, or Atkinson Hyperlegible "easy read"), text size, line spacing and background
   (auto, paper, white, dark) from the **Aa** chip or Settings → Accessibility. From the reader you can also summarize on the phone and
   set a reminder (in an hour, this evening, tomorrow morning; one notification, one tap opens the article).
-* **Layout:** Material 3, bottom tabs Feeds · Reading · Settings. From 600 dp width (a Fold's inner screen, tablets, landscape) the
-  tabs become a side rail and lists open next to their article. The activity handles size changes itself (`configChanges`), so
+* **Today** (the first tab): the briefing, what you were reading, a highlight a day. "Continue reading" counts reading done on this phone.
+* **Books:** the EPUBs of the library, taken down on first opening and read with the extension's reader (the Gradle task `bundleReader`
+  builds it with `node plugin/scripts/build.js ios --kaivo`, so Node is needed to build the app). Highlights sync back. A file on the
+  phone cannot be opened: books arrive through the library.
+* **Topics:** as on the iPhone (bubbles by use, drag one onto another for both or either); an article's topics can be edited and sync.
+* **Ask:** under an article's summary: what was asked elsewhere, the prepared questions, and your own, answered by the on-device model.
+  Questions asked on the phone stay on the phone.
+* **Home-screen widgets:** day recap, headlines, continue reading, highlight of the day.
+* **Layout:** Material 3, bottom tabs Today · Feeds · Library · Notes, Settings behind the gear on Today. From 600 dp width (a Fold's inner screen, tablets, landscape) the
+  tabs become a side rail and lists open next to their article; Notes become a grid. The activity handles size changes itself (`configChanges`), so
   folding or unfolding keeps the open article, scroll position and web page. Not yet: tabletop posture / hinge awareness.
 
 ## Build

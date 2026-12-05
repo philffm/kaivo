@@ -59,6 +59,8 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /** The library place of this phone, backed by app-private storage (nothing in it is ever included in a settings export). */
+fun editedKeysFile(context: Context) = File(context.applicationContext.filesDir, "sync/edited.json")
+
 fun libraryOf(context: Context): LibrarySync {
     val app = context.applicationContext
     val prefs = app.getSharedPreferences("aish-sync", Context.MODE_PRIVATE)
@@ -74,7 +76,8 @@ fun libraryOf(context: Context): LibrarySync {
         val queue = LinkQueue(File(app.filesDir, "sync/links.json")); val waiting = queue.all()
         up.run(StorePhoneArticles(ArticleStore(app)), clock, waiting)
         queue.remove(waiting.map { it.url })
-        up.ownKeys()
+        // and the highlights made or removed in books here
+        up.ownKeys() + BookMarks(records, bookMarksFile(app)).touched() + TouchedKeys(editedKeysFile(app)).all()
     })
 }
 

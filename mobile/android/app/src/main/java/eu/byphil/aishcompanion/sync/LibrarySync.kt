@@ -101,6 +101,15 @@ class LibrarySync(
         }
     }
 
+    /** The place and its keys, for what lies beside the records (books); null when no library is connected. Asks the server. */
+    fun open(): Pair<SyncStore, SyncCrypto.Keys>? {
+        val config = config() ?: return null
+        val master = kv.get(MASTER)?.let { Base64.getDecoder().decode(it) } ?: return null
+        val store = storeFactory(config)
+        val meta = readMeta(store) ?: throw IllegalStateException("The library has no meta.json on the server any more. It was removed or set up again.")
+        return store to SyncCrypto.openWithMaster(meta, master)
+    }
+
     /** One run with the key kept on this device. [confirmDeletes]: apply a flood of deletions the engine held back. Runs wait for each other. */
     fun syncNow(confirmDeletes: Boolean = false, budgetMs: Long = 150_000, shouldStop: () -> Boolean = { false }, onProgress: (String, Int, Int) -> Unit = { _, _, _ -> }): Summary = synchronized(RUNS) {
         val config = config() ?: throw IllegalStateException("No library is connected.")

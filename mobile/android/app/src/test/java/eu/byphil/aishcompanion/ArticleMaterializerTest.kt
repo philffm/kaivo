@@ -59,6 +59,12 @@ class ArticleMaterializerTest {
         assertEquals(listOf("Economy", "Prices"), ArticleCodec.parse(sink.saved["a1"]!!.second, "a1").tags)
     }
 
+    @Test fun theTopicsOfASyncedRecordAreFieldsOfTheirOwn() {
+        article("a1", values().put("tag:economy", "Economy").put("tag:🌐 en", "🌐 en").put("tag:prices", "Prices"))
+        run()
+        assertEquals(listOf("Economy", "Prices"), sink.saved["a1"]!!.first.tags)
+    }
+
     @Test fun aSecondRunTouchesNothingUntilSomethingChanges() {
         article("a1", values()); assertEquals(1, run().saved)
         assertEquals(0, run().saved)
