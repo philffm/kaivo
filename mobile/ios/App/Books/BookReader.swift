@@ -98,6 +98,8 @@ final class BookPage {
     @ObservationIgnored private(set) var room: [String: Double] = [:]
     @ObservationIgnored private var width: CGFloat = 0
     var ready = false
+    /// Highlights can be written into the library the book lies in.
+    @ObservationIgnored var writes = false
     var chrome = true
     var chapter = ""
 
@@ -129,6 +131,21 @@ final class BookPage {
     func tapped() { chrome = UIAccessibility.isVoiceOverRunning || !chrome }
 }
 
+/// The system's menu at selected words, with "Highlight" first, as at an article.
+private final class BookWebView: WKWebView {
+    weak var page: BookPage?
+
+    override func buildMenu(with builder: any UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        guard builder.system == .context, page?.writes == true else { return }
+        let highlight = UIAction(title: String(localized: "Highlight"), image: UIImage(systemName: "highlighter")) { [weak page] _ in
+            page?.run("kaivoBook.highlight()")
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        }
+        builder.insertChild(UIMenu(options: .displayInline, children: [highlight]), atStartOfMenu: .root)
+    }
+}
+
 private struct BookWeb: UIViewRepresentable {
     let shelf: Shelf
     let book: BookCard
@@ -143,11 +160,12 @@ private struct BookWeb: UIViewRepresentable {
         setup.websiteDataStore = .nonPersistent()
         setup.setURLSchemeHandler(BookFilesHandler(file: shelf.file(book.id)), forURLScheme: BookFilesHandler.scheme)
         setup.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "kaivo")
-        let web = WKWebView(frame: .zero, configuration: setup)
+        let web = BookWebView(frame: .zero, configuration: setup)
         web.navigationDelegate = context.coordinator
         web.isOpaque = false
         web.backgroundColor = .systemBackground
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.page = page
         page.web = web
         web.load(URLRequest(url: URL(string: BookFilesHandler.scheme + "://reader/book.html")!))
         return web
@@ -221,6 +239,7 @@ final class BookBridge: NSObject, WKScriptMessageHandlerWithReply, WKNavigationD
             switch what {
             case "open":
                 let marks = try JSONSerialization.jsonObject(with: try await shelf.marks(book.id))
+                page.writes = (marks as? [String: Any])?["writes"] as? Bool ?? false
                 return (["card": ["id": book.id, "title": book.title, "authors": book.authors ?? [], "language": book.language ?? ""], "marks": marks, "sizes": BookLook.sizes(), "frame": page.room], nil)
             case "ready":
                 page.ready = true

@@ -59,7 +59,9 @@ final class BookScreenTests: XCTestCase {
         XCTAssertTrue(line.waitForExistence(timeout: 10))
         line.press(forDuration: 1.2)
         shot("b4-selected")
-        let mark = app.webViews.buttons["Markierung"].firstMatch
+        // in the system's own menu at the words. Here a long press only selects them; a tap on the selection opens the menu.
+        let mark = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Markieren")).firstMatch
+        if !mark.waitForExistence(timeout: 3) { line.tap() }
         XCTAssertTrue(mark.waitForExistence(timeout: 10), "no way to highlight")
         mark.tap()
         shot("b5-marked", after: 2)

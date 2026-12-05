@@ -86,13 +86,22 @@ assert(!('_view' in kept['books:places']));
 // an app with bars of its own (the iPhone): it is told where the reader is, and asks for the lists and the look
 {
     const mine = {}, st = { get: (d, cb) => cb({ ...d, ...mine }), set: (o) => Object.assign(mine, o) };
-    const told = [], taps = []; let turns = 0, gone = false;
-    const reader = await openBookReader({ id: 'z', title: 'Wells', authors: [], language: 'de' }, async () => epub, { storage: st, highlights: { forPage: async () => marks, apply: async () => ({ removed: [] }) }, onClose: () => { gone = true; },
+    const told = [], taps = [], added = []; let turns = 0, gone = false;
+    const reader = await openBookReader({ id: 'z', title: 'Wells', authors: [], language: 'de' }, async () => epub, { storage: st, highlights: { forPage: async () => marks, apply: async (change) => { added.push(change); return { removed: [] }; } }, onClose: () => { gone = true; },
         host: { state: (now) => told.push(now), turned: () => turns++, tap: () => taps.push(1) } });
     const view = w.document.querySelector('.book-reader'), text = view.querySelector('.book-scroll');
     assert.deepEqual([view.dataset.host, text.lang, told.at(-1).chapter], ['app', 'de', 'One']);
     assert.deepEqual(reader.toc().map((c) => [c.title, c.current]), [['One', true], ['Two', false]]);
     assert.deepEqual(reader.marks(), [{ n: 0, text: 'Words about Two', chapter: 'Two' }]);
+    // selected words: no button of ours, the app's menu asks for the highlight
+    const words = text.querySelector('p').firstChild, range = w.document.createRange();
+    range.setStart(words, 0); range.setEnd(words, 5);
+    w.getSelection = () => ({ rangeCount: 1, isCollapsed: false, getRangeAt: () => range, removeAllRanges: () => {} });
+    w.document.dispatchEvent(new w.Event('selectionchange'));
+    assert.equal(view.querySelector('.book-mark').hidden, true, 'the app shows no button of the page at a selection');
+    const before = added.length; reader.highlight(); await later();
+    assert.equal(added.length, before + 1, 'the app’s menu marks the words');
+    w.getSelection = () => null;
     reader.jump(0); assert.equal(told.at(-1).chapter, 'Two');
     reader.go(0); assert.equal(told.at(-1).chapter, 'One');
     reader.turn(1); assert(turns >= 1, 'a turned page is said');

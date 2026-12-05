@@ -63,7 +63,8 @@ const plain = (s) => String(s || '').replace(/­/g, '').replace(/\s+/g, ' ').tri
  * highlights: { forPage, apply } where they are not kept in `storage` (the iOS app); readOnly: marks are shown, none made;
  * onClose: after the view is gone and the place is kept; sizes: the app's own ladder of text sizes (px);
  * host: an app with bars and menus of its own (the iPhone): this view then shows the text and a line under it, tells
- * host.state() where the reader is, host.turned() when a page was turned and host.tap() when the text was only tapped. */
+ * host.state() where the reader is, host.turned() when a page was turned and host.tap() when the text was only tapped.
+ * Such an app offers highlighting in its own menu at a selection (highlight() of the answer). */
 export async function openBookReader(card, file, { storage = globalThis.chrome?.storage?.local, tell = (m) => chrome.runtime.sendMessage(m, () => void chrome.runtime.lastError), highlights = null, readOnly = false, onClose = () => {}, sizes: ladder = SIZES, host = null } = {}) {
     const chapters = (await readChapters(await file())).filter((c) => c.body.textContent.trim() || c.body.getElementsByTagName('*').length);
     if (!chapters.length) throw Object.assign(new Error('empty'), { kind: 'notEpub' });
@@ -101,7 +102,7 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
     act.hidden = true;
     act.addEventListener('mousedown', (e) => e.preventDefault());   // the selection stays until the click arrived
     act.addEventListener('touchend', (e) => { e.preventDefault(); act.click(); });   // a phone drops the selection on the way to a click
-    const offer = (what) => { if (readOnly) what = null; chosen = what; act.hidden = !what; if (what) act.textContent = what.remove !== undefined ? T('Remove highlight') : T('Highlight'); };
+    const offer = (what) => { if (readOnly) what = null; chosen = what; act.hidden = !what || !!(host && what.range); if (what) act.textContent = what.remove !== undefined ? T('Remove highlight') : T('Highlight'); };
     // read now, written after: on closing the view is gone before the stored places have come back
     const keep = async () => { const now = { ch: at, at: place }, all = await places(); all[card.id] = now; delete all[VIEW]; storage.set({ [SK.bookPlaces]: all }); };
     const keepLook = () => storage.set({ [SK.readerLook]: { ...prefs } });
@@ -343,5 +344,7 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
         if (next) Object.assign(prefs, cleanLook(next, undefined, ladder));
         press(); lay(); keep();
     }
-    return { close, show, turn, go: chapter, jump, toc, marks, look };
+    /** The selected words, marked: an app offers this in the system's menu at the selection. */
+    function highlight() { selected(); if (chosen?.range) act.click(); }
+    return { close, show, turn, go: chapter, jump, toc, marks, look, highlight };
 }
