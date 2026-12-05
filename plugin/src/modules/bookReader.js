@@ -132,13 +132,6 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
         leaf = Math.max(0, Math.min(leaves - 1, l));
         text.style.transform = leaf ? `translateX(${-leaf * step}px)` : '';
     }
-    /** How wide all columns are together. WebKit on iOS 26 leaves the columns beyond the first out of scrollWidth (a chapter
-     * then counted as one page, the rest of it out of reach): the boxes of the text itself say where it ends. */
-    function extentOf(node) {
-        const range = document.createRange(); range.selectNodeContents(node);
-        const left = node.getBoundingClientRect().left;
-        return [...(range.getClientRects?.() || [])].reduce((most, r) => (r.width ? Math.max(most, r.right - left) : most), node.scrollWidth);
-    }
     /** Sizes the pages to the window (or lets the column scroll) and shows `place` again. */
     function lay() {
         if (!text) return;
@@ -152,9 +145,11 @@ export async function openBookReader(card, file, { storage = globalThis.chrome?.
                 const columns = room >= bp('split') ? 2 : 1, gap = columns === 2 ? 64 : 40, width = Math.floor(Math.min(room, columns === 2 ? 1100 : 640));
                 sheet.style.width = width + 'px'; sheet.style.height = height + 'px';
                 text.style.height = height + 'px'; text.style.columnCount = String(columns); text.style.columnGap = gap + 'px';
+                // a width as well as a count: WebKit on iOS 26 makes no columns of a count of one alone (the chapter ran on downwards, cut off after one page)
+                text.style.columnWidth = Math.floor((width - gap * (columns - 1)) / columns) + 'px';
                 view.style.setProperty('--book-page-h', height + 'px');
                 step = width + gap;
-                leaves = pageCount(extentOf(text), width, gap);
+                leaves = pageCount(text.scrollWidth, width, gap);
             }
             scroll.scrollTop = 0;
             turnTo(tail ? leaves - 1 : place ? leafAt(place) : 0);
