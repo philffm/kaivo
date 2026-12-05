@@ -5,6 +5,119 @@ Commit history has the details: <https://github.com/philffm/ai-summary-helper/co
 
 ## Unreleased
 
+## 2.2.60 (2026-12-05)
+
+### All changes
+
+#### Changed
+
+- feat(android): haptics where something is chosen, done or gone; two topics without a common article say what to do
+- feat(android): books, topics as on the iPhone, Today and the iPhone's tabs, ask about an article, three widgets, notes as a grid on wide screens, new icon
+- feat(ios): topics of an article can be edited, Storage counts the library and books besides episodes, more haptics
+- feat(ios): words selected in a book are highlighted from the system's menu (for now it opens at a tap on the selection)
+- feat: a chosen book shows its cover, two actions and a ••• menu; the shelf runs edge to edge; the bar's focus ring is even
+- feat(ios): a book is read with the bar, button and menu of an article; they step aside while pages turn
+- perf: searching the library took seconds in Safari
+- perf(ios): a screen fills while it slides in on the iPhone
+- feat: books get topics with their briefing, the same tags as articles
+- feat: one look for reading articles and books: size, typeface, line spacing, page colour
+- feat(ios): the Library shows the graph first, then the books, then the articles
+- chore(website): Kaivo posters for the montage clips
+- chore(brand): keep the Kaivo icon drafts
+- build(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /mcp
+  - [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+  - [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+  - [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+  - dependency-name: cross-spawn dependency-version: 7.1.2 dependency-type: indirect
+- feat: books read in pages, in the browser and in the iPhone app; Kaivo Hub
+  - reader: pages (default) or scrolling, arrow keys and more, contents and highlights beside the text, text size; the place in a book is a position in its text
+  - iOS: the library's books on a shelf, read with the extension's reader, kept on the phone and removable
+  - iOS: highlights made in a book now reach the library (a sync run set them aside before sending)
+  - the home page is called Kaivo Hub
+- feat(plugin): line icons in the selection toolbar on pages
+- feat(plugin): books open in the Library and stay in the browser
+- feat(plugin): Library has a shelf of books as its icon, not a clock
+- test(plugin): the search fields stay at the bottom in a wide window too
+- chore(ios): the beta and dev icons show the new mark
+- feat(plugin): a briefing's quote also counts when the book says it nearly so
+- feat(plugin): a briefing about a book from title and author; its quotes are checked in the EPUB
+- feat(koreader): books added to the library come to the reader, into Kaivo Books
+- feat(plugin): the book shelf shows only once there is a book; adding is by drop
+- feat(design-system): Valencia colour scheme; every scheme tints cards, rows, fields and the dark page
+- feat(plugin): books in the library place, files dropped anywhere; PDF reading works again on extension pages
+- feat(plugin): read EPUBs for the library; plan for books in the cloud
+- feat(koreader): writing desk, optionally shown at start; draft editor counts words and saves itself
+- feat(plugin): History is now called Library
+- feat(design-system): colour names after the token grammar; new Kaivo mark in the header
+- feat(design-system): one colour grammar, color-{role}-{bg|fg|border}, as aliases of the old names
+- docs(design-system): token audit and a proposed bg / fg / border grammar
+- feat(ios): drag a topic onto another for both or either; the timeline label no longer covers the topics
+- feat(koreader): drafts on the reader: free notes tagged #draft, written as Markdown files and synced both ways
+- feat(plugin): line icons in the controls laid over web pages, instead of emojis
+- feat(brand): the extension uses the iOS app icon's motif
+- feat(plugin): pull the home window to the top for full size; one search field for History, Feeds and the composer
+- feat(plugin): "Open in new tab" opens the home page
+- feat(highlights): recover an AI quote from its start when it is not on the page word for word; keep blocks apart in extracted text
+- feat(ios): new app icon: book, water and knowledge graph, as an Icon Composer document
+- feat(home): drag one topic onto another to combine them; picked topics as removable search tags
+- chore(ios): translations for the new menu, timeline, search and reader texts
+- feat(ios): tags of an article lead to its topic in the library; the links in its text, sources first
+- feat(ios): search reads the text of the articles, with the passage it found; unfinished articles are suggested
+- feat(ios): the library is filed by month, with a timeline along its edge
+- feat(ios): long press on an article in the library offers a preview and its actions
+- feat(ios): the reader's menu has its tabs at the foot, and the sheet is as high as its page
+- feat(ios): the Ask section of an article is folded like the summary
+- feat(ios): the topics of an article under its title, and its notes in a folded section
+- chore(deps): Bump ws from 8.22.0 to 8.23.0 in /mcp
+  - [Release notes](https://github.com/websockets/ws/releases)
+  - [Commits](https://github.com/websockets/ws/compare/8.22.0...8.23.0)
+  - dependency-name: ws dependency-version: 8.23.0 dependency-type: direct:production
+- feat(android): everything through the joined library; a topic net in the reading list
+  - Reading list: topics as bubbles and a net (tags of the library's articles), as on the iPhone
+  - The inbox, the feed vault and the pairing through the byPhil database are gone; articles, notes and feeds come with the library sync
+  - A link shared from the phone is queued and becomes a saved article in the library
+  - Tests of the removed code and the inbox vector removed; CI no longer compares it
+- docs(site): the German website says "du"
+- docs(site): a support page; the German privacy page says "du"
+- docs(privacy): the camera reads the library code on the device only
+- docs(ios): store texts for review: the pass and its links, review notes, privacy answers
+- feat(android): Kaivo Cloud as a library place
+- feat(koreader): offer a code file that is on the reader first
+- feat(ios): a read cloud code shows what is there and what is missing
+- feat(sync): send several files per request; the count goes on from run to run
+
+#### Fixed
+
+- fix(ios): the app no longer freezes while the sync runs long — each JavaScript engine is made on a thread of its own, so its timers do not wait on the main thread (watchdog kill 0x8BADF00D in TestFlight 20259.2612051254)
+- fix: pages of a book on iOS 26 — the columns get a width too, WebKit there makes none of a count of one; replaces c1d9e5f1's measuring, which did not help
+- fix: a chapter of a book is counted in all its pages on iOS 26, where scrollWidth leaves out the further columns
+- fix: a quote over several paragraphs is found even where its wording differs; the model is asked for quotes from one place each
+- fix(ios): the grip at the side keeps its size, and an article opens before the whole library is read
+- fix: a book keeps the scroll choice made before the look was shared
+- fix(plugin): the book shelf no longer lets the whole Library scroll sideways
+- fix(plugin): the two buttons of the Support Pass have one height and type size
+- fix(ios): the library timeline moves the list with the finger, article by article
+- fix(plugin): the search and notes fields stay at the bottom, also in the split view
+- fix(reader): flat accent on the Keep button, readable in the dark theme
+- fix(reader): a solid plate for the highlight menu, so Dismiss stays readable over the text
+- fix(reader): keep an AI highlight in the read mode, not only dismiss it
+- fix(history): a tab closes Graph or Stats and goes back to the list
+- fix(ios): the timeline's month label keeps its width instead of wrapping letter by letter in the narrow strip
+- fix(ios): the timeline names its months and marks the one the list is at
+- fix(ios): the text of a link's sentence reads without a space before its punctuation
+- fix(ios): the reader no longer decodes pictures while scrolling; notes jump to their place; Text and Listen rest at the foot of the menu
+- fix(android): a library sync runs to the end, in the background, and shows how far it is
+- fix(android): ask for the plan as the signed-in account
+- fix(plugin): a side panel may be narrower than the popup
+- fix(plugin): nothing shows beside the navigation under the search field
+- fix(plugin): download for saving to a file, upload for reading one
+
+#### Developer experience
+
+- build: local builds use Stripe's test checkout, releases from CI stay live
+- chore: a weekly refactoring routine with a read-only scan
+- refactor: remove 25 exports that nothing uses
+
 ## 2.2.59 (2026-12-01)
 
 ### All changes
