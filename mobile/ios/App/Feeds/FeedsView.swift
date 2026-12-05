@@ -75,7 +75,7 @@ struct FeedsView: View {
                         ForEach(shown) { entry in
                             NavigationLink(value: Route.item(feed: entry.feed.url, id: entry.stored.item.id)) { EntryRow(entry: entry, episode: chosen == .podcasts) }
                                 .swipeActions(edge: .leading) {
-                                    Button { feeds.setRead(entry, !entry.stored.read) } label: {
+                                    Button { feeds.setRead(entry, !entry.stored.read); Haptic.light() } label: {
                                         if entry.stored.read {
                                             Label("Mark unread", systemImage: "circle.fill")
                                         } else {

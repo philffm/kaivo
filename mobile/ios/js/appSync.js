@@ -507,7 +507,7 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
 
     /**
      * Fields of one article: of the list entry, and of its record (text, summary). Of a synced article how far it was read
-     * goes into the library, and a summary when the app writes back; else the app keeps the summary for itself.
+     * and its topics go into the library, and a summary when the app writes back; else the app keeps the summary for itself.
      */
     async function change({ id, entry = {}, record = null }) {
         const synced = (await shared.index()).some((e) => e.id === id);
@@ -516,12 +516,14 @@ function createLibrary({ storage, stampStore, writes = async () => false }) {
             if (await writes()) await writeSummary(id, record.summary);
             else await keepExtra(id, { summary: record.summary });
         }
-        if (synced && !('progress' in entry)) return;
+        if (synced && !('progress' in entry) && !('tags' in entry)) return;
         await area.edit(async (list) => {
             const at = list.findIndex((e) => e.id === id);
             if (at < 0) return null;
             const next = { ...list[at], ...(synced ? {} : entry) };
             if ('progress' in entry) next.progress = Math.max(Number(list[at].progress) || 0, Number(entry.progress) || 0);   // reading only moves forward
+            // topics are the reader's to change, in a synced article too (the library stamps each one); the language mark among them stays
+            if ('tags' in entry) next.tags = [...(list[at].tags || []).filter((t) => String(t).startsWith('🌐')), ...entry.tags];
             const writes = {};
             if (record && !synced) {
                 const rec = { ...((await area.record(id)) || {}), ...record };

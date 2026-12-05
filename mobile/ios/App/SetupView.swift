@@ -10,6 +10,8 @@ struct SettingsView: View {
     @Environment(Account.self) private var account
     @State private var path: [Page]
     @State private var welcoming = false
+    /// What Kaivo keeps on this device, once counted.
+    @State private var stored: Int64?
 
     /// `start`: a page to open right away, as if its row had been tapped.
     init(start: Page? = nil) { _path = State(initialValue: start.map { [$0] } ?? []) }
@@ -34,13 +36,17 @@ struct SettingsView: View {
                         Label {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Storage")
-                                Text(verbatim: PodcastStore.shared.totalBytes.fileSize).font(.footnote).foregroundStyle(.secondary)
+                                if let stored { Text(verbatim: stored.fileSize).font(.footnote).foregroundStyle(.secondary) }
                             }
                         } icon: {
                             Image(systemName: "internaldrive")
                         }
                     }
                     .accessibilityIdentifier("settings-storage")
+                    .task(id: path.isEmpty) {
+                        let library = await Task.detached { DeviceStorage.libraryBytes() }.value
+                        stored = library + Int64(sync.shelf.bytesHere) + PodcastStore.shared.totalBytes
+                    }
                 }
                 Section {
                     NavigationLink(value: Page.safari) {

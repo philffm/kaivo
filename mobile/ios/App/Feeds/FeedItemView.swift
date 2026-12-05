@@ -71,7 +71,7 @@ struct FeedItemView: View {
                     }
                 }
                 Spacer()
-                Button { library.save(item, from: entry.feed) } label: {
+                Button { library.save(item, from: entry.feed); Haptic.done() } label: {
                     if saved {
                         Label("Saved", systemImage: "bookmark.fill")
                     } else {

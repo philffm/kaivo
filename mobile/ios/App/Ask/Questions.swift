@@ -50,6 +50,7 @@ final class Questions {
                     guard let written = try await library.quickAnswer(id, question: question) else { return }
                     latest[id] = written
                     short[id] = written
+                    Haptic.light()
                 } catch {
                     failure = error.localizedDescription
                 }
@@ -94,8 +95,10 @@ final class Questions {
             latest[id] = try await library.answer(id, question: question, reply: reply, turn: turn)
             short[id] = nil
             if prompt.cut { cut.insert(id) } else { cut.remove(id) }
+            Haptic.done()
         } catch {
             failure = error.localizedDescription
+            Haptic.failed()
         }
     }
 }

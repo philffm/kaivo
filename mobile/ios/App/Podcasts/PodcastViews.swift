@@ -77,9 +77,31 @@ struct DownloadLine: View {
     }
 }
 
-/// "Storage": the episodes on this device, what they take, and what happens to them.
+/// What Kaivo keeps on this device besides the episodes and the books: the library with its articles and pictures, and
+/// what the app, its widgets and Safari share.
+enum DeviceStorage {
+    static func libraryBytes(library: URL = LibraryStore.folder, shared: URL = SharedStore.directory) -> Int64 {
+        bytes(in: library, except: "books") + bytes(in: shared)
+    }
+
+    /// The space the files of a folder take, without the folder called `except` at its top.
+    static func bytes(in folder: URL, except: String? = nil) -> Int64 {
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .fileSizeKey]
+        guard let top = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: Array(keys)) else { return 0 }
+        return top.filter { $0.lastPathComponent != except }.reduce(0) { sum, url in
+            let own = try? url.resourceValues(forKeys: keys)
+            if own?.isRegularFile == true { return sum + Int64(own?.fileSize ?? 0) }
+            return sum + bytes(in: url)
+        }
+    }
+}
+
+/// "Storage": what Kaivo keeps on this device and what it takes: the library, the books taken down and the episodes, and
+/// what happens to these.
 struct StorageView: View {
+    @Environment(SyncModel.self) private var sync
     @State private var podcasts = PodcastStore.shared
+    @State private var libraryBytes: Int64?
     @AppStorage(PodcastStore.removeKey) private var removeHeard = false
     @AppStorage(PodcastStore.wifiKey) private var wifiOnly = true
 
@@ -87,15 +109,40 @@ struct StorageView: View {
         List {
             Section {
                 VStack(spacing: 6) {
-                    Text(verbatim: podcasts.totalBytes.fileSize).font(.largeTitle.weight(.bold))
-                    Text("Episodes on this device: \(podcasts.loaded.count)").font(.subheadline).foregroundStyle(.secondary)
+                    Text(verbatim: total.fileSize).font(.largeTitle.weight(.bold))
+                    Text("On this device").font(.subheadline).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
                 .accessibilityElement(children: .combine)
             }
+            Section {
+                LabeledContent("Library", value: libraryBytes?.fileSize ?? "…")
+                LabeledContent("Books") { Text(verbatim: counted(sync.shelf.here.count, bookBytes)) }
+                LabeledContent("Episodes") { Text(verbatim: counted(podcasts.loaded.count, podcasts.totalBytes)) }
+            } footer: {
+                Text("The library holds your articles, their pictures and your notes.")
+            }
+            if !downloaded.isEmpty {
+                Section("Books") {
+                    ForEach(downloaded) { book in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: book.title).lineLimit(2)
+                                Text(verbatim: Int64(book.size).fileSize).font(.footnote).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button { sync.shelf.remove(book.id) } label: { Image(systemName: "xmark").frame(width: 40, height: 44) }
+                                .buttonStyle(.borderless)
+                                .foregroundStyle(.red)
+                                .accessibilityLabel("Remove")
+                        }
+                        .swipeActions { Button("Remove", systemImage: "trash", role: .destructive) { sync.shelf.remove(book.id) } }
+                    }
+                }
+            }
             if !podcasts.loaded.isEmpty {
-                Section("Loaded") {
+                Section("Episodes") {
                     ForEach(podcasts.loaded) { episode in
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
@@ -132,7 +179,17 @@ struct StorageView: View {
         }
         .navigationTitle("Storage")
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            await sync.shelf.refresh()
+            libraryBytes = await Task.detached { DeviceStorage.libraryBytes() }.value
+        }
     }
+
+    private func counted(_ count: Int, _ bytes: Int64) -> String { count == 0 ? "0" : "\(count) · \(bytes.fileSize)" }
+
+    private var downloaded: [BookCard] { sync.shelf.books.filter { sync.shelf.here.contains($0.id) } }
+    private var bookBytes: Int64 { Int64(sync.shelf.bytesHere) }
+    private var total: Int64 { (libraryBytes ?? 0) + bookBytes + podcasts.totalBytes }
 
     private func remove(_ id: String) {
         if AudioPlayer.shared.current == id { AudioPlayer.shared.stop() }

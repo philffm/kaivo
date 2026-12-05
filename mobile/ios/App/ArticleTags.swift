@@ -5,11 +5,26 @@ struct ArticleTags: View {
     let tags: [String]
     /// What a tap on a tag does; without it the tags are only shown.
     var pick: ((String) -> Void)?
+    /// Adds a chip that changes them.
+    var edit: (() -> Void)?
 
     var body: some View {
         ChipFlow(spacing: 8) {
             ForEach(tags, id: \.self) { tag in
                 chip(tag)
+            }
+            if let edit {
+                Button(action: edit) {
+                    Label(tags.isEmpty ? LocalizedStringKey("Add topics") : LocalizedStringKey("Edit"), systemImage: tags.isEmpty ? "plus" : "pencil")
+                        .font(.footnote.weight(.medium))
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .overlay(Capsule().strokeBorder(KaivoTokens.accent.opacity(0.4)))
+                        .frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(KaivoTokens.accent)
+                .accessibilityLabel("Edit topics")
+                .accessibilityIdentifier("edit-topics")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -18,7 +33,7 @@ struct ArticleTags: View {
     @ViewBuilder
     private func chip(_ tag: String) -> some View {
         if let pick {
-            Button { pick(tag) } label: { label(tag).frame(minHeight: 44).contentShape(Rectangle()) }
+            Button { Haptic.chosen(); pick(tag) } label: { label(tag).frame(minHeight: 44).contentShape(Rectangle()) }
                 .buttonStyle(.plain)
                 .accessibilityHint("Shows the articles with this topic")
         } else {

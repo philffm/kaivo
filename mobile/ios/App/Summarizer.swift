@@ -432,8 +432,10 @@ final class Summaries {
                     result = try await write()
                 }
                 library.setSummary(id, result.lines, marking: result.sentences, onDevice: onDevice, questions: result.questions)
+                Haptic.done()
             } catch {
                 failure = error.localizedDescription
+                Haptic.failed()
             }
             running = nil
         }

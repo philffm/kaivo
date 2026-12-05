@@ -11,6 +11,8 @@ struct ReaderView: View {
     /// The highlight that is being written on.
     @State private var commenting: NoteItem?
     @State private var showServer = false
+    @State private var editingTopics = false
+    @State private var topicsText = ""
     @State private var menu = LaunchOptions.showMenu != nil
     /// A question is being written in the article: the button would lie on its arrow.
     @State private var writing = false
@@ -80,13 +82,19 @@ struct ReaderView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: "\(article.host) · \(article.duration)").font(.footnote).foregroundStyle(.secondary)
                 Text(article.title).readerText(look, title: true).accessibilityAddTraits(.isHeader)
-                if !article.tags.isEmpty {
-                    ArticleTags(tags: article.tags) { tag in
-                        // back to the library, narrowed down to the topic: the net opens there
-                        router.chosenTopics = [tag]
-                        router.libraryPath = []
-                        router.tab = "library"
-                    }
+                ArticleTags(tags: article.tags, pick: { tag in
+                    // back to the library, narrowed down to the topic: the net opens there
+                    router.chosenTopics = [tag]
+                    router.libraryPath = []
+                    router.tab = "library"
+                }, edit: {
+                    topicsText = article.tags.joined(separator: ", ")
+                    editingTopics = true
+                })
+                .alert("Edit topics", isPresented: $editingTopics) {
+                    TextField("Topics, separated by commas", text: $topicsText)
+                    Button("Save") { library.setTopics(article.id, topicsText) }
+                    Button("Cancel", role: .cancel) {}
                 }
                 if paper { PaperHead(paper: article.paper, link: article.link) }
                 if let recommendation = article.recommendation { RecommendationCard(recommendation: recommendation) }

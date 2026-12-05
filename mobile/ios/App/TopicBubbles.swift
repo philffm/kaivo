@@ -38,7 +38,7 @@ struct TopicBubbles: View {
     private var rows: some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(topics) { topic in
-                Button { pick(topic.name) } label: {
+                Button { Haptic.chosen(); pick(topic.name) } label: {
                     Text(verbatim: topic.name).font(.headline).multilineTextAlignment(.leading)
                         .padding(.horizontal, 18).padding(.vertical, 10)
                         .background(KaivoTokens.accent.opacity(0.18), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -68,7 +68,7 @@ struct TopicBubbles: View {
                     .offset(pulled?.offset ?? .zero)
                     .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: under)
                     .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: pulled == nil)
-                    .onTapGesture { pick(topic.name) }
+                    .onTapGesture { Haptic.chosen(); pick(topic.name) }
                     .modifier(Pull(space: "bubbles") { phase in if join != nil { pull(topic.name, phase) } })
                     .scaleEffect(shown || reduceMotion ? 1 : 0.3)
                     .opacity(shown || reduceMotion ? 1 : 0)

@@ -130,6 +130,7 @@ struct PassageText: UIViewRepresentable {
                 return UIMenu(children: write + [UIAction(title: String(localized: "Remove highlight"), image: UIImage(systemName: "eraser")) { [weak self] _ in
                     guard let self, let mark = parent.passage.marks.first(where: { $0.id == id }) else { return }
                     parent.unmark(mark.range)
+                    Haptic.light()
                 }])
             }
             return UIMenu(children: [
@@ -137,7 +138,10 @@ struct PassageText: UIViewRepresentable {
                     self?.parent.resolve(id, true)
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 },
-                UIAction(title: String(localized: "Dismiss"), image: UIImage(systemName: "xmark")) { [weak self] _ in self?.parent.resolve(id, false) },
+                UIAction(title: String(localized: "Dismiss"), image: UIImage(systemName: "xmark")) { [weak self] _ in
+                    self?.parent.resolve(id, false)
+                    Haptic.light()
+                },
             ] + write)
         }
 
@@ -156,6 +160,7 @@ struct PassageText: UIViewRepresentable {
                 own.append(UIAction(title: String(localized: "Remove highlight"), image: UIImage(systemName: "eraser")) { [weak self, weak view] _ in
                     self?.parent.unmark(range)
                     view?.selectedTextRange = nil
+                    Haptic.light()
                 })
             }
             return UIMenu(children: own + suggestedActions)

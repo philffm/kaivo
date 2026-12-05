@@ -386,6 +386,29 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertEqual(changesOnTheServer, written, "then nothing is written any more")
     }
 
+    /// Topics changed on this phone, added and taken away, are the same on another device, for an article of the library too.
+    func testTopicsChangedHereReachTheOtherDevices() async throws {
+        let made = try serveTheBrowsersPlace()
+        let library = try await start()
+        let model = SyncModel(library: library)
+        try await join(model, made)
+        await model.setWriteBack(true)
+        try await library.store!.take([["entry": ["id": "t1", "url": "https://example.org/topics", "title": "Topics", "tags": ["Old", "Stays"]],
+                                        "record": ["content": "<p>Words.</p>"]]])
+        library.reload()
+        await library.settled()
+        await model.fetch()
+        let id = try XCTUnwrap(library.articles.first { $0.link == "https://example.org/topics" }?.id)
+        library.setTopics(id, "stays, deep work, Deep Work")
+        await library.settled()
+        XCTAssertEqual(library.article(id)?.tags, ["stays", "deep work"])
+        await model.fetch()
+        let there = try await otherDevice(made)
+        await there.settled()
+        XCTAssertEqual(there.article(id)?.tags.map { $0.lowercased() }.sorted(), ["deep work", "stays"])
+        XCTAssertNil(model.problem)
+    }
+
     /// A run with no time left fetches nothing, writes nothing, and the next one brings it all.
     func testARunInTheBackgroundStopsWhenItsTimeIsUp() async throws {
         let made = try serveTheBrowsersPlace()

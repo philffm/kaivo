@@ -122,10 +122,10 @@ struct NotesView: View {
     private func row(_ item: NoteItem, grouped: Bool = false) -> some View {
         NoteRow(item: item,
                 open: item.article.flatMap { library.article($0) }.map { article in { router.notesPath.append(.article(article.id)) } },
-                keep: { library.keep(item) }, dismiss: { library.delete(item) }, grouped: grouped)
+                keep: { library.keep(item); Haptic.done() }, dismiss: { library.delete(item); Haptic.light() }, grouped: grouped)
             .swipeActions {
                 if item.kind != .question {
-                    Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item) }
+                    Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item); Haptic.removed() }
                 } else if let article = item.article {
                     // the question stays with its article; it only leaves the notes
                     Button("Remove from notes", systemImage: "minus.circle") { library.setQuestion(article, turn: item.id, noted: false) }
@@ -138,7 +138,7 @@ struct NotesView: View {
                     Button("Comment", systemImage: "text.bubble") { editing = item }
                 }
                 if item.kind != .question {
-                    Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item) }
+                    Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item); Haptic.removed() }
                 }
             }
     }

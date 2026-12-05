@@ -535,6 +535,23 @@ final class Library {
         if !questions.isEmpty { reload() }
     }
 
+    /// The topics as the reader typed them, separated by commas; here and in the library.
+    func setTopics(_ id: Article.ID, _ text: String) {
+        let tags = Self.topics(typed: text)
+        guard let i = articles.firstIndex(where: { $0.id == id }), articles[i].tags != tags else { return }
+        articles[i].tags = tags
+        changed { try await $0.change(id, entry: ["tags": tags]) }
+    }
+
+    /// Each once, whatever its case, and none of them the extension's language mark.
+    static func topics(typed text: String) -> [String] {
+        var seen = Set<String>()
+        return Array(text.split(whereSeparator: { ",;、，".contains($0) })
+            .map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40)) }
+            .filter { !$0.isEmpty && !$0.hasPrefix("🌐") && seen.insert($0.lowercased()).inserted }
+            .prefix(8))
+    }
+
     /// Reading only ever moves forward.
     func read(_ id: Article.ID, upTo progress: Double) {
         guard let i = articles.firstIndex(where: { $0.id == id }), min(1, progress) > articles[i].progress else { return }

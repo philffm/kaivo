@@ -47,7 +47,7 @@ struct LibraryView: View {
         .onAppear { visibleRows.ids.insert(article.id) }
         .onDisappear { visibleRows.ids.remove(article.id) }
         .swipeActions {
-            Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id) }
+            Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id); Haptic.removed() }
         }
         .contextMenu {
             ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
@@ -215,7 +215,7 @@ struct LibraryView: View {
             }
             .confirmationDialog("Delete this article?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                                 titleVisibility: .visible, presenting: deleting) { article in
-                Button("Delete", role: .destructive) { library.remove(article.id) }
+                Button("Delete", role: .destructive) { library.remove(article.id); Haptic.removed() }
             }
             // the timeline has a strip of its own beside the list
             .safeAreaInset(edge: .trailing, spacing: 0) {
