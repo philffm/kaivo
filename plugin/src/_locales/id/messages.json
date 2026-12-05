@@ -8878,5 +8878,8 @@
   },
   "f_background_0abd": {
     "message": "Latar belakang"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "Buku ini akan dihapus dari pustaka Anda di semua perangkat Anda."
   }
 }

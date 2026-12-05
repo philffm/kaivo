@@ -6417,7 +6417,7 @@
     "message": "حذف {n} مقالة؟"
   },
   "f_delete_4457": {
-    "message": "حذف «{name}»؟"
+    "message": "هل تريد حذف «{name}»؟"
   },
   "f_deleted_on_another_device_82c6": {
     "message": "حُذف على جهاز آخر"
@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "الخلفية"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "سيُزال الكتاب من مكتبتك على جميع أجهزتك."
   }
 }

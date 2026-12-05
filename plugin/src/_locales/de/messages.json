@@ -8677,5 +8677,8 @@
   },
   "f_background_0abd": {
     "message": "Hintergrund"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "Das Buch wird auf all deinen Geräten aus deiner Bibliothek entfernt."
   }
 }

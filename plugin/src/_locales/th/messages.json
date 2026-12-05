@@ -6698,7 +6698,7 @@
     "message": "ลบ {n} บทความไหม"
   },
   "f_delete_4457": {
-    "message": "ลบ “{name}” ไหม"
+    "message": "ลบ “{name}” หรือไม่"
   },
   "f_deleted_on_another_device_82c6": {
     "message": "ลบบนอุปกรณ์อื่นแล้ว"
@@ -8878,5 +8878,8 @@
   },
   "f_background_0abd": {
     "message": "พื้นหลัง"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "หนังสือจะถูกนำออกจากคลังของคุณบนอุปกรณ์ทุกเครื่อง"
   }
 }

@@ -2806,9 +2806,12 @@ circle.graph-time-dim, text.graph-time-dim { opacity: 0.08; }
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-self: stretch;   /* exactly as high as the blob behind it, so a focus ring keeps the same distance on every side */
+  justify-content: center;
+  min-height: 0;
   align-items: center;
   gap: 3px;
-  padding: 8px 12px;
+  padding: 0 12px;
   border-radius: var(--radius-md);
   background: transparent;
   border: none;
@@ -4973,9 +4976,10 @@ html[data-mood="off"] .feed-item.has-mood { background-image: none; }
 body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offset: -6px; }
 
 /* ── Books above the Library list (bookShelf.js) ── */
-.book-shelf { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--outline-soft); }
+/* Full bleed: the shelf takes back the screen's side padding, so covers run out at the edges; at rest they line up with the text above. */
+.book-shelf { --book-inset: calc(var(--spacing-s-4) + 12px); flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; margin-inline: calc(-1 * var(--spacing-s-4)); padding: 8px 0; border-bottom: 1px solid var(--outline-soft); }
 .book-shelf[hidden] { display: none; }
-.book-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
+.book-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px var(--book-inset); scroll-padding-inline: var(--book-inset); }
 .book-shelf .book-item, .book-wait { flex: 0 0 56px; width: 56px; height: 80px; margin: 0; padding: 0; border-radius: var(--radius-sm); overflow: hidden; color: var(--text-primary); }
 .book-wait { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--outline-strong); font-size: var(--fs-xs); text-align: center; }
 /* positioned: the title for screen readers (.book-sr) stays inside its cover; loose, it widened the whole Library sideways */
@@ -4984,10 +4988,15 @@ body.drop-file .screen { outline: 2px dashed var(--outline-strong); outline-offs
 .book-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .book-cover--plain { box-sizing: border-box; padding: 4px; font-size: var(--fs-xs); line-height: 1.2; text-align: start; overflow: hidden; }
 .book-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.book-detail { display: flex; flex-direction: column; gap: 4px; }
+.book-detail { display: flex; flex-direction: column; gap: 4px; padding-inline: var(--book-inset); }
 .book-meta { color: var(--text-muted); font-size: var(--fs-sm); }
-.book-actions { display: flex; gap: 8px; }
-.book-where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.book-top { display: flex; align-items: flex-start; gap: 16px; }
+.book-art { flex: 0 0 84px; width: 84px; height: 124px; overflow: hidden; border: 1px solid var(--outline); border-radius: var(--radius-sm); background: var(--accent-subtle); }
+.book-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.book-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-info .book-actions { margin-top: 4px; }
+.book-actions button { flex: 0 0 auto; width: auto; margin: 0; }
+.book-actions .card-menu-btn { align-self: stretch; height: auto; min-width: 44px; border: 1px solid var(--outline); }
 .book-brief { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; overflow-wrap: anywhere; }
 .book-brief p { margin: 0; line-height: 1.45; }
 .book-ideas { margin: 0; padding-inline-start: 18px; }

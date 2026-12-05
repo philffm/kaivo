@@ -6417,7 +6417,7 @@
     "message": "要刪除 {n} 篇文章嗎？"
   },
   "f_delete_4457": {
-    "message": "要刪除「{name}」嗎？"
+    "message": "刪除「{name}」？"
   },
   "f_deleted_on_another_device_82c6": {
     "message": "已在其他裝置刪除"
@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "背景"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "這本書會從你所有裝置上的書庫中移除。"
   }
 }

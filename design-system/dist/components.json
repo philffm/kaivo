@@ -2440,7 +2440,7 @@
       "name": "Book shelf",
       "status": "beta",
       "figmaPending": true,
-      "purpose": "The books above the Library list: covers, download, delete, and the briefing with its topic chips. Appears only with a library sync and at least one book; the picked topics and the search field narrow it, and it makes room when no book is left. Adding is by drop only for now (a hidden feature).",
+      "purpose": "The books above the Library list: covers; for the chosen one its cover, Open book, the first question about it, a ••• menu (Download, keep or remove the browser copy, Delete) and the briefing with its topic chips. Appears only with a library sync and at least one book; the picked topics and the search field narrow it, and it makes room when no book is left. Adding is by drop only for now (a hidden feature).",
       "selectors": [
         ".book-shelf",
         ".book-wait",
@@ -2459,7 +2459,10 @@
         ".book-scroll",
         ".book-text",
         ".book-mark",
-        ".book-where",
+        ".book-top",
+        ".book-art",
+        ".book-info",
+        ".book-actions",
         ".book-page",
         ".book-body",
         ".book-stage",
@@ -2499,12 +2502,12 @@
       "a11y": [
         "The reader's appearance menu (size, typeface, line spacing, page colour) is shared with the read mode page; the chosen option of each row is pressed (aria-pressed)",
         "Each cover is a button named after title and authors",
-        "Delete asks a second time on the same button",
+        "The ••• button opens the Card menu; Delete stands last, apart, and asks in a confirm sheet",
         "The reader turns pages by arrow keys and Space, chapters by [ and ]; T and N open the contents and highlights, + and - size the text, H marks a selection, Escape closes the panel, then the book",
         "Keys typed into a field, or held with Cmd, Ctrl or Alt, keep their own meaning"
       ],
       "do": [
-        "Keep covers in one scrolling row"
+        "Keep covers in one scrolling row, full bleed: covers run out at the screen edges and at rest line up with the text above (--book-inset)"
       ],
       "dont": [
         "Take height from the article list when there are no books"
@@ -2546,6 +2549,7 @@
         "--reader-white-muted",
         "--reader-white-on-accent",
         "--reader-white-text",
+        "--spacing-s-4",
         "--text-muted",
         "--text-primary",
         "--text-scale",

@@ -9050,5 +9050,8 @@
   },
   "f_background_0abd": {
     "message": "Background"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "The book is removed from your library on all your devices."
   }
 }

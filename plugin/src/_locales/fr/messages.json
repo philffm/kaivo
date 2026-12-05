@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "Arrière-plan"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "Le livre sera retiré de votre bibliothèque sur tous vos appareils."
   }
 }

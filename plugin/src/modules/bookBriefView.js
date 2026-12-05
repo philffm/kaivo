@@ -66,6 +66,11 @@ export function briefingView({ cloud, file, say, why, keep, redraw }) {
         return row;
     }
 
+    const askButton = (book) => button(book.briefing ? T('Ask again') : T('Ask about this book'), 'button-secondary btn-sm', () => ask(book));
+
+    /** The first question about a book stands beside "Open book"; asking again stays under the answer. */
+    const action = (book) => (book.briefing || busy.has(book.id) ? null : askButton(book));
+
     function block(book) {
         const box = el('div', 'book-brief');
         if (who === null) { who = ''; receiver().then((w) => { who = w; redraw(); }).catch(() => {}); }
@@ -85,11 +90,10 @@ export function briefingView({ cloud, file, say, why, keep, redraw }) {
             else box.append(el('p', 'book-meta', T('The model named no quotes from this book.')));
             box.append(el('p', 'book-meta', T('From the model’s knowledge, not from reading your copy.')));
         }
-        const foot = el('div', 'book-actions');
-        foot.append(button(made ? T('Ask again') : T('Ask about this book'), 'button-secondary btn-sm', () => ask(book)));
-        box.append(foot, el('p', 'book-meta', who ? T('Only the title, author and language of the book are sent, to {who}.', { who }) : T('Only the title, author and language of the book are sent.')));
+        if (made) { const foot = el('div', 'book-actions'); foot.append(askButton(book)); box.append(foot); }
+        box.append(el('p', 'book-meta', who ? T('Only the title, author and language of the book are sent, to {who}.', { who }) : T('Only the title, author and language of the book are sent.')));
         return box;
     }
 
-    return { block };
+    return { action, block };
 }

@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "Фон"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "Книга будет удалена из библиотеки на всех ваших устройствах."
   }
 }

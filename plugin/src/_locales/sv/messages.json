@@ -6698,7 +6698,7 @@
     "message": "Radera {n} artiklar?"
   },
   "f_delete_4457": {
-    "message": "Radera ”{name}”?"
+    "message": "Ta bort ”{name}”?"
   },
   "f_deleted_on_another_device_82c6": {
     "message": "Raderad på en annan enhet"
@@ -8878,5 +8878,8 @@
   },
   "f_background_0abd": {
     "message": "Bakgrund"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "Boken tas bort från ditt bibliotek på alla dina enheter."
   }
 }

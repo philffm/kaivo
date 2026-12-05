@@ -13,6 +13,9 @@ import { tagMatches, learnTagPairs } from './topicConcepts.js';
 import { loadLexicon, saveLexicon } from './topicLexicon.js';
 import { createBookStore, bookFile, keepBooks } from './bookStore.js';
 import { storeBuild } from './storeBuild.js';
+import { openItems, closeMenu } from './cardMenu.js';
+import { confirmSheet } from './confirmSheet.js';
+import { iconEl } from './icons.js';
 
 /** What a dropped file is for: 'book', 'pdf' or ''. */
 export const fileKind = (f) => (!f ? '' : /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' ? 'book' : /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf' ? 'pdf' : '');
@@ -39,6 +42,15 @@ async function coverThumb({ bytes, type }) {
     return canvas.toDataURL('image/jpeg', 0.78);
 }
 
+/** The ••• menu of a chosen book: what is not reading it. here: its file is in this browser. */
+export function bookMenuItems({ here, download, offload, keep, remove }) {
+    return [
+        { icon: 'download', label: T('Download'), run: download },
+        { icon: 'laptop', label: here ? T('Remove from this browser') : T('Keep in this browser'), run: here ? offload : keep },
+        { icon: 'trash-2', label: T('Delete'), danger: true, sep: true, run: remove },
+    ];
+}
+
 const sizeText = (n) => (n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1024 / 1024).toFixed(1) + ' MB');
 function why(e) {
     if (e.kind === 'noLibrary') return T('Books need a library sync. Set one up in Settings first.');
@@ -59,7 +71,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     const store = createBookStore();
     let here = new Set(), keeping = false;   // ids of the books whose file is in this browser
     const fileOf = async (id) => { const file = await bookFile(store, cloud, id); await look(); return file; };
-    let books = [], known = {}, usable = false, busy = '', open = '', sure = false;
+    let books = [], known = {}, usable = false, busy = '', open = '', more = null;
 
     const shelf = document.createElement('section'); shelf.id = 'bookShelf'; shelf.className = 'book-shelf'; shelf.hidden = true; shelf.setAttribute('aria-label', T('Books'));
     if (list) list.before(shelf);
@@ -83,26 +95,44 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         if (busy) { const wait = el('span', 'book-wait', T('Adding…')); wait.title = busy; wait.setAttribute('role', 'status'); row.append(wait); }
         const shown = listed();
         for (const b of shown) {
-            const item = button('', 'book-item', () => { open = open === b.id ? '' : b.id; sure = false; render(); });
+            const item = button('', 'book-item', () => { open = open === b.id ? '' : b.id; render(); });
             item.title = [b.title, (b.authors || []).join(', ')].filter(Boolean).join(' · '); item.setAttribute('aria-expanded', String(open === b.id));
-            if (/^data:image\/jpeg;base64,/.test(b.cover || '')) { const img = el('img', 'book-cover'); img.src = b.cover; img.alt = ''; item.append(img); }
-            else item.append(el('span', 'book-cover book-cover--plain', b.title.slice(0, 40)));
+            item.append(coverOf(b));
             item.append(el('span', 'book-sr', item.title));
             row.append(item);
         }
         shelf.replaceChildren(row);
         const b = shown.find((x) => x.id === open);
+        // an open menu goes with its book: the same button moves into the new card, else the menu closes with it
+        if (more && more.id !== b?.id) { if (more.button.getAttribute('aria-expanded') === 'true') closeMenu(); more = null; }
         if (!b) return;
-        const card = el('div', 'book-detail');
-        card.append(el('strong', '', b.title), el('span', 'book-meta', [(b.authors || []).join(', '), sizeText(b.size)].filter(Boolean).join(' · ')));
+        const card = el('div', 'book-detail'), top = el('div', 'book-top'), art = el('div', 'book-art'), info = el('div', 'book-info');
+        art.append(coverOf(b));
         const actions = el('div', 'book-actions');
+        const ask = brief.action(b);
         actions.append(button(opening === b.id ? T('Opening the book…') : T('Open book'), 'button-primary btn-sm', () => read(b)),
-            button(T('Download'), 'button-secondary btn-sm', () => download(b)),
-            button(sure ? T('Really delete?') : T('Delete'), 'button-danger-outline btn-sm', () => { if (!sure) { sure = true; render(); return; } removeBook(b); }));
-        const where = el('div', 'book-where');
-        where.append(el('span', 'book-meta', here.has(b.id) ? T('In this browser') : T('Only in the cloud')),
-            button(here.has(b.id) ? T('Remove from this browser') : T('Keep in this browser'), 'button-secondary btn-sm', () => (here.has(b.id) ? offload(b) : keep(b))));
-        card.append(actions, where, brief.block(b)); shelf.append(card);
+            ...(ask ? [ask] : []), moreButton(b));
+        info.append(el('strong', '', b.title), el('span', 'book-meta', [(b.authors || []).join(', '), sizeText(b.size)].filter(Boolean).join(' · ')),
+            el('span', 'book-meta', here.has(b.id) ? T('In this browser') : T('Only in the cloud')), actions);
+        top.append(art, info);
+        card.append(top, brief.block(b)); shelf.append(card);
+    }
+
+    function coverOf(b) {
+        if (!/^data:image\/jpeg;base64,/.test(b.cover || '')) return el('span', 'book-cover book-cover--plain', b.title.slice(0, 40));
+        const img = el('img', 'book-cover'); img.src = b.cover; img.alt = ''; return img;
+    }
+
+    function moreButton(b) {
+        if (more) return more.button;
+        const m = button('', 'card-menu-btn', () => {
+            if (m.getAttribute('aria-expanded') === 'true') { closeMenu(); return; }
+            openItems(m, bookMenuItems({ here: here.has(b.id), download: () => download(b), offload: () => offload(b), keep: () => keep(b), remove: () => removeBook(b) }));
+        });
+        m.append(iconEl('ellipsis')); m.title = T('More actions'); m.setAttribute('aria-label', T('More actions'));
+        m.setAttribute('aria-haspopup', 'menu'); m.setAttribute('aria-expanded', 'false');
+        more = { id: b.id, button: m };
+        return m;
     }
 
     async function look() { try { here = new Set((await store.state()).kept.keys()); } catch (_) { here = new Set(); } }
@@ -167,6 +197,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         } catch (e) { say(why(e)); }
     }
     async function removeBook(b) {
+        if (!(await confirmSheet({ title: T('Delete “{name}”?', { name: b.title }), text: T('The book is removed from your library on all your devices.') }))) return;
         try { await cloud.remove(b.id); await store.remove(b.id).catch(() => {}); open = ''; books = books.filter((x) => x.id !== b.id); await refresh(); }
         catch (e) { say(why(e)); }
     }

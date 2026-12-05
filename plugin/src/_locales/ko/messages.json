@@ -8578,5 +8578,8 @@
   },
   "f_background_0abd": {
     "message": "배경"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "모든 기기의 라이브러리에서 이 책이 삭제됩니다."
   }
 }

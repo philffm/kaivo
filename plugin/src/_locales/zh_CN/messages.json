@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "背景"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "这本书将从你所有设备上的书库中移除。"
   }
 }

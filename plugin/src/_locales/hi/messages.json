@@ -6417,7 +6417,7 @@
     "message": "{n} लेख हटाएँ?"
   },
   "f_delete_4457": {
-    "message": "“{name}” हटाएँ?"
+    "message": "“{name}” को हटाएँ?"
   },
   "f_deleted_on_another_device_82c6": {
     "message": "दूसरे डिवाइस पर हटाया गया"
@@ -8596,5 +8596,8 @@
   },
   "f_background_0abd": {
     "message": "पृष्ठभूमि"
+  },
+  "f_the_book_is_removed_from_you_abcd": {
+    "message": "यह किताब आपके सभी डिवाइस पर आपकी लाइब्रेरी से हटा दी जाएगी।"
   }
 }
