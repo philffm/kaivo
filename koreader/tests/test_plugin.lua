@@ -417,4 +417,9 @@ assert(#listed == 2 and listed[2].text == "Draft from the reader", "listed under
 plugin:syncNow()
 assert(fsu.read(home .. "/Kaivo/Write/Draft from the reader.md") == "Draft from the reader\n\nsecond line\n")
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.pending == 0, "the draft was sent")
+-- a library that did not change leaves the collections alone (the stamp of the last run is kept)
+assert(settingsStore[work .. "/settings/aish.lua"].collections_stamp, "the collections stamp is kept")
+local writes = RC.writes
+plugin:syncNow()
+assert(RC.writes == writes, "an unchanged library leaves the collections alone")
 print("TEST plugin OK")

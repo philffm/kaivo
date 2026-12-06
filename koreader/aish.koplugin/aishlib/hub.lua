@@ -32,6 +32,17 @@ end
 
 M.READ_MIN_SECONDS = 60   -- a day with less reading than this does not count as a day of reading
 
+--- Reading from other devices (day → seconds) added to this device's statistics (day → { seconds, pages }). → a new table
+function M.addOthers(reading, others)
+    local out = {}
+    for day, r in pairs(reading or {}) do out[day] = { seconds = r.seconds or 0, pages = r.pages or 0 } end
+    for day, seconds in pairs(others or {}) do
+        out[day] = out[day] or { seconds = 0, pages = 0 }
+        out[day].seconds = out[day].seconds + seconds
+    end
+    return out
+end
+
 --- Monday to Sunday of the week `today` is in. `reading` (day → { seconds }) comes from KOReader's statistics; without it a
 --- day counts when a book was opened or something was written. → { { day, weekday = 1…7, on, today, minutes } … }, days
 --- active, words written, seconds read

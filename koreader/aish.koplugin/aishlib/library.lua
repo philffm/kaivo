@@ -26,7 +26,7 @@ local epub = require("aishlib.epub")
 local books = require("aishlib.books")
 
 local M = {}
-local TYPES = { article = true, hl = true, coll = true, note = true }
+local TYPES = { article = true, hl = true, coll = true, note = true, activity = true }
 local KEY_RX = "^(%a+):([%w_%.:%-]+)$"
 M.RECORD_DIR = "r"
 M.RENDER_VERSION = "6"   -- 2: no marks in the text (KOReader's highlights keep their place); 3: chapters, key points, images; 4: made covers; 5: one-line cover band, title without the publication; 6: HTML files get their cover as KOReader's custom cover
@@ -357,6 +357,30 @@ function M.new(o)
     end
     --- Something kept beside the records changed: saved at the next flush.
     function self.touch() unsaved = true end
+
+    --- The reading of this device per day, kept as the record "activity:<device>" (one per device, so nothing is ever
+    --- written by two devices). days = { ["2026-12-06"] = seconds }
+    function self.setActivity(days, label)
+        local obj = {}
+        for day, seconds in pairs(days) do obj[day] = math.floor(seconds) end
+        return self.edit("activity:" .. self.device, { days = json.object(obj), kind = "koreader", label = label or "" })
+    end
+    --- What the other devices read: day → seconds, added up over their records.
+    function self.otherActivity()
+        local total = {}
+        for key, e in pairs(self.index) do
+            if e.type == "activity" and not e.deleted and key ~= "activity:" .. self.device then
+                local rec = self.record(key)
+                local days = rec and not rec.deleted and rec.values and json.val(rec.values.days)
+                if type(days) == "table" then
+                    for day, seconds in pairs(days) do
+                        if type(day) == "string" and tonumber(seconds) then total[day] = (total[day] or 0) + tonumber(seconds) end
+                    end
+                end
+            end
+        end
+        return total
+    end
     function self.pendingCount()
         local n = 0
         for _, e in pairs(self.index) do if e.dirty then n = n + 1 end end

@@ -16,6 +16,12 @@ assert(H.mark(log, "2027-01-15", 1)["2026-12-01"] == nil, "old days go")
 -- with KOReader's statistics: real reading counts, a quick look does not
 local d2, a2, w2, s2 = H.week(log, "2026-12-06", { ["2026-12-02"] = { seconds = 1500 }, ["2026-12-03"] = { seconds = 20 }, ["2026-12-06"] = { seconds = 600 } })
 assert(a2 == 2 and s2 == 2120 and d2[3].on and d2[3].minutes == 25 and not d2[4].on and d2[4].minutes == 0 and d2[7].on, "week from statistics: " .. a2)
+-- days read on other devices count with this one's (added up, the statistics are not changed)
+local own = { ["2026-12-03"] = { seconds = 20, pages = 2 } }
+local both = H.addOthers(own, { ["2026-12-03"] = 1500, ["2026-12-04"] = 90 })
+assert(both["2026-12-03"].seconds == 1520 and both["2026-12-04"].seconds == 90 and own["2026-12-03"].seconds == 20, "other devices are added")
+local d3, a3 = H.week(log, "2026-12-06", both)
+assert(a3 == 2 and d3[4].on and d3[5].minutes == 1 and d3[5].on, "a day read elsewhere is a day of reading")
 assert(H.duration(2700) == "45 min" and H.duration(12000) == "3 h 20 min")
 
 local records = {

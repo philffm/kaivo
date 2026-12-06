@@ -702,6 +702,8 @@ function AISH:homeModel(tab)
     local lib = self:library()
     local today = os.date("%Y-%m-%d")
     local reading = self:readingByDay(os.time() - 8 * 86400)
+    -- the days read on the phone, the browser and other readers count too
+    if reading then reading = H.addOthers(reading, lib.otherActivity()) end
     local days, active, words, seconds = H.week(self.settings:readSetting("week"), today, reading)
     local letters = { _("Mo"), _("Tu"), _("We"), _("Th"), _("Fr"), _("Sa"), _("Su") }
     for __, d in ipairs(days) do d.letter = letters[d.weekday] end
@@ -1658,6 +1660,15 @@ function AISH:pullAndWrite(store, meta, keys)
         lib.flush()
         lap("highlights")
         if self.stop_requested then return self:stopped(_("Stopped. Changes made on this reader are sent at the next sync.")) end
+        -- what this reader read in the last weeks goes out with the rest, for the home screen of the other devices
+        pcall(function()
+            local mine = self:readingByDay(os.time() - 30 * 86400)
+            if mine then
+                local days = {}
+                for day, r in pairs(mine) do if r.seconds >= 1 then days[day] = r.seconds end end
+                if next(days) then lib.setActivity(days, require("device").model) end
+            end
+        end)
         local sent = { pushed = 0, failed = {} }
         if lib.pendingCount() > 0 then
             self:progress(_("Sending changes…"))
@@ -2285,10 +2296,38 @@ KOReader collections for the files this plugin made (other files are never touch
   "Kaivo: <name>"                                         your Kaivo collections
   "Kaivo #<tag>"                                          the 10 most used tags
 ]]
+-- where a file really lies, asked of the file system once (it is asked for every file in every collection otherwise)
+local realPaths = {}
+local function realPath(p)
+    local r = realPaths[p]
+    if r == nil then r = ffiUtil.realpath(p) or p; realPaths[p] = r end
+    return r
+end
+
+--- A number for what the collections should hold, to see that nothing changed since the last sync (a 32 bit hash of every
+--- name and path in order).
+local function collectionsStamp(want, tagsOn)
+    local bit = require("bit")
+    local h = tagsOn and 17 or 19
+    local names = {}
+    for cn in pairs(want) do names[#names + 1] = cn end
+    table.sort(names)
+    local function feed(str)
+        for i = 1, #str do h = bit.band(bit.bor(bit.lshift(h, 5) - h, 0) + str:byte(i), 0x7fffffff) end
+    end
+    for __, cn in ipairs(names) do
+        feed(cn); h = h + 1
+        for __, f in ipairs(want[cn]) do feed(f) end
+    end
+    return h .. ":" .. #names
+end
+
 function AISH:updateCollections(m, ourFiles)
     local ok, err = pcall(function()
         local RC = require("readcollection")
-        local real = function(p) return ffiUtil.realpath(p) or p end
+        local real = realPath
+        local started, laps = os.clock(), {}
+        local function lap(name) laps[#laps + 1] = name .. " " .. string.format("%.1f", os.clock() - started) .. " s"; started = os.clock() end
         local tsOf = {}
         for __, list in pairs(m.tabs) do for __, it in ipairs(list) do tsOf[it.file] = it.ts end end
         local want = {}   -- collection → files, newest first
@@ -2314,11 +2353,26 @@ function AISH:updateCollections(m, ourFiles)
             end
         end
         local function ourColl(cn) return isOurName(cn) end
+        lap("wanted")
+        -- the same as last time, and every collection still there: nothing to do
+        for __, files in pairs(want) do
+            table.sort(files, function(x, y) return (tsOf[x] or "") > (tsOf[y] or "") end)
+        end
+        local stamp = collectionsStamp(want, self.settings:nilOrTrue("tag_collections"))
+        local complete = true
+        for cn in pairs(want) do if not RC.coll[cn] then complete = false; break end end
+        if complete and self.settings:readSetting("collections_stamp") == stamp then
+            lap("sorted")
+            logger.info("Kaivo: collections unchanged,", table.concat(laps, ", "))
+            self.inbox = want[TAB_PREFIX .. _("Inbox")]
+            return
+        end
+        lap("sorted")
         local ours = {}
         for __, f in ipairs(ourFiles) do ours[real(f)] = true end
+        lap("ours")
         local touched = {}
         for cn, files in pairs(want) do
-            table.sort(files, function(x, y) return (tsOf[x] or "") > (tsOf[y] or "") end)
             if not RC.coll[cn] then RC:addCollection(cn); touched[cn] = true end
             local set = {}
             for __, f in ipairs(files) do set[f] = true end
@@ -2342,7 +2396,11 @@ function AISH:updateCollections(m, ourFiles)
             end
         end
         for __, cn in ipairs(gone) do RC:removeCollection(cn); touched[cn] = true end
+        lap("compared")
         if next(touched) then RC:write(touched) end
+        lap("written")
+        self.settings:saveSetting("collections_stamp", stamp)
+        logger.info("Kaivo: collections,", table.concat(laps, ", "))
         self.inbox = want[TAB_PREFIX .. _("Inbox")]
     end)
     if not ok then logger.warn("Kaivo: collections not updated", err) end
