@@ -71,6 +71,7 @@ screen with four panes; the head and the tab bar stay, the middle changes:
 - **Read**: Inbox, favourites and your other books, paged, each with its status;
 - **Write**: today's words, the draft to go on with, *New draft*, *All drafts* and the latest drafts;
 - **Highlights**: all your highlights from articles and books, paged; *Open source* or *Write about it* on each.
+- The lists in **Read** and **Highlights** turn their page with the buttons at the bottom or with a swipe: left for the next page, right for the one before.
 
 Back goes to Today, then out. The writing desk is still in the menu and as a gesture.
 

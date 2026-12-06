@@ -70,10 +70,12 @@ function Hub:init()
     self.covers = {}                          -- file → cover (a blitbuffer, freed with the screen)
     self.cache = {}
     self.queue = {}
+    self.pagers = {}                          -- tab → { prev, next } of its paged list, for swiping
     self.trees = {}                           -- tab → its finished screen, so that going back to it builds nothing
     self.queues = {}                          -- tab → the covers it still waits for
     self.loader = function() self:loadCovers() end
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
+    self.ges_events = { SwipePage = { GestureRange:new{ ges = "swipe", range = function() return self.dimen end } } }
     self.key_events = {
         HubToday = { { "T" } }, HubRead = { { "R" } }, HubWrite = { { "W" } }, HubMarks = { { "H" } },
         HubOpen = { { "Press" } }, HubAbout = { { "N" } }, HubSync = { { "S" } }, HubBack = { { Device.input.group.Back } },
@@ -82,6 +84,14 @@ function Hub:init()
 end
 
 function Hub:close() UIManager:close(self) end
+--- A swipe along a paged list turns its page: to the left the next one, to the right the one before.
+function Hub:onSwipePage(_, ges)
+    local pager = self.pagers[self.tab]
+    local direction = ges and ges.direction
+    local turn = pager and (direction == "west" and pager.next or direction == "east" and pager.prev)
+    if turn then turn(); return true end
+    return false
+end
 function Hub:go(tab)
     if tab == self.tab then return end
     self.tab = tab
@@ -160,6 +170,7 @@ function Hub:build()
     local inner = w - 2 * pad
     local tabH = px(62)
     local hub = self
+    self.pagers[self.tab] = nil
 
     local c = { inner = inner }
     function c.gap(n) return VerticalSpan:new{ width = px(n) } end
@@ -222,6 +233,7 @@ function Hub:build()
                 c.text(glyph, BOLD, 20, { color = fn and BLACK or GREY }) }, { border = px(1), color = fn and BLACK or GREY })
             return fn and c.tap(box, fn) or box
         end
+        hub.pagers[hub.tab] = { prev = onPrev, next = onNext }
         local buttons = HorizontalGroup:new{ align = "center", button("‹", onPrev), HorizontalSpan:new{ width = px(8) }, button("›", onNext) }
         return c.spread(c.text(info, SANS, 13, { color = GREY, width = inner - buttons:getSize().w - px(8) }), buttons, inner)
     end
