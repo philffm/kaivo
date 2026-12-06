@@ -291,7 +291,7 @@ assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true),
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
 assert(entries()[9].text_func():find("2 articles"), "status line")
-assert(#entries() == 24, "connected: no offer for a code file")
+assert(#entries() == 25, "connected: no offer for a code file")
 -- the writing desk: its numbers and actions (the widgets themselves are KOReader's)
 local desk
 package.loaded["aishlib.deskview"] = { show = function(o) desk = o end }
@@ -301,35 +301,35 @@ local before = #shown
 desk.new()
 assert(#shown == before + 1 and shown[#shown].kind == "input" and shown[#shown].title == "0 words", "New opens an empty draft: " .. tostring(shown[#shown].title))
 shown[#shown].close_callback()
--- the home screen: its model and actions
-local home
-package.loaded["aishlib.hubview"] = { show = function(o) home = o end }
+-- the hub screen: its model and actions
+local hub
+package.loaded["aishlib.hubview"] = { show = function(o) hub = o end }
 plugin:onAishShowHome()
-assert(home and home.continue and home.continue.title ~= "" and #home.week.days == 7, "the home screen gets its model")
+assert(hub and hub.continue and hub.continue.title ~= "" and #hub.week.days == 7, "the home screen gets its model")
 local n = #opened
-home.open(home.continue.file); assert(#opened == n + 1 and opened[#opened] == home.continue.file, "Continue opens it")
-local counts = home.readCounts()
+hub.open(hub.continue.file); assert(#opened == n + 1 and opened[#opened] == hub.continue.file, "Continue opens it")
+local counts = hub.readCounts()
 assert(counts.inbox >= 1 and counts.fav >= 0 and counts.books >= 0, "the Read pane counts")
-local inbox = home.readFiles(1)
-local row = home.describeFile(inbox[1])
+local inbox = hub.readFiles(1)
+local row = hub.describeFile(inbox[1])
 assert(#inbox == counts.inbox and row.title ~= "" and row.status == "New", "a row of the Read pane: " .. tostring(row.title) .. " " .. tostring(row.status))
-local info = home.writeInfo()
+local info = hub.writeInfo()
 assert(info.greeting and #info.stats == 3 and info.total >= 0, "the Write pane")
-assert(type(home.marksList(1)) == "table" and type(home.marksList(2)) == "table" and type(home.marksList(3)) == "table", "the Highlights pane")
+assert(type(hub.marksList(1)) == "table" and type(hub.marksList(2)) == "table" and type(hub.marksList(3)) == "table", "the Highlights pane")
 local shownBefore = #shown
-home.newDraft()
+hub.newDraft()
 assert(#shown == shownBefore + 1 and shown[#shown].kind == "input", "New draft opens the editor")
-home = nil; shown[#shown].close_callback(); assert(home, "leaving the editor leads back home")
-assert(home.status() and home.status():find("Synced", 1, true), "the head says how current the library is: " .. tostring(home.status()))
-local fresh = home.reload()
+hub = nil; shown[#shown].close_callback(); assert(hub, "leaving the editor leads back hub")
+assert(hub.status() and hub.status():find("Synced", 1, true), "the head says how current the library is: " .. tostring(hub.status()))
+local fresh = hub.reload()
 assert(fresh.continue and fresh.readFiles and fresh.open and fresh.status and fresh.reload, "a reload keeps the actions")
-home = nil
+hub = nil
 -- at start: only when asked for, and never twice into a start that did not come through
-plugin:deskAtStart(); assert(not home, "off by default")
+plugin:deskAtStart(); assert(not hub, "off by default")
 plugin.settings:saveSetting("desk_at_start", true); plugin:deskAtStart()
-assert(home and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
-home = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
-assert(not home and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
+assert(hub and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
+hub = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
+assert(not hub and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}
