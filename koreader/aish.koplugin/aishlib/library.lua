@@ -468,40 +468,53 @@ function M.new(o)
     end
 
     --- Highlights, notes and collections grouped for the articles.
+    -- what was read from each highlight, note and collection record, kept while its time stamp stays the same: a sync that
+    -- changes a few records then reads those and not every record again
+    local parsed = {}
+    local function parse(key, typ, id)
+        local r = live(key)
+        local v = r and r.values
+        if not v then return {} end
+        if typ == "hl" then
+            if v.text and v.url then
+                return { hl = { id = id, text = json.val(v.text), type = json.val(v.type), quote = type(v.quote) == "table" and v.quote or nil, dismissed = json.val(v.dismissed), t = r.rev.t }, pk = looseKey(v.url) }
+            end
+        elseif typ == "note" then
+            if type(v.text) == "string" then
+                local n = { id = id, kind = json.val(v.kind), text = v.text, highlightId = json.val(v.highlightId), quote = type(v.quote) == "string" and v.quote or nil, created = json.val(v.created) }
+                if n.highlightId then return { note = n }
+                elseif type(v.url) == "string" and v.url ~= "" then return { note = n, pk = looseKey(v.url) } end
+            end
+        elseif typ == "coll" then
+            if type(v.name) == "string" then
+                local aids = {}
+                for field, src in pairs(v) do
+                    local aid = field:match("^src:(.+)$")
+                    if aid and src ~= json.null then aids[#aids + 1] = aid end
+                end
+                return { name = v.name, aids = aids }
+            end
+        end
+        return {}
+    end
     local function gather()
         if gathered then return (table.unpack or unpack)(gathered) end
         local hlByPage, notesByPage, notesByHl, collsOf = {}, {}, {}, {}
         for key, e in pairs(self.index) do
-            if not e.deleted and not e.bk then
+            if not e.deleted and not e.bk and (e.type == "hl" or e.type == "note" or e.type == "coll") then
                 local typ, id = key:match(KEY_RX)
-                if typ == "hl" then
-                    local r = live(key)
-                    local v = r and r.values
-                    if v and v.text and v.url then
-                        local pk = looseKey(v.url)
-                        hlByPage[pk] = hlByPage[pk] or {}
-                        table.insert(hlByPage[pk], { id = id, text = json.val(v.text), type = json.val(v.type), quote = type(v.quote) == "table" and v.quote or nil, dismissed = json.val(v.dismissed), t = r.rev.t })
-                    end
-                elseif typ == "note" then
-                    local r = live(key)
-                    local v = r and r.values
-                    if v and type(v.text) == "string" then
-                        local n = { id = id, kind = json.val(v.kind), text = v.text, highlightId = json.val(v.highlightId), quote = type(v.quote) == "string" and v.quote or nil, created = json.val(v.created) }
-                        if n.highlightId then notesByHl[n.highlightId] = notesByHl[n.highlightId] or {}; table.insert(notesByHl[n.highlightId], n)
-                        elseif type(v.url) == "string" and v.url ~= "" then
-                            local pk = looseKey(v.url)
-                            notesByPage[pk] = notesByPage[pk] or {}; table.insert(notesByPage[pk], n)
-                        end
-                    end
-                elseif typ == "coll" then
-                    local r = live(key)
-                    local v = r and r.values
-                    if v and type(v.name) == "string" then
-                        for field, src in pairs(v) do
-                            local aid = field:match("^src:(.+)$")
-                            if aid and src ~= json.null then collsOf[aid] = collsOf[aid] or {}; table.insert(collsOf[aid], v.name) end
-                        end
-                    end
+                local p = parsed[key]
+                if not p or p.t ~= e.t then p = { t = e.t, d = parse(key, typ, id) }; parsed[key] = p end
+                local d = p.d
+                if d.hl then
+                    hlByPage[d.pk] = hlByPage[d.pk] or {}
+                    table.insert(hlByPage[d.pk], d.hl)
+                elseif d.note then
+                    local n = d.note
+                    if n.highlightId then notesByHl[n.highlightId] = notesByHl[n.highlightId] or {}; table.insert(notesByHl[n.highlightId], n)
+                    elseif d.pk then notesByPage[d.pk] = notesByPage[d.pk] or {}; table.insert(notesByPage[d.pk], n) end
+                elseif d.aids then
+                    for _, aid in ipairs(d.aids) do collsOf[aid] = collsOf[aid] or {}; table.insert(collsOf[aid], d.name) end
                 end
             end
         end
