@@ -46,14 +46,19 @@ final class FeedsModel {
 
     private struct Vault: Codable { var v = 1; var feeds: [Feed] }
 
-    private var all: [Feed] = []
+    private var all: [Feed] = [] { didSet { touched() } }
     /// Told when a feed was added or removed here, so that the library can have it.
     @ObservationIgnored var changed: (() -> Void)?
     /// The list as the library takes it, removed feeds included; the made-up one of a debug start never leaves.
     var forLibrary: [Feed] { samples ? [] : all }
     /// Entries that stay however old they get: the loaded episodes.
     @ObservationIgnored var keeps: (String) -> Bool = { PodcastStore.shared.keeps($0) }
-    private(set) var states: [String: FeedState] = [:]
+    private(set) var states: [String: FeedState] = [:] { didSet { touched() } }
+    /// Counts every change of the feeds or their items: what is made from them (the widgets) looks at this, not at the lists.
+    private(set) var revision = 0
+    /// The sorted lists, made once per change: reading them is called from every screen's body.
+    @ObservationIgnored private var made: (feeds: [Feed], entries: [FeedEntry])?
+    private func touched() { made = nil; revision &+= 1 }
     private(set) var refreshing = false
     /// Sample feeds are shown in memory only and never written.
     private let samples: Bool
@@ -67,12 +72,18 @@ final class FeedsModel {
         states = SharedStore.read([String: FeedState].self, from: Self.stateFile) ?? [:]
     }
 
-    var feeds: [Feed] { all.filter { !$0.removed }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending } }
+    var feeds: [Feed] { lists.feeds }
 
     /// Every item of every feed, newest first.
-    var entries: [FeedEntry] {
-        feeds.flatMap { feed in (states[feed.url]?.items ?? []).map { FeedEntry(feed: feed, stored: $0) } }
+    var entries: [FeedEntry] { lists.entries }
+
+    private var lists: (feeds: [Feed], entries: [FeedEntry]) {
+        if let made { return made }
+        let feeds = all.filter { !$0.removed }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        let entries = feeds.flatMap { feed in (states[feed.url]?.items ?? []).map { FeedEntry(feed: feed, stored: $0) } }
             .sorted { ($0.stored.item.published ?? .distantPast) > ($1.stored.item.published ?? .distantPast) }
+        made = (feeds, entries)
+        return (feeds, entries)
     }
 
     /// The categories of the feeds that are subscribed to: their tags, each once, in the order of the alphabet (as the
@@ -88,7 +99,7 @@ final class FeedsModel {
         newest.prefix(3).map { String(localized: "\($0.stored.item.title). From \($0.feed.name).") }.joined(separator: " ")
     }
 
-    var newest: [FeedEntry] { Array(entries.filter { !$0.stored.read }.prefix(5)) }
+    var newest: [FeedEntry] { Array(entries.lazy.filter { !$0.stored.read }.prefix(5)) }
 
     func entry(feed url: String, id: String) -> FeedEntry? {
         guard let feed = feeds.first(where: { $0.url == url }), let stored = states[url]?.items.first(where: { $0.item.id == id }) else { return nil }

@@ -17,6 +17,7 @@ struct RootView: View {
     @State private var questions = Questions()
     @State private var inbox = InboxWatch()
     @State private var fetching = false
+    @State private var widgetWork: Task<Void, Never>?
     @State private var welcoming = false
     @AppStorage(WelcomeView.seenKey) private var welcomed = false
     @Environment(\.horizontalSizeClass) private var width
@@ -120,10 +121,16 @@ struct RootView: View {
                 }
             }
             // not before the library is read: the widgets would show an empty one
-            .onChange(of: library.loaded ? snapshot : nil, initial: true) { _, value in
-                guard !LaunchOptions.samples, let value else { return }
-                SharedStore.write(value, to: Snapshot.file)
-                WidgetCenter.shared.reloadAllTimelines()
+            // (made a moment after the last change, off the way of the tab bar: it goes through every article and feed item)
+            .onChange(of: library.loaded ? [library.revision, feeds.revision] : nil, initial: true) { _, value in
+                guard !LaunchOptions.samples, value != nil else { return }
+                widgetWork?.cancel()
+                widgetWork = Task {
+                    try? await Task.sleep(for: .seconds(1))
+                    guard !Task.isCancelled else { return }
+                    SharedStore.write(snapshot, to: Snapshot.file)
+                    WidgetCenter.shared.reloadAllTimelines()
+                }
             }
     }
 
@@ -252,7 +259,7 @@ extension Snapshot {
             Headline(id: $0.id, title: $0.stored.item.title, source: $0.feed.name, link: DeepLink.item(feed: $0.feed.url, id: $0.stored.item.id).url)
         }
         // one highlight a day, the same all day
-        let highlighted = library.articles.filter { $0.firstHighlight != nil }
+        let highlighted = library.highlighted
         if !highlighted.isEmpty {
             let article = highlighted[(Calendar.current.ordinality(of: .day, in: .era, for: .now) ?? 0) % highlighted.count]
             snapshot.quote = Quote(text: article.firstHighlight ?? "", source: article.host, link: DeepLink.article(article.id).url)

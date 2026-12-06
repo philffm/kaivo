@@ -8,7 +8,9 @@ import os
 @MainActor
 @Observable
 final class Library {
-    private(set) var articles: [Article] = []
+    private(set) var articles: [Article] = [] { didSet { revision &+= 1; entriesMade = nil } }
+    /// Counts every change of the articles: what is made from them (the widgets) looks at this, not at the list.
+    private(set) var revision = 0
     /// False until the library has been read for the first time.
     private(set) var loaded = false
     /// Why the library could not be read or written.
@@ -19,10 +21,12 @@ final class Library {
     /// The last piece of work: the next one waits for it.
     @ObservationIgnored private var tail: Task<Void, Never>?
     /// Notes and highlights as the store tells them.
-    private(set) var stored: [NoteItem] = []
+    private(set) var stored: [NoteItem] = [] { didSet { entriesMade = nil } }
+    /// Notes made once per change of the articles or notes: the Notes screen reads them in its body.
+    @ObservationIgnored private var entriesMade: [NoteItem]?
     /// The samples' notes, which live only as long as the app.
-    private var sampleNotes: [NoteItem] = []
-    private var sampleComments: [String: String] = [:]
+    private var sampleNotes: [NoteItem] = [] { didSet { entriesMade = nil } }
+    private var sampleComments: [String: String] = [:] { didSet { entriesMade = nil } }
     /// Files of Safari's hand-over that are being taken over.
     @ObservationIgnored private var taking: Set<URL> = []
     /// Counts the changes, so that a reading that started before one of them is repeated.
@@ -96,7 +100,23 @@ final class Library {
     }
 
     /// Everything "Notes" lists: notes, highlights and the saved questions, newest first.
+    /// The articles with a mark of one's own, in the order of the library: made once per change, Today and the widgets ask often.
+    var highlighted: [Article] {
+        if let highlightedMade, highlightedMade.revision == revision { return highlightedMade.articles }
+        let list = articles.filter { $0.firstHighlight != nil }
+        highlightedMade = (revision, list)
+        return list
+    }
+    @ObservationIgnored private var highlightedMade: (revision: Int, articles: [Article])?
+
     var entries: [NoteItem] {
+        if let entriesMade { return entriesMade }
+        let made = makeEntries()
+        entriesMade = made
+        return made
+    }
+
+    private func makeEntries() -> [NoteItem] {
         let questions = articles.flatMap { article in
             (article.questions ?? []).filter { $0.noted == true }.map { question in
                 NoteItem(kind: .question, id: question.id, text: question.question, when: question.date, answer: question.answer,

@@ -19,7 +19,7 @@ struct TodayView: View {
 
     private var briefing: [FeedEntry] { Array(feeds.newest.prefix(3)) }
     private var started: [Article] { library.articles.filter { $0.progress > 0 && $0.progress < 1 } }
-    private var remembered: Article? { library.articles.first { $0.firstHighlight != nil } }
+    private var remembered: Article? { library.highlighted.first }
 
     var body: some View {
         @Bindable var router = router
