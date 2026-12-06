@@ -25,6 +25,7 @@ local Geom = require("ui/geometry")
 local GestureRange = require("ui/gesturerange")
 local HorizontalGroup = require("ui/widget/horizontalgroup")
 local HorizontalSpan = require("ui/widget/horizontalspan")
+local IconWidget = require("ui/widget/iconwidget")
 local ImageWidget = require("ui/widget/imagewidget")
 local InputContainer = require("ui/widget/container/inputcontainer")
 local LineWidget = require("ui/widget/linewidget")
@@ -44,6 +45,9 @@ local SANS, BOLD = "NotoSans-Regular.ttf", "NotoSans-Bold.ttf"
 local BLACK, WHITE, GREY = Blitbuffer.COLOR_BLACK, Blitbuffer.COLOR_WHITE, Blitbuffer.COLOR_DARK_GRAY
 
 local function px(n) return Screen:scaleBySize(n) end
+
+-- the tab icons sit in the plugin's own folder (icons/<tab>.svg, and _white for the chosen tab)
+local ICON_DIR = (debug.getinfo(1, "S").source:match("^@(.*)/aishlib/[^/]*$") or ".") .. "/icons/"
 
 --- A widget that can be tapped.
 local Tap = InputContainer:extend{}
@@ -66,6 +70,8 @@ function Hub:init()
     self.covers = {}                          -- file → cover (a blitbuffer, freed with the screen)
     self.cache = {}
     self.queue = {}
+    self.trees = {}                           -- tab → its finished screen, so that going back to it builds nothing
+    self.queues = {}                          -- tab → the covers it still waits for
     self.loader = function() self:loadCovers() end
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
     self.key_events = {
@@ -79,7 +85,7 @@ function Hub:close() UIManager:close(self) end
 function Hub:go(tab)
     if tab == self.tab then return end
     self.tab = tab
-    self:rebuild(true)
+    self:rebuild(true, true)
 end
 function Hub:leave(fn) self:close(); fn() end
 --- After a sync: new data (the model is asked again), the same pane and filters, back at the first page.
@@ -101,12 +107,30 @@ function Hub:cached(key, make)
     return self.cache[key]
 end
 
-function Hub:rebuild(refresh)
+--- Shows the screen of the current pane. `keep`: a pane that was built before comes back as it was (as long as the head,
+--- the date and what it says about the sync are still the same); "this": only this pane is made anew; without it everything is.
+function Hub:rebuild(refresh, keep)
     UIManager:unschedule(self.loader)
-    self.queue = {}
-    local old = self[1]
-    self[1] = self:build()
-    if old then old:free() end
+    local stamp = (self.o.status and self.o.status() or "") .. "|" .. tostring(self.o.date) .. "|" .. tostring(self.o.battery)
+    if keep == "this" and stamp == self.stamp then   -- a page or a filter of this pane: only its screen is made anew
+        local tree = self.trees[self.tab]
+        if tree then tree:free() end
+        self.trees[self.tab], self.queues[self.tab] = nil, nil
+    elseif not keep or stamp ~= self.stamp then
+        for _t, tree in pairs(self.trees) do tree:free() end
+        self.trees, self.queues = {}, {}
+        self.stamp = stamp
+    end
+    self[1] = nil
+    local tree = self.trees[self.tab]
+    if tree then
+        self.queue = self.queues[self.tab]
+    else
+        self.queue = {}
+        tree = self:build()
+        self.trees[self.tab], self.queues[self.tab] = tree, self.queue
+    end
+    self[1] = tree
     if refresh then UIManager:setDirty(self, "ui") end
     if #self.queue > 0 then UIManager:scheduleIn(0.3, self.loader) end
 end
@@ -245,8 +269,10 @@ function Hub:build()
     for i, key in ipairs(TABS) do
         local label = ({ _("Today"), _("Read"), _("Write"), _("Highlights") })[i]
         local here = key == self.tab
+        local icon = IconWidget:new{ file = ICON_DIR .. key .. (here and "_white" or "") .. ".svg", width = px(24), height = px(24), alpha = true }
         local box = c.frame(CenterContainer:new{ dimen = Geom:new{ w = tabW, h = tabH },
-            c.text(label, here and BOLD or SANS, 14, { color = here and WHITE or BLACK, width = tabW - px(8) }) }, { background = here and BLACK or WHITE })
+            VerticalGroup:new{ align = "center", icon, c.gap(2),
+                c.text(label, here and BOLD or SANS, 12, { color = here and WHITE or BLACK, width = tabW - px(8) }) } }, { background = here and BLACK or WHITE })
         bar[#bar + 1] = here and box or c.tap(box, function() hub:go(key) end)
     end
 
@@ -324,7 +350,7 @@ function Hub:pane_read(c)
     local counts = self:cached("counts", o.readCounts)
     c.add(c.title(_("Read"), T(_("%1 unread"), counts.inbox)), true)
     c.add(c.seg({ T(_("Inbox %1"), counts.inbox), T(_("Favourites %1"), counts.fav), T(_("Books %1"), counts.books) }, self.pick.read,
-        function(i) hub.pick.read = i; hub:reset("read"); hub:rebuild(true) end), true)
+        function(i) hub.pick.read = i; hub:reset("read"); hub:rebuild(true, "this") end), true)
     local files = self:cached("read" .. self.pick.read, function() return o.readFiles(self.pick.read) end)
     local pagerH = px(44) + px(14)
     c.room = c.room - pagerH
@@ -347,8 +373,8 @@ function Hub:pane_read(c)
     if #files == 0 then c.add(c.text(_("Nothing here yet."), SERIF, 18, { color = GREY }), true) end
     local starts = self.starts.read
     c.footer = (c.pager(#files == 0 and "" or T(_("%1–%2 of %3"), first, last, #files),
-        #starts > 0 and function() hub.first.read = table.remove(starts); hub:rebuild(true) end or nil,
-        last < #files and function() starts[#starts + 1] = first; hub.first.read = last + 1; hub:rebuild(true) end or nil))
+        #starts > 0 and function() hub.first.read = table.remove(starts); hub:rebuild(true, "this") end or nil,
+        last < #files and function() starts[#starts + 1] = first; hub.first.read = last + 1; hub:rebuild(true, "this") end or nil))
 end
 
 -- ── Write ────────────────────────────────────────────────────────────────────
@@ -392,7 +418,7 @@ function Hub:pane_marks(c)
     local o, inner, hub = self.o, c.inner, self
     local list = self:cached("marks" .. self.pick.marks, function() return o.marksList(self.pick.marks) end)
     c.add(c.title(_("Highlights"), T(_("%1 in all"), #self:cached("marks1", function() return o.marksList(1) end))), true)
-    c.add(c.seg({ _("All"), _("Articles"), _("Books") }, self.pick.marks, function(i) hub.pick.marks = i; hub:reset("marks"); hub:rebuild(true) end), true)
+    c.add(c.seg({ _("All"), _("Articles"), _("Books") }, self.pick.marks, function(i) hub.pick.marks = i; hub:reset("marks"); hub:rebuild(true, "this") end), true)
     local pagerH = px(44) + px(14)
     c.room = c.room - pagerH
     local first = self.first.marks
@@ -414,8 +440,8 @@ function Hub:pane_marks(c)
     if #list == 0 then c.add(c.text(_("No highlights yet."), SERIF, 18, { color = GREY }), true) end
     local starts = self.starts.marks
     c.footer = (c.pager(#list == 0 and "" or T(_("%1–%2 of %3"), first, last, #list),
-        #starts > 0 and function() hub.first.marks = table.remove(starts); hub:rebuild(true) end or nil,
-        last < #list and function() starts[#starts + 1] = first; hub.first.marks = last + 1; hub:rebuild(true) end or nil))
+        #starts > 0 and function() hub.first.marks = table.remove(starts); hub:rebuild(true, "this") end or nil,
+        last < #list and function() starts[#starts + 1] = first; hub.first.marks = last + 1; hub:rebuild(true, "this") end or nil))
 end
 
 -- ── keys and closing ─────────────────────────────────────────────────────────
@@ -439,6 +465,9 @@ end
 function Hub:onShow() UIManager:setDirty(self, "full"); return true end
 function Hub:onCloseWidget()
     UIManager:unschedule(self.loader)
+    self[1] = nil
+    for _t, tree in pairs(self.trees) do pcall(tree.free, tree) end
+    self.trees = {}
     if self.o.onClose then self.o.onClose() end
     for _f, bb in pairs(self.covers) do pcall(bb.free, bb) end
     self.covers = {}
