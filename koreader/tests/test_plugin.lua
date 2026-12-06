@@ -252,16 +252,16 @@ if phase == "plugin2" then
     os.exit(0)
 end
 local function entries() return menu.aish_library.sub_item_table_func() end
-assert(menu.aish_library and #entries() == 24, "menu")
-assert(entries()[8].text_func() == "Not connected")
+assert(menu.aish_library and #entries() == 25, "menu")
+assert(entries()[9].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 fsu.write(home .. "/aish-library.txt", "Here is my code:\naish-library://v1?k=webdav&u=" .. enc(os.getenv("AISH_URL")) .. "&n=phil&p=" .. enc("app pass/ü") .. "&r=" .. enc("My Library") .. "&w=" .. enc("orbit lemon tunnel paper river cloud") .. "\n")
-assert(#entries() == 25 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
+assert(#entries() == 26 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
 assert(fsu.exists(home .. "/aish-library.txt"), "looking for it removes nothing")
 local offered = entries()
 offered[1].callback()
-assert(#offered == 24 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
+assert(#offered == 25 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
 assert(last.kind == "info" and last.text:find("Kaivo library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
@@ -290,7 +290,7 @@ plugin:onAishOpenNewest()
 assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true), "newest unread opened")
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
-assert(entries()[8].text_func():find("2 articles"), "status line")
+assert(entries()[9].text_func():find("2 articles"), "status line")
 assert(#entries() == 24, "connected: no offer for a code file")
 -- the writing desk: its numbers and actions (the widgets themselves are KOReader's)
 local desk
@@ -301,12 +301,35 @@ local before = #shown
 desk.new()
 assert(#shown == before + 1 and shown[#shown].kind == "input" and shown[#shown].title == "0 words", "New opens an empty draft: " .. tostring(shown[#shown].title))
 shown[#shown].close_callback()
+-- the home screen: its model and actions
+local home
+package.loaded["aishlib.hubview"] = { show = function(o) home = o end }
+plugin:onAishShowHome()
+assert(home and home.continue and home.continue.title ~= "" and #home.week.days == 7, "the home screen gets its model")
+local n = #opened
+home.open(home.continue.file); assert(#opened == n + 1 and opened[#opened] == home.continue.file, "Continue opens it")
+local counts = home.readCounts()
+assert(counts.inbox >= 1 and counts.fav >= 0 and counts.books >= 0, "the Read pane counts")
+local inbox = home.readFiles(1)
+local row = home.describeFile(inbox[1])
+assert(#inbox == counts.inbox and row.title ~= "" and row.status == "New", "a row of the Read pane: " .. tostring(row.title) .. " " .. tostring(row.status))
+local info = home.writeInfo()
+assert(info.greeting and #info.stats == 3 and info.total >= 0, "the Write pane")
+assert(type(home.marksList(1)) == "table" and type(home.marksList(2)) == "table" and type(home.marksList(3)) == "table", "the Highlights pane")
+local shownBefore = #shown
+home.newDraft()
+assert(#shown == shownBefore + 1 and shown[#shown].kind == "input", "New draft opens the editor")
+home = nil; shown[#shown].close_callback(); assert(home, "leaving the editor leads back home")
+assert(home.status() and home.status():find("Synced", 1, true), "the head says how current the library is: " .. tostring(home.status()))
+local fresh = home.reload()
+assert(fresh.continue and fresh.readFiles and fresh.open and fresh.status and fresh.reload, "a reload keeps the actions")
+home = nil
 -- at start: only when asked for, and never twice into a start that did not come through
-desk = nil; plugin:deskAtStart(); assert(not desk, "off by default")
+plugin:deskAtStart(); assert(not home, "off by default")
 plugin.settings:saveSetting("desk_at_start", true); plugin:deskAtStart()
-assert(desk and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
-desk = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
-assert(not desk and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
+assert(home and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
+home = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
+assert(not home and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}

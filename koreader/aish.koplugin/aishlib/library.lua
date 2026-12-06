@@ -726,6 +726,15 @@ function M.new(o)
         for id, st in pairs(self.state) do if st.file:gsub("//+", "/") == want then return id end end
     end
     function self.article(id) return live("article:" .. id) end
+    --- The id of the article saved from this address (the feed's address counts too), or nil.
+    function self.articleOfPage(url)
+        if type(url) ~= "string" then return nil end
+        local want = looseKey(url)
+        for key, e in pairs(self.index) do
+            local typ, id = key:match(KEY_RX)
+            if typ == "article" and not e.deleted and ((e.u and looseKey(e.u) == want) or (e.fu and looseKey(e.fu) == want)) then return id end
+        end
+    end
     function self.pageKeyOf(id)
         local r = live("article:" .. id)
         return r and type(r.values.url) == "string" and M.pageKey(r.values.url) or nil

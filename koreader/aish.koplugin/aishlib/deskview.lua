@@ -77,7 +77,7 @@ function Desk:init()
 
     local bar = ButtonTable:new{ width = inner, show_parent = self, buttons = { {
         { text = _("New"), callback = act(o.new) }, { text = _("Drafts"), callback = act(o.drafts) },
-        { text = _("Sync"), callback = act(o.sync) }, { text = _("Close"), callback = function() self:close() end },
+        { text = _("Sync"), callback = act(o.sync) }, { text = _("Close"), callback = function() self:onDeskClose() end },
     } } }
     local size = Geom:new{ w = w, h = h }
     self.dimen = size
@@ -98,7 +98,7 @@ function Desk:onDeskResume() self:close(); if self.o.draft then self.o.resume() 
 function Desk:onDeskDrafts() self:close(); self.o.drafts(); return true end
 function Desk:onDeskRead() if self.o.reading then self:close(); self.o.read() end; return true end
 function Desk:onDeskSync() self:close(); self.o.sync(); return true end
-function Desk:onDeskClose() self:close(); return true end
+function Desk:onDeskClose() self:close(); if self.o.closed then self.o.closed() end; return true end
 function Desk:onShow() UIManager:setDirty(self, "full"); return true end
 function Desk:onCloseWidget() UIManager:setDirty(nil, "full") end
 

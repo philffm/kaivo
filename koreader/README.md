@@ -61,6 +61,19 @@ When a note was changed on both sides since the last sync, the reader's wins.
 
 Feed stubs (feed items not summarized yet) are left out.
 
+## Home
+
+**Kaivo library → Kaivo home** (or the gesture *Kaivo: home*; **Kaivo home at start** shows it when KOReader starts) is one
+screen with four panes; the head and the tab bar stay, the middle changes:
+
+- **Today**: what you were reading last with its cover, progress and summary, one of your highlights from articles or books
+  (tap for its source, or *Write about it*) and the days of this week you read or wrote;
+- **Read**: Inbox, favourites and your other books, paged, each with its status;
+- **Write**: today's words, the draft to go on with, *New draft*, *All drafts* and the latest drafts;
+- **Highlights**: all your highlights from articles and books, paged; *Open source* or *Write about it* on each.
+
+Back goes to Today, then out. The writing desk is still in the menu and as a gesture.
+
 ## Drafts
 
 Kaivo notes tagged `#draft` are also Markdown files in `Kaivo/Write/`. **Kaivo library → Drafts** lists them and opens

@@ -119,6 +119,7 @@ end
 function AISH:onDispatcherRegisterActions()
     Dispatcher:registerAction("aish_sync", { category = "none", event = "AishSync", title = _("Kaivo: sync library"), general = true })
     Dispatcher:registerAction("aish_newest", { category = "none", event = "AishOpenNewest", title = _("Kaivo: open newest unread"), general = true })
+    Dispatcher:registerAction("aish_home", { category = "none", event = "AishShowHome", title = _("Kaivo: home"), general = true })
     Dispatcher:registerAction("aish_desk", { category = "none", event = "AishShowDesk", title = _("Kaivo: writing desk"), general = true })
     Dispatcher:registerAction("aish_inbox", { category = "none", event = "AishShowInbox", title = _("Kaivo: show Inbox"), general = true })
 end
@@ -245,13 +246,19 @@ function AISH:addToMainMenu(menu_items)
                 callback = function() self:goToFolder() end,
             },
             {
+                text = _("Kaivo home"),
+                help_text = _("What to go on reading, one of your highlights and your week, with tabs to your Inbox, the writing desk and your highlights."),
+                enabled_func = function() return self:isConnected() end,
+                callback = function() self:onAishShowHome() end,
+            },
+            {
                 text = _("Writing desk"),
                 enabled_func = function() return self:isConnected() end,
                 callback = function() self:onAishShowDesk() end,
             },
             {
-                text = _("Writing desk at start"),
-                help_text = _("Opens the writing desk when KOReader starts. “Close” on the desk leads to KOReader as usual."),
+                text = _("Kaivo home at start"),
+                help_text = _("Opens the Kaivo home screen when KOReader starts. “Close” on it leads to KOReader as usual."),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("desk_at_start") end,
                 callback = function() self.settings:saveSetting("desk_at_start", not self.settings:isTrue("desk_at_start")); self:save() end,
@@ -592,6 +599,244 @@ function AISH:draftEntries()
     return entries
 end
 
+-- ── the home screen (aishlib/hub.lua, hubview.lua) ──────────────────────────
+--- Today counts as a day of reading or writing. → whether anything changed
+function AISH:markDay(words)
+    local log, changed = require("aishlib.hub").mark(self.settings:readSetting("week"), os.date("%Y-%m-%d"), words)
+    if changed then self.settings:saveSetting("week", log) end
+    return changed
+end
+
+function AISH:openFile(file)
+    if self.ui.document then
+        if self.ui.document.file ~= file then self.ui:switchDocument(file) end
+    else require("apps/reader/readerui"):showReader(file) end
+end
+
+--- What to go on reading: the latest book or article in KOReader's history that is not finished, else the newest unread.
+function AISH:continueModel(lib)
+    local H = require("aishlib.hub")
+    local history = require("readhistory")
+    pcall(function() history:reload() end)
+    local open = self.ui.document and self.ui.document.file
+    local function settingsOf(file)
+        if file == open and self.ui.doc_settings then return self.ui.doc_settings end
+        if DocSettings:hasSidecarFile(file) then return DocSettings:open(file) end
+    end
+    local file, pct = H.continueFile(history.hist, function(f)
+        if lfs.attributes(f, "mode") ~= "file" then return nil end
+        local ds = settingsOf(f)
+        if not ds then return nil end
+        local p = tonumber(ds:readSetting("percent_finished")) or 0
+        if f == open then
+            pcall(function() p = self.ui.document:getCurrentPage() / self.ui.document:getPageCount() end)
+        end
+        local summary = ds:readSetting("summary")
+        return p, type(summary) == "table" and summary.status == "complete"
+    end)
+    local label = _("Continue")
+    if not file then file, pct, label = self:newestUnread(), 0, _("Read next") end
+    if not file then return nil end
+    local id = lib.articleOfFile(file)
+    local art = id and lib.article(id)
+    local c
+    if art then c = H.article(art.values)
+    else
+        local ds = settingsOf(file)
+        c = H.book(file, ds and ds:readSetting("doc_props"))
+    end
+    c.file, c.percent, c.label = file, pct, label
+    if c.source == "" then c.source = art and _("Article") or _("Book") end
+    local ok, cover = pcall(function()
+        return require("apps/filemanager/filemanagerbookinfo"):getCoverImage(file == open and self.ui.document or nil, file)
+    end)
+    if ok then c.cover = cover end
+    return c
+end
+
+--- Where a highlight is from: its file on this reader (nil when it is not here) and what to call it.
+function AISH:highlightSource(lib, h)
+    if h.bookId then
+        local link = (lib.books.links[h.bookId] or {})[h.id]
+        local file = link and link.file
+        if file and lfs.attributes(file, "mode") ~= "file" then file = nil end
+        return file, h.title or _("Book")
+    end
+    local id = lib.articleOfPage(h.url)
+    if not id then return nil, _("Your highlight") end
+    local art = lib.article(id)
+    local st = lib.state[id]
+    local file = st and lfs.attributes(st.file, "mode") == "file" and st.file or nil
+    return file, art and require("aishlib.hub").article(art.values).title or _("Article")
+end
+
+function AISH:openHighlight(file)
+    if file then self:openFile(file) else notify(_("The source of this highlight is not on this reader."), 3) end
+end
+
+--- A new draft that starts with the highlight as a quotation.
+function AISH:writeAbout(h, source, after)
+    self:editDraft(nil, nil, after, "> " .. h.text .. "\n> — " .. source .. "\n\n")
+end
+
+--- Reading time per day since `from` from KOReader's statistics (opened read-only), or nil when they are off or not there.
+function AISH:readingByDay(from)
+    local st = G_reader_settings and G_reader_settings:readSetting("statistics")
+    if type(st) == "table" and st.is_enabled == false then return nil end
+    local path = DataStorage:getSettingsDir() .. "/" .. require("aishlib.stats").FILE
+    if lfs.attributes(path, "mode") ~= "file" then return nil end
+    local ok, res = pcall(function()
+        local conn = require("lua-ljsqlite3/init").open(path, "ro")
+        local ok2, rows = pcall(function() return require("aishlib.stats").perDay(function(sql) return conn:exec(sql) end, from) end)
+        pcall(conn.close, conn)
+        if not ok2 then error(rows) end
+        return rows
+    end)
+    if not ok then logger.warn("Kaivo: statistics not read", res) end
+    return ok and res or nil
+end
+
+function AISH:homeModel(tab)
+    local H = require("aishlib.hub")
+    local json = require("aishlib.json")
+    local lib = self:library()
+    local today = os.date("%Y-%m-%d")
+    local reading = self:readingByDay(os.time() - 8 * 86400)
+    local days, active, words, seconds = H.week(self.settings:readSetting("week"), today, reading)
+    local letters = { _("Mo"), _("Tu"), _("We"), _("Th"), _("Fr"), _("Sa"), _("Su") }
+    for __, d in ipairs(days) do d.letter = letters[d.weekday] end
+    local battery
+    pcall(function() battery = require("device"):getPowerDevice():getCapacity() .. " %" end)
+    local quote = H.quote(lib, math.random)
+    if quote then
+        local file, source = self:highlightSource(lib, quote)
+        quote.file, quote.source = file, source
+    end
+    local function exists(f) return lfs.attributes(f, "mode") == "file" end
+    local o = {
+        tab = tab, date = os.date("%a %d %B"), battery = battery, continue = self:continueModel(lib), quote = quote,
+        week = { days = days, minutes = reading ~= nil,
+            label = reading and T(_("%1 days · %2 read"), active, H.duration(seconds)) or T(_("%1 days · %2 words"), active, words) },
+    }
+    function o.readFiles(kind)
+        local out = {}
+        if kind == 1 then
+            for __, f in ipairs(self:inboxFiles()) do if exists(f) then out[#out + 1] = f end end
+        elseif kind == 2 then
+            local list = {}
+            for key, e in pairs(lib.index) do
+                local id = e.type == "article" and not e.deleted and e.fav and key:match("^article:(.+)$")
+                local st = id and lib.state[id]
+                if st and exists(st.file) then list[#list + 1] = { file = st.file, ts = e.ts or "" } end
+            end
+            table.sort(list, function(a, b) return a.ts > b.ts end)
+            for i, it in ipairs(list) do out[i] = it.file end
+        else
+            for __, f in ipairs(self:otherBooks(lib)) do if exists(f) then out[#out + 1] = f end end
+        end
+        return out
+    end
+    function o.readCounts()
+        local files = {}
+        for kind = 1, 3 do files[kind] = #o.readFiles(kind) end
+        return { inbox = files[1], fav = files[2], books = files[3] }
+    end
+    function o.describeFile(file)
+        local id = lib.articleOfFile(file)
+        local art = id and lib.article(id)
+        local ds = DocSettings:hasSidecarFile(file) and DocSettings:open(file) or nil
+        local pct = ds and tonumber(ds:readSetting("percent_finished")) or 0
+        local r
+        if art then
+            r = H.article(art.values)
+            r.meta = tostring(json.val(art.values.timestamp) or ""):match("^%d%d%d%d%-%d%d%-%d%d") or ""
+        else
+            r = H.book(file, ds and ds:readSetting("doc_props"))
+            r.meta = _("Book")
+        end
+        r.status = pct >= 0.9 and _("Done") or pct > 0 and (math.floor(pct * 100 + 0.5) .. " %") or _("New")
+        return r
+    end
+    function o.cover(file) return require("apps/filemanager/filemanagerbookinfo"):getCoverImage(nil, file) end
+    function o.writeInfo()
+        local d = self:deskModel()
+        local list = self:drafts(lib).list()
+        local recent = {}
+        for i = 2, math.min(#list, 4) do recent[#recent + 1] = { id = list[i].id, title = list[i].title, meta = tostring(list[i].at or ""):match("^%d%d%d%d%-%d%d%-%d%d") or "" } end
+        return { greeting = d.greeting, stats = d.stats, draft = d.draft, recent = recent, total = #list }
+    end
+    local marks
+    function o.marksList(kind)
+        marks = marks or H.highlights(lib, 300)
+        if kind == 1 then return marks end
+        local out = {}
+        for __, h in ipairs(marks) do if (kind == 3) == (h.bookId ~= nil) then out[#out + 1] = h end end
+        return out
+    end
+    function o.describeMark(h)
+        local file, source = self:highlightSource(lib, h)
+        return { file = file, source = source, kind = h.bookId and _("Book") or _("Article"), date = tostring(h.time):match("^%d%d%d%d%-%d%d%-%d%d") or "" }
+    end
+    return o
+end
+
+--- The home screen, on the pane `tab` ("today" · "read" · "write" · "marks").
+--- How current the library is, for the head of the home screen.
+function AISH:syncStatus()
+    if shared.syncing or self.home_pending then return _("Syncing…") end
+    local last = self.settings:readSetting("last_sync")
+    local text
+    if shared.failed and os.time() - shared.failed < AUTO_PAUSE then text = _("The last sync did not get through")
+    elseif not last or not last.time then text = _("Not synced yet")
+    else
+        local s = math.max(0, os.time() - last.time)
+        text = s < 60 and _("Synced just now") or s < 3600 and T(_("Synced %1 min ago"), math.floor(s / 60))
+            or s < 86400 and T(_("Synced %1 h ago"), math.floor(s / 3600)) or T(_("Synced %1"), os.date("%Y-%m-%d", last.time))
+    end
+    if not NetworkMgr:isOnline() then text = text .. " · " .. _("Wi-Fi off") end
+    return text
+end
+
+--- Opening the home screen brings the library up to date when that is due and Wi-Fi is on (it never switches Wi-Fi on).
+function AISH:homeSync()
+    if not self:autoSyncDue() then return end
+    self.home_pending = true
+    if shared.home then shared.home:refresh() end   -- "Syncing…" is on the screen before the reader is held
+    UIManager:scheduleIn(1, function()
+        self.home_pending = nil
+        self:autoSync()
+        if not shared.syncing and shared.home then shared.home:refresh() end
+    end)
+end
+
+function AISH:onAishShowHome(tab)
+    if not self:isConnected() then notify(_("Connect the Kaivo library first."), 3); return true end
+    if self:isLocked() then notify(_("Unlock the Kaivo library first (Kaivo menu)."), 3); return true end
+    local ok, err = pcall(function()
+        local o = self:homeModel(type(tab) == "string" and tab or nil)
+        local function back(pane) return function() self:onAishShowHome(pane) end end
+        o.open = function(file) self:openFile(file) end
+        o.openSource = function(file) self:openHighlight(file) end
+        o.about = function(h, source) self:writeAbout(h, source, back("marks")) end
+        o.newDraft = function() self:editDraft(nil, nil, back("write")) end
+        o.resume = function(id) self:editDraft(id, nil, back("write")) end
+        o.drafts = function() self:showDraftList(back("write")) end
+        o.sync = function() self:syncNow() end
+        o.status = function() return self:syncStatus() end
+        o.reload = function()   -- after a sync: the same screen with new data
+            local fresh = self:homeModel(nil)
+            for k in pairs(o) do if type(o[k]) == "function" and k ~= "reload" then fresh[k] = fresh[k] or o[k] end end
+            fresh.reload = o.reload
+            return fresh
+        end
+        o.onClose = function() shared.home = nil end
+        shared.home = require("aishlib.hubview").show(o)
+        self:homeSync()
+    end)
+    if not ok then logger.err("Kaivo: home screen failed", err); notify(_("The home screen could not be opened."), 3) end
+    return true
+end
+
 -- ── the writing desk (aishlib/desk.lua, deskview.lua) ───────────────────────
 local AUTOSAVE_S = 2.5
 function AISH:deskModel()
@@ -615,12 +860,13 @@ function AISH:deskModel()
     }
 end
 
-function AISH:onAishShowDesk()
+function AISH:onAishShowDesk(closed)
     if not self:isConnected() then notify(_("Connect the Kaivo library first."), 3); return true end
     if self:isLocked() then notify(_("Unlock the Kaivo library first (Kaivo menu)."), 3); return true end
     local ok, err = pcall(function()
         local o = self:deskModel()
-        local back = function() self:onAishShowDesk() end
+        local back = function() self:onAishShowDesk(closed) end
+        o.closed = closed
         o.new = function() self:editDraft(nil, nil, back) end
         o.resume = function() self:editDraft(o.draft.id, nil, back) end
         o.drafts = function() self:showDraftList() end
@@ -632,29 +878,29 @@ function AISH:onAishShowDesk()
     return true
 end
 
---- The desk at start, when asked for. A desk that took KOReader down with it must not do so at every start: a mark is
+--- The home screen at start, when asked for (the setting keeps its first name). A screen that took KOReader down with it must not do so at every start: a mark is
 --- set before showing and taken away a few seconds later; found at the next start, the setting is switched off.
 function AISH:deskAtStart()
     if not self.settings:isTrue("desk_at_start") or not self:isConnected() or self:isLocked() then return end
     if self.settings:isTrue("desk_starting") then
         self.settings:saveSetting("desk_at_start", false); self.settings:delSetting("desk_starting"); self:save()
-        notify(_("The writing desk was not opened: KOReader did not get through it last time. “Writing desk at start” is off."), 6)
+        notify(_("The home screen was not opened: KOReader did not get through it last time. “Kaivo home at start” is off."), 6)
         return
     end
     self.settings:saveSetting("desk_starting", true); self:save()
-    self:onAishShowDesk()
+    self:onAishShowHome()
     UIManager:scheduleIn(6, function() self.settings:delSetting("desk_starting"); self:save() end)
 end
 
-function AISH:showDraftList()
+function AISH:showDraftList(closed)
     local Menu = require("ui/widget/menu")
     local menu, chosen
     local items = {}
     for __, d in ipairs(self:drafts(self:library()).list()) do
-        items[#items + 1] = { text = d.title, callback = function() chosen = true; UIManager:close(menu); self:editDraft(d.id, nil, function() self:showDraftList() end) end }
+        items[#items + 1] = { text = d.title, callback = function() chosen = true; UIManager:close(menu); self:editDraft(d.id, nil, function() self:showDraftList(closed) end) end }
     end
     menu = Menu:new{ title = _("Drafts"), item_table = items, covers_fullscreen = true, is_borderless = true, is_popout = false,
-        close_callback = function() UIManager:close(menu); if not chosen then self:onAishShowDesk() end end }
+        close_callback = function() UIManager:close(menu); if not chosen then if closed then closed() else self:onAishShowDesk() end end end }
     UIManager:show(menu)
 end
 
@@ -672,15 +918,17 @@ function AISH:saveDraft(id, text)
     local before = id and D.words(self:drafts(lib).read(id)) or 0
     id = self:drafts(lib).write(id, text)
     lib.flush()
-    self.settings:saveSetting("writing", D.count(self.settings:readSetting("writing"), os.date("%Y-%m-%d"), D.words(text) - before))
+    local added = D.words(text) - before
+    self.settings:saveSetting("writing", D.count(self.settings:readSetting("writing"), os.date("%Y-%m-%d"), added))
+    self:markDay(added)
     self.settings:saveSetting("pending", lib.pendingCount()); self:save()
     return id
 end
 
-function AISH:editDraft(id, touchmenu, after)
+function AISH:editDraft(id, touchmenu, after, start)
     if shared.syncing then notify(_("Wait until the sync has finished."), 3); return end
     local D = require("aishlib.desk")
-    local text = id and self:drafts(self:library()).read(id) or ""
+    local text = id and self:drafts(self:library()).read(id) or start or ""
     local dialog, tick
     local saved_text, seen = text, text
     shared.editing_draft = id or "new"   -- no sync while the editor is open
@@ -750,7 +998,7 @@ function AISH:disconnect(touchmenu)
             if c and c.flow and pw and NetworkMgr:isOnline() then   -- the reader's own login: given back to Nextcloud
                 pcall(function() require("aishlib.nc").new().revoke(c.server or require("aishlib.nc").serverOf(c.url), c.username, pw) end)
             end
-            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed", "book_highlights", "cloud_renewed", "cloud_email" }) do self.settings:delSetting(k) end
+            for __, k in ipairs({ "connection", "master", "salt", "last_sync", "sealed", "book_highlights", "cloud_renewed", "cloud_email", "week" }) do self.settings:delSetting(k) end
             shared.secrets, shared.vault_key = nil, nil
             self:save()
             ffiUtil.purgeDir(self.data_dir)
@@ -936,7 +1184,7 @@ function AISH:wipeAll()
         for __, name in ipairs(gone) do RC:removeCollection(name) end
     end)
     ffiUtil.purgeDir(self.data_dir)
-    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder", "book_highlights", "cloud_renewed", "cloud_email" }) do self.settings:delSetting(k) end
+    for __, k in ipairs({ "connection", "master", "salt", "sealed", "last_sync", "folder", "book_highlights", "cloud_renewed", "cloud_email", "week", "writing" }) do self.settings:delSetting(k) end
     shared.secrets, shared.vault_key = nil, nil
     self:save()
 end
@@ -1065,8 +1313,8 @@ function AISH:downloadAgain()
     })
 end
 
---- The newest article not read yet (from the last sync's Inbox, else from the files this plugin made).
-function AISH:newestUnread()
+--- The Inbox files, newest first (from the last sync, else from the collection this plugin keeps).
+function AISH:inboxFiles()
     local inbox = self.inbox
     if not inbox then
         local RC = require("readcollection")
@@ -1077,7 +1325,12 @@ function AISH:newestUnread()
             for __, it in ipairs(list) do inbox[#inbox + 1] = it.file end
         end
     end
-    for __, f in ipairs(inbox or {}) do
+    return inbox or {}
+end
+
+--- The newest article not read yet.
+function AISH:newestUnread()
+    for __, f in ipairs(self:inboxFiles()) do
         if lfs.attributes(f, "mode") == "file" and not (self.ui.document and self.ui.document.file == f) then return f end
     end
 end
@@ -1096,14 +1349,17 @@ function AISH:onAishShowInbox()
 end
 
 --- Wi-Fi on, or the reader woke up: a quiet sync when it is due (not while reading, not while locked by the PIN).
-function AISH:autoSync()
-    if not self:isConnected() or not self.settings:nilOrTrue("auto_sync") or shared.syncing or shared.editing_draft or self:isLocked() then return end
-    if self.ui and self.ui.document then return end
-    if shared.failed and os.time() - shared.failed < AUTO_PAUSE then return end
+function AISH:autoSyncDue()
+    if not self:isConnected() or not self.settings:nilOrTrue("auto_sync") or shared.syncing or shared.editing_draft or self:isLocked() then return false end
+    if self.ui and self.ui.document then return false end
+    if shared.failed and os.time() - shared.failed < AUTO_PAUSE then return false end
     local last = self.settings:readSetting("last_sync")
     local waiting = (tonumber(self.settings:readSetting("pending")) or 0) > 0   -- changes from the reader go out at once
-    if not waiting and last and os.time() - (last.time or 0) < (tonumber(self.settings:readSetting("auto_sync_minutes")) or 30) * 60 then return end
-    if not NetworkMgr:isOnline() then return end
+    if not waiting and last and os.time() - (last.time or 0) < (tonumber(self.settings:readSetting("auto_sync_minutes")) or 30) * 60 then return false end
+    return NetworkMgr:isOnline() and true or false
+end
+function AISH:autoSync()
+    if not self:autoSyncDue() then return end
     self.quiet = true
     self:sync()
 end
@@ -1143,6 +1399,8 @@ function AISH:endProgress()
     if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
     if Trapper:isWrapped() then Trapper:reset() end
     shared.syncing = false
+    -- the home screen, when it is up, shows what the sync brought
+    if shared.home then UIManager:nextTick(function() if shared.home then shared.home:refresh() end end) end
 end
 --- The user stopped the sync: nothing is lost, and nothing starts again by itself right away.
 function AISH:stopped(text)
@@ -1943,6 +2201,7 @@ end
 function AISH:onReaderReady()
     local file = normPath(self.ui and self.ui.document and self.ui.document.file)
     if not file or not self:isConnected() then return end
+    if self:markDay() then self:save() end
     UIManager:nextTick(function()
         local ok, err = pcall(function()
             local lib = self:library()
