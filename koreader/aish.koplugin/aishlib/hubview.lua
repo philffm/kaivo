@@ -169,6 +169,8 @@ function Hub:build()
     local pad = px(26)
     local inner = w - 2 * pad
     local tabH = px(62)
+    local sideRoom, bottomRoom = px(14), px(10)   -- the tab bar keeps off the edges of the screen, its blocks are round
+    local barH = tabH + bottomRoom
     local hub = self
     self.pagers[self.tab] = nil
 
@@ -267,7 +269,7 @@ function Hub:build()
 
     local status = o.status and c.text(o.status(), SANS, 12, { color = GREY }) or c.gap(0)
     local page = VerticalGroup:new{ align = "left", head, status, c.gap(8) }
-    c.room = h - tabH - px(2) - px(14) - px(10) - head:getSize().h - status:getSize().h - px(8)
+    c.room = h - barH - px(2) - px(14) - px(10) - head:getSize().h - status:getSize().h - px(8)
     --- a section goes on the screen only when it still fits (small screens, landscape). → whether it did
     function c.add(section, force)
         local need = section:getSize().h + px(14)
@@ -280,7 +282,7 @@ function Hub:build()
 
     self["pane_" .. self.tab](self, c)
 
-    local tabW = math.floor(w / 4)
+    local tabW = math.floor((w - 2 * sideRoom) / 4)
     local bar = HorizontalGroup:new{ align = "top" }
     for i, key in ipairs(TABS) do
         local label = ({ _("Today"), _("Read"), _("Write"), _("Highlights") })[i]
@@ -298,11 +300,12 @@ function Hub:build()
     local size = Geom:new{ x = 0, y = 0, w = w, h = h }
     local layers = OverlapGroup:new{ dimen = size:copy(), allow_mirroring = false,
         FrameContainer:new{ bordersize = 0, padding = pad, padding_top = px(10), margin = 0, page },
-        BottomContainer:new{ dimen = size:copy(), VerticalGroup:new{ align = "left", c.line(2, w), bar } },
+        BottomContainer:new{ dimen = size:copy(), VerticalGroup:new{ align = "left", c.line(2, w),
+            FrameContainer:new{ bordersize = 0, padding = 0, padding_left = sideRoom, padding_right = sideRoom, padding_bottom = bottomRoom, margin = 0, bar } } },
     }
     -- the paging buttons of a list sit just above the tab bar, wherever the last row ends
     if c.footer then
-        layers[#layers + 1] = BottomContainer:new{ dimen = Geom:new{ x = 0, y = 0, w = w, h = h - tabH - px(2) },
+        layers[#layers + 1] = BottomContainer:new{ dimen = Geom:new{ x = 0, y = 0, w = w, h = h - barH - px(2) },
             FrameContainer:new{ bordersize = 0, padding = pad, padding_top = 0, padding_bottom = px(10), margin = 0, c.footer } }
     end
     return FrameContainer:new{ bordersize = 0, padding = 0, margin = 0, background = WHITE, layers }
