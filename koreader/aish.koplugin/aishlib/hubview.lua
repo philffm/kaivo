@@ -181,7 +181,9 @@ function Hub:build()
     end
     function c.frame(widget, opts)
         opts = opts or {}
-        return FrameContainer:new{ bordersize = opts.border or 0, padding = opts.pad or 0, margin = 0, radius = 0, color = opts.color or BLACK,
+        -- boxes with a border or a filled ground have round corners; `radius` says how round
+        local round = opts.radius or ((opts.border or opts.background) and px(12) or 0)
+        return FrameContainer:new{ bordersize = opts.border or 0, padding = opts.pad or 0, margin = opts.margin or 0, radius = round, color = opts.color or BLACK,
             background = opts.background, widget }
     end
     function c.tap(widget, fn) return Tap:new{ callback = fn, widget } end
@@ -201,8 +203,10 @@ function Hub:build()
     end
     --- a row of choices; `on` is the current one
     function c.seg(names, on, pick)
-        local row, cell = HorizontalGroup:new{ align = "top" }, math.floor(inner / #names)
+        local gap = px(6)
+        local row, cell = HorizontalGroup:new{ align = "top" }, math.floor((inner - gap * (#names - 1)) / #names)
         for i, name in ipairs(names) do
+            if i > 1 then row[#row + 1] = HorizontalSpan:new{ width = gap } end
             local here = i == on
             local box = c.frame(CenterContainer:new{ dimen = Geom:new{ w = cell - 2 * px(1), h = px(44) },
                 c.text(name, here and BOLD or SANS, 14, { color = here and WHITE or BLACK, width = cell - px(8) }) },
@@ -234,7 +238,7 @@ function Hub:build()
         else
             local iw = tw - 2 * (px(5) + px(1))
             inside = c.frame(CenterContainer:new{ dimen = Geom:new{ w = iw, h = th - 2 * (px(5) + px(1)) }, c.para(title or "", SERIF, 11, iw, th - 2 * px(8)) },
-                { border = px(1), pad = px(5) })
+                { border = px(1), pad = px(5), radius = px(6) })
         end
         local holder = CenterContainer:new{ dimen = Geom:new{ w = tw, h = th }, inside }
         if file and not bb and o.cover then self.queue[#self.queue + 1] = { file = file, holder = holder, w = tw, h = th } end
@@ -270,9 +274,12 @@ function Hub:build()
         local label = ({ _("Today"), _("Read"), _("Write"), _("Highlights") })[i]
         local here = key == self.tab
         local icon = IconWidget:new{ file = ICON_DIR .. key .. (here and "_white" or "") .. ".svg", width = px(24), height = px(24), alpha = true }
-        local box = c.frame(CenterContainer:new{ dimen = Geom:new{ w = tabW, h = tabH },
+        -- the chosen tab is a rounded block with a little room around it
+        local room = px(6)
+        local box = c.frame(CenterContainer:new{ dimen = Geom:new{ w = tabW - 2 * room, h = tabH - 2 * room },
             VerticalGroup:new{ align = "center", icon, c.gap(2),
-                c.text(label, here and BOLD or SANS, 12, { color = here and WHITE or BLACK, width = tabW - px(8) }) } }, { background = here and BLACK or WHITE })
+                c.text(label, here and BOLD or SANS, 12, { color = here and WHITE or BLACK, width = tabW - px(8) - 2 * room }) } },
+            { background = here and BLACK or WHITE, margin = room, radius = px(14) })
         bar[#bar + 1] = here and box or c.tap(box, function() hub:go(key) end)
     end
 
@@ -360,7 +367,7 @@ function Hub:pane_read(c)
     for i = first, #files do
         local file = files[i]
         local d = o.describeFile(file)
-        local tag = c.frame(c.text(d.status, BOLD, 12), { border = px(1), pad = px(5) })
+        local tag = c.frame(c.text(d.status, BOLD, 12), { border = px(1), pad = px(5), radius = px(6) })
         local textW = inner - tw - px(14) - tag:getSize().w - px(14)
         local info = VerticalGroup:new{ align = "left", c.para(d.title, SERIF, 18, textW, px(50)), c.gap(2),
             c.text(d.meta ~= "" and (d.source .. " · " .. d.meta) or d.source, SANS, 12, { color = GREY, width = textW }) }
