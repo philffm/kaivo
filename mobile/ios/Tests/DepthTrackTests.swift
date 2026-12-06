@@ -42,4 +42,18 @@ final class DepthTrackTests: XCTestCase {
         XCTAssertEqual(top(0...1, scrolled: 1), end, accuracy: 0.001)
         XCTAssertEqual(top(0...0.6, scrolled: 0.5, byPage: true), end / 2, accuracy: 0.001)
     }
+
+    func testTheGripUnderThePointerIsWhereThePageItStandsForWouldPutIt() {
+        let window = 0.3...0.5
+        for pointer in stride(from: 22.0, through: 578.0, by: 37.0) {
+            let top = DepthTrack.target(pointer: pointer, height: 600, window: window)
+            // a page that starts at `top` has the same width, and its grip lies under the pointer
+            let moved = top...(top + (window.upperBound - window.lowerBound))
+            let grip = DepthTrack.gripTop(moved, scrolled: 0, height: 600)
+            XCTAssertEqual(grip, pointer - DepthTrack.grip / 2, accuracy: 0.001)
+        }
+        XCTAssertEqual(DepthTrack.target(pointer: 0, height: 600, window: window), 0)
+        XCTAssertEqual(DepthTrack.target(pointer: 600, height: 600, window: window), 0.8, accuracy: 0.0001)
+        XCTAssertEqual(DepthTrack.target(pointer: 300, height: 600, window: 0...1, byPage: true), 0.5, accuracy: 0.0001)
+    }
 }

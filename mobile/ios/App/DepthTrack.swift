@@ -59,6 +59,14 @@ enum DepthTrack {
         return max(0, min(1, along)) * max(0, height - grip)
     }
 
+    /// The top of the page (as a fraction of the article) that a pointer at `pointer` on a rail `height` high stands for: the
+    /// inverse of `gripTop`, so that the grip drawn there and the page that is shown agree.
+    static func target(pointer: Double, height: Double, window: ClosedRange<Double>, byPage: Bool = false) -> Double {
+        let along = max(0, min(1, (pointer - grip / 2) / max(1, height - grip)))
+        let rest = 1 - (window.upperBound - window.lowerBound)
+        return byPage || rest < 0.001 ? along : along * rest
+    }
+
     /// An article of several screens gets the rail, with or without highlights: the system's indicator changes its size
     /// while the paragraphs are still being measured.
     static func long(_ passages: [Passage]) -> Bool { starts(passages).1 > 4000 }
@@ -132,6 +140,8 @@ struct DepthRail: View {
     let seek: (Double) -> Void
     @State private var ticks = 0
     @State private var current: Mark.ID?
+    /// Where the pointer is on the rail while it is dragged: the grip stays under it, the page follows in steps of paragraphs.
+    @State private var dragging: Double?
 
     var body: some View {
         GeometryReader { geometry in
@@ -147,20 +157,23 @@ struct DepthRail: View {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.55), lineWidth: 1.5)
                     .frame(width: 20, height: DepthTrack.grip)
-                    .offset(y: DepthTrack.gripTop(position.window, scrolled: position.scrolled, byPage: short, height: height))
+                    .offset(y: dragging.map { max(0, min(height - DepthTrack.grip, $0 - DepthTrack.grip / 2)) }
+                        ?? DepthTrack.gripTop(position.window, scrolled: position.scrolled, byPage: short, height: height))
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+                dragging = value.location.y
                 let fraction = max(0, min(1, value.location.y / max(1, height)))
                 // a finger close to a highlight lands on it
                 if let near = spots.min(by: { distance($0, fraction) < distance($1, fraction) }), distance(near, fraction) * height < 14 {
                     if current != near.id { current = near.id; ticks += 1; show(near) }
                 } else {
                     current = nil
-                    seek(fraction)
+                    // the grip's place along its way, turned back into the top of the page it stands for
+                    seek(DepthTrack.target(pointer: value.location.y, height: height, window: position.window, byPage: short))
                 }
-            })
+            }.onEnded { _ in dragging = nil })
         }
         .frame(width: 28)
         .sensoryFeedback(.selection, trigger: ticks)
