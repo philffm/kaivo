@@ -44,6 +44,8 @@ class SyncEngine(
         }
         private val KEY = Regex("^(article|hl|coll|note):[A-Za-z0-9_.:-]{1,200}$")
         private val TYPES = setOf("article", "hl", "coll", "note")
+        // a record of a type a newer version brought (another device's reading log): well formed, but not ours to read yet
+        private val FOREIGN = Regex("^[a-z]{2,20}:[A-Za-z0-9_.:-]{1,200}$")
     }
     private fun type(key: String) = key.substringBefore(':')
     private fun status(e: Exception) = (e as? StoreError)?.status ?: 0
@@ -55,6 +57,7 @@ class SyncEngine(
         val ledger = records.ledger(placeId)
         if (ledger.optString("salt").isNotEmpty() && ledger.optString("salt") != meta.optString("salt")) throw StoreError(0, "This place was set up again on the server (a different key). Nothing was changed. Remove the place here and add it again to join it.", StoreError.Kind.PERMANENT)
         val items = ledger.optJSONObject("items") ?: JSONObject()
+        val foreign = ledger.optJSONObject("foreign") ?: JSONObject()   // file name → etag of records of a type unknown here: left alone, not fetched again until they change
         val dirty = HashSet<String>().apply { ledger.optJSONArray("dirty")?.let { a -> for (i in 0 until a.length()) add(a.getString(i)) } }
         val lastSync = ledger.optLong("lastSync", 0)
         val stale = lastSync > 0 && now() - lastSync > ttlMs; out.stale = stale
@@ -70,7 +73,7 @@ class SyncEngine(
             return (total - left) to total
         }
         fun save(last: Long = lastSync, blocked: Int = out.needsConfirm) = records.saveLedger(placeId, JSONObject().put("joined", 1).put("salt", meta.optString("salt")).put("items", items).put("dirty", JSONArray(dirty.toList())).put("lastSync", last).put("blocked", blocked)
-            .apply { if (span.length() > 0) put("span", span) })
+            .apply { if (span.length() > 0) put("span", span); if (foreign.length() > 0) put("foreign", foreign) })
         fun path(name: String) = "$DIR/$name"
 
         val remote = store.list(DIR).associateBy { it.path.removePrefix("$DIR/") }
@@ -83,6 +86,11 @@ class SyncEngine(
             val f = (if (held != null && held.containsKey(path(name))) held[path(name)] else store.get(path(name))) ?: return null
             val rec = try { JSONObject(SyncCrypto.decrypt(keys, f.bytes)) } catch (e: Exception) { throw IllegalStateException("${name.take(8)}…: ${e.message}") }
             val key = rec.optString("key")
+            if (rec.optString("aish") == "rec/1" && FOREIGN.matches(key) && type(key) !in TYPES && rec.has("rev") && rec.optJSONObject("f") != null) {
+                if (nameFor(key) != name) throw IllegalStateException("${name.take(8)}…: the file name does not belong to its record")
+                synchronized(foreign) { foreign.put(name, f.etag) }   // never read as ours, never changed or removed here
+                return null
+            }
             if (rec.optString("aish") != "rec/1" || !KEY.matches(key) || type(key) !in TYPES || !rec.has("rev") || rec.optJSONObject("f") == null) throw IllegalStateException("${name.take(8)}…: not a record")
             if (nameFor(key) != name) throw IllegalStateException("${name.take(8)}…: the file name does not belong to its record")
             return Got(name, f.etag, rec)
@@ -109,7 +117,8 @@ class SyncEngine(
         }
 
         // 1) pull, what was written last first: a large library takes a while, and the new things are the ones looked for
-        val toPull = remote.entries.filter { (name, f) -> val k = known[name]; k == null || !items.has(k) || items.getJSONObject(k).optString("e") != f.etag }
+        for (n in foreign.keys().asSequence().toList()) if (n !in remote) foreign.remove(n)   // gone from the server
+        val toPull = remote.entries.filter { (name, f) -> val k = known[name]; foreign.optString(name) != f.etag && (k == null || !items.has(k) || items.getJSONObject(k).optString("e") != f.etag) }
             .sortedByDescending { it.value.modified }.map { it.key }
         val pool = Executors.newFixedThreadPool(threads)
         try {

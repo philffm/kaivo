@@ -29,6 +29,8 @@ export const DELETE_GUARD_MIN = 10, DELETE_GUARD_SHARE = 0.25;
 export const PENDING_MAX = 500;   // deletions listed for review in one status (the count stays exact beyond it)   // deletions from other devices applied without asking: the larger of 10 and a quarter of what is here
 const REAL_CLOCK = 1.5e12;   // stamps from a real clock only: a made-up small time says nothing about age
 const KEY_RX = /^(article|hl|coll|note):[A-Za-z0-9_.:-]{1,200}$/;
+// a record of a type a newer version brought (another device's reading log, say): well formed, but not ours to read yet
+const FOREIGN_RX = /^[a-z]{2,20}:[A-Za-z0-9_.:-]{1,200}$/;
 export const RECORD_DIR = 'r';
 const get = (storage, keys) => Promise.resolve(storage.get(keys));
 const set = (storage, obj) => Promise.resolve(storage.set(obj));
@@ -75,6 +77,7 @@ export async function syncEncryptedPlace(o) {
     const L = unfinished ? { salt: held.salt } : held;
     if (L.salt && meta && L.salt !== meta.salt) throw new Error('This place was set up again on the server (a different key). Nothing was changed. Remove the place here and add it again to join it.');
     const items = { ...(L.items || {}) }, dirty = new Set(L.dirty || []);
+    const foreign = { ...(L.foreign || {}) };   // file name → etag of records of a type this version does not know: left alone, not fetched again until they change
     const firstRun = !L.joined || forceFirst;   // forceFirst (restore): the server's values win where they differ
     const stale = !!(L.lastSync && now() - L.lastSync > tombstoneTtlMs);   // away longer than deletion markers are kept: old records here may have been deleted and forgotten elsewhere
     out.stale = stale;
@@ -86,7 +89,7 @@ export async function syncEncryptedPlace(o) {
     // A sync stopped by its time budget goes on in the next run: what there was to do in all is kept, so the count goes on too
     let span = L.span ? { ...L.span } : null;
     const counted = (phase, left) => { const total = Math.max((span && span[phase]) || 0, left); if (total) span = { ...(span || {}), [phase]: total }; return { total, before: total - left }; };
-    const save = () => set(storage, { [lk]: { v: 2, joined, clean, salt: (meta && meta.salt) || L.salt || '', items, dirty: [...dirty], unread: [...unread], lastSync, blocked: out.needsConfirm, questions, ...(span ? { span } : {}) } });
+    const save = () => set(storage, { [lk]: { v: 2, joined, clean, salt: (meta && meta.salt) || L.salt || '', items, dirty: [...dirty], unread: [...unread], lastSync, blocked: out.needsConfirm, questions, ...(Object.keys(foreign).length ? { foreign } : {}), ...(span ? { span } : {}) } });
     const overBudget = () => now() - started > budgetMs;
     const names = new Map();
     const nameFor = async (key) => { let n = names.get(key); if (!n) { n = await nameOf(keys, typeOf(key), idOf(key)); names.set(key, n); } return n; };
@@ -116,6 +119,11 @@ export async function syncEncryptedPlace(o) {
         if (!f) return null;
         let rec;
         try { rec = await decryptJson(keys, f.bytes); } catch (e) { throw new Error(`${name.slice(0, 8)}…: ${e.message}`); }
+        if (rec && rec.aish === 'rec/1' && FOREIGN_RX.test(String(rec.key)) && !TYPES.has(typeOf(rec.key)) && rec.rev && typeof rec.f === 'object') {
+            if ((await nameFor(rec.key)) !== name) throw new Error(`${name.slice(0, 8)}…: the file name does not belong to its record`);
+            foreign[name] = f.etag;   // never read as ours, never changed or removed here
+            return null;
+        }
         if (!rec || rec.aish !== 'rec/1' || !KEY_RX.test(String(rec.key)) || !TYPES.has(typeOf(rec.key)) || !rec.rev || typeof rec.f !== 'object') throw new Error(`${name.slice(0, 8)}…: not a record`);
         if ((await nameFor(rec.key)) !== name) throw new Error(`${name.slice(0, 8)}…: the file name does not belong to its record`);   // a swapped or forged file
         return { name, etag: f.etag, rec };
@@ -180,8 +188,11 @@ export async function syncEncryptedPlace(o) {
         out.applied += apply.length;
     }
 
+    for (const n of Object.keys(foreign)) if (!remote.has(n)) delete foreign[n];   // gone from the server
+
     // 1) pull, what was written last first: a large library takes a while, and the new things are the ones looked for
     const toPull = pushOnly ? [] : [...remote.entries()].filter(([name, f]) => { if (forceFirst) return true;   // a restore looks at every file: the ledger says what was seen, not what is still here
+        if (foreign[name] === f.etag) return false;
         const k = known.get(name); return !k || !items[k] || items[k].e !== f.etag; })
         .sort(([, a], [, b]) => (b.modified || 0) - (a.modified || 0)).map(([name]) => name);
     let batched = !!store.getMany;

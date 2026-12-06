@@ -118,6 +118,16 @@ class SyncEngineTest {
         assertNotNull(etag)
     }
 
+    @Test fun aRecordOfAnUnknownTypeIsLeftAloneAndNotFetchedAgain() {
+        val a = Phone("A"); a.addNote("n1", "x"); a.sync()
+        val name = browserWrites("activity:dev1_202612", JSONObject().put("d:2026-12-06", 600))
+        val before = server.files["r/$name"]!!.second
+        assertTrue("no error for a type from a newer version", a.sync().errors.isEmpty())
+        assertEquals(before, server.files["r/$name"]!!.second)
+        server.fetched.clear()
+        assertTrue(a.sync().errors.isEmpty()); assertFalse("not fetched again while unchanged", server.fetched.contains("r/$name"))
+    }
+
     @Test fun aFileThatIsNotWhatItsNameSaysIsRejected() {
         val a = Phone("A")
         val good = browserWrites("article:real", JSONObject().put("title", "Real"))
