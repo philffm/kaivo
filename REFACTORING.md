@@ -60,3 +60,4 @@ Add a line below: what went, what was split, what was left for next time.
 | Date | Done | Next |
 | --- | --- | --- |
 | 2026-12-04 | First round: routine and scan script; 25 unused exports removed | Merged branches; old audits and `changelog.txt`; split `feedManager.js` |
+| 2026-12-06 | Dead apps-screen CSS removed (`.tool-card`, `.discover-button`, `#appsScreen`, −85 lines). Checked and left: 24 "unused" exports are used by tests; the 3 `console.log` are log hooks; the 3 "missing" document paths are in another repository or on the Kindle | `koreader/aish.koplugin/main.lua` (2352 lines, 11 commits): move the home model out; 86 more unused CSS selectors, check dynamic class names first; scan could skip paths in other repositories |
