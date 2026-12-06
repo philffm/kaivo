@@ -56,6 +56,10 @@ final class Shelf {
     /// The books on their way.
     private(set) var loading: Set<String> = []
     var problem: String?
+    /// The book whose page is up, and the one open to be read. Held here, not by the views that opened them: those are made
+    /// anew when the window changes its shape, and would forget that a book is open.
+    var shown: BookCard?
+    var reading: BookCard?
     @ObservationIgnored private let sync: () -> LibrarySync?
     @ObservationIgnored private let changed: () -> Void
     private static let logger = Logger(subsystem: "eu.byphil.kaivo", category: "books")

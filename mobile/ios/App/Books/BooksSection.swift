@@ -6,7 +6,6 @@ struct BooksSection: View {
     var chosen: [String] = []
     var either = false
     var search = ""
-    @State private var shown: BookCard?
 
     var body: some View {
         let books = BookCard.narrowed(shelf.books, to: chosen, either: either, search: search)
@@ -15,7 +14,7 @@ struct BooksSection: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 12) {
                         ForEach(books) { book in
-                            Button { shown = book } label: { BookCover(book: book) }
+                            Button { shelf.shown = book } label: { BookCover(book: book) }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("book-" + book.id)
                         }
@@ -27,11 +26,22 @@ struct BooksSection: View {
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
-                .sheet(item: $shown) { BookSheet(shelf: shelf, id: $0.id) }
             } header: {
                 Text("Books").padding(.leading, EdgeToEdge.inset)
             }
             .modifier(EdgeToEdge())
+        }
+    }
+}
+
+/// The page of the chosen book, and from it the reading. Hung on the whole list, with what is open kept in the shelf: a row
+/// of a list, and what hangs on it, is made anew or dropped whenever the list pleases, and the open book went with it.
+struct BookPresentation: ViewModifier {
+    let shelf: Shelf
+
+    func body(content: Content) -> some View {
+        content.sheet(item: Binding(get: { shelf.shown }, set: { shelf.shown = $0; if $0 == nil { shelf.reading = nil } })) {
+            BookSheet(shelf: shelf, id: $0.id)
         }
     }
 }
@@ -72,7 +82,6 @@ struct BookCover: View {
 private struct BookSheet: View {
     let shelf: Shelf
     let id: String
-    @State private var reading = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -91,7 +100,7 @@ private struct BookSheet: View {
                     }
                     Section {
                         Button {
-                            Task { if await shelf.keep(book.id) { reading = true } }
+                            Task { if await shelf.keep(book.id) { shelf.reading = book } }
                         } label: {
                             HStack {
                                 Label("Read", systemImage: "book")
@@ -113,9 +122,7 @@ private struct BookSheet: View {
             }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .navigationBarTitleDisplayMode(.inline)
-            .fullScreenCover(isPresented: $reading) {
-                if let book = shelf.books.first(where: { $0.id == id }) { BookReader(shelf: shelf, book: book) }
-            }
+            .fullScreenCover(item: Binding(get: { shelf.reading }, set: { shelf.reading = $0 })) { BookReader(shelf: shelf, book: $0) }
         }
     }
 }

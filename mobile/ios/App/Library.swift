@@ -67,11 +67,13 @@ final class Library {
         then { [weak self] store in
             while let self {
                 let before = self.changes
-                let read = try await store.articles()
+                // the notes first: they are read in a fraction of the time the texts of all articles take, and "Notes" need not wait for those
                 let notes = try await store.stream()
                 guard self.changes == before else { continue }
-                if self.articles != read { self.articles = read }
                 if self.stored != notes { self.stored = notes }
+                let read = try await store.articles()
+                guard self.changes == before else { continue }
+                if self.articles != read { self.articles = read }
                 self.loaded = true
                 return
             }

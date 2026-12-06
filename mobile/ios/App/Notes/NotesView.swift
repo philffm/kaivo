@@ -45,6 +45,10 @@ struct NotesView: View {
                         }
                     }
                 }
+                // still being read: say so, rather than show an empty screen
+                if shown.isEmpty && !library.loaded {
+                    ProgressView().frame(maxWidth: .infinity, minHeight: 80).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                }
                 if shown.isEmpty && library.loaded {
                     ContentUnavailableView("No notes yet", systemImage: "note.text",
                                            description: Text("Highlights, notes and saved questions appear here."))

@@ -210,6 +210,7 @@ struct LibraryView: View {
                 let found = await Task.detached(priority: .userInitiated) { ArticleSearch.inText(articles, words: words) }.value
                 if !Task.isCancelled { textMatches = found }
             }
+            .modifier(BookPresentation(shelf: sync.shelf))
             .sheet(item: $noting) { article in
                 NoteEditor(quote: nil, title: "Note", text: "") { library.addNote($0, url: article.link, title: article.title) }
             }
