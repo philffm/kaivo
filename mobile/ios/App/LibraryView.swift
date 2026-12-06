@@ -24,6 +24,8 @@ struct LibraryView: View {
     @State private var visibleRows = VisibleRows()
     @State private var noting: Article?
     @State private var deleting: Article?
+    /// The search field is open (⌘F asks for it).
+    @State private var searching = false
     @Environment(Router.self) private var router
     @Environment(SyncModel.self) private var sync
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -49,11 +51,19 @@ struct LibraryView: View {
         .swipeActions {
             Button("Delete", systemImage: "trash", role: .destructive) { library.remove(article.id); Haptic.removed() }
         }
+        .hoverEffect(.highlight)
+        .onDrag { article.url.map { NSItemProvider(object: $0 as NSURL) } ?? NSItemProvider() }
         .contextMenu {
             ArticleMenu(article: article, note: { noting = article }, delete: { deleting = article })
         } preview: {
             ArticlePreview(article: article)
         }
+    }
+
+    private func askToDelete(_ route: Route?) -> KeyPress.Result {
+        guard case .article(let id)? = route, let article = library.article(id) else { return .ignored }
+        deleting = article
+        return .handled
     }
 
     var body: some View {
@@ -183,7 +193,15 @@ struct LibraryView: View {
             }
             .navigationTitle("Library")
             .toolbar { SyncToolbar(sync: sync) }
-            .searchable(text: $search, prompt: "Words, topics, sources")
+            .searchable(text: $search, isPresented: $searching, prompt: "Words, topics, sources")
+            .task(id: router.findRequest) {
+                guard router.findRequest != router.findHandled else { return }
+                router.findHandled = router.findRequest
+                searching = true
+            }
+            // Delete takes the chosen article away, after asking
+            .onKeyPress(.delete) { askToDelete(selection.wrappedValue) }
+            .onKeyPress(.deleteForward) { askToDelete(selection.wrappedValue) }
             .task { await sync.shelf.refresh() }
             .onChange(of: sync.fetching) { _, fetching in
                 if !fetching { Task { await sync.shelf.refresh() } }

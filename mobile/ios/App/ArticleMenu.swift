@@ -9,8 +9,13 @@ struct ArticleMenu: View {
     let delete: () -> Void
     @Environment(Library.self) private var library
     @Environment(Summaries.self) private var summaries
+    @Environment(\.supportsMultipleWindows) private var windows
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
+        if windows {
+            Button { openWindow(value: ArticleWindow(id: article.id)) } label: { Label("Open in New Window", systemImage: "macwindow.badge.plus") }
+        }
         Button(action: note) { Label("Add a note", systemImage: "note.text.badge.plus") }
         // a summary needs a model to write it, and text to write it from
         if article.summary.isEmpty, !article.passages.isEmpty, ModelEndpoint.current != nil {

@@ -135,6 +135,7 @@ struct NotesView: View {
                     Button("Remove from notes", systemImage: "minus.circle") { library.setQuestion(article, turn: item.id, noted: false) }
                 }
             }
+            .onDrag { NSItemProvider(object: item.text as NSString) }
             .contextMenu {
                 if item.kind == .note {
                     Button("Edit", systemImage: "pencil") { editing = item }
@@ -171,6 +172,13 @@ struct NotesView: View {
         .modifier(ComposerGround())
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
+        // ⌘N: the field takes the typing
+        .task(id: router.noteRequest) {
+            guard router.noteRequest != router.noteHandled else { return }
+            router.noteHandled = router.noteRequest
+            try? await Task.sleep(for: .milliseconds(150))
+            writing = true
+        }
     }
 }
 

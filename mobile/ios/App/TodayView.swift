@@ -54,6 +54,11 @@ struct TodayView: View {
                 }
             }
             .sheet(item: $settings) { which in SettingsView(start: which == .safari ? .safari : nil) }
+            .task(id: router.settingsRequest) {
+                guard router.settingsRequest != router.settingsHandled else { return }
+                router.settingsHandled = router.settingsRequest
+                settings = .all
+            }
             .sheet(isPresented: $showWake) {
                 if #available(iOS 26.0, *) { WakeView() }
             }

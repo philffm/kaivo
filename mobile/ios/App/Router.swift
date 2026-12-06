@@ -20,6 +20,13 @@ final class Router {
     /// Two chosen topics: the articles with either of them, instead of with both.
     var topicsEither = LaunchOptions.either
     var libraryPath: [Route] = LaunchOptions.startArticle.map { [.article($0)] } ?? []
+    /// Asked for from the menu bar or the keyboard: each screen answers once (it may not be there yet when it is asked for).
+    var noteRequest = 0
+    var noteHandled = 0
+    var findRequest = 0
+    var findHandled = 0
+    var settingsRequest = 0
+    var settingsHandled = 0
 
     func open(_ link: DeepLink) {
         switch link {

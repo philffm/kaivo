@@ -161,6 +161,7 @@ struct ReaderView: View {
         .scrollDismissesKeyboard(.interactively)
         .scrollIndicators(rail ? .hidden : .automatic)   // the rail shows the position
         .coordinateSpace(.named("reader"))
+        .handoff(article: article)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
             height = value
             position.update(shown, height: value)

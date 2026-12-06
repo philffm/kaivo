@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftUI
 import WidgetKit
 
@@ -48,6 +49,25 @@ struct RootView: View {
             .environment(pass)
             // renewals and purchases that wait are heard from the start on
             .task { pass.start() }
+            // what the menu bar and the keyboard shortcuts ask of this window
+            .focusedSceneValue(\.windowActions, WindowActions(
+                goTo: { router.tab = $0 },
+                newNote: { router.tab = "notes"; router.noteRequest += 1 },
+                sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
+                find: { router.tab = "library"; router.findRequest += 1 },
+                settings: { router.tab = "today"; router.settingsRequest += 1 }))
+            // a web address dropped on the window is saved like one that was shared
+            .dropDestination(for: URL.self) { urls, _ in saveDropped(urls) }
+            .dropDestination(for: String.self) { texts, _ in saveDropped(texts.compactMap { SharedLinks.link(in: $0) }) }
+            // continued from another device, or chosen in the system's search
+            .onContinueUserActivity(ReadingActivity.type) { activity in
+                if let id = activity.userInfo?["id"] as? String { router.open(.article(id)) }
+            }
+            .onContinueUserActivity(CSSearchableItemActionType) { activity in
+                if let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String, let id = SpotlightIndex.article(of: identifier) {
+                    router.open(.article(id))
+                }
+            }
             // a scanned library code leads straight to the screen that asks before it connects
             .sheet(isPresented: $sync.shown) {
                 NavigationStack {
@@ -130,6 +150,7 @@ struct RootView: View {
                     guard !Task.isCancelled else { return }
                     SharedStore.write(snapshot, to: Snapshot.file)
                     WidgetCenter.shared.reloadAllTimelines()
+                    SpotlightIndex.update(articles: library.articles, notes: library.entries)
                 }
             }
     }
@@ -165,6 +186,16 @@ struct RootView: View {
             if podcasts.file(id) != nil, let kept = podcasts.episode(id), let sound = URL(string: kept.address) { return (id, sound, kept.title, kept.show) }
         }
         return nil
+    }
+
+    /// Web addresses dropped on the window (from a browser's address bar, a page, a message). → whether there was one
+    private func saveDropped(_ urls: [URL]) -> Bool {
+        let links = urls.filter { SharedLinks.isWeb($0) }
+        for url in links {
+            SharedLinks.add(SharedLink(url: url.absoluteString, title: url.host() ?? "", summarize: false, date: .now, recommendation: nil))
+        }
+        if !links.isEmpty { takeHandedOver() }
+        return !links.isEmpty
     }
 
     /// What Safari and the share sheet have left for the app.

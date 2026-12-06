@@ -16,5 +16,10 @@ struct KaivoApp: App {
             RootView().tint(KaivoTokens.accent)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) { await BackgroundRefresh.run() }
+        .commands { KaivoCommands() }
+        // an article of its own, beside the others (from its menu: "Open in New Window")
+        WindowGroup("Article", for: ArticleWindow.self) { $window in
+            if let window { ArticleWindowView(window: window).tint(KaivoTokens.accent) }
+        }
     }
 }

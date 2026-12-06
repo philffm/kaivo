@@ -77,6 +77,10 @@ targets:
         NSLocalNetworkUsageDescription: Kaivo asks the model server you set up in your network to summarize articles.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        # an article can be open in a window of its own, and continued on another device
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        NSUserActivityTypes: [eu.byphil.kaivo.reading]
         KaivoExtensionBundleId: $(KAIVO_BUNDLE_ID).extension
         KaivoAppGroup: $(KAIVO_APP_GROUP)
         CFBundleURLTypes:
