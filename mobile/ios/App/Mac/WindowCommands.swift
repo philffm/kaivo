@@ -7,6 +7,7 @@ struct WindowActions {
     var sync: () -> Void
     var find: () -> Void
     var settings: () -> Void
+    var palette: () -> Void = {}
 }
 
 private struct WindowActionsKey: FocusedValueKey { typealias Value = WindowActions }
@@ -34,6 +35,7 @@ struct KaivoCommands: Commands {
         }
         CommandGroup(after: .pasteboard) {
             Button("Find") { actions?.find() }.keyboardShortcut("f")
+            Button("Go to Anything…") { actions?.palette() }.keyboardShortcut("k")
         }
         CommandGroup(replacing: .appSettings) {
             Button("Settings") { actions?.settings() }.keyboardShortcut(",")

@@ -107,6 +107,11 @@ struct FeedsView: View {
                     Button { sheet = .add } label: { Label("Add feed", systemImage: "plus") }
                 }
             }
+            .onChange(of: router.feedsSheetRequest, initial: true) { _, asked in
+                guard let asked else { return }
+                router.feedsSheetRequest = nil
+                sheet = Sheet(rawValue: asked)
+            }
             .sheet(item: $sheet) { which in
                 if which == .add { AddFeedView() } else { ManageFeedsView() }
             }

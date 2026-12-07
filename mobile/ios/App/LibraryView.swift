@@ -211,6 +211,11 @@ struct LibraryView: View {
                 router.incomingBook = IncomingBook(file: copy)
             }
             .searchable(text: $search, isPresented: $searching, prompt: "Words, topics, sources")
+            .task(id: router.importRequest) {
+                guard router.importRequest != router.importHandled else { return }
+                router.importHandled = router.importRequest
+                importing = true
+            }
             .task(id: router.findRequest) {
                 guard router.findRequest != router.findHandled else { return }
                 router.findHandled = router.findRequest

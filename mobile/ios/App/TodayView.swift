@@ -53,7 +53,7 @@ struct TodayView: View {
                     Button { settings = .all } label: { Label("Settings", systemImage: "gearshape") }
                 }
             }
-            .sheet(item: $settings) { which in SettingsView(start: which == .safari ? .safari : nil) }
+            .sheet(item: $settings, onDismiss: { router.settingsPage = nil }) { which in SettingsView(start: which == .safari ? .safari : router.settingsPage) }
             .task(id: router.settingsRequest) {
                 guard router.settingsRequest != router.settingsHandled else { return }
                 router.settingsHandled = router.settingsRequest

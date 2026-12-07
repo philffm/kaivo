@@ -29,6 +29,14 @@ final class Router {
     var findHandled = 0
     var settingsRequest = 0
     var settingsHandled = 0
+    /// The settings page asked for by ⌘K; nil: the overview.
+    var settingsPage: SettingsView.Page?
+    /// ⌘K is open.
+    var palette = false
+    /// "add" or "manage": the Feeds tab opens that sheet.
+    var feedsSheetRequest: String?
+    var importRequest = 0
+    var importHandled = 0
 
     func open(_ link: DeepLink) {
         switch link {

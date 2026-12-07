@@ -8,7 +8,14 @@ struct TagEditor: View {
     let known: [TopicBubbles.Topic]
     var prompt: LocalizedStringKey = "Add a topic"
     @State private var typed = ""
+    /// The suggestion Return takes; the arrow keys move it.
+    @State private var picked = 0
     @FocusState private var focused: Bool
+
+    /// What Return can take, in the order shown: tags in use first, a new one last.
+    private var options: [String] {
+        matches.map(\.name) + (isNew ? [typed.trimmingCharacters(in: .whitespaces)] : [])
+    }
 
     private var matches: [TopicBubbles.Topic] {
         let words = typed.trimmingCharacters(in: .whitespaces)
@@ -50,9 +57,27 @@ struct TagEditor: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
-                .onSubmit { add(typed); focused = true }
+                .onSubmit {
+                    let all = options
+                    add(all.indices.contains(picked) ? all[picked] : typed)
+                    focused = true
+                }
+                // a keyboard (iPad, Mac): arrows choose, ⌫ in an empty field takes the last tag, esc empties the field
+                .onKeyPress(.downArrow) { step(1) }
+                .onKeyPress(.upArrow) { step(-1) }
+                .onKeyPress(.delete) {
+                    guard typed.isEmpty, !tags.isEmpty else { return .ignored }
+                    withAnimation(.snappy) { _ = tags.removeLast() }
+                    return .handled
+                }
+                .onKeyPress(.escape) {
+                    guard !typed.isEmpty else { return .ignored }
+                    typed = ""
+                    return .handled
+                }
                 // a comma ends a tag, as it did when topics were typed as a line
                 .onChange(of: typed) { _, now in
+                    picked = 0
                     guard now.contains(where: { ",;、，".contains($0) }) else { return }
                     for part in now.split(whereSeparator: { ",;、，".contains($0) }) { add(String(part)) }
                     typed = ""
@@ -63,8 +88,8 @@ struct TagEditor: View {
                 .accessibilityIdentifier("topic-field")
             if !matches.isEmpty || isNew {
                 VStack(spacing: 0) {
-                    ForEach(matches) { topic in
-                        suggestion { add(topic.name) } label: {
+                    ForEach(Array(matches.enumerated()), id: \.element.id) { index, topic in
+                        suggestion(index) { add(topic.name) } label: {
                             Text(verbatim: topic.name)
                             Spacer()
                             Text(verbatim: "\(topic.count)").font(.footnote).foregroundStyle(.secondary)
@@ -72,22 +97,34 @@ struct TagEditor: View {
                     }
                     if isNew {
                         let words = typed.trimmingCharacters(in: .whitespaces)
-                        suggestion { add(words) } label: {
+                        suggestion(matches.count) { add(words) } label: {
                             Label { Text("Create “\(words)”") } icon: { Image(systemName: "plus") }
                             Spacer()
                         }
                     }
                 }
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
         }
     }
 
-    private func suggestion(_ action: @escaping () -> Void, @ViewBuilder label: () -> some View) -> some View {
+    private func suggestion(_ index: Int, _ action: @escaping () -> Void, @ViewBuilder label: () -> some View) -> some View {
         Button(action: { action(); focused = true }) {
-            HStack { label() }.padding(.horizontal, 14).frame(minHeight: 44).contentShape(Rectangle())
+            HStack { label() }.padding(.horizontal, 14).frame(minHeight: 44)
+                // the one Return takes
+                .background(index == picked ? KaivoTokens.accent.opacity(0.12) : .clear)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(index == picked ? .isSelected : [])
+    }
+
+    private func step(_ by: Int) -> KeyPress.Result {
+        let count = options.count
+        guard count > 0 else { return .ignored }
+        picked = (picked + by + count) % count
+        return .handled
     }
 
     /// Takes the spelling already in use, and each tag once.

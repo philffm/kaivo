@@ -56,7 +56,8 @@ struct RootView: View {
                 newNote: { router.tab = "notes"; router.noteRequest += 1 },
                 sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
                 find: { router.tab = "library"; router.findRequest += 1 },
-                settings: { router.tab = "today"; router.settingsRequest += 1 }))
+                settings: { router.tab = "today"; router.settingsRequest += 1 },
+                palette: { router.palette = true }))
             // a web address dropped on the window is saved like one that was shared
             .dropDestination(for: URL.self) { urls, _ in saveDropped(urls) }
             .dropDestination(for: String.self) { texts, _ in saveDropped(texts.compactMap { SharedLinks.link(in: $0) }) }
@@ -113,6 +114,15 @@ struct RootView: View {
                     return
                 }
                 if let link = DeepLink(url) { router.open(link) }
+            }
+            .sheet(isPresented: $router.palette) {
+                CommandPalette(actions: WindowActions(
+                    goTo: { router.tab = $0 },
+                    newNote: { router.tab = "notes"; router.noteRequest += 1 },
+                    sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
+                    find: { router.tab = "library"; router.findRequest += 1 },
+                    settings: { router.tab = "today"; router.settingsRequest += 1 }))
+                .environment(library).environment(feeds).environment(sync).environment(router)
             }
             .sheet(item: $router.incomingBook) { OpenBookView(book: $0).environment(sync) }
             .sheet(isPresented: $welcoming, onDismiss: { welcomed = true }) {
