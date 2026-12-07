@@ -26,13 +26,22 @@ struct NotesView: View {
         NavigationStack(path: $router.notesPath) {
             List {
                 Section {
-                    Picker("Arrange", selection: $bySource) {
+                    let arrange = Picker("Arrange", selection: $bySource) {
                         Text("By date").tag(false)
                         Text("By source").tag(true)
                     }
                     .pickerStyle(.segmented)
-                    .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
-                    chips(offered).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    if width == .regular {
+                        // a wide screen: the filters and the order share one line, neither runs across it
+                        HStack(spacing: 16) {
+                            chips(offered)
+                            arrange.fixedSize()
+                        }
+                        .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    } else {
+                        arrange.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                        chips(offered).listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+                    }
                 }
                 if bySource {
                     let sources = NoteItem.sources(shown)
@@ -199,6 +208,8 @@ struct NotesView: View {
         .padding(.leading, 16)
         .padding(.trailing, 4)
         .modifier(ComposerGround())
+        // a line of a note, not the width of a large window
+        .frame(maxWidth: width == .regular ? 680 : .infinity)
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
         // ⌘N: the field takes the typing
