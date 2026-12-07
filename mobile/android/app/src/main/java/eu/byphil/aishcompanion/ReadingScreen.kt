@@ -256,6 +256,12 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                                 }
                                             },
                                         ) {
+                                            // a right click (DeX, a mouse) offers what the swipes do
+                                            ContextMenuArea(listOf(
+                                                MenuChoice("Open") { onSelect(a.id); model.articles.markRead(a.id) },
+                                                MenuChoice(if (unread) "Mark as read" else "Mark as unread") { model.toggleRead(a.id) },
+                                                MenuChoice(if (inArchive) "Delete" else "Archive") { if (inArchive) deleteWithUndo(a.id) else archiveWithUndo(a.id) },
+                                            ) + (if (a.url.isNotBlank()) listOf(MenuChoice("Open the page") { onOpenWeb(a.url) }) else emptyList())) {
                                             androidx.compose.material3.Surface(
                                                 onClick = { onSelect(a.id); model.articles.markRead(a.id) },
                                                 // The swipe gestures as TalkBack actions (swiping is not reachable without sight or fine motor control).
@@ -275,6 +281,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                                         Text(listOf(a.site, relativeTime(a.receivedAt), if (a.local) "Saved on this phone" else "").filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                                     }
                                                 }
+                                            }
                                             }
                                         }
                                     }

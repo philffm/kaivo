@@ -105,7 +105,7 @@ private fun BookItem(book: Book, here: Boolean, loading: Boolean, open: () -> Un
         Modifier.width(96.dp)
             // a mouse or trackpad: the right button opens what a long press does
             .pointerInput(Unit) { awaitPointerEventScope { while (true) { val e = awaitPointerEvent(); if (e.type == PointerEventType.Press && e.buttons.isSecondaryPressed) { e.changes.forEach { it.consume() }; menu = true } } } }
-            .combinedClickable(onClick = open, onLongClick = { menu = true }, onLongClickLabel = "More about this book", onClickLabel = "Read")
+            .onSecondaryClick { menu = true }.combinedClickable(onClick = open, onLongClick = { menu = true }, onLongClickLabel = "More about this book", onClickLabel = "Read")
             .semantics(mergeDescendants = true) { contentDescription = listOf(book.title, book.byline, if (here) "on this phone" else "only in the library").filter { it.isNotBlank() }.joinToString(", ") },
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

@@ -279,6 +279,11 @@ fun FeedsScreen(
                                                 onRead = { scope.launch { model.markRead(e.feed.url, e.stored.item.id, !e.stored.read) } },
                                                 onFav = { scope.launch { model.setFavorite(e.feed.url, e.stored.item.id, !e.stored.fav) } },
                                             ) {
+                                                ContextMenuArea(listOf(
+                                                    MenuChoice(if (e.stored.read) "Mark as unread" else "Mark as read") { scope.launch { model.markRead(e.feed.url, e.stored.item.id, !e.stored.read) } },
+                                                    MenuChoice(if (e.stored.fav) "Remove from favorites" else "Add to favorites") { scope.launch { model.setFavorite(e.feed.url, e.stored.item.id, !e.stored.fav) } },
+                                                    MenuChoice(if (key in picked) "Deselect" else "Select") { picked = if (key in picked) picked - key else picked + key },
+                                                )) {
                                                 ItemCard(
                                                     shape, e, selected = key == selected, picked = key in picked, selecting = picked.isNotEmpty(),
                                                     onFav = { scope.launch { model.setFavorite(e.feed.url, e.stored.item.id, !e.stored.fav) } },
@@ -289,6 +294,7 @@ fun FeedsScreen(
                                                         onSelect(key)
                                                         scope.launch { model.markRead(e.feed.url, e.stored.item.id) }
                                                     }
+                                                }
                                                 }
                                             }
                                         }
@@ -476,7 +482,7 @@ private fun SourceRow(label: String, unread: Int, selected: Boolean, bold: Boole
 @Composable
 private fun FeedRow(model: AppModel, f: Feed, source: String, menuFor: String?, setMenu: (String?) -> Unit, onPick: (String) -> Unit, rename: (Feed) -> Unit, move: (Feed) -> Unit, scope: kotlinx.coroutines.CoroutineScope) {
     Row(
-        Modifier.fillMaxWidth().background(if (source == "feed:${f.url}") MaterialTheme.colorScheme.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent).padding(start = 40.dp, end = 12.dp),
+        Modifier.fillMaxWidth().onSecondaryClick { setMenu(f.url) }.background(if (source == "feed:${f.url}") MaterialTheme.colorScheme.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent).padding(start = 40.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
