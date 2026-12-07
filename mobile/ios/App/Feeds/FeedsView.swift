@@ -95,7 +95,7 @@ struct FeedsView: View {
                 }
             }
             .navigationTitle("Feeds")
-            .refreshable { await feeds.refresh() }
+            .pullDownToSearch()
             .toolbar {
                 SyncToolbar(sync: sync)
                 if !feeds.feeds.isEmpty {

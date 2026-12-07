@@ -51,13 +51,7 @@ struct RootView: View {
             // renewals and purchases that wait are heard from the start on
             .task { pass.start() }
             // what the menu bar and the keyboard shortcuts ask of this window
-            .focusedSceneValue(\.windowActions, WindowActions(
-                goTo: { router.tab = $0 },
-                newNote: { router.tab = "notes"; router.noteRequest += 1 },
-                sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
-                find: { router.tab = "library"; router.findRequest += 1 },
-                settings: { router.tab = "today"; router.settingsRequest += 1 },
-                palette: { router.palette = true }))
+            .focusedSceneValue(\.windowActions, actions)
             // a web address dropped on the window is saved like one that was shared
             .dropDestination(for: URL.self) { urls, _ in saveDropped(urls) }
             .dropDestination(for: String.self) { texts, _ in saveDropped(texts.compactMap { SharedLinks.link(in: $0) }) }
@@ -116,12 +110,7 @@ struct RootView: View {
                 if let link = DeepLink(url) { router.open(link) }
             }
             .sheet(isPresented: $router.palette) {
-                CommandPalette(actions: WindowActions(
-                    goTo: { router.tab = $0 },
-                    newNote: { router.tab = "notes"; router.noteRequest += 1 },
-                    sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
-                    find: { router.tab = "library"; router.findRequest += 1 },
-                    settings: { router.tab = "today"; router.settingsRequest += 1 }))
+                CommandPalette(actions: actions)
                 .environment(library).environment(feeds).environment(sync).environment(router)
             }
             .sheet(item: $router.incomingBook) { OpenBookView(book: $0).environment(sync) }
@@ -252,6 +241,17 @@ struct RootView: View {
         }
     }
 
+    /// What the menu bar, the keyboard and ⌘K (or the Search tab) ask of this window.
+    private var actions: WindowActions {
+        WindowActions(
+            goTo: { router.tab = $0 },
+            newNote: { router.tab = "notes"; router.noteRequest += 1 },
+            sync: { Task { await sync.fetch() }; Task { await feeds.refresh(ifOlderThan: 0) } },
+            find: { router.tab = "library"; router.findRequest += 1 },
+            settings: { router.tab = "today"; router.settingsRequest += 1 },
+            palette: { router.palette = true })
+    }
+
     @ViewBuilder
     private var tabs: some View {
         #if DEBUG
@@ -272,6 +272,12 @@ struct RootView: View {
                 Tab("Feeds", systemImage: "dot.radiowaves.up.forward", value: "feeds") { FeedsView() }
                 Tab("Library", systemImage: "books.vertical", value: "library") { LibraryView() }
                 Tab("Notes", systemImage: "note.text", value: "notes") { NotesView() }
+                // a phone: what ⌘K finds and does, as a tab of its own at the thumb (beside the others from iOS 26 on)
+                if width == .compact {
+                    Tab("Search", systemImage: "magnifyingglass", value: "search", role: .search) {
+                        CommandPalette(actions: actions, asTab: true)
+                    }
+                }
             }
             .tabViewStyle(.sidebarAdaptable)
         } else {

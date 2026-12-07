@@ -66,6 +66,7 @@ struct NotesView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            .pullDownToSearch()
             // the last book is gone: so is its view
             .onChange(of: offered.contains(.books)) { _, books in if !books && filter == .books { filter = .all } }
             .navigationTitle("Notes")

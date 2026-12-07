@@ -9,6 +9,8 @@ struct CommandPalette: View {
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
     let actions: WindowActions
+    /// The phone's Search tab: no sheet to close, and the field is focused each time the tab is chosen.
+    var asTab = false
     @State private var query = ""
     @State private var chosen = 0
     @FocusState private var typing: Bool
@@ -68,6 +70,7 @@ struct CommandPalette: View {
                     proxy.scrollTo(shown[now].id)
                 }
             }
+            if !asTab {
             Divider()
             HStack(spacing: 18) {
                 Text("↵ Run")
@@ -77,11 +80,11 @@ struct CommandPalette: View {
             }
             .font(.footnote).foregroundStyle(.secondary)
             .padding(.horizontal, 20).padding(.vertical, 10)
+            }
         }
         .onChange(of: query) { _, _ in chosen = 0 }
         .onAppear { typing = true }
-        .presentationDetents([.large])
-        .frame(minWidth: 520, idealWidth: 640, minHeight: 420, idealHeight: 560)
+        .modifier(PaletteFrame(asTab: asTab))
     }
 
     private func row(_ entry: Entry, selected: Bool) -> some View {
@@ -115,6 +118,13 @@ struct CommandPalette: View {
     private func run(_ shown: [Entry]) {
         guard shown.indices.contains(chosen) else { return }
         let entry = shown[chosen]
+        if asTab {
+            // the tab stays as it was found: empty for the next search
+            query = ""
+            typing = false
+            entry.run()
+            return
+        }
         dismiss()
         // after the palette has gone, so that a sheet it opens is not refused
         Task { try? await Task.sleep(for: .milliseconds(250)); entry.run() }
@@ -227,6 +237,20 @@ struct CommandPalette: View {
             Entry(id: "settings-\(page)", group: .settings, title: title, detail: String(localized: "Settings"), icon: icon, words: words) {
                 router.settingsPage = page; actions.settings()
             }
+        }
+    }
+}
+
+/// A sheet on iPad and Mac (⌘K); the whole tab on a phone, below its status bar.
+private struct PaletteFrame: ViewModifier {
+    let asTab: Bool
+    func body(content: Content) -> some View {
+        if asTab {
+            content.background(Color(.systemBackground))
+        } else {
+            content
+                .presentationDetents([.large])
+                .frame(minWidth: 520, idealWidth: 640, minHeight: 420, idealHeight: 560)
         }
     }
 }

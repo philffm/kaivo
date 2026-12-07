@@ -42,7 +42,7 @@ struct TodayView: View {
             }
             .navigationTitle("Today")
             .routes()
-            .refreshable { await feeds.refresh() }
+            .pullDownToSearch()
             .toolbar {
                 SyncToolbar(sync: sync)
                 ToolbarItemGroup(placement: .topBarTrailing) {
