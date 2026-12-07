@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct LibraryView: View {
     fileprivate enum Filter: String, CaseIterable, Identifiable {
@@ -26,6 +27,7 @@ struct LibraryView: View {
     @State private var deleting: Article?
     /// The search field is open (⌘F asks for it).
     @State private var searching = false
+    @State private var importing = false
     @Environment(Router.self) private var router
     @Environment(SyncModel.self) private var sync
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -192,7 +194,16 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("Library")
-            .toolbar { SyncToolbar(sync: sync) }
+            .toolbar {
+                SyncToolbar(sync: sync)
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { importing = true } label: { Label("Import a file…", systemImage: "square.and.arrow.down") }
+                }
+            }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [UTType("org.idpf.epub-container") ?? .data]) { result in
+                guard case .success(let url) = result, let copy = IncomingBook.borrow(url) else { return }
+                router.incomingBook = IncomingBook(file: copy)
+            }
             .searchable(text: $search, isPresented: $searching, prompt: "Words, topics, sources")
             .task(id: router.findRequest) {
                 guard router.findRequest != router.findHandled else { return }

@@ -54,6 +54,11 @@ struct BookReader: View {
                     }
                     .toolbar(page.chrome ? .visible : .hidden, for: .navigationBar)
             }
+            .alert("Highlights in books need “Write back”", isPresented: $page.explainWriteBack) {
+                Button("OK") {}
+            } message: {
+                Text("A highlight in a book is saved in your library. Switch on “Write back” in Settings, Sync, Library folder. Books you opened from another app cannot be highlighted yet.")
+            }
             .statusBarHidden(!page.chrome)
             .animation(.easeInOut(duration: 0.2), value: page.chrome)
             .preferredColorScheme(stored.look.ground.scheme)
@@ -98,6 +103,8 @@ final class BookPage {
     @ObservationIgnored private(set) var room: [String: Double] = [:]
     @ObservationIgnored private var width: CGFloat = 0
     var ready = false
+    /// "Highlight" was chosen where marks stay out of the library: the reader says why.
+    var explainWriteBack = false
     /// Highlights can be written into the library the book lies in.
     @ObservationIgnored var writes = false
     var chrome = true
@@ -137,10 +144,16 @@ private final class BookWebView: WKWebView {
 
     override func buildMenu(with builder: any UIMenuBuilder) {
         super.buildMenu(with: builder)
-        guard builder.system == .context, page?.writes == true else { return }
+        guard builder.system == .context, let page else { return }
+        // also where this device only reads the library: the choice then says what to switch on
         let highlight = UIAction(title: String(localized: "Highlight"), image: UIImage(systemName: "highlighter")) { [weak page] _ in
-            page?.run("kaivoBook.highlight()")
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            guard let page else { return }
+            if page.writes {
+                page.run("kaivoBook.highlight()")
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            } else {
+                page.explainWriteBack = true
+            }
         }
         builder.insertChild(UIMenu(options: .displayInline, children: [highlight]), atStartOfMenu: .root)
     }

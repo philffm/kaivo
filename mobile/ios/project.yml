@@ -83,6 +83,13 @@ targets:
         NSUserActivityTypes: [eu.byphil.kaivo.reading]
         KaivoExtensionBundleId: $(KAIVO_BUNDLE_ID).extension
         KaivoAppGroup: $(KAIVO_APP_GROUP)
+        # EPUBs from Files, Mail or another app's share sheet open in Kaivo
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: EPUB
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.idpf.epub-container]
+        LSSupportsOpeningDocumentsInPlace: false
         CFBundleURLTypes:
           - CFBundleURLName: $(KAIVO_BUNDLE_ID)
             CFBundleURLSchemes: [kaivo]

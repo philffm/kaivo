@@ -21,6 +21,8 @@ final class Router {
     var topicsEither = LaunchOptions.either
     var libraryPath: [Route] = LaunchOptions.startArticle.map { [.article($0)] } ?? []
     /// Asked for from the menu bar or the keyboard: each screen answers once (it may not be there yet when it is asked for).
+    /// An EPUB handed over by another app, waiting for the choice what to do with it.
+    var incomingBook: IncomingBook?
     var noteRequest = 0
     var noteHandled = 0
     var findRequest = 0
@@ -45,4 +47,9 @@ extension View {
     func routes() -> some View {
         navigationDestination(for: Route.self) { RouteView(route: $0) }
     }
+}
+
+struct IncomingBook: Identifiable, Equatable {
+    let id = UUID()
+    let file: URL
 }

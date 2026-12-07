@@ -35,6 +35,7 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var sync = sync
+        @Bindable var router = router
         return tabs
             .environment(\.tabsStay, width == .regular)
             .environment(library)
@@ -100,6 +101,12 @@ struct RootView: View {
                 #if DEBUG
                 if url.host() == "wake-preview" { WakeCenter.shared.playing = WakeRequest(mode: .briefing, noBadNews: false); return }
                 #endif
+                if url.isFileURL {
+                    // an EPUB from Files or another app: the choice comes first (the file is copied while the access lasts)
+                    guard url.pathExtension.lowercased() == "epub", let copy = IncomingBook.borrow(url) else { return }
+                    router.incomingBook = IncomingBook(file: copy)
+                    return
+                }
                 if url.scheme == "aish-library" {
                     sync.shown = true
                     Task { await sync.read(url.absoluteString) }
@@ -107,6 +114,7 @@ struct RootView: View {
                 }
                 if let link = DeepLink(url) { router.open(link) }
             }
+            .sheet(item: $router.incomingBook) { OpenBookView(book: $0).environment(sync) }
             .sheet(isPresented: $welcoming, onDismiss: { welcomed = true }) {
                 WelcomeView().environment(status).interactiveDismissDisabled()
             }
