@@ -14,6 +14,8 @@ struct NotesView: View {
     @State private var whole: Set<String> = []
     private static let shownOfASource = 5
     @FocusState private var writing: Bool
+    /// iPad and Mac: entries stand side by side as cards.
+    @Environment(\.horizontalSizeClass) private var width
 
 
     var body: some View {
@@ -38,7 +40,7 @@ struct NotesView: View {
                 } else {
                     ForEach(NoteItem.days(shown), id: \.day) { day in
                         Section {
-                            ForEach(day.items) { row($0) }
+                            cards(day.items)
                         } header: {
                             // "today" starts a line here
                             Text(verbatim: Self.heading(Dates.relativeDay(day.day))).textCase(nil)
@@ -112,7 +114,7 @@ struct NotesView: View {
                 .buttonStyle(.plain)
                 .accessibilityValue(open ? Text("Expanded") : Text("Collapsed"))
             if open {
-                ForEach(all ? source.items : Array(source.items.prefix(Self.shownOfASource))) { row($0, grouped: true) }
+                cards(all ? source.items : Array(source.items.prefix(Self.shownOfASource)), grouped: true)
                 if !all && source.items.count > Self.shownOfASource {
                     Button("Show \(source.items.count - Self.shownOfASource) more") { whole.insert(source.id) }
                 }
@@ -123,10 +125,37 @@ struct NotesView: View {
         }
     }
 
-    private func row(_ item: NoteItem, grouped: Bool = false) -> some View {
+    /// One row each on a phone; on a wide screen, as many columns of cards as fit.
+    @ViewBuilder private func cards(_ items: [NoteItem], grouped: Bool = false) -> some View {
+        if width == .regular {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 12, alignment: .top)], alignment: .leading, spacing: 12) {
+                ForEach(items) { item in
+                    actions(note(item, grouped: grouped)
+                        .padding(.horizontal, 16).padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 16, style: .continuous)), item)
+                }
+            }
+            .padding(.vertical, 4)
+            .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+        } else {
+            ForEach(items) { row($0, grouped: grouped) }
+        }
+    }
+
+    private func note(_ item: NoteItem, grouped: Bool) -> NoteRow {
         NoteRow(item: item,
                 open: item.article.flatMap { library.article($0) }.map { article in { router.notesPath.append(.article(article.id)) } },
                 keep: { library.keep(item); Haptic.done() }, dismiss: { library.delete(item); Haptic.light() }, grouped: grouped)
+    }
+
+    private func row(_ item: NoteItem, grouped: Bool = false) -> some View {
+        actions(note(item, grouped: grouped), item)
+    }
+
+    private func actions(_ content: some View, _ item: NoteItem) -> some View {
+        content
             .swipeActions {
                 if item.kind != .question {
                     Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item); Haptic.removed() }

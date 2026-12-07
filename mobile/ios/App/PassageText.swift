@@ -40,6 +40,10 @@ struct PassageText: UIViewRepresentable {
         // the text view keeps its own taps, for selecting words
         tap.cancelsTouchesInView = false
         view.addGestureRecognizer(tap)
+        // words selected with Apple Pencil are highlighted when the pencil lifts, without the menu
+        let pencil = PencilWatch { [weak coordinator = context.coordinator] down in coordinator?.pencil(down) }
+        pencil.delegate = context.coordinator
+        view.addGestureRecognizer(pencil)
         view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         return view
     }
@@ -99,6 +103,34 @@ struct PassageText: UIViewRepresentable {
         /// The highlight the menu is about, and where its words lie.
         private var asked: (id: Mark.ID, frame: CGRect)?
         init(_ parent: PassageText) { self.parent = parent }
+        weak var view: UITextView?
+        /// A selection is being made with Apple Pencil: it becomes a highlight once it stops changing.
+        private var byPencil = false
+        private var settle: DispatchWorkItem?
+
+        func pencil(_ down: Bool) {
+            if down { byPencil = true; settle?.cancel() } else { settleSoon(after: 0.15) }
+        }
+
+        func textViewDidChangeSelection(_ view: UITextView) {
+            self.view = view
+            if byPencil { settleSoon(after: 0.6) }
+        }
+
+        private func settleSoon(after seconds: Double) {
+            settle?.cancel()
+            let work = DispatchWorkItem { [weak self] in self?.highlightSelection() }
+            settle = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
+        }
+
+        private func highlightSelection() {
+            byPencil = false
+            guard let view, view.selectedRange.length > 0, parent.passage.wholeWords(view.selectedRange) != nil else { return }
+            parent.highlight(view.selectedRange)
+            view.selectedTextRange = nil
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        }
 
         @objc func tapped(_ tap: UITapGestureRecognizer) {
             guard let view = tap.view as? UITextView, view.selectedRange.length == 0 else { return }
@@ -166,4 +198,20 @@ struct PassageText: UIViewRepresentable {
             return UIMenu(children: own + suggestedActions)
         }
     }
+}
+
+/// Watches Apple Pencil touches without taking them: the text view still selects with them.
+final class PencilWatch: UIGestureRecognizer {
+    private let touched: (Bool) -> Void
+    init(_ touched: @escaping (Bool) -> Void) {
+        self.touched = touched
+        super.init(target: nil, action: nil)
+        allowedTouchTypes = [NSNumber(value: UITouch.TouchType.pencil.rawValue)]
+        cancelsTouchesInView = false
+        delaysTouchesBegan = false
+        delaysTouchesEnded = false
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { touched(true) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { touched(false); state = .failed }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { touched(false); state = .failed }
 }

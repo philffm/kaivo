@@ -21,6 +21,16 @@ try {
     const highlights = { forPage: async () => marks.highlights, apply: (ops) => ask({ what: 'mark', ops }) };
     const book = await openBookReader(card, async () => (await fetch('book.epub')).blob(), { storage, highlights, sizes, host, readOnly: !marks.writes, tell: () => {}, onClose: () => ask({ what: 'close' }) });
     window.kaivoBook = { ...book, room: (f) => { room(f); book.look(); } };
+    // words selected with Apple Pencil are highlighted when the pencil lifts, without the menu
+    if (marks.writes) {
+        let pen = false, settle = 0;
+        const done = (wait) => { clearTimeout(settle); settle = setTimeout(() => { pen = false; if (!(window.getSelection()?.isCollapsed ?? true)) book.highlight(); }, wait); };
+        const isPen = (e) => e.pointerType === 'pen' || [...(e.changedTouches || [])].some((t) => t.touchType === 'stylus');
+        document.addEventListener('pointerdown', (e) => { pen = e.pointerType === 'pen'; clearTimeout(settle); }, true);
+        document.addEventListener('touchstart', (e) => { if (isPen(e)) { pen = true; clearTimeout(settle); } }, true);
+        for (const lift of ['pointerup', 'pointercancel', 'touchend']) document.addEventListener(lift, (e) => { if (isPen(e)) done(150); }, true);
+        document.addEventListener('selectionchange', () => { if (pen) done(600); });
+    }
     ask({ what: 'ready' });
 } catch (e) {
     console.error(e);
