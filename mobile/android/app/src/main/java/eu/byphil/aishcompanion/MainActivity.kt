@@ -110,8 +110,10 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 Surface(Modifier.fillMaxSize()) {
-                    App(model, onScan = { onResult -> scan(onResult) }, onReady = { Guard.end(this, "start") },
-                        startUrl = "", startSummarize = false)
+                    ProvideHinge(this) {
+                        App(model, onScan = { onResult -> scan(onResult) }, onReady = { Guard.end(this, "start") },
+                            startUrl = "", startSummarize = false)
+                    }
                 }
             }
         }

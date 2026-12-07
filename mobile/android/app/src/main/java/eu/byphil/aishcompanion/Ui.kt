@@ -44,6 +44,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
@@ -94,7 +97,27 @@ fun ListDetail(hasSelection: Boolean, onBackToList: () -> Unit, list: @Composabl
         // The list pane animates in only right after a fold/unfold (seenWide == false), never at start-up or when the user asked for less motion.
         val listIn = remember { androidx.compose.animation.core.MutableTransitionState(seenWide != false || reduceMotion) }
         androidx.compose.runtime.SideEffect { listIn.targetState = true }
-        Row(Modifier.fillMaxSize()) {
+        // a foldable: the panes meet at the hinge, never across it
+        val hinge = LocalHinge.current
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        var origin by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+        val placed = Modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() }
+        if (hinge != null && !hinge.vertical && hinge.halfOpen && hasSelection && !focused) {
+            // tabletop: the open item stands in the upper half, the list lies in the lower one
+            val upper = with(density) { (hinge.top - origin.y).toDp() }
+            if (upper >= 200.dp) {
+                Column(placed) {
+                    Box(Modifier.fillMaxWidth().height(upper)) { detail() }
+                    Spacer(Modifier.height(with(density) { (hinge.bottom - hinge.top).toDp() }))
+                    Box(Modifier.fillMaxWidth().weight(1f)) { list() }
+                }
+                return
+            }
+        }
+        // book posture: the list ends at the hinge, the item starts after it
+        val atHinge = hinge?.takeIf { it.vertical }?.let { with(density) { (it.left - origin.x).toDp() } }?.takeIf { it in 260.dp..720.dp }
+        val gap = hinge?.takeIf { atHinge != null }?.let { with(density) { (it.right - it.left).toDp() } } ?: 0.dp
+        Row(placed) {
             if (!focused) {
                 androidx.compose.animation.AnimatedVisibility(
                     visibleState = listIn,
@@ -103,8 +126,9 @@ fun ListDetail(hasSelection: Boolean, onBackToList: () -> Unit, list: @Composabl
                     exit = androidx.compose.animation.ExitTransition.None,
                 ) {
                     Row(Modifier.fillMaxHeight()) {
-                        Box(Modifier.width(if (widthClass() == WidthClass.Expanded) 400.dp else 340.dp).fillMaxHeight()) { list() }
-                        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        Box(Modifier.width(atHinge ?: if (widthClass() == WidthClass.Expanded) 400.dp else 340.dp).fillMaxHeight()) { list() }
+                        if (atHinge != null && gap > 0.dp) Spacer(Modifier.width(gap))
+                        else VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
                 }
             }
