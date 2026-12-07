@@ -261,7 +261,6 @@ struct ManageFeedsView: View {
     @State private var picked = Set<String>()
     @State private var editing = EditMode.inactive
     @State private var tagging = false
-    @State private var newTag = ""
     @State private var importing = false
     @State private var report: String?
     @State private var deleting = false
@@ -321,10 +320,15 @@ struct ManageFeedsView: View {
                     }
                 }
             }
-            .alert("Add a tag", isPresented: $tagging) {
-                TextField("Tag", text: $newTag)
-                Button("Add") { feeds.tag(picked, add: [newTag]); newTag = ""; picked = [] }
-                Button("Cancel", role: .cancel) { newTag = "" }
+            .sheet(isPresented: $tagging) {
+                let chosen = feeds.feeds.filter { picked.contains($0.url) }
+                TagChecklist(title: "Tag \(chosen.count) feeds", known: feeds.tagCounts,
+                             have: Dictionary(chosen.flatMap(\.tags).map { ($0.lowercased(), 1) }, uniquingKeysWith: +),
+                             total: chosen.count) { add, remove in
+                    feeds.tag(picked, add: add, remove: remove)
+                    picked = []
+                    editing = .inactive
+                }
             }
             .confirmationDialog("Remove \(picked.count) feeds?", isPresented: $deleting, titleVisibility: .visible) {
                 Button("Remove", role: .destructive) { feeds.remove(picked); picked = [] }
@@ -401,7 +405,7 @@ struct FeedDetailView: View {
     @Environment(FeedsModel.self) private var feeds
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
-    @State private var tags = ""
+    @State private var tags: [String] = []
     @State private var loaded = false
 
     private var feed: Feed? { feeds.feeds.first { $0.url == url } }
@@ -410,8 +414,11 @@ struct FeedDetailView: View {
         Form {
             Section("Feed") {
                 TextField("Name", text: $title)
-                TextField("Tags, separated by commas", text: $tags).textInputAutocapitalization(.never).autocorrectionDisabled()
                 LabeledContent("Address") { Text(verbatim: url).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled) }
+            }
+            Section("Tags") {
+                TagEditor(tags: $tags, known: feeds.tagCounts, prompt: "Add a tag")
+                    .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
             }
             Section {
                 Toggle("Mute on this device", isOn: Binding(get: { feeds.muted.contains(url) }, set: { feeds.setMuted([url], $0) }))
@@ -429,9 +436,9 @@ struct FeedDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard !loaded, let feed else { return }
-            title = feed.title; tags = feed.tags.joined(separator: ", "); loaded = true
+            title = feed.title; tags = feed.tags; loaded = true
         }
-        .onDisappear { if loaded, feed != nil { feeds.update(url, title: title.trimmingCharacters(in: .whitespacesAndNewlines), tags: tags.split(separator: ",").map(String.init)) } }
+        .onDisappear { if loaded, feed != nil { feeds.update(url, title: title.trimmingCharacters(in: .whitespacesAndNewlines), tags: tags) } }
     }
 }
 

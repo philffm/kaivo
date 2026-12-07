@@ -92,6 +92,13 @@ final class FeedsModel {
 
     /// The categories of the feeds that are subscribed to: their tags, each once, in the order of the alphabet (as the
     /// extension lists them).
+    /// The tags of your feeds, each spelling once, most used first.
+    var tagCounts: [TopicBubbles.Topic] {
+        var counts: [String: (name: String, count: Int)] = [:]
+        for feed in feeds { for tag in feed.tags { counts[tag.lowercased(), default: (tag, 0)].count += 1 } }
+        return counts.values.sorted { ($1.count, $0.name) < ($0.count, $1.name) }.map { TopicBubbles.Topic(name: $0.name, count: $0.count) }
+    }
+
     var categories: [String] {
         var seen: [String: String] = [:]
         for feed in feeds { for tag in feed.tags where seen[tag.lowercased()] == nil { seen[tag.lowercased()] = tag } }
@@ -207,7 +214,9 @@ final class FeedsModel {
         let gone = Set(remove.map { $0.lowercased() })
         for url in urls {
             guard let feed = all.first(where: { $0.url == url && !$0.removed }) else { continue }
-            update(url, title: feed.title, tags: feed.tags.filter { !gone.contains($0.lowercased()) } + add)
+            let kept = feed.tags.filter { !gone.contains($0.lowercased()) }
+            // a feed that has the tag already keeps its one
+            update(url, title: feed.title, tags: kept + add.filter { new in !kept.contains { $0.caseInsensitiveCompare(new) == .orderedSame } })
         }
     }
 

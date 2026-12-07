@@ -12,7 +12,7 @@ struct ReaderView: View {
     @State private var commenting: NoteItem?
     @State private var showServer = false
     @State private var editingTopics = false
-    @State private var topicsText = ""
+    @State private var topicsDraft: [String] = []
     @State private var menu = LaunchOptions.showMenu != nil
     /// A question is being written in the article: the button would lie on its arrow.
     @State private var writing = false
@@ -82,19 +82,32 @@ struct ReaderView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: "\(article.host) · \(article.duration)").font(.footnote).foregroundStyle(.secondary)
                 Text(article.title).readerText(look, title: true).accessibilityAddTraits(.isHeader)
-                ArticleTags(tags: article.tags, pick: { tag in
-                    // back to the library, narrowed down to the topic: the net opens there
-                    router.chosenTopics = [tag]
-                    router.libraryPath = []
-                    router.tab = "library"
-                }, edit: {
-                    topicsText = article.tags.joined(separator: ", ")
-                    editingTopics = true
-                })
-                .alert("Edit topics", isPresented: $editingTopics) {
-                    TextField("Topics, separated by commas", text: $topicsText)
-                    Button("Save") { library.setTopics(article.id, topicsText) }
-                    Button("Cancel", role: .cancel) {}
+                if editingTopics {
+                    // the topics change where they stand: chips to take away, a field that completes from those in use
+                    VStack(alignment: .leading, spacing: 10) {
+                        TagEditor(tags: $topicsDraft, known: library.topics)
+                        HStack {
+                            Button("Cancel") { withAnimation(.snappy) { editingTopics = false } }.foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Done") {
+                                library.setTopics(article.id, topicsDraft.joined(separator: ", "))
+                                withAnimation(.snappy) { editingTopics = false }
+                            }
+                            .fontWeight(.semibold)
+                            .accessibilityIdentifier("topics-done")
+                        }
+                        .buttonStyle(.borderless)
+                    }
+                } else {
+                    ArticleTags(tags: article.tags, pick: { tag in
+                        // back to the library, narrowed down to the topic: the net opens there
+                        router.chosenTopics = [tag]
+                        router.libraryPath = []
+                        router.tab = "library"
+                    }, edit: {
+                        topicsDraft = article.tags
+                        withAnimation(.snappy) { editingTopics = true }
+                    })
                 }
                 if paper { PaperHead(paper: article.paper, link: article.link) }
                 if let recommendation = article.recommendation { RecommendationCard(recommendation: recommendation) }

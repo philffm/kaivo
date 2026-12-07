@@ -52,7 +52,7 @@ struct ArticleTags: View {
 }
 
 /// Rows of chips that wrap where the line ends.
-private struct ChipFlow: Layout {
+struct ChipFlow: Layout {
     var spacing: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
