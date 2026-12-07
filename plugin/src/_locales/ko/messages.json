@@ -8581,5 +8581,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "모든 기기의 라이브러리에서 이 책이 삭제됩니다."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "다음 동기화 후에 자세한 내용이 표시됩니다."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "무엇이 잘못됐는지 보기"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "이 파일들은 다음 동기화 때 다시 시도됩니다."
+  },
+  "f_and_more_c82d": {
+    "message": "… 외 {n}개"
   }
 }

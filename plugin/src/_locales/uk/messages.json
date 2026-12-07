@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Книгу буде вилучено з бібліотеки на всіх ваших пристроях."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Подробиці з’являться після наступної синхронізації."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Показати, що пішло не так"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Ці файли буде повторено під час наступної синхронізації."
+  },
+  "f_and_more_c82d": {
+    "message": "… і ще {n}"
   }
 }

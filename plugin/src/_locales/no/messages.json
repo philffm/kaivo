@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Boken fjernes fra biblioteket ditt på alle enhetene dine."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Detaljer vises etter neste synkronisering."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Vis hva som gikk galt"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Disse filene prøves igjen ved neste synkronisering."
+  },
+  "f_and_more_c82d": {
+    "message": "… og {n} til"
   }
 }

@@ -503,6 +503,22 @@ function openForm(id, folder, { fix = '' } = {}) {
     });
 }
 
+/** "{n} files had problems": which ones and why, folded away under the status. They are tried again with the next run. */
+function problemsNode(st) {
+    const d = el('details', 'sync-fold sync-problems-fold');
+    const sum = document.createElement('summary');
+    const t = el('span', 'sync-fold-text');
+    t.append(el('span', 'sync-fold-title', T('Show what went wrong')));
+    t.append(el('span', 'sync-fold-sub', T('These files are tried again with the next sync.')));
+    sum.append(t);
+    const list = el('ul', 'sync-problems');
+    const problems = st.problems || (st.firstError ? [st.firstError] : []);
+    for (const p of problems) list.append(el('li', '', p));
+    if (st.errors > problems.length) list.append(el('li', 'sync-problems-more', problems.length ? T('… and {n} more', { n: st.errors - problems.length }) : T('Details show after the next sync.')));
+    d.append(sum, list);
+    return d;
+}
+
 function heroNode(place, st, count) {
     const hero = el('section', 'mcp-card mcp-hero'); hero.id = 'syncHero';
     const run = runningOf(st);
@@ -523,6 +539,7 @@ function heroNode(place, st, count) {
     if (st && st.viewer === 'customized') hero.append(hint(T('Your own index.html is in this folder, so the viewer was not replaced.')));
     if (st && st.viewer === 'blocked') hero.append(hint(T('An index.html that is not ours is already in this folder, so the viewer was not written. Use another folder.')));
     if (st && st.stale && st.ok) hero.append(hint(T('This device was away for a long time. Only what changed since was sent, and nothing was deleted.')));
+    if (st && st.ok && st.errors && !run) hero.append(problemsNode(st));
     const a = el('div', 'mcp-actions');
     const paused = place.enabled === false;
     const pub = button(run ? (place.mode === 'encrypted' ? T('Syncing…') : T('Publishing…')) : place.mode === 'encrypted' ? (place.direction === 'push' ? T('Back up now') : T('Sync now')) : T('Publish now'), 'button-primary btn-sm', async () => { pub.disabled = true; pub.textContent = place.mode === 'encrypted' ? T('Syncing…') : T('Publishing…'); await sendToWorker({ action: 'syncNow', placeId: place.id }); refreshHero(); });

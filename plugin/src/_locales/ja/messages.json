@@ -8599,5 +8599,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "この本は、すべてのデバイスのライブラリから削除されます。"
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "詳細は次の同期後に表示されます。"
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "何が問題だったかを表示"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "これらのファイルは次の同期で再試行されます。"
+  },
+  "f_and_more_c82d": {
+    "message": "… ほか {n} 件"
   }
 }

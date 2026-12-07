@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Buku ini akan dihapus dari pustaka Anda di semua perangkat Anda."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Detail muncul setelah sinkronisasi berikutnya."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Tampilkan apa yang salah"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "File ini akan dicoba lagi pada sinkronisasi berikutnya."
+  },
+  "f_and_more_c82d": {
+    "message": "… dan {n} lainnya"
   }
 }

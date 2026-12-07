@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Het boek wordt op al je apparaten uit je bibliotheek verwijderd."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Details verschijnen na de volgende synchronisatie."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Toon wat er misging"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Deze bestanden worden bij de volgende synchronisatie opnieuw geprobeerd."
+  },
+  "f_and_more_c82d": {
+    "message": "… en nog {n}"
   }
 }

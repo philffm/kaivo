@@ -8599,5 +8599,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Книга будет удалена из библиотеки на всех ваших устройствах."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Подробности появятся после следующей синхронизации."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Показать, что пошло не так"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Эти файлы будут повторно отправлены при следующей синхронизации."
+  },
+  "f_and_more_c82d": {
+    "message": "… и ещё {n}"
   }
 }

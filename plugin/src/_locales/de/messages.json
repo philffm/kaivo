@@ -8680,5 +8680,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Das Buch wird auf all deinen Geräten aus deiner Bibliothek entfernt."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Details erscheinen nach dem nächsten Sync."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Zeigen, was schiefging"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Diese Dateien werden beim nächsten Sync erneut versucht."
+  },
+  "f_and_more_c82d": {
+    "message": "… und {n} weitere"
   }
 }

@@ -8599,5 +8599,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "यह किताब आपके सभी डिवाइस पर आपकी लाइब्रेरी से हटा दी जाएगी।"
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "अगले सिंक के बाद विवरण दिखेंगे।"
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "दिखाएँ कि क्या गड़बड़ हुई"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "इन फ़ाइलों को अगले सिंक में फिर से आज़माया जाएगा।"
+  },
+  "f_and_more_c82d": {
+    "message": "… और {n} अन्य"
   }
 }

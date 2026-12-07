@@ -6443,6 +6443,9 @@ circle.graph-read-dim, text.graph-read-dim, .graph-blob.graph-read-dim { opacity
 .sync-fold-title { font-weight: 600; color: var(--text-primary); }
 .sync-fold-sub { font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sync-fold[open] { padding-bottom: 8px; }
+.sync-problems { margin: 0 12px; padding-left: 18px; font-size: var(--fs-sm); color: var(--text-secondary); overflow-wrap: anywhere; }
+.sync-problems li + li { margin-top: 4px; }
+.sync-problems-more { list-style: none; margin-left: -18px; color: var(--text-muted); }
 .sync-fold[open] > :not(summary) { margin-left: 12px; margin-right: 12px; }
 .sync-review { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--sync-border); }
 .sync-review-title { margin: 0; font-size: var(--fs-base); font-weight: 600; letter-spacing: 0; }

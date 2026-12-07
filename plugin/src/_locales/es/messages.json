@@ -8599,5 +8599,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "El libro se quitará de tu biblioteca en todos tus dispositivos."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Los detalles aparecerán tras la próxima sincronización."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Mostrar qué falló"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Estos archivos se reintentarán en la próxima sincronización."
+  },
+  "f_and_more_c82d": {
+    "message": "… y {n} más"
   }
 }

@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "Kitap tüm cihazlarınızda kitaplığınızdan kaldırılır."
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "Ayrıntılar bir sonraki eşitlemeden sonra görünür."
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "Neyin ters gittiğini göster"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "Bu dosyalar bir sonraki eşitlemede yeniden denenecek."
+  },
+  "f_and_more_c82d": {
+    "message": "… ve {n} tane daha"
   }
 }

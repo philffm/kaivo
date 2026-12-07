@@ -8881,5 +8881,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "หนังสือจะถูกนำออกจากคลังของคุณบนอุปกรณ์ทุกเครื่อง"
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "รายละเอียดจะแสดงหลังการซิงค์ครั้งถัดไป"
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "แสดงสิ่งที่ผิดพลาด"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "ไฟล์เหล่านี้จะถูกลองใหม่ในการซิงค์ครั้งถัดไป"
+  },
+  "f_and_more_c82d": {
+    "message": "… และอีก {n} รายการ"
   }
 }

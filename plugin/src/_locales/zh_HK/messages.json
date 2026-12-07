@@ -8599,5 +8599,17 @@
   },
   "f_the_book_is_removed_from_you_abcd": {
     "message": "這本書會從你所有裝置上的書庫中移除。"
+  },
+  "f_details_show_after_the_next__e247": {
+    "message": "下次同步後會顯示詳細資料。"
+  },
+  "f_show_what_went_wrong_45b1": {
+    "message": "查看出了甚麼問題"
+  },
+  "f_these_files_are_tried_again__4cbe": {
+    "message": "這些檔案會在下次同步時重試。"
+  },
+  "f_and_more_c82d": {
+    "message": "… 另外 {n} 個"
   }
 }
