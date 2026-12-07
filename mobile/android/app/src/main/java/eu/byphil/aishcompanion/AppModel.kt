@@ -84,6 +84,8 @@ class AppModel(context: Context) {
     var openArticle by mutableStateOf("")
     /** What an app shortcut asked for (an action of [Shortcuts]), until it is done. */
     var asked by mutableStateOf("")
+    /** A shortcut pressed on a keyboard (Ctrl+K, Ctrl+1 …), handed from the activity to the screens; cleared once acted on. */
+    var keyAsk by mutableStateOf("")
     var briefingAsked by mutableStateOf(false)
 
     /** Wide screens: the open item is read full screen (list and navigation rail hidden). */

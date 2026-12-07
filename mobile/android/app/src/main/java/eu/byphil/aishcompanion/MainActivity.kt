@@ -22,6 +22,10 @@ import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.automirrored.outlined.Article
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -129,6 +133,38 @@ class MainActivity : ComponentActivity() {
 
     private var appModel: AppModel? = null
 
+    /** Ctrl (or the Meta key a Mac keyboard has in DeX) with a letter: the app's shortcuts, wherever the focus is. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        val model = appModel
+        if (model != null && event.action == android.view.KeyEvent.ACTION_DOWN && event.repeatCount == 0 && (event.isCtrlPressed || event.isMetaPressed) && !event.isAltPressed) {
+            Keys.KEYS[event.keyCode]?.let { model.keyAsk = it; return true }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    /** The list Meta+/ (or holding the search key) shows: what the keyboard can do here. */
+    override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>, menu: android.view.Menu?, deviceId: Int) {
+        val ctrl = android.view.KeyEvent.META_CTRL_ON
+        val items = Keys.SHORTCUTS.map { (label, key) -> android.view.KeyboardShortcutInfo(label, key, ctrl) }
+        data.add(android.view.KeyboardShortcutGroup("Kaivo", items))
+    }
+
+    private object Keys {
+        val KEYS = mapOf(
+            android.view.KeyEvent.KEYCODE_K to "palette", android.view.KeyEvent.KEYCODE_F to "palette",
+            android.view.KeyEvent.KEYCODE_N to "note", android.view.KeyEvent.KEYCODE_R to "sync",
+            android.view.KeyEvent.KEYCODE_COMMA to "settings",
+            android.view.KeyEvent.KEYCODE_1 to "tab:0", android.view.KeyEvent.KEYCODE_2 to "tab:1",
+            android.view.KeyEvent.KEYCODE_3 to "tab:2", android.view.KeyEvent.KEYCODE_4 to "tab:3",
+        )
+        val SHORTCUTS = listOf(
+            "Go to anything" to android.view.KeyEvent.KEYCODE_K, "New note" to android.view.KeyEvent.KEYCODE_N,
+            "Sync now" to android.view.KeyEvent.KEYCODE_R, "Settings" to android.view.KeyEvent.KEYCODE_COMMA,
+            "Today" to android.view.KeyEvent.KEYCODE_1, "Feeds" to android.view.KeyEvent.KEYCODE_2,
+            "Library" to android.view.KeyEvent.KEYCODE_3, "Notes" to android.view.KeyEvent.KEYCODE_4,
+        )
+    }
+
     /** Back in the app: the background worker may have stored new items, so show what is on the phone. */
     override fun onResume() {
         super.onResume()
@@ -210,6 +246,60 @@ private fun App(model: AppModel, onScan: ((String?) -> Unit) -> Unit, onReady: (
             else -> return@LaunchedEffect
         }
         model.asked = ""
+    }
+
+    // a keyboard (DeX, a Chromebook, a keyboard on a tablet): the shortcuts the activity hands over, and Ctrl+K
+    var palette by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val keyScope = androidx.compose.runtime.rememberCoroutineScope()
+    val syncNow = {
+        keyScope.launch {
+            if (model.library.isConnected()) model.syncLibrary().takeIf { it.isNotBlank() }?.let { model.message = it }
+            model.refreshAll(force = true)
+        }
+        Unit
+    }
+    androidx.compose.runtime.LaunchedEffect(model.keyAsk) {
+        val k = model.keyAsk
+        if (k.isEmpty()) return@LaunchedEffect
+        model.keyAsk = ""
+        when {
+            k == "palette" -> palette = true
+            k == "note" -> { webUrl = ""; tab = Tab.Notes.ordinal }
+            k == "sync" -> syncNow()
+            k == "settings" -> { webUrl = ""; openSettings("") }
+            k.startsWith("tab:") -> { webUrl = ""; tab = k.removePrefix("tab:").toInt() }
+        }
+    }
+    if (palette) {
+        val go = { t: Tab -> webUrl = ""; tab = t.ordinal }
+        val openArticle = { id: String -> webUrl = ""; articleSel = id; tab = Tab.Reading.ordinal }
+        val byPage = model.articleList.associate { ArticleIdentity.key(it.url) to it.id } - ""
+        val entries = buildList {
+            add(PaletteEntry("Actions", "New note", Icons.Outlined.Edit, shortcut = "Ctrl+N", words = "write") { go(Tab.Notes) })
+            add(PaletteEntry("Actions", "Sync now", Icons.Outlined.Sync, shortcut = "Ctrl+R", words = "refresh fetch library") { syncNow() })
+            add(PaletteEntry("Actions", "Settings", Icons.Outlined.Settings, shortcut = "Ctrl+,", words = "preferences") { webUrl = ""; openSettings("") })
+            Tab.entries.filter { it != Tab.Settings }.forEachIndexed { i, t ->
+                add(PaletteEntry("Go to", t.label, t.icon, shortcut = "Ctrl+${i + 1}") { go(t) })
+            }
+            model.articleList.forEach { a ->
+                add(PaletteEntry("Articles", a.title.ifBlank { a.url }, Icons.AutoMirrored.Outlined.Article, detail = a.site, words = a.tags.joinToString(" ")) { openArticle(a.id) })
+            }
+            model.noteStream.orEmpty().forEach { n ->
+                add(PaletteEntry("Highlights and notes", n.text, Icons.Outlined.Edit, detail = n.title, words = n.tags.joinToString(" ") + " " + n.comment) {
+                    byPage[ArticleIdentity.key(n.url)]?.let { openArticle(it) } ?: go(Tab.Notes)
+                })
+            }
+            model.feeds.forEach { f ->
+                add(PaletteEntry("Feeds", f.name, Icons.Outlined.RssFeed, detail = android.net.Uri.parse(f.url).host.orEmpty(), words = f.tags.joinToString(" ")) {
+                    feedSource = "feed:" + f.url; feedSel = ""; go(Tab.Feeds)
+                })
+            }
+            listOf("account" to "Account & Plan", "sync" to "Library sync", "ai" to "On-device AI", "feeds" to "Feed preferences",
+                "access" to "Accessibility", "storage" to "Storage", "backup" to "Backup & restore", "alarm" to "Morning alarm").forEach { (panel, title) ->
+                add(PaletteEntry("Settings", title, Icons.Outlined.Settings, detail = "Settings") { webUrl = ""; openSettings(panel) })
+            }
+        }
+        CommandPalette(entries, onDismiss = { palette = false })
     }
 
     if (webUrl.isNotEmpty()) {
