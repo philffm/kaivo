@@ -225,7 +225,7 @@ fun ReadingScreen(model: AppModel, selected: String, onSelect: (String) -> Unit,
                                     else if (chosen.size > 1 && !either) "No article here carries all of these topics. Choose Either, or go back a step."
                                     else "Switch the filter above to see the rest.",
                                 )
-                            } else PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { snackbar.showSnackbar(model.syncLibrary()) } }, modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            } else PullToSearch(onSearch = { model.keyAsk = "palette" }, modifier = Modifier.weight(1f).fillMaxWidth()) {
                                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     // the topics are the overview and stand first, as on the iPhone; the books follow, then the articles
                                     item(key = "topics") { TopicSection(base, shown, chosen, choose, either, join) }

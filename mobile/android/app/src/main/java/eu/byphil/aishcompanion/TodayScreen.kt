@@ -140,7 +140,7 @@ fun TodayScreen(
             })
         },
     ) { padding ->
-        PullToRefreshBox(isRefreshing = model.checking, onRefresh = { scope.launch { model.refreshAll(force = true); if (model.library.isConnected()) snackbar.showSnackbar(model.syncLibrary()) } }, modifier = Modifier.padding(padding).fillMaxSize()) {
+        PullToSearch(onSearch = { model.keyAsk = "palette" }, modifier = Modifier.padding(padding).fillMaxSize()) {
             val inside = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)
             // wide: what is new on one side, what you are in the middle of on the other
             if (wide) Row(Modifier.fillMaxSize()) {

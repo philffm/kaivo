@@ -225,7 +225,7 @@ fun FeedsScreen(
                 onBackToList = { onSelect("") },
                 focus = model.focusReading, onExitFocus = { model.focusReading = false },
                 list = {
-                    PullToRefreshBox(isRefreshing = model.refreshing, onRefresh = { scope.launch { model.refreshAll() } }, modifier = Modifier.fillMaxSize()) {
+                    PullToSearch(onSearch = { model.keyAsk = "palette" }, modifier = Modifier.fillMaxSize()) {
                         Column(Modifier.fillMaxSize()) {
                             if (model.rating) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp))
                             if (!searching && model.feeds.isNotEmpty() && !showOnboarding) {
