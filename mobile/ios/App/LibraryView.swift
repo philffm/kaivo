@@ -81,6 +81,12 @@ struct LibraryView: View {
             let scrubber = groups.count >= 4 && search.isEmpty
             return ScrollViewReader { proxy in
             List(selection: selection) {
+                // before anything is typed: what was begun and not finished. In the list, not as suggestions: those are
+                // drawn without a ground over the list on a Mac, and the two ran into each other
+                if searching && search.isEmpty {
+                    let begun = library.articles.filter { $0.progress > 0 && $0.progress < 1 }.prefix(5)
+                    if !begun.isEmpty { Section("Continue reading") { ForEach(Array(begun)) { row($0) } } }
+                }
                 if !library.articles.isEmpty {
                     Section {
                         Group {
@@ -216,19 +222,6 @@ struct LibraryView: View {
             .task { await sync.shelf.refresh() }
             .onChange(of: sync.fetching) { _, fetching in
                 if !fetching { Task { await sync.shelf.refresh() } }
-            }
-            .searchSuggestions {
-                // before anything is typed: what was begun and not finished
-                if search.isEmpty {
-                    ForEach(library.articles.filter { $0.progress > 0 && $0.progress < 1 }.prefix(5)) { article in
-                        Button { router.libraryPath = [.article(article.id)] } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                ArticleRow(article: article)
-                                ProgressView(value: article.progress).tint(KaivoTokens.accent)
-                            }
-                        }
-                    }
-                }
             }
             // the words of the articles are read beside the screen once the typing has paused
             .task(id: search) {
