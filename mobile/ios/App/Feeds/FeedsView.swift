@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct FeedsView: View {
     @Environment(FeedsModel.self) private var feeds
@@ -252,33 +253,185 @@ struct AddFeedView: View {
     }
 }
 
+/// Your feeds: filter, open one to change it, select several to tag, mute or remove them, OPML in and out.
 struct ManageFeedsView: View {
     @Environment(FeedsModel.self) private var feeds
     @Environment(\.dismiss) private var dismiss
+    @State private var filter: Filter = .all
+    @State private var picked = Set<String>()
+    @State private var editing = EditMode.inactive
+    @State private var tagging = false
+    @State private var newTag = ""
+    @State private var importing = false
+    @State private var report: String?
+    @State private var deleting = false
+
+    enum Filter: Hashable { case all, broken, tag(String) }
+
+    private var shown: [Feed] {
+        switch filter {
+        case .all: feeds.feeds
+        case .broken: feeds.feeds.filter { feeds.states[$0.url]?.failed == true }
+        case .tag(let tag): feeds.feeds.filter { $0.has(category: tag) }
+        }
+    }
+    private var broken: Int { feeds.feeds.filter { feeds.states[$0.url]?.failed == true }.count }
 
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(feeds.feeds) { feed in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: feed.name)
-                        if !feed.tags.isEmpty {
-                            Text(verbatim: feed.tags.joined(separator: " · ")).font(.footnote).foregroundStyle(KaivoTokens.accent)
-                        }
-                        if feeds.states[feed.url]?.failed == true {
-                            Label("Could not be loaded", systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.secondary)
-                        } else {
-                            Text(verbatim: feed.url).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
-                        }
+            List(selection: $picked) {
+                Section {
+                    ForEach(shown) { feed in
+                        row(feed)
+                            .tag(feed.url)
+                            .swipeActions(edge: .leading) {
+                                Button(feeds.muted.contains(feed.url) ? "Unmute" : "Mute", systemImage: feeds.muted.contains(feed.url) ? "bell" : "bell.slash") {
+                                    feeds.setMuted([feed.url], !feeds.muted.contains(feed.url))
+                                }.tint(.indigo)
+                            }
+                            .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { feeds.remove(feed.url) } }
                     }
-                    .swipeActions { Button("Delete", systemImage: "trash", role: .destructive) { feeds.remove(feed.url) } }
-                    .accessibilityElement(children: .combine)
+                } header: {
+                    Text("\(shown.count) feeds")
+                } footer: {
+                    Text("Swipe right to mute a feed on this device. Names and tags go to your library with the next sync.")
                 }
             }
+            .environment(\.editMode, $editing)
+            .safeAreaInset(edge: .top, spacing: 0) { filters }
             .navigationTitle("Your feeds")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() } }
+            .navigationDestination(for: String.self) { FeedDetailView(url: $0) }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { EditButton() }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button("Import OPML…", systemImage: "square.and.arrow.down") { importing = true }
+                        ShareLink(item: exported, preview: SharePreview("Kaivo feeds.opml")) { Label("Export OPML", systemImage: "square.and.arrow.up") }
+                    } label: { Label("More", systemImage: "ellipsis.circle") }
+                }
+                ToolbarItemGroup(placement: .bottomBar) {
+                    if editing.isEditing {
+                        Button("Tag…") { tagging = true }.disabled(picked.isEmpty)
+                        Spacer()
+                        Button("Mute") { feeds.setMuted(picked, true); picked = [] }.disabled(picked.isEmpty)
+                        Spacer()
+                        Button("Delete", role: .destructive) { deleting = true }.disabled(picked.isEmpty)
+                    }
+                }
+            }
+            .alert("Add a tag", isPresented: $tagging) {
+                TextField("Tag", text: $newTag)
+                Button("Add") { feeds.tag(picked, add: [newTag]); newTag = ""; picked = [] }
+                Button("Cancel", role: .cancel) { newTag = "" }
+            }
+            .confirmationDialog("Remove \(picked.count) feeds?", isPresented: $deleting, titleVisibility: .visible) {
+                Button("Remove", role: .destructive) { feeds.remove(picked); picked = [] }
+            }
+            .fileImporter(isPresented: $importing, allowedContentTypes: Self.opmlTypes) { result in
+                guard case .success(let url) = result else { return }
+                let opened = url.startAccessingSecurityScopedResource()
+                defer { if opened { url.stopAccessingSecurityScopedResource() } }
+                let items = (try? Data(contentsOf: url)).map(OPML.parse) ?? []
+                let added = feeds.importOPML(items)
+                report = items.isEmpty ? String(localized: "No feeds found in this file.") : String(localized: "\(added) new feeds, \(items.count - added) were there already.")
+            }
+            .alert(report ?? "", isPresented: Binding(get: { report != nil }, set: { if !$0 { report = nil } })) { Button("OK") {} }
         }
+    }
+
+    static let opmlTypes: [UTType] = [.xml, .plainText, UTType(filenameExtension: "opml", conformingTo: .xml)].compactMap { $0 }
+
+    /// The file to share: written when the menu is drawn, small enough for that.
+    private var exported: URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Kaivo feeds.opml")
+        try? OPML.export(feeds.feeds).write(to: url)
+        return url
+    }
+
+    private var filters: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(Text("All"), .all)
+                if broken > 0 { chip(Text("Broken · \(broken)"), .broken) }
+                ForEach(feeds.categories, id: \.self) { chip(Text(verbatim: $0), .tag($0)) }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 8)
+        }
+        .background(.bar)
+    }
+
+    private func chip(_ title: Text, _ value: Filter) -> some View {
+        Button { filter = value } label: {
+            title.font(.subheadline).padding(.horizontal, 12).padding(.vertical, 6)
+                .background(filter == value ? KaivoTokens.accent : Color(.secondarySystemFill), in: Capsule())
+                .foregroundStyle(filter == value ? Color.white : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(filter == value ? .isSelected : [])
+    }
+
+    @ViewBuilder private func row(_ feed: Feed) -> some View {
+        let unread = feeds.states[feed.url]?.items.filter { !$0.read }.count ?? 0
+        let content = VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text(verbatim: feed.name)
+                if feeds.muted.contains(feed.url) { Image(systemName: "bell.slash").font(.footnote).foregroundStyle(.secondary).accessibilityLabel("Muted") }
+                Spacer()
+                if unread > 0 { Text(verbatim: "\(unread)").font(.footnote).foregroundStyle(.secondary) }
+            }
+            if !feed.tags.isEmpty {
+                Text(verbatim: feed.tags.joined(separator: " · ")).font(.footnote).foregroundStyle(KaivoTokens.accent)
+            }
+            if feeds.states[feed.url]?.failed == true {
+                Label("Could not be loaded", systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.secondary)
+            } else {
+                Text(verbatim: feed.url).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        if editing.isEditing { content } else { NavigationLink(value: feed.url) { content } }
+    }
+}
+
+/// One feed: its name and tags, which go to the library, and what is kept on this device.
+struct FeedDetailView: View {
+    let url: String
+    @Environment(FeedsModel.self) private var feeds
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var tags = ""
+    @State private var loaded = false
+
+    private var feed: Feed? { feeds.feeds.first { $0.url == url } }
+
+    var body: some View {
+        Form {
+            Section("Feed") {
+                TextField("Name", text: $title)
+                TextField("Tags, separated by commas", text: $tags).textInputAutocapitalization(.never).autocorrectionDisabled()
+                LabeledContent("Address") { Text(verbatim: url).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled) }
+            }
+            Section {
+                Toggle("Mute on this device", isOn: Binding(get: { feeds.muted.contains(url) }, set: { feeds.setMuted([url], $0) }))
+            } footer: {
+                Text("A muted feed stays in your list but is not fetched and its articles are left out. This is not shared with your other devices.")
+            }
+            if feeds.states[url]?.failed == true {
+                Section { Label("Could not be loaded", systemImage: "exclamationmark.triangle") }
+            }
+            Section {
+                Button("Remove feed", role: .destructive) { feeds.remove(url); dismiss() }
+            }
+        }
+        .navigationTitle(feed?.name ?? "")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            guard !loaded, let feed else { return }
+            title = feed.title; tags = feed.tags.joined(separator: ", "); loaded = true
+        }
+        .onDisappear { if loaded, feed != nil { feeds.update(url, title: title.trimmingCharacters(in: .whitespacesAndNewlines), tags: tags.split(separator: ",").map(String.init)) } }
     }
 }
 

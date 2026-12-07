@@ -41,12 +41,15 @@ struct SuggestedFeed: Decodable, Identifiable, Hashable {
 final class FeedsModel {
     private static let listFile = "feeds.json"
     private static let stateFile = "feed-items.json"
+    private static let mutedFile = "feed-muted.json"
     private static let maxStored = 400
     private static let keep: TimeInterval = 14 * 24 * 3600
 
     private struct Vault: Codable { var v = 1; var feeds: [Feed] }
 
     private var all: [Feed] = [] { didSet { touched() } }
+    /// Feeds that stay in the list but whose items are left out; kept on this device only (the library has no field for it).
+    private(set) var muted: Set<String> = [] { didSet { touched() } }
     /// Told when a feed was added or removed here, so that the library can have it.
     @ObservationIgnored var changed: (() -> Void)?
     /// The list as the library takes it, removed feeds included; the made-up one of a debug start never leaves.
@@ -70,6 +73,7 @@ final class FeedsModel {
         #endif
         all = SharedStore.read(Vault.self, from: Self.listFile)?.feeds ?? []
         states = SharedStore.read([String: FeedState].self, from: Self.stateFile) ?? [:]
+        muted = Set(SharedStore.read([String].self, from: Self.mutedFile) ?? [])
     }
 
     var feeds: [Feed] { lists.feeds }
@@ -80,7 +84,7 @@ final class FeedsModel {
     private var lists: (feeds: [Feed], entries: [FeedEntry]) {
         if let made { return made }
         let feeds = all.filter { !$0.removed }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-        let entries = feeds.flatMap { feed in (states[feed.url]?.items ?? []).map { FeedEntry(feed: feed, stored: $0) } }
+        let entries = feeds.filter { !muted.contains($0.url) }.flatMap { feed in (states[feed.url]?.items ?? []).map { FeedEntry(feed: feed, stored: $0) } }
             .sorted { ($0.stored.item.published ?? .distantPast) > ($1.stored.item.published ?? .distantPast) }
         made = (feeds, entries)
         return (feeds, entries)
@@ -186,6 +190,67 @@ final class FeedsModel {
         changed?()
     }
 
+    /// A new name and new tags, which the library takes along (a tie goes to the newer time, as for every feed).
+    func update(_ url: String, title: String, tags: [String]) {
+        guard let i = all.firstIndex(where: { $0.url == url && !$0.removed }) else { return }
+        let clean = Self.cleaned(tags)
+        guard all[i].title != title || all[i].tags != clean else { return }
+        all[i].title = title
+        all[i].tags = clean
+        all[i].updatedAt = Self.now
+        save()
+        changed?()
+    }
+
+    /// Adds tags to, or takes them from, several feeds at once.
+    func tag(_ urls: Set<String>, add: [String] = [], remove: [String] = []) {
+        let gone = Set(remove.map { $0.lowercased() })
+        for url in urls {
+            guard let feed = all.first(where: { $0.url == url && !$0.removed }) else { continue }
+            update(url, title: feed.title, tags: feed.tags.filter { !gone.contains($0.lowercased()) } + add)
+        }
+    }
+
+    func setMuted(_ urls: Set<String>, _ on: Bool) {
+        if on { muted.formUnion(urls) } else { muted.subtract(urls) }
+        guard !samples else { return }
+        SharedStore.write(Array(muted).sorted(), to: Self.mutedFile)
+    }
+
+    func remove(_ urls: Set<String>) { for url in urls { remove(url) } }
+
+    /// Subscribes to what an OPML file lists, without asking each address first (a feed that fails shows as such and can
+    /// be fixed or removed). → how many are new
+    @discardableResult
+    func importOPML(_ items: [OPML.Item]) -> Int {
+        var added = 0
+        for item in items {
+            guard let url = FeedFetcher.normalize(item.url)?.absoluteString else { continue }
+            if let i = all.firstIndex(where: { $0.url == url }) {
+                guard all[i].removed else { continue }
+                all[i].removed = false
+            } else {
+                all.append(Feed(url: url, title: item.title, tags: [], updatedAt: Self.now))
+                added += 1
+            }
+            if let i = all.firstIndex(where: { $0.url == url }) {
+                all[i].title = item.title.isEmpty ? all[i].title : item.title
+                all[i].tags = Self.cleaned(item.tags)
+                all[i].updatedAt = Self.now
+            }
+        }
+        guard !items.isEmpty else { return 0 }
+        save()
+        changed?()
+        Task { await refresh() }
+        return added
+    }
+
+    static func cleaned(_ tags: [String]) -> [String] {
+        var seen = Set<String>()
+        return tags.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
+    }
+
     func remove(_ url: String) {
         guard let i = all.firstIndex(where: { $0.url == url }) else { return }
         all[i].removed = true
@@ -205,7 +270,7 @@ final class FeedsModel {
     /// Fetches every feed, four at a time. `ifOlderThan` skips feeds fetched recently.
     func refresh(ifOlderThan age: TimeInterval = 0) async {
         guard !samples, !refreshing else { return }
-        let due = feeds.filter { feed in states[feed.url]?.lastFetched.map { Date.now.timeIntervalSince($0) >= age } ?? true }
+        let due = feeds.filter { !muted.contains($0.url) }.filter { feed in states[feed.url]?.lastFetched.map { Date.now.timeIntervalSince($0) >= age } ?? true }
         guard !due.isEmpty else { return }
         refreshing = true
         defer { refreshing = false }

@@ -138,3 +138,45 @@ final class FeedTests: XCTestCase {
     }
 
 }
+
+final class OPMLTests: XCTestCase {
+    func testAFileOfAnotherReaderBecomesFeedsWithTags() {
+        let file = """
+        <?xml version="1.0"?><opml version="2.0"><head/><body>
+        <outline text="Science"><outline type="rss" text="Quanta &amp; Co" xmlUrl="https://quanta.example/feed"/>
+          <outline text="Deep"><outline type="rss" title="Aeon" xmlUrl="https://aeon.example/rss"/></outline></outline>
+        <outline type="rss" text="Plain" xmlUrl="https://plain.example/feed" category="a, b,A"/>
+        <outline text="Empty folder"/></body></opml>
+        """
+        let items = OPML.parse(Data(file.utf8))
+        XCTAssertEqual(items.map(\.url), ["https://quanta.example/feed", "https://aeon.example/rss", "https://plain.example/feed"])
+        XCTAssertEqual(items[0].title, "Quanta & Co")
+        XCTAssertEqual(items[0].tags, ["Science"])
+        XCTAssertEqual(items[1].tags, ["Science", "Deep"])
+        XCTAssertEqual(items[2].tags, ["a", "b"])
+    }
+
+    func testExportAndImportGiveTheSameFeeds() {
+        let feeds = [Feed(url: "https://a.example/feed?x=1&y=2", title: "A <b> \"q\"", tags: ["one", "two words"], updatedAt: 1),
+                     Feed(url: "https://b.example/rss", title: "", tags: [], updatedAt: 2),
+                     Feed(url: "https://gone.example/rss", title: "Gone", tags: [], updatedAt: 3, removed: true)]
+        let back = OPML.parse(OPML.export(feeds))
+        XCTAssertEqual(back.map(\.url), ["https://a.example/feed?x=1&y=2", "https://b.example/rss"])
+        XCTAssertEqual(back[0].title, "A <b> \"q\"")
+        XCTAssertEqual(back[0].tags, ["one", "two words"])
+        XCTAssertEqual(back[1].title, "b.example")
+    }
+
+    @MainActor func testManyFeedsCanBeTaggedAndMuted() {
+        let model = FeedsModel(samples: false)
+        let urls = ["https://t1.example/feed", "https://t2.example/feed"]
+        model.importOPML(urls.map { OPML.Item(url: $0, title: "T", tags: ["x"]) })
+        model.tag(Set(urls), add: ["new"], remove: ["X"])
+        XCTAssertEqual(model.feeds.first { $0.url == urls[0] }?.tags, ["new"])
+        model.setMuted([urls[0]], true)
+        XCTAssertTrue(model.muted.contains(urls[0]))
+        model.setMuted([urls[0]], false)
+        model.remove(Set(urls))
+        XCTAssertNil(model.feeds.first { $0.url == urls[0] })
+    }
+}
