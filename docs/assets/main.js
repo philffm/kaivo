@@ -149,6 +149,7 @@ function setBilling(period) {
     pl: ['Polski', 'Ta strona jest dostępna także po polsku: {l}.'], th: ['ไทย', 'หน้านี้มีให้บริการเป็นภาษา{l}ด้วย'],
     sv: ['Svenska', 'Den här sidan finns även på {l}.'], da: ['Dansk', 'Denne side findes også på {l}.'],
     no: ['Norsk', 'Denne siden er også tilgjengelig på {l}.'], fi: ['Suomi', 'Tämä sivu on saatavilla myös kielellä {l}.'],
+    fil: ['Filipino', 'Available din ang page na ito sa {l}.'],
     ar: ['العربية', 'هذه الصفحة متاحة أيضًا بـ{l}.']
   };
   var DISMISS_KEY = 'aish_lang_banner_dismissed';

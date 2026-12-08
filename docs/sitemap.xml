@@ -29,6 +29,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/ar/</loc>
@@ -46,7 +47,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/"/>
@@ -185,6 +186,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/mcp/</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
@@ -213,6 +221,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/mcp/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/mcp/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/mcp/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/</loc>
@@ -243,6 +252,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/zh-tw/</loc>
@@ -267,7 +277,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/mcp/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/mcp/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/mcp/"/>
@@ -421,7 +431,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/"/>
@@ -439,6 +449,13 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/mcp/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/mcp/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/mcp/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/fr/blog/</loc>
@@ -588,6 +605,14 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/e-reader/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/e-reader/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/e-reader/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/e-reader/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/local-ai/</loc>
@@ -618,6 +643,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/local-ai/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/local-ai/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/local-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/local-ai/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/rss-news/</loc>
@@ -648,6 +674,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/rss-news/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/rss-news/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/rss-news/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/rss-news/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/education/</loc>
@@ -666,7 +693,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/bildung/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/education/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/bildung/"/>
@@ -722,21 +749,21 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/e-reader/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/e-reader/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/e-reader/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/local-ai/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/local-ai/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/local-ai/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/rss-news/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/rss-news/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/rss-news/"/>
@@ -1001,6 +1028,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/privatliv.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/personvern.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/yksityisyys.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/privacy.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/pt/e-reader/</loc>
@@ -1178,6 +1206,27 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/rss-news/"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/e-reader/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/e-reader/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/e-reader/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/local-ai/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/local-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/local-ai/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/rss-news/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/rss-news/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/rss-news/"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/ar/privacy.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
@@ -1241,6 +1290,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/pdf-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/pdf-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/pdf-summarizer/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/pdf-summarizer/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/ru/privacy.html</loc>
@@ -1320,6 +1370,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/videos.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/videos.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/videos.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/bookmarklet.html</loc>
@@ -1327,6 +1378,13 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kaivo.byphil.eu/bookmarklet.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/bookmarklet.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/privacy.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/knowledge-graph/</loc>
@@ -1357,6 +1415,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/knowledge-graph/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/knowledge-graph/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/knowledge-graph/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/knowledge-graph/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/research-papers/</loc>
@@ -1387,6 +1446,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/research-papers/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/research-papers/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/research-papers/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/research-papers/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/tr/gizlilik.html</loc>
@@ -1418,7 +1478,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/pdf-summarizer/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/pdf-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/pdf-summarizer/"/>
@@ -1635,7 +1695,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/videos.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/videos.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/videos.html"/>
@@ -1649,14 +1709,14 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/knowledge-graph/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/knowledge-graph/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/knowledge-graph/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/research-papers/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/research-papers/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/research-papers/"/>
@@ -1709,6 +1769,13 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/yksityisyys.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/pdf-summarizer/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/pdf-summarizer/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/pdf-summarizer/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/fr/blog/videos.html</loc>
@@ -2089,6 +2156,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/youtube-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/youtube-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/youtube-summarizer/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/youtube-summarizer/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/zh/blog/videos.html</loc>
@@ -2110,6 +2178,27 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/research-papers/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/research-papers/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/videos.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/videos.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/knowledge-graph/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/knowledge-graph/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/knowledge-graph/"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/research-papers/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/research-papers/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/research-papers/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/ai-apps-mcp.html</loc>
@@ -2140,6 +2229,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/ai-apps-mcp.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/ai-apps-mcp.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/ai-apps-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/feeds-recap.html</loc>
@@ -2170,6 +2260,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/et-resume-i-stedet-for-40-feeds.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/en-oppsummering-i-stedet-for-40-feeder.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/yksi-yhteenveto-40-syotteen-sijaan.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/feeds-recap.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/obsidian-integration/</loc>
@@ -2200,6 +2291,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/obsidian-integration/"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/obsidian-integration/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/obsidian-integration/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/obsidian-integration/"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/zh-tw/pdf-summarizer/</loc>
@@ -2244,6 +2336,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/gemt-men-aldrig-last.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/lagret-men-aldri-lest.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/tallennettu-mutta-ei-koskaan-luettu.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/unread-saves.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/da/youtube-summarizer/</loc>
@@ -2254,7 +2347,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/youtube-summarizer/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/youtube-summarizer/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/youtube-summarizer/"/>
@@ -2428,6 +2521,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/youtube-summarizer/"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/youtube-summarizer/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/youtube-summarizer/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/youtube-summarizer/"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/fr/confidentialite.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
@@ -2471,14 +2571,14 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/ki-apps-mcp.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/ai-apps-mcp.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/ki-apps-mcp.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/obsidian-integration/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/obsidian-integration/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/obsidian-integration/"/>
@@ -2806,6 +2906,27 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://kaivo.byphil.eu/ar/blog/unread-saves.html"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/ai-apps-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/feeds-recap.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/feeds-recap.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/feeds-recap.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/obsidian-integration/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/obsidian-integration/"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/obsidian-integration/"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/hi/blog/unread-saves.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
@@ -2862,6 +2983,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/blog/unread-saves.html"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/unread-saves.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/unread-saves.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/unread-saves.html"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/blog/verify-ai-summary.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.7</priority>
@@ -2890,6 +3018,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/kontroller-et-ai-resume-ved-kilden.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/sjekk-et-ai-sammendrag-ved-kilden.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/tarkista-tekoalytiivistelma-lahteesta.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/verify-ai-summary.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/nl/privacy-en-gegevens.html</loc>
@@ -2948,6 +3077,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/egen-noegle-egen-model.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/egen-nokkel-egen-modell.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/oma-avain-oma-malli.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/bring-your-own-key.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/pocket-alternative.html</loc>
@@ -2978,6 +3108,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/pocket-alternative.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/pocket-alternative.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/pocket-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/pocket-alternative.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/zh-tw/blog/unread-saves.html</loc>
@@ -3113,6 +3244,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/fra-bookmarklet-til-2-0.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/fra-bookmarklet-til-2-0.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/kirjanmerkista-versioon-2-0.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/from-bookmarklet-to-2.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/da/blog/pocket-alternative.html</loc>
@@ -3123,7 +3255,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/pocket-alternative.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/pocket-alternative.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/pocket-alternative.html"/>
@@ -3148,6 +3280,13 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/pocket-alternative.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/pocket-alternative.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/verify-ai-summary.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/verify-ai-summary.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/verify-ai-summary.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/fr/blog/pocket-alternative.html</loc>
@@ -3360,6 +3499,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/byphil-cloud-eu-models.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/byphil-cloud-eu-models.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/byphil-cloud-eu-models.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/byphil-cloud-eu-models.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/highlighting-vs-asking.html</loc>
@@ -3390,6 +3530,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/marker-eller-spoerg.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/marker-eller-sporr.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/korosta-tai-kysy.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/highlighting-vs-asking.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/blog/on-device-architecture.html</loc>
@@ -3420,6 +3561,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/soegning-og-tags-uden-cloud.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/sok-og-tagger-uten-sky.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/haku-ja-tunnisteet-ilman-pilvea.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/on-device-architecture.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/da/blog/marker-eller-spoerg.html</loc>
@@ -3434,6 +3576,20 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/bring-your-own-key.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/oma-avain-oma-malli.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/bring-your-own-key.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/bring-your-own-key.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/bring-your-own-key.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/pocket-alternative.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/pocket-alternative.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/pocket-alternative.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/pl/blog/zaznaczac-czy-pytac.html</loc>
@@ -3507,7 +3663,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/markieren-oder-fragen.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/highlighting-vs-asking.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/markieren-oder-fragen.html"/>
@@ -3647,14 +3803,14 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/byphil-cloud-eu-models.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/byphil-cloud-eu-models.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/byphil-cloud-eu-models.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/vom-bookmarklet-zu-2-0.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/from-bookmarklet-to-2.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/vom-bookmarklet-zu-2-0.html"/>
@@ -3672,6 +3828,13 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/byphil-cloud-eu-models.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/byphil-cloud-eu-models.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/from-bookmarklet-to-2.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/from-bookmarklet-to-2.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/from-bookmarklet-to-2.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/fr/blog/byphil-cloud-eu-models.html</loc>
@@ -3940,6 +4103,27 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/fra-bookmarklet-til-2-0.html"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/byphil-cloud-eu-models.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/byphil-cloud-eu-models.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/byphil-cloud-eu-models.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/highlighting-vs-asking.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/highlighting-vs-asking.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/highlighting-vs-asking.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/on-device-architecture.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/on-device-architecture.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/on-device-architecture.html"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/id/blog/dari-bookmarklet-ke-2-0.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
@@ -4018,7 +4202,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/suche-und-tags-ohne-cloud.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/on-device-architecture.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/suche-und-tags-ohne-cloud.html"/>
@@ -4144,7 +4328,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/gespeichert-aber-nie-gelesen.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/unread-saves.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/gespeichert-aber-nie-gelesen.html"/>
@@ -4206,10 +4390,11 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/ein-rueckblick-statt-40-feeds.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/feeds-recap.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/ein-rueckblick-statt-40-feeds.html"/>
@@ -4334,6 +4519,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://kaivo.byphil.eu/da/blog/digital-sovereignty-for-individuals.html"/>
     <xhtml:link rel="alternate" hreflang="nb" href="https://kaivo.byphil.eu/no/blog/digital-sovereignty-for-individuals.html"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://kaivo.byphil.eu/fi/blog/digital-sovereignty-for-individuals.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/digital-sovereignty-for-individuals.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/da/blog/sync-to-nextcloud-s3-or-a-folder.html</loc>
@@ -4491,17 +4677,24 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/eigener-schluessel-eigenes-modell.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/bring-your-own-key.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/eigener-schluessel-eigenes-modell.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/sync-mit-nextcloud-s3-oder-ordner.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/sync-mit-nextcloud-s3-oder-ordner.html"/>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html"/>
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/fr/blog/verifier-un-resume-ia-a-la-source.html</loc>
@@ -4721,6 +4914,13 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://kaivo.byphil.eu/zh/blog/digital-sovereignty-for-individuals.html"/>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/digital-sovereignty-for-individuals.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/digital-sovereignty-for-individuals.html"/>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/digital-sovereignty-for-individuals.html"/>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/pl/blog/sprawdzanie-streszczenia-ai-u-zrodla.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.5</priority>
@@ -4729,7 +4929,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/digitale-souveraenitaet-fuer-einzelne.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/digital-sovereignty-for-individuals.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/digitale-souveraenitaet-fuer-einzelne.html"/>
@@ -4785,7 +4985,7 @@
   </url>
   <url>
     <loc>https://kaivo.byphil.eu/de/blog/ki-zusammenfassung-an-der-quelle-pruefen.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/verify-ai-summary.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://kaivo.byphil.eu/de/blog/ki-zusammenfassung-an-der-quelle-pruefen.html"/>

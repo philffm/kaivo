@@ -1,0 +1,1180 @@
+<!DOCTYPE html><html lang="fil"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<title>AI Summary Helper: ang iyong pribadong AI kasama sa pagbabasa at kaalaman</title>
+<script>
+// Old language links were /?lang=xx. GitHub Pages cannot 301 a query string, so send them to the language folder (canonical already points to /).
+(function () {
+  if (location.pathname !== '/') return;
+  var m = /[?&]lang=([\w-]+)/.exec(location.search); if (!m) return;
+  var dir = { cn: 'zh', tw: 'zh-tw', kr: 'ko', jp: 'ja', ua: 'uk', 'ind-bahasa': 'id', nb: 'no' }[m[1]] || m[1];
+  if (dir === 'en') dir = '';
+  if (dir && !/^(ar|da|de|es|fi|fr|hi|id|it|ja|ko|nl|no|pl|pt|ru|sv|th|tr|uk|vi|zh|zh-tw)$/.test(dir)) return;
+  location.replace('/' + (dir ? dir + '/' : '') + location.hash);
+})();
+</script>
+<meta name="description" content="Gawing kaalamang mananatili sa iyo ang iyong binabasa. Ang AI Summary Helper ay isang pribado at local-first na kasama sa pagbabasa ng mga artikulo, PDF at video, na may mga sagot na naka-link sa source at searchable na archive.">
+
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('aish_theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="stylesheet" href="../assets/styles.css">
+
+<meta property="og:title" content="AI Summary Helper">
+<meta property="og:description" content="Gawing kaalamang mananatili sa iyo ang iyong binabasa, na may mga sagot na naka-link sa source, pribadong searchable na archive at local-first na AI.">
+<meta property="og:url" content="https://kaivo.byphil.eu/fil/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="AI Summary Helper zeigt eine quellenverlinkte KI-Zusammenfassung neben dem Originalartikel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Summary Helper: your private AI reading and knowledge companion">
+<meta name="twitter:description" content="Turn reading into knowledge you keep with source-linked answers, a private searchable archive and local-first AI.">
+<meta name="twitter:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp">
+<meta name="twitter:image:alt" content="AI Summary Helper zeigt eine quellenverlinkte KI-Zusammenfassung neben dem Originalartikel.">
+
+<script src="../assets/analytics.js" defer=""></script>
+<link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/"><link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/"><link rel="canonical" href="https://kaivo.byphil.eu/fil/"><meta property="og:site_name" content="AI Summary Helper"><meta property="og:locale" content="fil"><script type="application/ld+json" data-seo="ld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kaivo.byphil.eu/#website","url":"https://kaivo.byphil.eu/","name":"AI Summary Helper","inLanguage":"fil","publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"SoftwareApplication","@id":"https://kaivo.byphil.eu/#app","name":"AI Summary Helper","url":"https://kaivo.byphil.eu/fil/","description":"Gawing kaalamang mananatili sa iyo ang iyong binabasa. Ang AI Summary Helper ay isang pribado at local-first na kasama sa pagbabasa ng mga artikulo, PDF at video, na may mga sagot na naka-link sa source at searchable na archive.","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Chromium browsers, Firefox, Android (beta companion app)","installUrl":"https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb","downloadUrl":"https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb","image":"https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp","inLanguage":"fil","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free; a donation (Support Pass) unlocks byphil Cloud with many AI models"},"author":{"@id":"https://byphil.eu/#org"},"publisher":{"@type":"Organization","@id":"https://byphil.eu/#org","name":"byphil","url":"https://byphil.eu/"}},{"@type":"FAQPage","@id":"https://kaivo.byphil.eu/fil/#faq","inLanguage":"fil","mainEntity":[{"@type":"Question","name":"Kailangan ko ba ng account para magamit ito?","acceptedAnswer":{"@type":"Answer","text":"Hindi. I-install ito, gamitin ang sarili mong AI provider key o isang lokal na Ollama model, at magsimulang mag-save. Kailangan lang ang account para sa opsyonal na byphil Cloud access o dagdag na Kindle/LocalSend send. Tingnan ang mga opsyon sa provider →"}},{"@type":"Question","name":"Ano ba talaga ang lumalabas sa aking browser?","acceptedAnswer":{"@type":"Answer","text":"Ang summarization request lang ang napupunta sa AI provider na na-configure mo. Kailangan din ng RSS ng mga request sa feeds na naka-subscribe ka; nagpapadala ang AI recap ng mga headline at maiikling snippet kapag hiniling mo lang. Lokal na tumatakbo ang search, pagtukoy ng duplicate, tags at rekomendasyon. Tingnan ang on-device architecture →"}},{"@type":"Question","name":"Ginagamit ba ang aking mga page o highlight para mag-train ng model?","acceptedAnswer":{"@type":"Answer","text":"Hindi ginagamit ng AI Summary Helper ang iyong nilalaman para mag-train ng sarili nitong model. Sa BYOK, ang data policy ng napili mong provider ang umiiral. Sa Ollama, nananatili sa iyong makina ang summarization request. Basahin ang privacy model →"}},{"@type":"Question","name":"Kaya ko bang patakbuhin ito nang walang anumang cloud?","acceptedAnswer":{"@type":"Answer","text":"Oo. Ituro ito sa isang lokal na Ollama model at mananatili rin sa iyong makina ang hakbang ng pag-summarize. Lokal nang tumatakbo ang lahat ng iba pa. Ihambing ang BYOK at Ollama →"}},{"@type":"Question","name":"Saan naka-store ang aking reading archive?","acceptedAnswer":{"@type":"Answer","text":"Bilang default, sa iyong browser sa iyong device. Maaari mo itong i-export bilang Markdown o i-back up nang naka-encrypt sa sarili mong Nextcloud, WebDAV server, S3 bucket o lokal na folder. Basahin ang sync guide →"}},{"@type":"Question","name":"Ano ang mangyayari kung buburahin ko ang aking browser data?","acceptedAnswer":{"@type":"Answer","text":"Maaaring mabura ng pagbura ng lokal na browser data ang lokal na archive kung wala kang backup. I-export ang iyong library o mag-set up ng naka-encrypt na sync sa sarili mong storage bago burahin ang browser data o magpalit ng profile. Basahin ang gabay sa backup at sync →"}},{"@type":"Question","name":"Aling mga AI provider at model ang suportado?","acceptedAnswer":{"@type":"Answer","text":"Maaari mong gamitin ang OpenAI, Gemini, Mistral, DeepSeek, isang compatible na custom endpoint, o isang lokal na Ollama model. Gamitin ang sarili mong key, o ang opsyonal na byphil Cloud access. Alamin kung paano gumagana ang BYOK →"}},{"@type":"Question","name":"Kaya ko bang i-summarize ang mga PDF, YouTube video at RSS item?","acceptedAnswer":{"@type":"Answer","text":"Oo. I-summarize ang mga PDF na binuksan sa browser o kinuha mula sa disk, mga YouTube video sa pamamagitan ng kanilang captions, at mga artikulo mula sa built-in na RSS reader. Panoorin ang mga workflow video → Basahin ang tungkol sa feed digests →"}},{"@type":"Question","name":"Gaano kaaasahan ang mga AI summary?","acceptedAnswer":{"@type":"Answer","text":"Maaaring magkamali ang AI output at hindi nito pinapalitan ang pagsuri sa source. Ipinapakita ng mga follow-up na sagot ang bahaging pinagbatayan nila, kaya maihahambing mo ang summary sa orihinal na page. Alamin ang 10-segundong source check →"}},{"@type":"Question","name":"Aling mga browser at platform ang suportado?","acceptedAnswer":{"@type":"Answer","text":"Gamitin ang browser extension, native side panel o bookmarklet. Nagdadagdag ang isang Android companion ng mga link mula sa iyong phone; wala pang iOS. Tingnan ang browser at capture workflow →"}},{"@type":"Question","name":"Paano ko i-install ang Android companion?","acceptedAnswer":{"@type":"Answer","text":"I-download ang APK mula sa pinakabagong release, saka i-pair ito sa pag-scan ng QR code sa Settings → Phone inbox. Wala pa ito sa Google Play. Basahin kung paano umaangkop ang capture sa workflow →"}},{"@type":"Question","name":"Ano ang ina-unlock ng Support Pass?","acceptedAnswer":{"@type":"Answer","text":"Pinopondohan ng Support Pass ang independent na open-source development at maaaring mag-unlock ng opsyonal na byphil Cloud AI access o dagdag na Kindle/LocalSend send. Hindi naka-lock sa likod nito ang iyong lokal na archive at lokal na paggamit. Unawain ang hangganan ng opsyonal na cloud →"}},{"@type":"Question","name":"Ano ang mangyayari sa aking mga save kung titigil ako sa pagsuporta sa proyekto?","acceptedAnswer":{"@type":"Answer","text":"Nananatili ang iyong archive kung nasaan ito palagi — sa local storage ng iyong browser sa iyong device. Ang Support Pass ay para lang sa mga extra na nakadepende sa cloud (byphil Cloud AI access, walang limitasyong Kindle/LocalSend send), hindi kailanman sa access sa mga na-save mo na. Tingnan kung paano ginagawang kapaki-pakinabang muli ng Digest ang mga save →"}},{"@type":"Question","name":"Open source ba ito?","acceptedAnswer":{"@type":"Answer","text":"Oo — pampubliko ang source ng extension sa GitHub, sa ilalim ng AGPL-3.0 license. Libre ito para sa personal, pang-edukasyon at non-profit na paggamit; ang mga kumpanyang gustong gumamit nito sa labas ng mga tuntunin ng AGPL ay maaaring kumuha ng commercial license. Basahin ang tungkol sa lokal na architecture →"}}]}]}</script><script type="application/ld+json" data-seo-video="">{"@context":"https://schema.org","@graph":[{"@type":"VideoObject","name":"AI Summary Helper sa loob ng dalawang minuto","description":"Bawat feature sa isang mabilis na takbo: mga summary, source, research mode, library, feeds, AI apps at iba pa.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/komplett-en.jpg"],"uploadDate":"2026-10-27T00:00:00+00:00","duration":"PT2M2S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/komplett-en.mp4","inLanguage":"en","transcript":"Everything it can do in under a minute! Summarize any page! YouTube videos? Done! PDFs? Done! Every answer shows its source! The AI marks the key passages! Papers recognised by their DOI! Compare sources on one question! Forty-one languages! Read aloud while it writes! A library with search and stats! Your reading, as a report! Your reading as a knowledge graph: tap a topic and get the overview! RSS feeds with a daily recap! Only the good news, if you like! A digest to your e-reader: pick a few articles, and they get beamed straight over to you! Export to Obsidian, Word, PDF! Your library inside your AI apps! Sync and back up to Nextcloud, WebDAV, S3 or a folder! Your key, a local model, or cloud!","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Suriin ang isang sagot laban sa pinagmulan nito","description":"Magtanong pa at tumalon diretso sa bahaging pinagmulan ng sagot.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/quellen-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M16S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/quellen-en.mp4","inLanguage":"en","transcript":"AI answers. With receipts. Ask follow-up questions. Every answer points to the passage it came from.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Magtanong tungkol sa iyong mga highlight","description":"I-highlight ang isang bahagi, magtanong tungkol dito, at makakuha ng sagot na bumabanggit dito.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/highlights-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M20S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/highlights-en.mp4","inLanguage":"en","transcript":"Highlighting barely helps you learn. That is what a big review of learning techniques found. So do not stop at the highlight: ask about it, and the answer shows you where it comes from.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang recap sa halip na 40 feed","description":"Isang buong araw ng feeds sa isang briefing.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M16S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4","inLanguage":"en","transcript":"No algorithm. Your feed is yours. You pick your sources and curate them your way. One click, and you get a briefing of the whole day.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Ang iyong binabasa bilang knowledge graph","description":"Mga artikulong konektado sa kanilang mga paksa, may briefing sa anumang paksa.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M17S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4","inLanguage":"en","transcript":"What you read is connected. Your knowledge graph links articles through their topics. Tap one, and you get a briefing on everything you have read about it.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang digest sa halip na tambak","description":"Tatlong naka-save na artikulo ang nagiging isang magazine sa iyong Kindle.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M18S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4","inLanguage":"en","transcript":"We save far more than we ever read. So turn the pile into one digest: pick a few saves, and they land on your Kindle as one magazine.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Sarili mong key. Sarili mong model. Sarili mong data.","description":"Sarili mong API key, lokal na model gamit ang Ollama, o byPhil Cloud.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M15S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4","inLanguage":"en","transcript":"Privacy is a trade-off. When the risk is clear, people share less. So you choose: your own API key, a local model with Ollama, or byPhil Cloud with no setup. Your library stays in the browser.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang alternatibo sa Pocket","description":"I-save, i-summarize at ipadala sa iyong Kindle.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/pocket-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M17S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/pocket-en.mp4","inLanguage":"en","transcript":"Pocket is gone. Now what? Save any page with one click, with a summary on top. Your library has tags and search, and sends to your Kindle. Free, and it all stays on your device.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Mula summary hanggang Kindle","description":"Ang nakasanayang pinagmulan ng proyektong ito.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/senden-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M17S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/senden-en.mp4","inLanguage":"en","transcript":"From summary to Kindle. Summarize the page, open the menu, send it to your Kindle. Seconds later it is on your e-reader, ready for the couch.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang 72-minutong lecture, na-summarize","description":"Mga summary mula sa captions ng video, at mga follow-up na bumabanggit sa mismong bahagi.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M16S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.mp4","inLanguage":"en","transcript":"A 72-minute lecture. Who has the time? Open the video and tap Summarize. The extension reads the captions, and you get the key points in your language. Ask a follow-up, and every answer shows you the passage in the transcript.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang 84-pahinang PDF sa loob ng ilang segundo","description":"Magbukas ng PDF sa browser at i-summarize ito, sa iyong wika.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/pdf-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M19S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/pdf-en.mp4","inLanguage":"en","transcript":"An 84-page PDF. Who reads that? Open a PDF in your browser and tap Summarize. Reports, studies, manuals: the key points in seconds, in your language. And you can see what the model read.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Mga paper na nakikilala sa kanilang DOI","description":"Trial, review o preprint sa isang tingin, mga pangunahing detalye at citation mula sa DOI.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/paper-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M20S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/paper-en.mp4","inLanguage":"en","transcript":"Preprint or peer-reviewed? Know before you cite. Summarize a paper and it is recognised by its DOI. Trial, review or preprint: you see it at a glance. Design, sample and limitations are pulled out, and the citation comes straight from the DOI registry.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Isang tanong, limang source","description":"Inihahambing ng Collections kung saan nagkakasundo, nagkakaiba at ano ang hindi binabanggit ng iyong mga source.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/recherche-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M21S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/recherche-en.mp4","inLanguage":"en","transcript":"One question, five sources. Where do they disagree? Bundle your saved articles under one question. Every source gets a type: peer-reviewed, preprint, news or opinion. One click compares them: where they agree, where they disagree, and what is missing.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Ghost highlights","description":"Minamarkahan ng AI ang mahahalagang bahagi ng artikulo. Itago ang isa, o i-dismiss ito.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M17S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4","inLanguage":"en","transcript":"The AI marks what matters while you read. After the summary, the AI marks the key passages right in the article, as ghost highlights. Tap one to keep it, or dismiss it. Skimming turns into reading on purpose.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"May mood ang iyong news diet","description":"Isang good-news filter at mood chart sa loob ng mga linggo.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/stimmung-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M20S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/stimmung-en.mp4","inLanguage":"en","transcript":"Your news diet has a mood. The AI rates every headline from heavy to good. Tap the smile, and only the good news is left. And the mood chart shows how your reading has felt over the weeks.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Instant read","description":"Binabasa nang malakas ang summary habang isinusulat pa ito ng AI.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg"],"uploadDate":"2026-10-21T00:00:00+00:00","duration":"PT0M27S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4","inLanguage":"en","transcript":"Why wait for the summary to finish? Switch on Instant read, and it is spoken while it is still being written.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Ang iyong library sa iyong AI apps","description":"Hinahanap ng Claude Desktop, LM Studio at Cursor ang iyong library, sinisipi ang iyong mga highlight at binabanggit ang iyong mga source.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg"],"uploadDate":"2026-10-27T00:00:00+00:00","duration":"PT0M25S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4","inLanguage":"en","transcript":"Your AI app has never read what you read. Claude Desktop, LM Studio or Cursor can now search your library and quote your highlights. Ask what is due, let it save the best from your feeds, or ask for your year, wrapped. Nothing goes through our server, and you choose what they may read.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"I-export sa Obsidian at iba pa","description":"Bawat summary ay lumalabas bilang malinis na note: Obsidian, Markdown, Word, ODT o PDF.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/export-en.jpg"],"uploadDate":"2026-10-27T00:00:00+00:00","duration":"PT0M21S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/export-en.mp4","inLanguage":"en","transcript":"Your summaries belong in your notes. Every summary leaves as a clean note: to Obsidian, as Markdown, Word, OpenDocument or PDF. With the title, the source, your tags and your highlights, ready to keep.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Ang iyong pagbabasa, bilang report","description":"Streak, oras na natipid, aktibidad at mga paksa sa loob ng mga linggo.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg"],"uploadDate":"2026-10-27T00:00:00+00:00","duration":"PT0M18S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4","inLanguage":"en","transcript":"Where did your reading time go? Open Analytics and your library becomes a report: your streak, the time summaries saved you, your topics over the weeks and the words you keep coming back to.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"20+ wika, cross-platform","description":"Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M13S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4","inLanguage":"en","transcript":"You read slower in a second language. Eye-tracking studies show it, even for fluent readers. Summaries in 41 languages: search, tap, done.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}},{"@type":"VideoObject","name":"Totoong search, sa device","description":"Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.","thumbnailUrl":["https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg"],"uploadDate":"2026-10-20T00:00:00+00:00","duration":"PT0M16S","contentUrl":"https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4","inLanguage":"en","transcript":"Your reading, finally findable. Everything you summarized stays on your device. With tags, search and stats.","isFamilyFriendly":true,"publisher":{"@id":"https://byphil.eu/#org"}}]}</script></head>
+<body>
+
+<a href="#main" class="skip-link">Lumaktaw sa nilalaman</a>
+
+<header class="nav nav--pill" id="siteNav">
+  <div class="wrap nav-pill-row">
+    <a href="index.html" class="wordmark" aria-label="AI Summary Helper">
+      <img src="../assets/icon.svg" alt="">
+      AI Summary Helper
+    </a>
+    <div class="nav-island"><a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil&amp;utm_campaign=nav" class="pill-cta nav-cta" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+    <div class="nav-tools">
+      <button type="button" class="tool-btn" id="sendBtn" data-send="" hidden="" aria-label="Ipadala ang page na ito sa aking computer" title="Ipadala sa aking computer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 20h8M12 16.5V20M12 13V8m0 0-2.2 2.2M12 8l2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="Wika" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Lumipat sa light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button></div>
+  </div>
+    <nav class="pill" aria-label="Pangunahin">
+      <a href="index.html" data-sec="hero">Pangkalahatang-ideya</a>
+      <a href="index.html#see-it" data-sec="see-it">Tingnan</a>
+      <a href="index.html#features" data-sec="features">Mga feature</a>
+      <a href="blog/" data-dock-blog="">Blog</a>
+    </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden="">
+    <div class="wrap mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="index.html#use-cases"><span class="mm-n">01</span>Mga gamit</a>
+        <a href="index.html#problem" data-slider-goto="problem"><span class="mm-n">02</span>Paano ito gumagana</a>
+        <a href="../education/"><span class="mm-n">03</span>Edukasyon</a>
+        <a href="blog/"><span class="mm-n">04</span>Blog</a>
+          <a href="blog/pocket-alternative.html" class="mm-sub">Alternatibo sa Pocket: ano ang mahalaga</a>
+          <a href="blog/bring-your-own-key.html" class="mm-sub">Sarili mong key. Sarili mong model. Sarili mong data.</a>
+          <a href="blog/verify-ai-summary.html" class="mm-sub">Suriin ang isang summary laban sa pinagmulan nito</a>
+          <a href="blog/highlighting-vs-asking.html" class="mm-sub">Magtanong tungkol sa iyong mga highlight</a>
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener"><span class="mm-n">05</span>GitHub</a>
+      </nav>
+      <div class="mm-lang">
+        <button type="button" class="lang-card" id="langCard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="lang-card-cur">English</span><small>25 na wika</small><b aria-hidden="true">→</b></button>
+        <p class="mm-lang-h">Wika · 25</p>
+        <div class="lang-groups" id="langGroups">
+          <div class="lang-pills" data-no-translate=""><a href="../id/" class="lang-pill" data-loc="id" lang="id" hreflang="id" data-q="bahasa indonesia indonesian id">Bahasa Indonesia</a><a href="../da/" class="lang-pill" data-loc="da" lang="da" hreflang="da" data-q="dansk danish da">Dansk</a><a href="../de/" class="lang-pill" data-loc="de" lang="de" hreflang="de" data-q="deutsch german de">Deutsch</a><a href="/" class="lang-pill" data-loc="en" lang="en" hreflang="en" data-q="english english en">English</a><a href="../es/" class="lang-pill" data-loc="es" lang="es" hreflang="es" data-q="español spanish es">Español</a><a href="/" class="lang-pill" data-loc="fil" lang="fil" hreflang="fil" data-q="filipino tagalog fil">Filipino</a><a href="../fr/" class="lang-pill" data-loc="fr" lang="fr" hreflang="fr" data-q="français french fr">Français</a><a href="../it/" class="lang-pill" data-loc="it" lang="it" hreflang="it" data-q="italiano italian it">Italiano</a><a href="../nl/" class="lang-pill" data-loc="nl" lang="nl" hreflang="nl" data-q="nederlands dutch nl">Nederlands</a><a href="../no/" class="lang-pill" data-loc="no" lang="nb" hreflang="nb" data-q="norsk norwegian no">Norsk</a><a href="../pl/" class="lang-pill" data-loc="pl" lang="pl" hreflang="pl" data-q="polski polish pl">Polski</a><a href="../pt/" class="lang-pill" data-loc="pt" lang="pt" hreflang="pt" data-q="português portuguese pt">Português</a><a href="../fi/" class="lang-pill" data-loc="fi" lang="fi" hreflang="fi" data-q="suomi finnish fi">Suomi</a><a href="../sv/" class="lang-pill" data-loc="sv" lang="sv" hreflang="sv" data-q="svenska swedish sv">Svenska</a><a href="../vi/" class="lang-pill" data-loc="vi" lang="vi" hreflang="vi" data-q="tiếng việt vietnamese vi">Tiếng Việt</a><a href="../tr/" class="lang-pill" data-loc="tr" lang="tr" hreflang="tr" data-q="türkçe turkish tr">Türkçe</a><a href="../ru/" class="lang-pill" data-loc="ru" lang="ru" hreflang="ru" data-q="русский russian ru">Русский</a><a href="../uk/" class="lang-pill" data-loc="uk" lang="uk" hreflang="uk" data-q="українська ukrainian uk">Українська</a><a href="../ar/" class="lang-pill" data-loc="ar" lang="ar" hreflang="ar" data-q="العربية arabic ar">العربية</a><a href="../hi/" class="lang-pill" data-loc="hi" lang="hi" hreflang="hi" data-q="हिन्दी hindi hi">हिन्दी</a><a href="../th/" class="lang-pill" data-loc="th" lang="th" hreflang="th" data-q="ไทย thai th">ไทย</a><a href="../ko/" class="lang-pill" data-loc="ko" lang="ko" hreflang="ko" data-q="한국어 korean ko">한국어</a><a href="../ja/" class="lang-pill" data-loc="ja" lang="ja" hreflang="ja" data-q="日本語 japanese ja">日本語</a><a href="../zh/" class="lang-pill" data-loc="zh" lang="zh-CN" hreflang="zh-CN" data-q="简体中文 chinese simplified zh">简体中文</a><a href="../zh-tw/" class="lang-pill" data-loc="zh-tw" lang="zh-TW" hreflang="zh-TW" data-q="繁體中文 chinese traditional zh-tw">繁體中文</a></div>
+        </div>
+      </div>
+      <div class="mm-posts" aria-label="Blog">
+          <p class="mm-posts-h">Mula sa blog</p>
+          <a href="blog/pocket-alternative.html" class="mm-post"><span class="mega-tag">Paghahambing</span><strong>Alternatibo sa Pocket: Ano ang Mahalaga</strong><span>Lumipat ng read-later tool nang hindi nawawala ang iyong archive</span></a>
+          <a href="blog/bring-your-own-key.html" class="mm-post"><span class="mega-tag">Privacy</span><strong>Sarili Mong Key. Sarili Mong Model. Sarili Mong Data.</strong><span>Bakit mas mainam ang sariling key kaysa isa pang subscription</span></a>
+          <a href="blog/verify-ai-summary.html" class="mm-post"><span class="mega-tag">Tiwala</span><strong>Suriin ang Isang AI Summary Laban sa Source Nito</strong><span>Suriin ang AI output sa loob ng isang minuto</span></a>
+          <a href="blog/highlighting-vs-asking.html" class="mm-post"><span class="mega-tag">Paano gawin</span><strong>Magtanong Tungkol sa Iyong mga Highlight</strong><span>Gawing sagot ang mga minarkahan mo</span></a>
+          <a href="blog/feeds-recap.html" class="mm-post"><span class="mega-tag">Mga feed</span><strong>Isang Recap sa Halip na 40 Feed</strong><span>Araw-araw na digest ng lahat ng sinusundan mo</span></a>
+          <a href="blog/on-device-architecture.html" class="mm-post"><span class="mega-tag">Sa likod ng makina</span><strong>Search at Tags Nang Walang Cloud</strong><span>Paano nananatili ang lahat sa iyong device</span></a>
+          <a href="blog/" class="mm-all">Lahat ng post →</a>
+        </div>
+      <div class="mm-bottom">
+        <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil&amp;utm_campaign=menu" class="pill-cta mm-cta" data-desktop-cta="" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+        <button type="button" class="pill-cta mm-cta mm-cta--secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        <div class="mm-row">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-summary-helper/?utm_source=website&amp;utm_medium=fil&amp;utm_campaign=link" target="_blank" rel="noopener">Firefox</a>
+          <a href="index.html#phone">Android · Beta</a>
+          <a href="https://byphil.eu/#account">Aking account</a>
+        </div>
+
+        <button type="button" class="theme-toggle-mobile" id="themeToggleMobile">
+          <span id="themeToggleMobileLabel">Lumipat sa light mode</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero ────────────────────────────────────────────────────── -->
+  <section id="hero" class="hero hero-scene hscene" data-hscene="">
+  <div class="hs-grid">
+    <div class="hs-text"><div class="hs-text-in">
+      <div class="eyebrow"><span class="dash"></span> Chrome Extension · Bahagi ng byphil. <span class="dash"></span></div>
+      <h1>Gawing<br><em>kaalamang mananatili sa iyo ang binabasa mo.</em></h1>
+      <p class="sub">Unawain nang mas mabilis ang mga artikulo, PDF at video. Suriin ang mga sagot laban sa kanilang source. Bumuo ng pribado at searchable na knowledge base sa sarili mong device.</p>
+      <div class="hero-pane" id="heroPaneBrowser">
+        <div class="hero-cta">
+          <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil&amp;utm_campaign=cta" target="_blank" rel="noopener" class="btn-primary" data-desktop-cta="">Idagdag sa Chrome — libre ito</a>
+          <button type="button" class="btn-secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        </div>
+        <p class="send-note" data-send-note="" hidden="">Hindi makapag-install ng extension ang Chrome sa phone. Ipadala ang link sa iyong computer at idagdag ito roon. <a href="#" data-send-mail="">I-email ito sa akin</a> · <a href="#" data-send-copy="">Kopyahin ang link</a></p>
+        <p class="hero-proof"><a href="https://www.producthunt.com/products/ai-summary-helper/launches/ai-summary-helper-summarize-articles" target="_blank" rel="noopener" data-track="hero-producthunt">139 upvote sa Product Hunt</a> · <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Open source</a> · Gawa sa EU</p>
+        <p class="hero-meta">Walang account · Sarili mong key o lokal na Ollama · Open source · Gawa sa EU</p>
+      </div>
+      <ol class="hs-steps" data-stage-pane="browser">
+  <li class="is-on" data-step="0" role="button" tabindex="0"><b>Magbasa ng anumang page.</b><span>Buksan ang isang artikulo gaya ng dati. Tahimik lang ang AISH sa browser.</span></li>
+  <li data-step="1" role="button" tabindex="0"><b>Summary sa tabi ng artikulo.</b><span>Isang click. Lumalabas ang maikling summary sa side panel habang patuloy kang nagbabasa.</span></li>
+  <li data-step="2" role="button" tabindex="0"><b>Tanungin ang page.</b><span>Ang mga follow-up na sagot ay tumuturo pabalik sa eksaktong bahaging pinagmulan nila.</span></li>
+  <li data-step="3" role="button" tabindex="0"><b>Sa iyong wika.</b><span>Mga summary sa wikang pipiliin mo, at isang graph ng lahat ng nabasa mo.</span></li>
+</ol>
+    </div></div>
+    <div class="hs-vwrap" data-stage-pane="browser">
+      <div class="hs-vis">
+        <p class="hscene-mcap" aria-hidden="true"><strong data-mcap-t="">Magbasa ng anumang page.</strong> <span data-mcap-s="">Buksan ang isang artikulo gaya ng dati.</span></p>
+        <div class="hscene-view">
+          <div class="hscene-canvas" aria-hidden="true">
+            <div class="hs-langs" data-no-translate=""><b data-lang="a" class="is-on">English</b><b data-lang="b">Deutsch</b><b>Français</b><b>Español</b><b>日本語</b></div>
+            <div class="hs-badge" data-no-translate=""><i></i> Runs locally · gemma3:4b</div>
+            <div class="hs-win" data-no-translate="">
+              <div class="hs-bar"><i></i><i></i><i></i><span>🔒 dailyledger.example/work-life/office-fern</span><div class="hs-ext"><em class="hs-puz">🧩</em><em class="hs-extbtn"><span class="hs-logo"></span></em></div></div>
+              <div class="hs-art">
+                <div class="hs-mast">The Daily Ledger</div>
+                <div class="hs-kick">WORK &amp; LIFE</div>
+                <h4>Office fern outlives four reorganisations, now up for team lead</h4>
+                <p class="hs-dek">Colleagues praise the plant’s “remarkable resilience”.</p>
+                <p>Leeds. When the logistics team moved floors in 2019, nobody expected Gerald to survive.</p>
+                <p class="hs-hl">Seven years and four reorganisations later, the office fern is the longest-serving member of the department.</p>
+                <p>He has never once scheduled a meeting that could have been an email.</p>
+                <div class="hs-example">Example article</div>
+              </div>
+              <div class="hs-panel">
+                <div class="hs-ph"><span class="hs-logo"></span> AI Summary Helper</div>
+                <div class="hs-tags"><i>workplace</i><i>humour</i><i>🌐 <span data-lang-code="">en</span></i></div>
+                <div class="hs-sum has-text">
+                  <small>✨ AI Summary</small>
+                  <i class="hs-ph2">Press Summarize to read this page in seconds.</i>
+                  <b class="hs-st" data-t-en="A fern climbs the career ladder" data-t-de="Ein Farn macht Karriere">A fern climbs the career ladder</b>
+                  <span class="hs-sb" data-b-en="Gerald, an office fern in Leeds, has outlasted <strong>four reorganisations in seven years</strong> and is now up for team lead." data-b-de="Gerald, ein Büro-Farn in Leeds, hat <strong>vier Umstrukturierungen in sieben Jahren</strong> überstanden und soll nun Teamleiter werden.">Gerald, an office fern in Leeds, has outlasted <strong>four reorganisations in seven years</strong> and is now up for team lead.</span>
+                  <span class="hs-sp" data-p-en="87% of staff call him the most reliable presence in the office." data-p-de="87 % der Belegschaft halten ihn für die verlässlichste Präsenz im Büro.">• 87% of staff call him the most reliable presence in the office.</span>
+                </div>
+                <div class="hs-qwrap"><button type="button" class="hs-sugg" tabindex="-1">💬 Why is Gerald up for promotion?</button><div class="hs-q"><span>Why is Gerald up for promotion?</span></div></div>
+                <div class="hs-a">Staff see him as the most reliable presence in the office.<em>📌 In article</em></div>
+                <div class="hs-tabs"><i>Feeds</i><i class="on">Summarize</i><i>History</i></div>
+              </div>
+            </div>
+            <div class="hs-graph" data-no-translate="">
+              <small>🕸 Example: a knowledge graph</small>
+              <svg viewBox="0 0 160 70" width="160" height="70"><g stroke="#9db4ea" stroke-width="1.4"><line x1="20" y1="40" x2="70" y2="18"></line><line x1="70" y1="18" x2="120" y2="42"></line><line x1="70" y1="18" x2="140" y2="14"></line><line x1="120" y1="42" x2="96" y2="58"></line></g><g><circle cx="20" cy="40" r="5" fill="#2563eb"></circle><circle cx="70" cy="18" r="7" fill="#16a37f"></circle><circle cx="120" cy="42" r="5" fill="#2563eb"></circle><circle cx="140" cy="14" r="5" fill="#e5484d"></circle><circle cx="96" cy="58" r="5" fill="#2563eb"></circle></g></svg>
+              <div>Example stats: <b>2h 48m</b> saved · <b>11</b> day streak 🔥</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- The animated demo is nice, but the video shows it better: this opens the full video (komplett-<lang>.mp4, the first clip of #videos) in the player. Without JavaScript it jumps to the clips. -->
+      <a class="hs-watch" href="#videos" data-open-video="komplett"><span class="hs-watch-ico" aria-hidden="true">▶</span><span class="hs-watch-txt"><strong>Panoorin ang video</strong><small>Ang buong tour sa loob ng dalawang minuto</small></span></a>
+      <div class="hs-ctrl" role="group" aria-label="Walkthrough"><button type="button" class="hs-pp" aria-label="I-pause ang walkthrough"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="pp-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"></path><path class="pp-play" d="M8 5l11 7-11 7z" fill="currentColor"></path></svg></button><button type="button" class="hs-dot is-on" aria-label="Hakbang 1"></button><button type="button" class="hs-dot" aria-label="Hakbang 2"></button><button type="button" class="hs-dot" aria-label="Hakbang 3"></button><button type="button" class="hs-dot" aria-label="Hakbang 4"></button></div>
+      <p class="sr-only">Nagbubukas ang AI Summary Helper ng maikling summary ng artikulo sa side panel, hinahayaan kang magtanong ng follow-up na naka-link pabalik sa bahagi ng source, at inililipat ang mga summary sa wikang pipiliin mo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases" class="use-case-section">
+  <div class="wrap">
+    <div class="section-head center reveal"><div class="eyebrow">Ginawa para sa paraan ng iyong pagbabasa</div><h2>Piliin ang iyong landas</h2></div>
+    <div class="use-case-grid blog-grid reveal">
+      <a href="research-papers/" class="use-case-card blog-card"><span class="blog-date">Para sa mga researcher at estudyante</span><h3>Research at PDF<br>nang hindi nawawala ang source</h3><span class="blog-read">Tuklasin ang research mode →</span></a>
+      <a href="youtube-summarizer/" class="use-case-card blog-card"><span class="blog-date">Para sa mga natututo sa video</span><h3>Gawing<br>kaalamang magagamit mo ang mahahabang video</h3><span class="blog-read">Tuklasin ang pagbabasa ng video →</span></a>
+      <a href="rss-news/" class="use-case-card blog-card"><span class="blog-date">Para sa sariling pagsasaliksik ng balita</span><h3>I-curate ang sarili mong<br>mga balita</h3><span class="blog-read">Tuklasin ang lokal na RSS →</span></a>
+      <a href="e-reader/" class="use-case-card blog-card"><span class="blog-date">Para sa mga gumagamit ng e-reader</span><h3>I-archive nang isang beses,<br>basahin sa iyong Kindle</h3><span class="blog-read">Tuklasin ang e-reader workflow →</span></a>
+      <a href="local-ai/" class="use-case-card blog-card"><span class="blog-date">Para sa mga inuuna ang privacy</span><h3>Nananatiling<br>sa iyo ang iyong binabasa</h3><span class="blog-read">Tingnan ang lokal na workflow →</span></a>
+      <a href="mcp/" class="use-case-card blog-card"><span class="blog-date">Para sa konektadong AI workflow</span><h3>Ikonekta ang iyong<br>kaalaman</h3><span class="blog-read">Tuklasin ang MCP →</span></a>
+    </div>
+  </div>
+</section>
+
+  <!-- ── See it ──────────────────────────────────────────────────── -->
+  <!-- Screenshots are localized by scripts/translate.mjs: "-en.webp" is swapped for
+       "-<locale>.webp" when docs/assets/shots/ has that file, else it stays English. -->
+  <section id="see-it">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Tingnan</div>
+        <h2>Nasa tabi ng artikulo ang summary</h2>
+        <p>Basahin ang overview, magtanong ng follow-up, at tingnan kung saang bahagi galing ang sagot. Totoong interface, bersyon 2.2.</p>
+        <nav class="slide-jumps" aria-label="Paano ito gumagana">
+          <a href="#problem" data-slider-goto="problem">Problema</a>
+          <a href="#understand" data-slider-goto="understand">Unawain</a>
+          <a href="#verify" data-slider-goto="verify">Suriin</a>
+          <a href="#retain" data-slider-goto="retain">Tandaan</a>
+          <a href="#difference" data-slider-goto="difference">Higit pa sa mga summary</a>
+          <a href="#privacy" data-slider-goto="privacy">Privacy</a>
+        </nav>
+      </div>
+      <div class="cx cx--fit reveal" data-carousel="" role="region" aria-roledescription="carousel" aria-label="Mga screenshot ng produkto">
+        <div class="cx-stage">
+          <ul class="cx-track" tabindex="0">
+          <li class="cx-slide is-active" aria-roledescription="slide" aria-label="1 / 8" id="problem">
+            <figure><div class="cx-card" style="--img:url(photo/evening-sofa-ereader-1600.webp)"><span class="cx-big cx-big--text">Ang tambak ng read-later</span><strong class="cx-title">Mas marami kang sine-save kaysa sa kaya mong basahin</strong><span class="cx-text">Karamihan ng sine-save natin ay bihirang buksan muli. Pumipili ang Digest ng limang save para sa iyo at ipinapadala ang mga ito para mabasa offline.</span><small class="cx-src">1. I-tap ang Digest · 2. Itakda ang mood · 3. Ipadala offline</small><a class="cx-slide-link" href="blog/unread-saves.html">Basahin ang gabay →</a></div><figcaption><strong>Basahin ito sa gabi, hindi sa labindalawang tab</strong><span>Ginagawa ng Digest ang tambak ng naka-save na link na isang makabuluhang bundle para sa iyong gabi, Kindle o biyahe.</span></figcaption></figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="2 / 8" id="understand">
+            <figure>
+              <img src="../assets/shots/aish-inpage-detail-en.webp" srcset="../assets/shots/aish-inpage-detail-en-720.webp 720w, ../assets/shots/aish-inpage-detail-en.webp 1440w" sizes="(max-width: 820px) 92vw, 1100px" width="1440" height="900" loading="lazy" alt="Summary sa side panel katabi ng artikulo">
+              <figcaption><strong>Ang summary sa tabi ng artikulo</strong><span>Basahin ang overview nang hindi umaalis sa page.</span></figcaption>
+            </figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="3 / 8" id="verify">
+            <figure>
+              <img src="../assets/shots/aish-inpage-ask-en.webp" width="1440" height="900" loading="lazy" alt="Follow-up na sagot na may source marker at mga naka-highlight na pangungusap sa artikulo">
+              <figcaption><strong>Tanungin ang page</strong><span>Tumuturo ang mga sagot sa bahaging pinagmulan nila.</span></figcaption>
+            </figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="4 / 8">
+            <figure>
+              <img src="../assets/shots/aish-split-wide-en.webp" width="1280" height="800" loading="lazy" alt="Split view na magkatabi ang listahan, knowledge graph at analytics">
+              <figcaption><strong>Bago sa 2.2: split view</strong><span>List, knowledge graph at analytics nang magkatabi sa malalaking screen.</span></figcaption>
+            </figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="5 / 8" id="retain">
+            <figure>
+              <img src="../assets/shots/aish-research-dark-en.webp" width="1280" height="800" loading="lazy" alt="Research mode na may collection ng mga paper, sa dark mode">
+              <figcaption><strong>Bago sa 2.2: research mode</strong><span>Mga detalye ng pag-aaral, DOI citation at collections para sa mga siyentipikong paper.</span></figcaption>
+            </figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="6 / 8" id="difference">
+            <figure><div class="cx-card" style="--img:url(photo/scene-library-laptop-1200.webp)"><span class="cx-big cx-big--text">Higit pa sa summary</span><strong class="cx-title">Dito nagtatapos ang isang minsanang summary</strong><span class="cx-text">Ginagawa ng AISH ang isang sagot na source na masusuri mo, maitatago at mababalikan.</span><div class="cx-compare" aria-label="Ang AISH kumpara sa isang minsanang summary"><div class="cx-compare-row"><span>AISH</span><strong>Mga sagot na naka-link sa source</strong></div><div class="cx-compare-row is-muted"><span>Minsanang summary</span><strong>Summary na walang bakas ng source</strong></div><div class="cx-compare-row"><span>AISH</span><strong>Lokal na searchable na archive</strong></div><div class="cx-compare-row is-muted"><span>Minsanang summary</span><strong>Walang pangmatagalang konteksto ng pagbabasa</strong></div><div class="cx-compare-row"><span>AISH</span><strong>Research mode na kilala ang DOI</strong></div><div class="cx-compare-row is-muted"><span>Minsanang summary</span><strong>Parehong workflow para sa bawat page</strong></div></div><small class="cx-src">Unawain · Suriin · Tandaan</small></div><figcaption><strong>Hindi lang mas maikling page</strong><span>Panatilihing magkasama ang source, ang konteksto at ang susunod na tanong.</span></figcaption></figure>
+          </li>
+          <li class="cx-slide" aria-roledescription="slide" aria-label="7 / 8" id="privacy">
+            <figure><div class="cx-card" style="--img:url(photo/nas-shelf-laptop-phone-1600.webp)"><span class="cx-big cx-big--text">Ginawa sa paraang byphil</span><strong class="cx-title">Sa iyo ang iyong archive</strong><span class="cx-text">Ang search, pagtukoy ng duplicate, paglilinis ng tags at mungkahi ng katulad na artikulo ay tumatakbo sa iyong browser, walang server at walang account. Ang summary request lang ang lumalabas dito, at sa AI provider lang na pinili mo. Sa lokal na Ollama model, kahit iyon ay nananatili sa bahay.</span><small class="cx-src">Lokal na archive · Sarili mong provider · Hindi kailangan ng account</small><a class="cx-slide-link" href="privacy.html">Basahin ang privacy model →</a></div><figcaption><strong>Nasa iyong device ang iyong library</strong><span>Piliin ang iyong key, ang iyong model at kung saan nakatira ang iyong reading archive.</span></figcaption></figure>
+          </li>
+          <li class="cx-slide cx-slide--demo" aria-roledescription="slide" aria-label="8 / 8" data-desktop-only="">
+            <figure>
+              <div class="demo-frame" data-demo="" data-demo-scale="1180" data-src="../demo/index.html">
+                <button class="demo-start" type="button"><span class="demo-play" aria-hidden="true">▶</span><span>Simulan ang live demo</span></button>
+                <a class="demo-open" href="../demo/index.html" target="_blank" rel="noopener">Buksan nang full screen ↗</a>
+              </div>
+              <figcaption><strong>Pindutin ang Summarize sa isang totoong page</strong><span>Ito ang totoong interface ng extension na tumatakbo sa iyong browser, sa isang halimbawang artikulo. Walang ipinapadala kahit saan.</span></figcaption>
+            </figure>
+          </li>
+          <li class="cx-slide cx-slide--demo-m" aria-roledescription="slide" aria-label="8 / 8" data-mobile-only="">
+            <figure>
+              <div class="demo-frame demo-frame--phone" data-demo="" data-demo-fit="420x800" data-demo-params="chrome=0&amp;tour=0&amp;surface=sidepanel" data-src="../demo/index.html">
+                <button class="demo-start" type="button"><span class="demo-play" aria-hidden="true">▶</span><span>Subukan ang side panel</span></button>
+              </div>
+              <figcaption><strong>Subukan dito mismo</strong><span>Ang totoong side panel ng extension, tumatakbo sa iyong browser. I-tap ang Summarize. Walang ipinapadala kahit saan.</span><a class="demo-open-m" href="../demo/index.html?chrome=0&amp;tour=0&amp;surface=sidepanel" target="_blank" rel="noopener">Buksan nang full screen ↗</a></figcaption>
+            </figure>
+          </li>
+          </ul>
+          <button type="button" class="cx-nav cx-prev" aria-label="Nakaraang slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" class="cx-nav cx-next" aria-label="Susunod na slide"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+        <div class="cx-dots"><button type="button" class="cx-dot is-active" aria-label="Pumunta sa slide ng problema sa reading list"></button><button type="button" class="cx-dot" aria-label="Pumunta sa slide ng pag-unawa"></button><button type="button" class="cx-dot" aria-label="Pumunta sa slide ng pagsusuri"></button><button type="button" class="cx-dot" aria-label="Pumunta sa slide ng knowledge graph"></button><button type="button" class="cx-dot" aria-label="Pumunta sa slide ng pagtatago"></button><button type="button" class="cx-dot" aria-label="Pumunta sa slide ng privacy"></button><button type="button" class="cx-dot cx-dot--demo" aria-label="Pumunta sa slide ng live demo">Demo</button><button type="button" class="cx-dot cx-dot--demo-m" aria-label="Pumunta sa slide ng live demo">Demo</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Videos: a stack of short clips; tapping one opens a swipeable full-screen player (assets/main.js) ──
+       Videos are localized by scripts/translate.mjs like the blog ones: "<clip>-en.mp4" becomes "<clip>-<locale>.mp4"
+       when docs/assets/blog/video/ has it, else it stays English. -->
+  <section id="archive" class="outcome-section">
+    <div class="wrap">
+      <div class="section-head center reveal"><div class="eyebrow">Archive</div><h2>Ang iyong binabasa, nakatago at madadala</h2><p>Ang pag-save ang puso ng AI Summary Helper. Lahat ng ina-archive mo ay nananatili sa iyong device at madadala mo kahit saan.</p></div>
+      <div class="outcome-grid reveal"><article class="outcome-card"><span class="outcome-kicker">Itago</span><h3>Mga artikulo kasama ang kanilang mga larawan</h3><p>I-save ang buong artikulo, hindi lang ang link. Pinapaliit at kino-compress ang mga larawan, kaya nananatiling nababasa at magaan ang page.</p></article><article class="outcome-card"><span class="outcome-kicker">Hanapin</span><h3>Maghanap at mag-ugnay sa iyong device</h3><p>Ang full-text search, tags at knowledge graph ay tumatakbo sa iyong browser, nang hindi ina-upload ang iyong library.</p></article><article class="outcome-card"><span class="outcome-kicker">Dalhin</span><h3>Ipadala sa Kindle o LocalSend</h3><p>Magpadala ng artikulo o digest sa iyong Kindle, o diretso sa isang KOReader o LocalSend device, at magbasa nang malayo sa screen.</p></article></div>
+      <div class="hero-cta reveal" style="justify-content:center;margin-top:24px;"><a class="btn-secondary" href="e-reader/">Archive at e-reader →</a></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Panoorin</div>
+        <h2>Bawat feature sa loob ng 20 segundo</h2>
+        <p>Maiikling clip na kinuha mula sa totoong extension. I-tap ang isa para i-play ito rito mismo at tingnan ang iba.</p>
+      </div>
+      <!-- labels for the full-screen player (text here, so the translation pipeline translates them) -->
+      <div class="vfeed-labels" hidden="">
+        <span data-l="close">Isara</span><span data-l="sound">May tunog</span><span data-l="mute">Walang tunog</span><span data-l="hint">Mag-swipe pataas para sa susunod na video</span><span data-l="prev">Nakaraang video</span><span data-l="next">Susunod na video</span>
+        <span data-l="share">Ibahagi</span><span data-l="copied">Nakopya ang link</span>
+        <span data-l="add_chrome">Idagdag sa Chrome — libre ito</span><span data-l="add_firefox">Idagdag sa Firefox — libre ito</span><span data-l="add_browser">Idagdag sa iyong browser — libre ito</span>
+        <a data-l="try" href="../bookmarklet.html">Subukan sa iyong browser — libre ito</a>
+      </div>
+      <div class="vstack reveal" data-vstack="">
+        <figure class="vstack-item" data-blog-video="komplett" style="--i:0">
+          <button class="vstack-open" type="button" aria-label="I-play: AI Summary Helper sa loob ng dalawang minuto">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/komplett-en.jpg">
+              <source src="../assets/blog/video/komplett-en.mp4" type="video/mp4">
+            </video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>AI Summary Helper sa loob ng dalawang minuto</strong>
+            <span>Bawat feature sa isang mabilis na takbo: mga summary, source, research mode, library, feeds, AI apps at iba pa.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="quellen" style="--i:1">
+          <button class="vstack-open" type="button" aria-label="I-play: Suriin ang isang sagot laban sa source nito">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/quellen-en.jpg">
+              <source src="../assets/blog/video/quellen-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/quellen-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Suriin ang isang sagot laban sa pinagmulan nito</strong>
+            <span>Magtanong pa at tumalon diretso sa bahaging pinagmulan ng sagot.</span>
+            <a href="blog/verify-ai-summary.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="highlights" style="--i:2">
+          <button class="vstack-open" type="button" aria-label="I-play: Magtanong tungkol sa iyong mga highlight">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/highlights-en.jpg">
+              <source src="../assets/blog/video/highlights-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/highlights-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Magtanong tungkol sa iyong mga highlight</strong>
+            <span>I-highlight ang isang bahagi, magtanong tungkol dito, at makakuha ng sagot na bumabanggit dito.</span>
+            <a href="blog/highlighting-vs-asking.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="feeds" style="--i:3">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang recap sa halip na 40 feed">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/feeds-en.jpg">
+              <source src="../assets/blog/video/feeds-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/feeds-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang recap sa halip na 40 feed</strong>
+            <span>Isang buong araw ng feeds sa isang briefing.</span>
+            <a href="blog/feeds-recap.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="graph" style="--i:4">
+          <button class="vstack-open" type="button" aria-label="I-play: Ang iyong binabasa bilang knowledge graph">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/graph-en.jpg">
+              <source src="../assets/blog/video/graph-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/graph-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Ang iyong binabasa bilang knowledge graph</strong>
+            <span>Mga artikulong konektado sa kanilang mga paksa, may briefing sa anumang paksa.</span>
+            <a href="blog/on-device-architecture.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="digest" style="--i:5">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang digest sa halip na tambak">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/digest-en.jpg">
+              <source src="../assets/blog/video/digest-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/digest-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang digest sa halip na tambak</strong>
+            <span>Tatlong naka-save na artikulo ang nagiging isang magazine sa iyong Kindle.</span>
+            <a href="blog/unread-saves.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="privat" style="--i:6">
+          <button class="vstack-open" type="button" aria-label="I-play: Sarili mong key. Sarili mong model. Sarili mong data.">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/privat-en.jpg">
+              <source src="../assets/blog/video/privat-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/privat-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Sarili mong key. Sarili mong model. Sarili mong data.</strong>
+            <span>Sarili mong API key, lokal na model gamit ang Ollama, o byPhil Cloud.</span>
+            <a href="blog/bring-your-own-key.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="pocket" style="--i:7">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang alternatibo sa Pocket">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/pocket-en.jpg">
+              <source src="../assets/blog/video/pocket-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/pocket-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang alternatibo sa Pocket</strong>
+            <span>I-save, i-summarize at ipadala sa iyong Kindle.</span>
+            <a href="blog/pocket-alternative.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="senden" style="--i:8">
+          <button class="vstack-open" type="button" aria-label="I-play: Mula summary hanggang Kindle">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/senden-en.jpg">
+              <source src="../assets/blog/video/senden-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/senden-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Mula summary hanggang Kindle</strong>
+            <span>Ang nakasanayang pinagmulan ng proyektong ito.</span>
+            <a href="blog/from-bookmarklet-to-2.html">Basahin ang post →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="ytvideo" style="--i:9">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang 72-minutong lecture, na-summarize">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/ytvideo-en.jpg">
+              <source src="../assets/blog/video/ytvideo-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/ytvideo-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang 72-minutong lecture, na-summarize</strong>
+            <span>Mga summary mula sa captions ng video, at mga follow-up na bumabanggit sa mismong bahagi.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="pdf" style="--i:10">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang 84-pahinang PDF sa loob ng ilang segundo">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/pdf-en.jpg">
+              <source src="../assets/blog/video/pdf-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/pdf-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang 84-pahinang PDF sa loob ng ilang segundo</strong>
+            <span>Magbukas ng PDF sa browser at i-summarize ito, sa iyong wika.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="paper" style="--i:11">
+          <button class="vstack-open" type="button" aria-label="I-play: Mga paper na nakikilala sa kanilang DOI">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/paper-en.jpg">
+              <source src="../assets/blog/video/paper-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/paper-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Mga paper na nakikilala sa kanilang DOI</strong>
+            <span>Trial, review o preprint sa isang tingin, mga pangunahing detalye at citation mula sa DOI.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="recherche" style="--i:12">
+          <button class="vstack-open" type="button" aria-label="I-play: Isang tanong, limang source">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/recherche-en.jpg">
+              <source src="../assets/blog/video/recherche-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/recherche-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Isang tanong, limang source</strong>
+            <span>Inihahambing ng Collections kung saan nagkakasundo, nagkakaiba at ano ang hindi binabanggit ng iyong mga source.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="ghost" style="--i:13">
+          <button class="vstack-open" type="button" aria-label="I-play: Ghost highlights">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/ghost-en.jpg">
+              <source src="../assets/blog/video/ghost-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/ghost-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Ghost highlights</strong>
+            <span>Minamarkahan ng AI ang mahahalagang bahagi ng artikulo. Itago ang isa, o i-dismiss ito.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="stimmung" style="--i:14">
+          <button class="vstack-open" type="button" aria-label="I-play: May mood ang iyong news diet">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/stimmung-en.jpg">
+              <source src="../assets/blog/video/stimmung-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/stimmung-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>May mood ang iyong news diet</strong>
+            <span>Isang good-news filter at mood chart sa loob ng mga linggo.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="instant" style="--i:15">
+          <button class="vstack-open" type="button" aria-label="I-play: Instant read">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/instant-en.jpg">
+              <source src="../assets/blog/video/instant-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/instant-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Instant read</strong>
+            <span>Binabasa nang malakas ang summary habang isinusulat pa ito ng AI.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="mcp" style="--i:16">
+          <button class="vstack-open" type="button" aria-label="I-play: Ang iyong library sa iyong AI apps">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/mcp-en.jpg">
+              <source src="../assets/blog/video/mcp-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/mcp-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Ang iyong library sa iyong AI apps</strong>
+            <span>Hinahanap ng Claude Desktop, LM Studio at Cursor ang iyong library, sinisipi ang iyong mga highlight at binabanggit ang iyong mga source.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="export" style="--i:17">
+          <button class="vstack-open" type="button" aria-label="I-play: I-export sa Obsidian at iba pa">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/export-en.jpg">
+              <source src="../assets/blog/video/export-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/export-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>I-export sa Obsidian at iba pa</strong>
+            <span>Bawat summary ay lumalabas bilang malinis na note: Obsidian, Markdown, Word, ODT o PDF.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+        <figure class="vstack-item" data-blog-video="analytics" style="--i:18">
+          <button class="vstack-open" type="button" aria-label="I-play: Ang iyong pagbabasa, bilang report">
+            <video muted="" playsinline="" preload="none" width="360" height="520" poster="../assets/blog/video/analytics-en.jpg">
+              <source src="../assets/blog/video/analytics-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../assets/blog/video/analytics-en.vtt" srclang="en" label="English"></video>
+            <span class="vstack-play" aria-hidden="true">▶</span>
+          </button>
+          <figcaption>
+            <strong>Ang iyong pagbabasa, bilang report</strong>
+            <span>Streak, oras na natipid, aktibidad at mga paksa sa loob ng mga linggo.</span>
+            <a href="blog/videos.html">Lahat ng video →</a>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- focus fan (desktop): the clip in front gets its title, line and link here; arrows and dots move the focus (main.js) -->
+      <div class="vstack-caption" aria-live="polite" hidden=""></div>
+      <div class="vstack-nav" hidden="">
+        <button class="vstack-arrow" type="button" data-dir="-1" aria-label="Nakaraang video">‹</button>
+        <div class="vstack-dots" aria-hidden="true"></div>
+        <button class="vstack-arrow" type="button" data-dir="1" aria-label="Susunod na video">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ────────────────────────────────────────────────── -->
+  <section id="features" data-default-persona="all">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Ano ang ginagawa nito</div>
+        <h2>Lahat ng dapat ginawa ng isang reading list sa simula pa lang</h2>
+        <p>I-save, unawain, hanaping muli, at talagang balikan — nang walang isa pang subscription na humahawak sa iyong archive.</p>
+      </div>
+
+      <!-- Audience filter: "All" shows every feature in the order of the headline (save, understand, find, get back to it).
+           An audience hides the cards that are not tagged for it (data-personas). All cards stay in the HTML, so crawlers and
+           visitors without JavaScript see everything; #for=<audience> opens the page filtered. -->
+      <div class="persona-switch reveal" role="group" aria-label="Sino ka? Ipinapakita lang ang mga katugmang feature sa ibaba">
+        <button type="button" class="persona-btn active" data-persona="all" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.6"></rect></svg>
+          Lahat
+        </button>
+        <button type="button" class="persona-btn" data-persona="privacy" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          Privacy muna
+        </button>
+        <button type="button" class="persona-btn" data-persona="hoarder" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          Tab hoarder
+        </button>
+        <button type="button" class="persona-btn" data-persona="researcher" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="6" r="1.8" fill="currentColor"></circle><circle cx="19" cy="6" r="1.8" fill="currentColor" opacity="0.85"></circle><circle cx="12" cy="12" r="2.1" fill="currentColor"></circle><circle cx="6" cy="18" r="1.8" fill="currentColor" opacity="0.85"></circle><circle cx="18" cy="18" r="1.8" fill="currentColor" opacity="0.85"></circle><path d="M5 6 12 12M19 6 12 12M12 12 6 18M12 12 18 18" stroke="currentColor" stroke-width="1.1" opacity="0.55"></path></svg>
+          Researcher
+        </button>
+        <button type="button" class="persona-btn" data-persona="feeds" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="6" cy="18" r="1.8" fill="currentColor"></circle></svg>
+          Sumusubaybay sa feeds
+        </button>
+        <button type="button" class="persona-btn" data-persona="go" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 14v-2a7 7 0 0 1 14 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><rect x="4" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="16" y="13" width="4" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect></svg>
+          Habang nasa biyahe
+        </button>
+      </div>
+      <p class="persona-blurb reveal" id="personaBlurb" aria-live="polite">Lahat ng dapat ginawa ng isang reading list sa simula pa lang.</p>
+      <!-- the blurbs live in the HTML (not the script) so the translation pipeline translates them -->
+      <div id="personaTexts" hidden="">
+        <span data-persona-text="all">Lahat ng dapat ginawa ng isang reading list sa simula pa lang.</span>
+        <span data-persona-text="privacy">Ikaw ang pipili ng model, ng server, at kung may lalabas man sa iyong makina.</span>
+        <span data-persona-text="hoarder">Hindi kailanman ang pag-save ang problema. Ang pagbalik sa mga na-save mo ang mahirap — doon nakatuon ang lahat ng ito.</span>
+        <span data-persona-text="researcher">Bawat save ay nagiging searchable, konektado at ma-e-export — isang tunay na archive, hindi lumalaking tambak.</span>
+        <span data-persona-text="feeds">Sundan ang mahalaga sa iyo, unahin ang magagandang balita, at makuha ang buod ng araw.</span>
+        <span data-persona-text="go">Basahin, pakinggan o ipadala sa iyong Kindle — kapag may bakanteng minuto ka.</span>
+      </div>
+      <p class="persona-count" id="personaCount" aria-live="polite" hidden=""></p>
+
+      <!-- each card's clip peeks out of its bottom corner (tilted like the Watch stack): hover plays it silently, a tap on it or on "Watch the clip" opens the swipeable player (main.js) -->
+      <div class="feature-grid reveal" id="featureGrid" data-vgroup="">
+        <div class="feature-card" data-personas="privacy feeds">
+          <figure class="fvideo" data-blog-video="feeds">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/feeds-en.jpg">
+                <source src="../assets/blog/video/feeds-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/feeds-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-indigo"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="18" r="1.8" fill="#fff"></circle><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+          <h3>May built-in na RSS reader</h3>
+          <p>Sundan ang mga blog at news site, mag-filter ayon sa source, tag, petsa o mood, mag-import ng OPML, at i-summarize ang anumang item sa isang click. I-play ang podcast feeds sa extension at makakuha ng opsyonal na AI recap; nananatili sa iyong device ang feeds at favorites.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="feeds">
+          <figure class="fvideo" data-blog-video="ytvideo">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/ytvideo-en.jpg">
+                <source src="../assets/blog/video/ytvideo-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/ytvideo-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-gold"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#fff" stroke-width="1.7"></rect><path d="M10 9.5v5l4.5-2.5L10 9.5Z" fill="#fff"></path></svg></div>
+          <h3>Mga YouTube video, mula sa kanilang captions</h3>
+          <p>I-summarize ang mga YouTube video mula sa kanilang captions, makuha ang mga pangunahing punto sa iyong wika, at magtanong ng follow-up na may source citation.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="researcher">
+          <figure class="fvideo" data-blog-video="pdf">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/pdf-en.jpg">
+                <source src="../assets/blog/video/pdf-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/pdf-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-cyan"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"></path><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg></div>
+          <h3>Mga PDF, gaya ng ibang page</h3>
+          <p>I-summarize ang mga PDF sa browser o mga file mula sa disk gaya ng anumang page. Ipinapakita ng “What I used” ang mga salita, token at model na binasa ng AI.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="privacy hoarder researcher feeds go">
+          <figure class="fvideo" data-blog-video="sprache">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/sprache-en.jpg">
+                <source src="../assets/blog/video/sprache-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/sprache-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-violet"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4c2.8 2.6 4.2 5.2 4.2 8s-1.4 5.4-4.2 8c-2.8-2.6-4.2-5.2-4.2-8s1.4-5.4 4.2-8Z" stroke="#fff" stroke-width="1.5"></path></svg></div>
+          <h3>20+ wika, cross-platform</h3>
+          <p>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang <a href="../bookmarklet.html">bookmarklet</a> kapag hindi maabot ng extension ang isang page.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="privacy researcher">
+          <figure class="fvideo" data-blog-video="privat">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/privat-en.jpg">
+                <source src="../assets/blog/video/privat-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/privat-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-cyan"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="2.6" fill="#fff"></circle><circle cx="6" cy="17" r="2.2" fill="#fff" opacity="0.85"></circle><circle cx="18" cy="17" r="2.2" fill="#fff" opacity="0.85"></circle><path d="M12 8.6 L6.8 14.8 M12 8.6 L17.2 14.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.7"></path></svg></div>
+          <h3>Mga AI summary, ikaw ang pipili ng model</h3>
+          <p>Piliin ang OpenAI, Gemini, Mistral, DeepSeek, isang custom endpoint, o lokal na Ollama para sa mga summary na hindi kailangang lumabas sa iyong device.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="researcher go">
+          <figure class="fvideo" data-blog-video="ghost">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/ghost-en.jpg">
+                <source src="../assets/blog/video/ghost-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/ghost-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14M5 9h14M5 13h14M5 17h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path><path d="M5 5l14 0M5 9l14 0M5 13l14 0M5 17l14 0" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="0.35"></path></svg></div>
+          <h3>Ghost highlights, mismo sa page</h3>
+          <p>Hina-highlight ng AI ang <mark class="ai-ghost-highlight">mahahalagang bahagi, salita por salita</mark> para mabilis mong makita ang mahahalagang insight at ma-export ang mga ito kasama ng summary sa Kindle, LocalSend o Markdown.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="researcher">
+          <figure class="fvideo" data-blog-video="paper">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/paper-en.jpg">
+                <source src="../assets/blog/video/paper-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/paper-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-indigo"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6c3-1.4 5.5-1.4 8 0v13c-2.5-1.4-5-1.4-8 0V6ZM20 6c-3-1.4-5.5-1.4-8 0v13c2.5-1.4 5-1.4 8 0V6Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+          <h3>Research mode: mga paper na nakikilala sa kanilang DOI</h3>
+          <p>Kilalanin ang mga research paper sa DOI at citation metadata, markahan kung trial, review o preprint, at kunin ang design, sample, limitasyon at DOI registry citation.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="researcher">
+          <figure class="fvideo" data-blog-video="recherche">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/recherche-en.jpg">
+                <source src="../assets/blog/video/recherche-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/recherche-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-violet"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="10" height="10" rx="2" stroke="#fff" stroke-width="1.7"></rect><rect x="10" y="10" width="10" height="10" rx="2" stroke="#fff" stroke-width="1.7"></rect></svg></div>
+          <h3>Paghambingin ang mga source sa iisang tanong</h3>
+          <p>Pagsama-samahin ang mga artikulo, lagyan ng label ang mga source bilang peer-reviewed, preprint, balita o opinyon, magpatakbo ng lateral-reading check, at ihambing kung saan nagkakasundo, nagkakaiba o kulang sa konteksto ang mga summary.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="feeds go">
+          <figure class="fvideo" data-blog-video="instant">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/instant-en.jpg">
+                <source src="../assets/blog/video/instant-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/instant-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-teal"><svg viewBox="0 0 24 24" fill="none"><path d="M5 10v4h3l4.5 3.5v-11L8 10H5Z" fill="#fff"></path><path d="M16 9c1.3 1.7 1.3 4.3 0 6M18.5 6.5c2.5 3 2.5 8 0 11" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg></div>
+          <h3>Instant read: makinig habang sumusulat ito</h3>
+          <p>Makinig habang isinusulat ang summary: una ang pamagat, saka pangungusap kada pangungusap, may pause, mute at kontrol sa bilis. I-replay ito mula sa anumang card.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="privacy hoarder">
+          <figure class="fvideo" data-blog-video="bibliothek">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/bibliothek-en.jpg">
+                <source src="../assets/blog/video/bibliothek-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/bibliothek-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-violet"><svg viewBox="0 0 24 24" fill="none"><path d="M11 4a7 7 0 1 0 4.9 12.1l4.6 4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"></path></svg></div>
+          <h3>Totoong search, sa device</h3>
+          <p>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="hoarder researcher">
+          <figure class="fvideo" data-blog-video="graph">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/graph-en.jpg">
+                <source src="../assets/blog/video/graph-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/graph-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-cyan"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="6" r="1.8" fill="#fff"></circle><circle cx="19" cy="6" r="1.8" fill="#fff" opacity="0.85"></circle><circle cx="12" cy="12" r="2.1" fill="#fff"></circle><circle cx="6" cy="18" r="1.8" fill="#fff" opacity="0.85"></circle><circle cx="18" cy="18" r="1.8" fill="#fff" opacity="0.85"></circle><path d="M5 6 12 12M19 6 12 12M12 12 6 18M12 12 18 18" stroke="#fff" stroke-width="1.1" opacity="0.55"></path></svg></div>
+          <h3>Isang knowledge graph, hindi lang listahan</h3>
+          <p>Tingnan kung paano nagkakaugnay ang mga naka-save na artikulo sa pamamagitan ng magkaparehong tags at pagkakahawig ng paksa, kahit wala silang tag na pareho.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="hoarder">
+          <figure class="fvideo" data-blog-video="pocket">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/pocket-en.jpg">
+                <source src="../assets/blog/video/pocket-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/pocket-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-indigo"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h12v18l-6-4-6 4V3Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+          <h3>I-save para mamaya, nang may layunin</h3>
+          <p>I-save ang isang desisyon kasama ang dahilan at takdang panahon nito, saka makatanggap ng paalala bago ito mawala sa tambak ng hindi nababasa.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="hoarder go">
+          <figure class="fvideo" data-blog-video="digest">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/digest-en.jpg">
+                <source src="../assets/blog/video/digest-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/digest-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-gold"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#fff" stroke-width="1.6"></rect><path d="M8 9h8M8 13h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg></div>
+          <h3>Isang digest na kusang pumipili</h3>
+          <p>Isang tap lang para sa iba't ibang digest sa halip na limang bersyon ng iisang kuwento, saka ito ibinubuklod para sa Kindle o LocalSend.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="feeds">
+          <figure class="fvideo" data-blog-video="stimmung">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/stimmung-en.jpg">
+                <source src="../assets/blog/video/stimmung-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/stimmung-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.7"></circle><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 9.5h.01M15 9.5h.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+          <h3>Mood filter at mood sa paglipas ng panahon</h3>
+          <p>I-rate ang mga headline mula mabigat hanggang maganda, mag-filter para sa magagandang balita, at subaybayan ang mood ng iyong pagbabasa kada araw, linggo o buwan.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="privacy researcher hoarder">
+          <figure class="fvideo" data-blog-video="mcp">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/mcp-en.jpg">
+                <source src="../assets/blog/video/mcp-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/mcp-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-violet"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="11" rx="2.2" stroke="#fff" stroke-width="1.7"></rect><path d="M9 20h6M12 16v4M8.5 10.5l2 2 3.5-4" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <h3>Ang iyong library sa loob ng Claude, LM Studio at Cursor</h3>
+          <p>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="privacy hoarder researcher">
+          <div class="f-icon icon-teal"><svg viewBox="0 0 24 24" fill="none"><path d="M7 18.5h9.5a3.5 3.5 0 0 0 .6-6.95A5 5 0 0 0 7.4 10.6 4 4 0 0 0 7 18.5Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"></path><path d="M12 12.5v3M10.8 13.8h2.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"></path></svg></div>
+          <h3>Ang iyong library sa sarili mong storage, naka-encrypt</h3>
+          <p>I-sync ang naka-encrypt na library sa iyong Nextcloud, WebDAV server, S3 bucket o lokal na folder. Mag-publish ng searchable na listahan na may tag graph at 3D map; wala kaming pinapatakbong sync server. <a href="blog/sync-to-nextcloud-s3-or-a-folder.html">Paano ito i-set up</a> · <a href="../demo/index.html?screen=settings&amp;panel=sync&amp;flow=sync-add" target="_blank" rel="noopener">Subukan ang sync setup</a></p>
+        </div>
+        <div class="feature-card" data-personas="hoarder researcher">
+          <div class="f-icon icon-amber"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.5h9l3 3V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"></path><path d="M8.5 11h7M8.5 14.5h4.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"></path></svg></div>
+          <h3>Mga note at komento sa anumang page</h3>
+          <p>Mag-highlight ng text, magkomento rito, o mag-save ng siniping note. Ayusin ang Notes bilang listahan o sticky-note grid ayon sa artikulo o tag, katabi ng iyong library.</p>
+        </div>
+        <div class="feature-card" data-personas="hoarder researcher">
+          <figure class="fvideo" data-blog-video="export">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/export-en.jpg">
+                <source src="../assets/blog/video/export-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/export-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-teal"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+          <h3>I-export sa Obsidian, Markdown, Word at PDF</h3>
+          <p>I-export ang mga summary sa Obsidian, Markdown, Word (DOCX), OpenDocument o PDF kasama ang pamagat, source, tags at highlights sa iisang note.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+        <div class="feature-card" data-personas="hoarder feeds">
+          <figure class="fvideo" data-blog-video="analytics">
+            <button class="fvideo-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../assets/blog/video/analytics-en.jpg">
+                <source src="../assets/blog/video/analytics-en.mp4" type="video/mp4">
+              <track data-seo-video="" kind="captions" src="../assets/blog/video/analytics-en.vtt" srclang="en" label="English"></video>
+              <span class="fvideo-play" aria-hidden="true">▶</span>
+            </button>
+          </figure>
+          <div class="f-icon icon-cyan"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V11M12 19V5M19 19v-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path></svg></div>
+          <h3>Isang analytics report ng iyong pagbabasa</h3>
+          <p>Tingnan ang reading streak, oras na natipid sa mga summary, aktibidad, lingguhang paksa at word cloud na kinuwenta mula sa sarili mong library.</p>
+          <button class="fvideo-cta" type="button" tabindex="-1" aria-hidden="true"><span class="fvideo-cta-play">▶</span>Panoorin ang clip</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      var buttons = document.querySelectorAll('.persona-btn');
+      var cards = document.querySelectorAll('#featureGrid .feature-card');
+      var blurb = document.getElementById('personaBlurb');
+      var count = document.getElementById('personaCount');
+      var names = {};
+      buttons.forEach(function(b){ names[b.getAttribute('data-persona')] = 1; });
+
+      function text(name) {
+        var el = document.querySelector('#personaTexts [data-persona-text="' + name + '"]');
+        return el ? el.textContent : '';
+      }
+
+      function setPersona(name, fromUser) {
+        if (!names[name]) name = 'all';
+        var shown = 0;
+        buttons.forEach(function(b){
+          var active = b.getAttribute('data-persona') === name;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        cards.forEach(function(c){
+          var match = name === 'all' || (c.getAttribute('data-personas') || '').split(' ').indexOf(name) !== -1;
+          c.hidden = !match;
+          if (match) shown++;
+          if (!match) { var v = c.querySelector('video'); if (v) v.pause(); }   // a hidden clip must not keep playing
+        });
+        if (blurb) blurb.textContent = text(name) || blurb.textContent;
+        if (count) { count.hidden = name === 'all'; count.textContent = shown + ' / ' + cards.length; }
+        if (!fromUser && !/^#for=/.test(location.hash) && location.hash) return;   // a link to a clip (#v=...) keeps its hash for the player
+        try {
+          history.replaceState(null, '', name === 'all' ? location.pathname + location.search : location.pathname + location.search + '#for=' + name);
+        } catch (e) {}
+        if (fromUser) window.aishTrack && window.aishTrack('Persona', 'select', name);
+      }
+
+      buttons.forEach(function(b){
+        b.addEventListener('click', function(){ setPersona(b.getAttribute('data-persona'), true); });
+      });
+
+      // #for=<audience> in a link opens the page filtered
+      var m = /^#for=([a-z]+)$/.exec(location.hash);
+      var initial = document.getElementById('features').getAttribute('data-default-persona') || 'all';
+      setPersona(m && names[m[1]] ? m[1] : initial, false);
+    })();
+  </script>
+
+  <!-- ── Phone companion ────────────────────────────────────────── -->
+  <section id="phone">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Bago · Android <span class="beta-badge">Beta</span></div>
+        <h2>Magbahagi ng link mula sa phone, basahin ang summary sa computer</h2>
+        <p>Idinadagdag ng AISH Companion ang “AISH” sa share sheet ng iyong phone. Naglalakbay ang mga link nang end-to-end encrypted papunta sa iyong browser at naghihintay sa History, kung saan isang tap lang para i-summarize ang mga ito.</p>
+      </div>
+      <div class="feature-grid digest-steps reveal">
+        <div class="feature-card">
+          <h3 style="margin-top:0;">1. Mag-pair nang isang beses</h3>
+          <p>I-scan ang QR code mula sa Settings → Phone inbox. Hindi kailangan ng account.</p>
+        </div>
+        <div class="feature-card">
+          <h3 style="margin-top:0;">2. Mag-share mula sa anumang app</h3>
+          <p>I-tap ang Share → AISH sa anumang app. Gumagana rin offline: ipinapadala ito kapag online ka na ulit.</p>
+        </div>
+        <div class="feature-card">
+          <h3 style="margin-top:0;">3. I-tap ang Summarize</h3>
+          <p>Naghihintay ang iyong mga link sa History → From phone. Isang tap para i-summarize ang mga ito gamit ang sarili mong AI provider.</p>
+        </div>
+      </div>
+      <div class="hero-cta reveal" style="margin-top:28px;justify-content:center;">
+        <a href="https://github.com/philffm/kaivo/releases/latest/download/aish-companion.apk" class="btn-primary" data-track="companion-apk">I-download para sa Android (APK) <span class="beta-badge">Beta</span></a>
+      </div>
+      <p class="hero-meta reveal" style="text-align:center;">Android 8 o mas bago · libre at open source · kailangan ang browser extension · wala pang iOS</p>
+    </div>
+  </section>
+
+  <!-- ── Pricing ─────────────────────────────────────────────────── -->
+  <section id="pricing">
+    <div class="wrap wrap-narrow">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Libre para sa lahat</div>
+        <h2>Suportahan ang proyekto. Makakuha ng AI nang walang abala.</h2>
+        <p>Gumagana nang libre ang lahat gamit ang sarili mong AI key o lokal na model. Pinopondohan ng Support Pass ang independent at local-first na software at nagdadagdag ng AI na walang abala at walang limitasyong offline reading — nang hindi hinahawakan ang iyong archive.</p>
+      </div>
+
+      <div style="text-align:center;">
+        <div class="tier-toggle reveal" role="group" aria-label="Panahon ng pagsingil">
+          <button type="button" class="active" id="btnMonthly" aria-pressed="true" onclick="setBilling('monthly')">Buwanan</button>
+          <button type="button" id="btnYearly" aria-pressed="false" onclick="setBilling('yearly')">Taunan · makatipid ng 50%</button>
+        </div>
+      </div>
+
+      <div class="tiers reveal" id="tiersGrid">
+        <div class="tier-card">
+          <div class="tier-name">Libre</div>
+          <div class="tier-price">€0</div>
+          <div class="tier-note">Lahat sa device, palagi</div>
+          <ul>
+            <li>Walang limitasyong summary gamit ang sarili mong AI key o Ollama</li>
+            <li>Search, digest, knowledge graph — lahat sa device</li>
+            <li>Naka-encrypt na sync at backup sa sarili mong Nextcloud, S3 o folder</li>
+            <li>Kasama ang 3 Kindle send</li>
+          </ul>
+          <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil&amp;utm_campaign=pricing" target="_blank" rel="noopener" class="tier-cta" data-desktop-cta="">Idagdag sa Chrome</a>
+          <button type="button" class="tier-cta" data-send="" hidden="">Ipadala sa aking computer</button>
+        </div>
+
+        <div class="tier-card best">
+          <div class="best-badge">Pinakasulit</div>
+          <div class="tier-name">Support Pass · isang donasyon</div>
+          <div class="tier-price">
+            <span class="price-monthly">€4.99<span>/buwan</span></span>
+            <span class="price-yearly">€29.94<span>/taon</span></span>
+          </div>
+          <div class="tier-note">Sinisingil <span class="price-monthly">buwan-buwan</span><span class="price-yearly">taon-taon</span></div>
+          <ul>
+            <li>byphil Cloud: maraming AI model, hindi kailangan ng API key</li>
+            <li>Walang limitasyong Kindle at LocalSend send, kasama ang mga digest</li>
+            <li>Sumusuporta sa independent at open-source na development</li>
+          </ul>
+          <a href="https://byphil.eu/#pass" class="tier-cta">Suportahan ang proyekto</a>
+        </div>
+
+      </div>
+
+      <p class="tier-once reveal">Mas gusto mong magbayad nang isang beses? Ang isang beses na donasyon na €50 ay nagbibigay sa iyo ng 12 buwang buong access, lahat ng nasa Support Pass. <a href="https://byphil.eu/#pass">Mag-donate at i-unlock</a></p>
+    </div>
+  </section>
+
+  <!-- ── FAQ ─────────────────────────────────────────────────────── -->
+  <section>
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Mga tanong</div>
+        <h2>Bago ka mag-install</h2>
+        <p>Hanapin ang mga sagot ayon sa paksa, provider, privacy, archive o platform.</p>
+      </div>
+      <div class="faq-tools reveal">
+        <label class="sr-only" for="faqSearch">Hanapin ang mga madalas itanong</label>
+        <input id="faqSearch" type="search" data-faq-search="" placeholder="Hanapin sa FAQ…" autocomplete="off" spellcheck="false" aria-controls="faqList">
+        <div class="faq-filters" role="group" aria-label="I-filter ang FAQ ayon sa paksa">
+          <button type="button" class="faq-filter is-active" data-faq-filter="all" aria-pressed="true">Lahat</button>
+          <button type="button" class="faq-filter" data-faq-filter="basics" aria-pressed="false">Mga pangunahing bagay</button>
+          <button type="button" class="faq-filter" data-faq-filter="privacy" aria-pressed="false">Privacy</button>
+          <button type="button" class="faq-filter" data-faq-filter="ai" aria-pressed="false">AI at mga source</button>
+          <button type="button" class="faq-filter" data-faq-filter="archive" aria-pressed="false">Archive</button>
+          <button type="button" class="faq-filter" data-faq-filter="platforms" aria-pressed="false">Mga platform</button>
+        </div>
+        <p id="faqSearchStatus" class="faq-search-status" aria-live="polite"></p>
+      </div>
+      <div class="faq reveal" id="faqList">
+        <details data-faq-personas="privacy researcher feeds hoarder" data-faq-category="basics">
+          <summary>Kailangan ko ba ng account para magamit ito?</summary>
+          <p>Hindi. I-install ito, gamitin ang sarili mong AI provider key o isang lokal na Ollama model, at magsimulang mag-save. Kailangan lang ang account para sa opsyonal na byphil Cloud access o dagdag na Kindle/LocalSend send. <a href="blog/bring-your-own-key.html">Tingnan ang mga opsyon sa provider →</a></p>
+        </details>
+        <details data-faq-personas="privacy researcher feeds hoarder" data-faq-category="privacy">
+          <summary>Ano ba talaga ang lumalabas sa aking browser?</summary>
+          <p>Ang summarization request lang ang napupunta sa AI provider na na-configure mo. Kailangan din ng RSS ng mga request sa feeds na naka-subscribe ka; nagpapadala ang AI recap ng mga headline at maiikling snippet kapag hiniling mo lang. Lokal na tumatakbo ang search, pagtukoy ng duplicate, tags at rekomendasyon. <a href="blog/on-device-architecture.html">Tingnan ang on-device architecture →</a></p>
+        </details>
+        <details data-faq-personas="privacy" data-faq-category="privacy">
+          <summary>Ginagamit ba ang aking mga page o highlight para mag-train ng model?</summary>
+          <p>Hindi ginagamit ng AI Summary Helper ang iyong nilalaman para mag-train ng sarili nitong model. Sa BYOK, ang data policy ng napili mong provider ang umiiral. Sa Ollama, nananatili sa iyong makina ang summarization request. <a href="privacy.html">Basahin ang privacy model →</a></p>
+        </details>
+        <details data-faq-personas="privacy" data-faq-category="privacy">
+          <summary>Kaya ko bang patakbuhin ito nang walang anumang cloud?</summary>
+          <p>Oo. Ituro ito sa isang lokal na Ollama model at mananatili rin sa iyong makina ang hakbang ng pag-summarize. Lokal nang tumatakbo ang lahat ng iba pa. <a href="blog/bring-your-own-key.html">Ihambing ang BYOK at Ollama →</a></p>
+        </details>
+        <details data-faq-personas="privacy hoarder researcher" data-faq-category="archive">
+          <summary>Saan naka-store ang aking reading archive?</summary>
+          <p>Bilang default, sa iyong browser sa iyong device. Maaari mo itong i-export bilang Markdown o i-back up nang naka-encrypt sa sarili mong Nextcloud, WebDAV server, S3 bucket o lokal na folder. <a href="blog/sync-to-nextcloud-s3-or-a-folder.html">Basahin ang sync guide →</a></p>
+        </details>
+        <details data-faq-personas="privacy hoarder researcher" data-faq-category="archive privacy">
+          <summary>Ano ang mangyayari kung buburahin ko ang aking browser data?</summary>
+          <p>Maaaring mabura ng pagbura ng lokal na browser data ang lokal na archive kung wala kang backup. I-export ang iyong library o mag-set up ng naka-encrypt na sync sa sarili mong storage bago burahin ang browser data o magpalit ng profile. <a href="blog/sync-to-nextcloud-s3-or-a-folder.html">Basahin ang gabay sa backup at sync →</a></p>
+        </details>
+        <details data-faq-personas="privacy researcher feeds" data-faq-category="ai">
+          <summary>Aling mga AI provider at model ang suportado?</summary>
+          <p>Maaari mong gamitin ang OpenAI, Gemini, Mistral, DeepSeek, isang compatible na custom endpoint, o isang lokal na Ollama model. Gamitin ang sarili mong key, o ang opsyonal na byphil Cloud access. <a href="blog/bring-your-own-key.html">Alamin kung paano gumagana ang BYOK →</a></p>
+        </details>
+        <details data-faq-personas="researcher feeds" data-faq-category="ai">
+          <summary>Kaya ko bang i-summarize ang mga PDF, YouTube video at RSS item?</summary>
+          <p>Oo. I-summarize ang mga PDF na binuksan sa browser o kinuha mula sa disk, mga YouTube video sa pamamagitan ng kanilang captions, at mga artikulo mula sa built-in na RSS reader. <a href="blog/videos.html">Panoorin ang mga workflow video →</a> <a href="blog/feeds-recap.html">Basahin ang tungkol sa feed digests →</a></p>
+        </details>
+        <details data-faq-personas="researcher feeds" data-faq-category="ai">
+          <summary>Gaano kaaasahan ang mga AI summary?</summary>
+          <p>Maaaring magkamali ang AI output at hindi nito pinapalitan ang pagsuri sa source. Ipinapakita ng mga follow-up na sagot ang bahaging pinagbatayan nila, kaya maihahambing mo ang summary sa orihinal na page. <a href="blog/verify-ai-summary.html">Alamin ang 10-segundong source check →</a></p>
+        </details>
+        <details data-faq-personas="privacy researcher feeds hoarder" data-faq-category="platforms">
+          <summary>Aling mga browser at platform ang suportado?</summary>
+          <p>Gamitin ang browser extension, native side panel o bookmarklet. Nagdadagdag ang isang Android companion ng mga link mula sa iyong phone; wala pang iOS. <a href="blog/from-bookmarklet-to-2.html">Tingnan ang browser at capture workflow →</a></p>
+        </details>
+        <details data-faq-personas="shared" data-faq-category="platforms">
+          <summary>Paano ko i-install ang Android companion?</summary>
+          <p>I-download ang APK mula sa <a href="https://github.com/philffm/kaivo/releases/latest" target="_blank" rel="noopener">pinakabagong release</a>, saka i-pair ito sa pag-scan ng QR code sa Settings → Phone inbox. Wala pa ito sa Google Play. <a href="blog/from-bookmarklet-to-2.html">Basahin kung paano umaangkop ang capture sa workflow →</a></p>
+        </details>
+        <details data-faq-personas="shared" data-faq-category="basics">
+          <summary>Ano ang ina-unlock ng Support Pass?</summary>
+          <p>Pinopondohan ng Support Pass ang independent na open-source development at maaaring mag-unlock ng opsyonal na byphil Cloud AI access o dagdag na Kindle/LocalSend send. Hindi naka-lock sa likod nito ang iyong lokal na archive at lokal na paggamit. <a href="blog/bring-your-own-key.html">Unawain ang hangganan ng opsyonal na cloud →</a></p>
+        </details>
+        <details data-faq-personas="hoarder" data-faq-category="basics">
+          <summary>Ano ang mangyayari sa aking mga save kung titigil ako sa pagsuporta sa proyekto?</summary>
+          <p>Nananatili ang iyong archive kung nasaan ito palagi — sa local storage ng iyong browser sa iyong device. Ang Support Pass ay para lang sa mga extra na nakadepende sa cloud (byphil Cloud AI access, walang limitasyong Kindle/LocalSend send), hindi kailanman sa access sa mga na-save mo na. <a href="blog/unread-saves.html">Tingnan kung paano ginagawang kapaki-pakinabang muli ng Digest ang mga save →</a></p>
+        </details>
+        <details data-faq-personas="privacy researcher feeds hoarder" data-faq-category="basics">
+          <summary>Open source ba ito?</summary>
+          <p>Oo — pampubliko ang source ng extension sa <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">GitHub</a>, sa ilalim ng AGPL-3.0 license. Libre ito para sa personal, pang-edukasyon at non-profit na paggamit; ang mga kumpanyang gustong gumamit nito sa labas ng mga tuntunin ng AGPL ay maaaring kumuha ng commercial license. <a href="blog/on-device-architecture.html">Basahin ang tungkol sa lokal na architecture →</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Blog teaser ─────────────────────────────────────────────── -->
+  <section>
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Mula sa blog</div>
+        <h2>Mga tala tungkol sa pagbabasa, search at tiwala</h2>
+        <p>Paano gumagana ang search, digest at source check, at paano pumili ng read-it-later tool.</p>
+      </div>
+      <div class="blog-grid reveal">
+        <a class="blog-card" href="blog/pocket-alternative.html">
+          <span class="blog-date">Gabay</span>
+          <h3>Naghahanap ng alternatibo sa Pocket? Ito ang talagang mahalaga</h3>
+          <p>Nag-iwan ng tunay na puwang ang pagsasara ng Pocket. Isang gabay sa pagpili batay sa kung paano mo talaga ito ginamit — hindi kung aling app ang mukhang pinakapamilyar.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="blog/verify-ai-summary.html">
+          <span class="blog-date">Gabay</span>
+          <h3>Suriin ang isang AI summary laban sa source nito</h3>
+          <p>Isang mabilis na paraan para suriin ang anumang sagot laban sa page na pinagmulan nito, at kung ano ang kaya at hindi kayang patunayan ng isang sipi.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="blog/unread-saves.html">
+          <span class="blog-date">Produkto</span>
+          <h3>Hindi mo mababasa ang karamihan ng sine-save mo. Ito ang tunay na solusyon.</h3>
+          <p>Karamihan ng naka-save na artikulo ay hindi na muling binubuksan. Kung bakit may Digest, at kung bakit sadya nitong hindi pinalalaki ang tambak.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+      </div>
+      <p class="blog-more-h reveal">Iba pa</p>
+      <ul class="blog-more reveal">
+        <li><a href="blog/bring-your-own-key.html">Sarili mong key. Sarili mong model. Sarili mong data.</a></li>
+        <li><a href="blog/feeds-recap.html">Isang recap sa halip na 40 feed</a></li>
+        <li><a href="blog/highlighting-vs-asking.html">Magtanong tungkol sa iyong mga highlight</a></li>
+        <li><a href="blog/on-device-architecture.html">Search at tags nang walang cloud</a></li>
+        <li><a href="blog/sync-to-nextcloud-s3-or-a-folder.html">I-sync ang iyong library sa Nextcloud, S3 o isang folder, naka-encrypt</a></li>
+        <li><a href="blog/ai-apps-mcp.html">Gamitin ang iyong library sa Claude, LM Studio at Cursor</a></li>
+        <li><a href="blog/digital-sovereignty-for-individuals.html">Digital na soberanya para sa bawat tao</a></li>
+        <li><a href="blog/from-bookmarklet-to-2.html">Mula bookmarklet hanggang 2.0</a></li>
+        <li><a href="../pocket-alternative/">Alternatibo sa Pocket: ang maikling bersyon</a></li>
+        <li><a href="../education/">Pagsusuri ng source para sa mga paaralan at aklatan</a></li>
+      </ul>
+      <p class="blog-all reveal"><a href="blog/" class="btn-secondary">Lahat ng post →</a></p>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="wordmark"><img src="../assets/icon.svg" alt="">AI Summary Helper</div>
+      <div class="foot-links">
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Source sa GitHub</a>
+        <a href="../bookmarklet.html">Bookmarklet (walang install)</a>
+        <a href="../education/">Para sa edukasyon</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#" data-analytics-settings="">Mga setting ng analytics</a>
+        <a href="https://byphil.eu/terms.html#terms-of-service" target="_blank" rel="noopener">Mga Tuntunin ng Serbisyo</a>
+        <a href="https://byphil.eu/terms.html#refunds" target="_blank" rel="noopener">Mga Refund at Return</a>
+        <a href="https://byphil.eu/terms.html#impressum" target="_blank" rel="noopener">Impressum</a>
+      </div>
+    </div>
+    <div class="foot-eco">
+      <span class="foot-eco-h">Iba pa mula sa byphil</span>
+      <div class="foot-links">
+        <a href="https://petsetlife.byphil.eu/" target="_blank" rel="noopener">PetSetLife</a>
+        <a href="https://matrix.byphil.eu/" target="_blank" rel="noopener">Matrix</a>
+        <a href="https://byphil.eu/" target="_blank" rel="noopener">Lahat ng byphil tool ↗</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Phil Wornath. Bahagi ng <a href="https://byphil.eu/" class="credit-link">byphil.<span style="color:inherit;">eu</span> ↗</a> — independent na software na ginawa sa Germany. Ang mga bayad ay hinahawakan ng Stripe bilang Merchant of Record.<br>
+      <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">EU Consumer Dispute Resolution</a> · Dinisenyo at ginawa ng <a href="https://philwornath.com/" target="_blank" rel="noopener" class="credit-link">philwornath.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/hero-i18n.js"></script>
+<script src="../assets/main.js"></script>
+
+
+</body></html>

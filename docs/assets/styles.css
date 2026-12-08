@@ -540,11 +540,12 @@ section{ padding:76px 0; }
 @media (forced-colors:active){.faq-filter[aria-pressed="true"]{border:2px solid Highlight;color:Highlight}}
 .faq-search-status{min-height:1.4em;margin:8px 2px 0;color:var(--text-muted);font-size:var(--fs-sm)}
 .cx-compare{display:grid;gap:5px;margin:12px 0 0;max-width:560px}
-.cx-compare-row{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:baseline;padding:5px 8px;border-left:2px solid var(--accent);background:color-mix(in srgb, var(--on-media-strong) 7%, transparent);font-size:var(--fs-2xs-plus)}
-.cx-compare-row span{color:var(--accent-text);font-family:var(--font-mono);font-size:var(--fs-3xs);letter-spacing:.04em;text-transform:uppercase}
-.cx-compare-row strong{font-weight:600;color:var(--text)}
+.cx-compare-row{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:baseline;padding:5px 8px;border-left:2px solid var(--accent);background:color-mix(in srgb, var(--on-media-strong) 14%, transparent);font-size:var(--fs-2xs-plus)}
+.cx-compare-row span{color:var(--on-media-strong);font-family:var(--font-mono);font-size:var(--fs-3xs);letter-spacing:.04em;text-transform:uppercase}
+.cx-compare-row strong{font-weight:600;color:var(--on-media-strong)}
 .cx-compare-row.is-muted{border-left-color:color-mix(in srgb, var(--on-media-strong) 30%, transparent);background:color-mix(in srgb, var(--shadow-ink) 16%, transparent)}
-.cx-compare-row.is-muted span,.cx-compare-row.is-muted strong{color:var(--text-muted)}
+/* the card is always a dark photo: text uses the on-media tokens in both themes */
+.cx-compare-row.is-muted span,.cx-compare-row.is-muted strong{color:color-mix(in srgb, var(--on-media) 68%, transparent)}
 
 /* ── Blog cards + prose ──────────────────────────────────────────── */
 .blog-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }

@@ -46,4 +46,4 @@
 - [Digital Sovereignty for Individuals: A Practical Guide (2026)](https://kaivo.byphil.eu/blog/digital-sovereignty-for-individuals.html): Digital sovereignty is not only for governments. What it means for your data, reading and AI tools in 2026, and a checklist you can follow in one weekend.
 
 ## Translations
-Home page and main guides are available in 23 languages under /<code>/ (for example /de/): de, fr, es, zh, zh-tw, ja, ko, pt, hi, vi, nl, it, ru, uk, tr, id, pl, th, ar, sv, da, no, fi. Arabic (/ar/) is right-to-left. Every page declares its alternates with hreflang and lists them in the sitemap.
+Home page and main guides are available in 24 languages under /<code>/ (for example /de/): de, fr, es, zh, zh-tw, ja, ko, pt, hi, vi, nl, it, ru, uk, tr, id, pl, th, ar, sv, da, no, fi, fil. Arabic (/ar/) is right-to-left. Every page declares its alternates with hreflang and lists them in the sitemap.

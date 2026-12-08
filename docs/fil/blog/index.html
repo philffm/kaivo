@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="fil"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<title>Blog — AI Summary Helper</title>
+<meta name="description" content="Mga tala tungkol sa pagbabasa, search, at paggawa sa device — mula sa team sa likod ng AI Summary Helper.">
+
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('aish_theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="stylesheet" href="../../assets/styles.css">
+<script src="../../assets/analytics.js" defer=""></script>
+<link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/"><link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/"><link rel="canonical" href="https://kaivo.byphil.eu/fil/blog/"><meta property="og:site_name" content="AI Summary Helper"><meta property="og:locale" content="fil"><meta property="og:type" content="website"><meta property="og:title" content="Blog — AI Summary Helper"><meta property="og:description" content="Mga tala tungkol sa pagbabasa, search, at paggawa sa device — mula sa team sa likod ng AI Summary Helper."><meta property="og:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blog — AI Summary Helper"><meta name="twitter:description" content="Mga tala tungkol sa pagbabasa, search, at paggawa sa device — mula sa team sa likod ng AI Summary Helper."><meta name="twitter:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"></head>
+<body>
+
+<a href="#main" class="skip-link">Lumaktaw sa nilalaman</a>
+
+<header class="nav nav--pill" id="siteNav">
+  <div class="wrap nav-pill-row">
+    <a href="../index.html" class="wordmark" aria-label="AI Summary Helper">
+      <img src="../../assets/icon.svg" alt="">
+      AI Summary Helper
+    </a>
+    <div class="nav-island"><a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog&amp;utm_campaign=nav" class="pill-cta nav-cta" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+    <div class="nav-tools">
+      <button type="button" class="tool-btn" id="sendBtn" data-send="" hidden="" aria-label="Ipadala ang page na ito sa aking computer" title="Ipadala sa aking computer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 20h8M12 16.5V20M12 13V8m0 0-2.2 2.2M12 8l2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="Wika" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Lumipat sa light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button></div>
+  </div>
+    <nav class="pill" aria-label="Pangunahin">
+      <a href="../index.html" data-sec="hero">Pangkalahatang-ideya</a>
+      <a href="../index.html#see-it" data-sec="see-it">Tingnan</a>
+      <a href="../index.html#features" data-sec="features">Mga feature</a>
+      <a href="./" data-dock-blog="">Blog</a>
+    </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden="">
+    <div class="wrap mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="../index.html#features"><span class="mm-n">01</span>Mga feature</a>
+        <a href="../index.html#see-it"><span class="mm-n">02</span>Demo</a>
+        <a href="../../education/"><span class="mm-n">03</span>Edukasyon</a>
+        <a href="./" aria-current="page"><span class="mm-n">04</span>Blog</a>
+          <a href="pocket-alternative.html" class="mm-sub">Alternatibo sa Pocket: ano ang mahalaga</a>
+          <a href="bring-your-own-key.html" class="mm-sub">Sarili mong key. Sarili mong model. Sarili mong data.</a>
+          <a href="verify-ai-summary.html" class="mm-sub">Suriin ang isang summary laban sa pinagmulan nito</a>
+          <a href="highlighting-vs-asking.html" class="mm-sub">Magtanong tungkol sa iyong mga highlight</a>
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener"><span class="mm-n">05</span>GitHub</a>
+      </nav>
+      <div class="mm-lang">
+        <button type="button" class="lang-card" id="langCard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="lang-card-cur">English</span><small>25 na wika</small><b aria-hidden="true">→</b></button>
+        <p class="mm-lang-h">Wika · 25</p>
+        <div class="lang-groups" id="langGroups">
+          <div class="lang-pills" data-no-translate=""><a href="/id/" class="lang-pill" data-loc="id" lang="id" hreflang="id" data-q="bahasa indonesia indonesian id">Bahasa Indonesia</a><a href="/da/" class="lang-pill" data-loc="da" lang="da" hreflang="da" data-q="dansk danish da">Dansk</a><a href="/de/" class="lang-pill" data-loc="de" lang="de" hreflang="de" data-q="deutsch german de">Deutsch</a><a href="/" class="lang-pill" data-loc="en" lang="en" hreflang="en" data-q="english english en">English</a><a href="/es/" class="lang-pill" data-loc="es" lang="es" hreflang="es" data-q="español spanish es">Español</a><a href="/fil/" class="lang-pill" data-loc="fil" lang="fil" hreflang="fil" data-q="filipino tagalog fil">Filipino</a><a href="/fr/" class="lang-pill" data-loc="fr" lang="fr" hreflang="fr" data-q="français french fr">Français</a><a href="/it/" class="lang-pill" data-loc="it" lang="it" hreflang="it" data-q="italiano italian it">Italiano</a><a href="/nl/" class="lang-pill" data-loc="nl" lang="nl" hreflang="nl" data-q="nederlands dutch nl">Nederlands</a><a href="/no/" class="lang-pill" data-loc="no" lang="nb" hreflang="nb" data-q="norsk norwegian no">Norsk</a><a href="/pl/" class="lang-pill" data-loc="pl" lang="pl" hreflang="pl" data-q="polski polish pl">Polski</a><a href="/pt/" class="lang-pill" data-loc="pt" lang="pt" hreflang="pt" data-q="português portuguese pt">Português</a><a href="/fi/" class="lang-pill" data-loc="fi" lang="fi" hreflang="fi" data-q="suomi finnish fi">Suomi</a><a href="/sv/" class="lang-pill" data-loc="sv" lang="sv" hreflang="sv" data-q="svenska swedish sv">Svenska</a><a href="/vi/" class="lang-pill" data-loc="vi" lang="vi" hreflang="vi" data-q="tiếng việt vietnamese vi">Tiếng Việt</a><a href="/tr/" class="lang-pill" data-loc="tr" lang="tr" hreflang="tr" data-q="türkçe turkish tr">Türkçe</a><a href="/ru/" class="lang-pill" data-loc="ru" lang="ru" hreflang="ru" data-q="русский russian ru">Русский</a><a href="/uk/" class="lang-pill" data-loc="uk" lang="uk" hreflang="uk" data-q="українська ukrainian uk">Українська</a><a href="/ar/" class="lang-pill" data-loc="ar" lang="ar" hreflang="ar" data-q="العربية arabic ar">العربية</a><a href="/hi/" class="lang-pill" data-loc="hi" lang="hi" hreflang="hi" data-q="हिन्दी hindi hi">हिन्दी</a><a href="/th/" class="lang-pill" data-loc="th" lang="th" hreflang="th" data-q="ไทย thai th">ไทย</a><a href="/ko/" class="lang-pill" data-loc="ko" lang="ko" hreflang="ko" data-q="한국어 korean ko">한국어</a><a href="/ja/" class="lang-pill" data-loc="ja" lang="ja" hreflang="ja" data-q="日本語 japanese ja">日本語</a><a href="/zh/" class="lang-pill" data-loc="zh" lang="zh-CN" hreflang="zh-CN" data-q="简体中文 chinese simplified zh">简体中文</a><a href="/zh-tw/" class="lang-pill" data-loc="zh-tw" lang="zh-TW" hreflang="zh-TW" data-q="繁體中文 chinese traditional zh-tw">繁體中文</a></div>
+        </div>
+      </div>
+      <div class="mm-posts" aria-label="Blog">
+          <p class="mm-posts-h">Mula sa blog</p>
+          <a href="pocket-alternative.html" class="mm-post"><span class="mega-tag">Paghahambing</span><strong>Alternatibo sa Pocket: Ano ang Mahalaga</strong><span>Lumipat ng read-later tool nang hindi nawawala ang iyong archive</span></a>
+          <a href="bring-your-own-key.html" class="mm-post"><span class="mega-tag">Privacy</span><strong>Sarili Mong Key. Sarili Mong Model. Sarili Mong Data.</strong><span>Bakit mas mainam ang sariling key kaysa isa pang subscription</span></a>
+          <a href="verify-ai-summary.html" class="mm-post"><span class="mega-tag">Tiwala</span><strong>Suriin ang Isang AI Summary Laban sa Source Nito</strong><span>Suriin ang AI output sa loob ng isang minuto</span></a>
+          <a href="highlighting-vs-asking.html" class="mm-post"><span class="mega-tag">Paano gawin</span><strong>Magtanong Tungkol sa Iyong mga Highlight</strong><span>Gawing sagot ang mga minarkahan mo</span></a>
+          <a href="feeds-recap.html" class="mm-post"><span class="mega-tag">Mga feed</span><strong>Isang Recap sa Halip na 40 Feed</strong><span>Araw-araw na digest ng lahat ng sinusundan mo</span></a>
+          <a href="on-device-architecture.html" class="mm-post"><span class="mega-tag">Sa likod ng makina</span><strong>Search at Tags Nang Walang Cloud</strong><span>Paano nananatili ang lahat sa iyong device</span></a>
+          <a href="./" class="mm-all">Lahat ng post →</a>
+        </div>
+      <div class="mm-bottom">
+        <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog&amp;utm_campaign=menu" class="pill-cta mm-cta" data-desktop-cta="" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+        <button type="button" class="pill-cta mm-cta mm-cta--secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        <div class="mm-row">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-summary-helper/?utm_source=website&amp;utm_medium=fil-blog&amp;utm_campaign=link" target="_blank" rel="noopener">Firefox</a>
+          <a href="../index.html#phone">Android · Beta</a>
+          <a href="https://byphil.eu/#account">Aking account</a>
+        </div>
+
+        <button type="button" class="theme-toggle-mobile" id="themeToggleMobile">
+          <span id="themeToggleMobileLabel">Lumipat sa light mode</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dash"></span> Ang blog <span class="dash"></span></div>
+      <h1 style="font-size:clamp(30px, 4.6vw, 46px);">Mga tala tungkol sa pagbabasa, search,<br><em>at paggawa sa device</em></h1>
+      <p class="sub">Ang natutunan namin sa paggawa nito — at kung saan ito bagay kung tinitimbang mo ang iyong mga opsyon.</p>
+      <p class="blog-videos-cta"><a href="videos.html">▶ Panoorin ang lahat ng video</a></p>
+    </div>
+  </section>
+
+  <section style="padding-top:24px;">
+    <div class="wrap">
+      <div class="blog-grid reveal">
+        <a class="blog-card" href="byphil-cloud-eu-models.html">
+          <span class="blog-date">Produkto · Nob 2026</span>
+          <h3>May EU option na ang byPhil Cloud: isang switch, tapat na label</h3>
+          <p>Isang EU mode para sa hosted service, mga Auto preset kada provider, at ang pagkakaiba ng EU company at EU servers.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="sync-to-nextcloud-s3-or-a-folder.html">
+          <span class="blog-date">Paano gawin · Okt 2026</span>
+          <h3>I-sync ang iyong reading library sa Nextcloud, S3 o isang lokal na folder, naka-encrypt</h3>
+          <p>Sampung minuto, walang account sa amin: ano ang sini-sync, paano gumagana ang passphrase, at ano ang gagawin kapag may problema.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="digital-sovereignty-for-individuals.html">
+          <span class="blog-date">Gabay · Okt 2026</span>
+          <h3>Digital na soberanya para sa bawat tao: ano ang ibig sabihin nito at ano ang talagang magagawa mo</h3>
+          <p>Kung saan nakatira ang iyong data, sino ang makakabasa nito, at kung kaya mong umalis. Isang praktikal na hagdan at isang checklist para sa isang weekend, may mga source.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="ai-apps-mcp.html">
+          <span class="blog-date">Gabay · Okt 2026</span>
+          <h3>Gamitin ang iyong library sa Claude, LM Studio at iba pang AI app</h3>
+          <p>Ikonekta ang AI Summary Helper sa anumang MCP app sa iyong computer: hanapin ang iyong mga save, sipiin ang iyong mga highlight, banggitin ang iyong mga source. Walang server sa gitna.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="bring-your-own-key.html">
+          <span class="blog-date">Produkto · Okt 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Sarili mong key. Sarili mong model. Sarili mong data.</h3>
+          <p>Ano ang ibig sabihin ng paggamit ng sarili mong API key: saan nakatira ang key, saan napupunta ang text ng page, at ano ang binabago ng lokal na model.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="feeds-recap.html">
+          <span class="blog-date">Gabay · Okt 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Isang recap sa halip na 40 feed</h3>
+          <p>Ang maraming feed ay maraming maliliit na pagpapalit ng gawain. Paano pinapalitan ng araw-araw o lingguhang recap ang karamihan sa mga ito.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="verify-ai-summary.html">
+          <span class="blog-date">Gabay · Okt 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Paano suriin ang isang AI summary laban sa source nito sa loob ng 10 segundo</h3>
+          <p>Pinapatunayan ng isang sipi na umiiral ang bahagi, hindi na tama ang pagkakabasa ng model. Isang maikling gawi para pagkatiwalaan ang mga summary nang hindi muling binabasa ang artikulo.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="highlighting-vs-asking.html">
+          <span class="blog-date">Gabay · Set 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Halos hindi gumagana ang highlighting nang mag-isa. Magtanong tungkol dito.</h3>
+          <p>Mababa ang ranggo ng highlighting sa isang malaking review ng mga paraan ng pag-aaral. Kung bakit, at isang maliit na pagbabago na nagpapatatak sa isang highlight.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="unread-saves.html">
+          <span class="blog-date">Produkto · Set 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Hindi mo mababasa ang karamihan ng sine-save mo. Ito ang tunay na solusyon.</h3>
+          <p>Karamihan ng naka-save na artikulo ay hindi na muling binubuksan. Kung bakit may Digest, at kung bakit sadya nitong hindi pinalalaki ang tambak.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="on-device-architecture.html">
+          <span class="blog-date">Engineering · Ago 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Kung bakit inilipat namin ang search, tagging at rekomendasyon palabas ng cloud</h3>
+          <p>Ang TF-IDF index sa likod ng search, dedup at digest — at kung bakit karamihan dito ay hindi kailanman nangailangan ng server.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="pocket-alternative.html">
+          <span class="blog-date">Gabay · Hul 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Naghahanap ng alternatibo sa Pocket? Ito ang talagang mahalaga</h3>
+          <p>Nag-iwan ng tunay na puwang ang pagsasara ng Pocket. Isang gabay sa pagpili batay sa kung paano mo talaga ito ginamit — hindi kung aling app ang mukhang pinakapamilyar.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+        <a class="blog-card" href="from-bookmarklet-to-2.html">
+          <span class="blog-date">Produkto · Hun 2026</span>
+          <span class="blog-video-badge" aria-label="May video">▶ Video</span>
+          <h3>Mula Bookmarklet Hanggang 2.0: Ano Talaga ang AI Summary Helper Ngayon</h3>
+          <p>Nagsimula ito bilang one-click bookmarklet para sa pagbabasa sa Kindle. Ito ang nagbago sa pagitan ng v1 at ng open-source na 2.0 rebuild.</p>
+          <span class="blog-read">Basahin ang post →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="wordmark"><img src="../../assets/icon.svg" alt="">AI Summary Helper</div>
+      <div class="foot-links">
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Source sa GitHub</a>
+        <a href="../../education/">Para sa edukasyon</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="#" data-analytics-settings="">Mga setting ng analytics</a>
+        <a href="https://byphil.eu/terms.html#impressum" target="_blank" rel="noopener">Impressum</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Phil Wornath. Bahagi ng <a href="https://byphil.eu/" class="credit-link">byphil.eu ↗</a> — independent na software na ginawa sa Germany.<br>
+      Dinisenyo at ginawa ng <a href="https://philwornath.com/" target="_blank" rel="noopener" class="credit-link">philwornath.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/main.js"></script>
+
+
+</body></html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="fil"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<title>Patakaran sa Privacy — AI Summary Helper</title>
+<meta name="description" content="Paano hinahawakan ng AI Summary Helper ang data: nananatili sa iyong device ang mga API key at history, at napupunta lang ang text ng page sa AI provider na pinili mo.">
+
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('aish_theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="stylesheet" href="../assets/styles.css">
+
+<meta property="og:title" content="Patakaran sa Privacy — AI Summary Helper">
+<meta property="og:description" content="Paano hinahawakan ng AI Summary Helper ang iyong data: nananatili sa iyong device ang iyong mga API key at article history.">
+<meta property="og:url" content="https://kaivo.byphil.eu/fil/privacy.html">
+<meta property="og:type" content="website">
+<script src="../assets/analytics.js" defer=""></script>
+<link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/privacy.html"><link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/privacy.html"><link rel="canonical" href="https://kaivo.byphil.eu/fil/privacy.html"><meta property="og:site_name" content="AI Summary Helper"><meta property="og:locale" content="fil"><meta property="og:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Patakaran sa Privacy — AI Summary Helper"><meta name="twitter:description" content="Paano hinahawakan ng AI Summary Helper ang iyong data: nananatili sa iyong device ang iyong mga API key at article history."><meta name="twitter:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"></head>
+<body>
+
+<a href="#main" class="skip-link">Lumaktaw sa nilalaman</a>
+
+<header class="nav nav--pill" id="siteNav">
+  <div class="wrap nav-pill-row">
+    <a href="index.html" class="wordmark" aria-label="AI Summary Helper">
+      <img src="../assets/icon.svg" alt="">
+      AI Summary Helper
+    </a>
+    <div class="nav-island"><a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-privacy&amp;utm_campaign=nav" class="pill-cta nav-cta" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+    <div class="nav-tools">
+      <button type="button" class="tool-btn" id="sendBtn" data-send="" hidden="" aria-label="Ipadala ang page na ito sa aking computer" title="Ipadala sa aking computer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 20h8M12 16.5V20M12 13V8m0 0-2.2 2.2M12 8l2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="Wika" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Lumipat sa light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button></div>
+  </div>
+    <nav class="pill" aria-label="Pangunahin">
+      <a href="index.html" data-sec="hero">Pangkalahatang-ideya</a>
+      <a href="index.html#see-it" data-sec="see-it">Tingnan</a>
+      <a href="index.html#features" data-sec="features">Mga feature</a>
+      <a href="blog/" data-dock-blog="">Blog</a>
+    </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden="">
+    <div class="wrap mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="index.html#use-cases"><span class="mm-n">01</span>Mga gamit</a>
+        <a href="index.html#problem" data-slider-goto="problem"><span class="mm-n">02</span>Paano ito gumagana</a>
+        <a href="../education/"><span class="mm-n">03</span>Edukasyon</a>
+        <a href="blog/"><span class="mm-n">04</span>Blog</a>
+          <a href="blog/pocket-alternative.html" class="mm-sub">Alternatibo sa Pocket: ano ang mahalaga</a>
+          <a href="blog/bring-your-own-key.html" class="mm-sub">Sarili mong key. Sarili mong model. Sarili mong data.</a>
+          <a href="blog/verify-ai-summary.html" class="mm-sub">Suriin ang isang summary laban sa pinagmulan nito</a>
+          <a href="blog/highlighting-vs-asking.html" class="mm-sub">Magtanong tungkol sa iyong mga highlight</a>
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener"><span class="mm-n">05</span>GitHub</a>
+      </nav>
+      <div class="mm-lang">
+        <button type="button" class="lang-card" id="langCard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="lang-card-cur">English</span><small>25 na wika</small><b aria-hidden="true">→</b></button>
+        <p class="mm-lang-h">Wika · 25</p>
+        <div class="lang-groups" id="langGroups">
+          <div class="lang-pills" data-no-translate=""><a href="../id/" class="lang-pill" data-loc="id" lang="id" hreflang="id" data-q="bahasa indonesia indonesian id">Bahasa Indonesia</a><a href="../da/" class="lang-pill" data-loc="da" lang="da" hreflang="da" data-q="dansk danish da">Dansk</a><a href="../de/" class="lang-pill" data-loc="de" lang="de" hreflang="de" data-q="deutsch german de">Deutsch</a><a href="/" class="lang-pill" data-loc="en" lang="en" hreflang="en" data-q="english english en">English</a><a href="../es/" class="lang-pill" data-loc="es" lang="es" hreflang="es" data-q="español spanish es">Español</a><a href="/" class="lang-pill" data-loc="fil" lang="fil" hreflang="fil" data-q="filipino tagalog fil">Filipino</a><a href="../fr/" class="lang-pill" data-loc="fr" lang="fr" hreflang="fr" data-q="français french fr">Français</a><a href="../it/" class="lang-pill" data-loc="it" lang="it" hreflang="it" data-q="italiano italian it">Italiano</a><a href="../nl/" class="lang-pill" data-loc="nl" lang="nl" hreflang="nl" data-q="nederlands dutch nl">Nederlands</a><a href="../no/" class="lang-pill" data-loc="no" lang="nb" hreflang="nb" data-q="norsk norwegian no">Norsk</a><a href="../pl/" class="lang-pill" data-loc="pl" lang="pl" hreflang="pl" data-q="polski polish pl">Polski</a><a href="../pt/" class="lang-pill" data-loc="pt" lang="pt" hreflang="pt" data-q="português portuguese pt">Português</a><a href="../fi/" class="lang-pill" data-loc="fi" lang="fi" hreflang="fi" data-q="suomi finnish fi">Suomi</a><a href="../sv/" class="lang-pill" data-loc="sv" lang="sv" hreflang="sv" data-q="svenska swedish sv">Svenska</a><a href="../vi/" class="lang-pill" data-loc="vi" lang="vi" hreflang="vi" data-q="tiếng việt vietnamese vi">Tiếng Việt</a><a href="../tr/" class="lang-pill" data-loc="tr" lang="tr" hreflang="tr" data-q="türkçe turkish tr">Türkçe</a><a href="../ru/" class="lang-pill" data-loc="ru" lang="ru" hreflang="ru" data-q="русский russian ru">Русский</a><a href="../uk/" class="lang-pill" data-loc="uk" lang="uk" hreflang="uk" data-q="українська ukrainian uk">Українська</a><a href="../ar/" class="lang-pill" data-loc="ar" lang="ar" hreflang="ar" data-q="العربية arabic ar">العربية</a><a href="../hi/" class="lang-pill" data-loc="hi" lang="hi" hreflang="hi" data-q="हिन्दी hindi hi">हिन्दी</a><a href="../th/" class="lang-pill" data-loc="th" lang="th" hreflang="th" data-q="ไทย thai th">ไทย</a><a href="../ko/" class="lang-pill" data-loc="ko" lang="ko" hreflang="ko" data-q="한국어 korean ko">한국어</a><a href="../ja/" class="lang-pill" data-loc="ja" lang="ja" hreflang="ja" data-q="日本語 japanese ja">日本語</a><a href="../zh/" class="lang-pill" data-loc="zh" lang="zh-CN" hreflang="zh-CN" data-q="简体中文 chinese simplified zh">简体中文</a><a href="../zh-tw/" class="lang-pill" data-loc="zh-tw" lang="zh-TW" hreflang="zh-TW" data-q="繁體中文 chinese traditional zh-tw">繁體中文</a></div>
+        </div>
+      </div>
+      <div class="mm-posts" aria-label="Blog">
+          <p class="mm-posts-h">Mula sa blog</p>
+          <a href="blog/pocket-alternative.html" class="mm-post"><span class="mega-tag">Paghahambing</span><strong>Alternatibo sa Pocket: Ano ang Mahalaga</strong><span>Lumipat ng read-later tool nang hindi nawawala ang iyong archive</span></a>
+          <a href="blog/bring-your-own-key.html" class="mm-post"><span class="mega-tag">Privacy</span><strong>Sarili Mong Key. Sarili Mong Model. Sarili Mong Data.</strong><span>Bakit mas mainam ang sariling key kaysa isa pang subscription</span></a>
+          <a href="blog/verify-ai-summary.html" class="mm-post"><span class="mega-tag">Tiwala</span><strong>Suriin ang Isang AI Summary Laban sa Source Nito</strong><span>Suriin ang AI output sa loob ng isang minuto</span></a>
+          <a href="blog/highlighting-vs-asking.html" class="mm-post"><span class="mega-tag">Paano gawin</span><strong>Magtanong Tungkol sa Iyong mga Highlight</strong><span>Gawing sagot ang mga minarkahan mo</span></a>
+          <a href="blog/feeds-recap.html" class="mm-post"><span class="mega-tag">Mga feed</span><strong>Isang Recap sa Halip na 40 Feed</strong><span>Araw-araw na digest ng lahat ng sinusundan mo</span></a>
+          <a href="blog/on-device-architecture.html" class="mm-post"><span class="mega-tag">Sa likod ng makina</span><strong>Search at Tags Nang Walang Cloud</strong><span>Paano nananatili ang lahat sa iyong device</span></a>
+          <a href="blog/" class="mm-all">Lahat ng post →</a>
+        </div>
+      <div class="mm-bottom">
+        <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-privacy&amp;utm_campaign=menu" class="pill-cta mm-cta" data-desktop-cta="" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+        <button type="button" class="pill-cta mm-cta mm-cta--secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        <div class="mm-row">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-summary-helper/?utm_source=website&amp;utm_medium=fil-privacy&amp;utm_campaign=link" target="_blank" rel="noopener">Firefox</a>
+          <a href="index.html#phone">Android · Beta</a>
+          <a href="https://byphil.eu/#account">Aking account</a>
+        </div>
+
+        <button type="button" class="theme-toggle-mobile" id="themeToggleMobile">
+          <span id="themeToggleMobileLabel">Lumipat sa light mode</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="post-hero">
+      <span class="blog-date">Patakaran sa Privacy</span>
+      <h1>Patakaran sa Privacy</h1>
+      <p class="post-sub">Nananatili sa iyong device ang iyong mga API key, article history at highlights. Ipinapadala lang ang nilalaman ng page sa AI provider na pinili mo — kasama ang isang ganap na lokal na model, kung iyon ang pipiliin mo.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="prose">
+        <p><em>Huling na-update: Disyembre 2026</em></p>
+
+        <p>Ipinapaliwanag ng Patakaran sa Privacy na ito kung anong data ang hinahawakan ng AI Summary Helper, saan ito napupunta, at bakit. Ang maikling bersyon: nananatili sa iyong device ang iyong mga API key, article history at highlights. Ipinapadala lang ang nilalaman ng page sa AI provider na pinili mong ikonekta — kasama, kung pipiliin mo, ang isang ganap na lokal na model kung saan walang lumalabas sa iyong makina. Hindi kami nagpapatakbo ng ads, hindi nagbebenta ng data, at hindi nangangailangan ng account para sa anumang pangunahing feature.</p>
+
+        <p>Saklaw ng patakarang ito ang browser extension at ang app para sa iPhone at iPad (kasama ang Safari extension, widgets at share extension nito). Ang sinasabi tungkol sa extension ay umiiral din sa app, at <a href="#ios-app">may sariling seksyon ang app</a>. Dalawang opsyonal na serbisyo ang nag-iimbak ng data sa amin: isang <a href="#apple">account</a> at <a href="#kaivo-cloud">Kaivo Cloud</a>.</p>
+
+        <p>Kung hindi ka sang-ayon sa anumang bahagi ng patakarang ito, huwag i-install o gamitin ang extension o ang app.</p>
+
+        <h2>Sino ang responsable</h2>
+        <p>Ang controller ayon sa kahulugan ng Art. 4(7) GDPR ay si Phil Wornath. Ang buong pangalan at address para sa service ay nasa <a href="https://philwornath.com/de/legal" target="_blank" rel="noopener">legal notice</a>; maaabot mo kami sa contact details sa dulo ng patakarang ito.</p>
+
+        <h2>Walang Account na Kailangan para sa mga Pangunahing Feature</h2>
+        <p>Hindi ka inaatasan ng AI Summary Helper na gumawa ng account, mag-sign in, o magbigay ng anumang personal na impormasyon para mag-summarize ng mga page, mag-highlight, sumunod sa feeds, o itago ang iyong archive. Ang iyong API key (kung sarili mo ang gamit) at ang buong article history mo ay nasa local storage ng iyong browser.</p>
+        <p>Kailangan lang ang account para sa mga hosted na serbisyo: byphil Cloud (mga summary nang walang sariling key), Kaivo Cloud (naka-encrypt na storage para sa iyong library) at Send to Kindle. Gumagana ang pag-sign in gamit ang iyong email address at isang one-time code, o sa app gamit ang Sign in with Apple. Iniimbak namin ang email address na iyon, ang status ng iyong plan o license at mga pangunahing usage counter (halimbawa ang bilang ng mga request at Kindle send) para mailapat namin ang mga limitasyon ng plan. Ang paghingi ng code ay lumilikha ng account entry para sa address; maaaring alisin ang isang hindi kailanman nakumpirma.</p>
+
+        <h2>Anong Data ang Hinahawakan Namin, at Saan Ito Napupunta</h2>
+
+        <h3>Ang koneksyon sa iyong AI provider</h3>
+        <p>Ikaw ang pipili kung paano ginagawa ang mga summary:</p>
+        <ul>
+          <li><strong>Sariling key (BYOK)</strong> — OpenAI, Anthropic (Claude), Google Gemini, Mistral AI, DeepSeek, OpenRouter, o isang custom endpoint. Lokal lang sa iyong device naka-store ang iyong API key (hindi kailanman sini-sync, hindi kailanman ipinapadala sa amin). Ang nilalaman ng page na pinili mong i-summarize ay direktang ipinapadala mula sa iyong browser sa provider na pinili mo, gamit ang sarili mong key at sakop ng sariling privacy policy ng provider na iyon. Hindi namin nakikita, nilo-log o iniimbak ang nilalamang ito.</li>
+          <li><strong>Lokal na model gamit ang Ollama</strong> — kung lokal kang nagpapatakbo ng model, sa sarili mong makina lang ipinapadala ang nilalaman ng page. Walang lumalabas sa iyong device.</li>
+          <li><strong>byphil Cloud (opsyonal, may bayad)</strong> — isang hosted na opsyon para sa mga ayaw mag-asikaso ng API key. Kung pipiliin mo ang tier na ito, dumadaan sa aming backend ang text na ipinapa-summarize mo, na nagpapasa ng request sa pamamagitan ng OpenRouter sa isang model provider para sa iyo at ibinabalik ang summary. Ipinapasa lang ito: hindi namin iniimbak ang nilalaman ng page, mga URL o mga summary. Ang itinatala namin kada account ay usage metadata: ang bilang ng natapos na request, paggamit ng token, ang oras ng huling request at ang model na ginamit. Opsyonal ang account mismo; gumagana ang lahat ng iba pang feature nang wala nito. Kapag naka-on ang setting na “Prefer EU servers”, ang mga model na may endpoint sa Europe ay pinapatakbo lang sa mga endpoint na iyon, at minamarkahan ng app kung aling mga model ang mayroon at wala nito. Nililimitahan nito kung saan tumatakbo ang model. Hindi nito inaalis ang sinuman sa daanan: dumadaan pa rin ang iyong text sa aming serbisyo (na tumatakbo sa isang server sa Germany) at saka sa OpenRouter, isang kumpanya sa US, papunta sa model, at walang EU option ang read-aloud at speech-to-text.</li>
+        </ul>
+
+        <h3>Status ng license at subscription</h3>
+        <p>Kung mag-a-activate ka ng Pro license o byphil Cloud subscription, lokal na naka-store sa iyong device ang iyong license key (hindi kailanman sini-sync) at ginagamit ito para i-verify ang status ng subscription sa aming backend. Ang pangunahing account/billing metadata ay hinahawakan ng aming payment processor at backend; hindi namin iniimbak ang nilalaman ng iyong page o reading history sa aming mga server.</p>
+
+        <h3>Feedback sa pag-uninstall</h3>
+        <p>Kapag in-uninstall mo ang extension, nagbubukas ang Chrome ng maikling feedback page sa website na ito. Ang address ay naglalaman lang ng bersyon ng extension at ang bilang ng araw na naka-install ito — walang identifier, walang nilalaman ng page, walang history. Ang pipiliin o ita-type mo sa form (isang dahilan, isang opsyonal na komento) ay itinatala bilang event sa aming self-hosted at cookieless na analytics, kasama ang bersyon ng extension at ang mga araw na naka-install, at ginagamit lang para pagbutihin ang extension. Kung nagpapadala ang iyong browser ng Do Not Track o nag-opt out ka sa analytics, walang ipinapadala. Walang email field; para sa sagot, magbukas ng GitHub issue. Maaari mong isara ang page nang hindi sumasagot.</p>
+
+        <h3>Article history, highlights at settings</h3>
+        <p>Lahat ng sine-save mo ay lokal na naka-store sa iyong browser, gamit ang built-in storage APIs ng Chrome. Umaabot lang ito sa aming mga server kung io-on mo ang <a href="#kaivo-cloud">Kaivo Cloud</a>, at naka-encrypt lang:</p>
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Storage</th><th>Naka-sync sa Chrome?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mga naka-save na artikulo at summary</td><td>Lokal</td><td>Hindi</td></tr>
+            <tr><td>Mga RSS feed subscription at item</td><td>Lokal</td><td>Hindi</td></tr>
+            <tr><td>Mga API key / provider config</td><td>Lokal</td><td>Hindi — sensitibo, sa device lang</td></tr>
+            <tr><td>License key</td><td>Lokal</td><td>Hindi — sensitibo, sa device lang</td></tr>
+            <tr><td>LocalSend network IP</td><td>Lokal</td><td>Hindi</td></tr>
+            <tr><td>Mga login, access key at encryption key para sa library sync</td><td>Lokal</td><td>Hindi — sensitibo, sa device lang, hindi kasama sa backup</td></tr>
+            <tr><td>Mga text highlight at AI ghost highlight</td><td>Lokal (kada page)</td><td>Hindi</td></tr>
+            <tr><td>Default na prompt, wika, haba ng summary</td><td>Sync</td><td>Oo, sa pamamagitan ng sarili mong Chrome account</td></tr>
+            <tr><td>Preference na naka-on/off ang highlighting</td><td>Sync</td><td>Oo, sa pamamagitan ng sarili mong Chrome account</td></tr>
+          </tbody>
+        </table>
+        <p>Ang mga item na may markang "Sync" ay gumagamit ng sariling built-in sync ng Chrome na nakatali sa iyong Google account — dumadaan ang data na ito sa infrastructure ng Google, hindi sa amin, gaya ng iyong mga bookmark. Wala kaming hiwalay na access dito.</p>
+        <p>Maaari mong i-export ang iyong data anumang oras sa Settings → Backup &amp; sync. Bilang default, hindi kasama sa backup ang mga API key, sign-in details, license key at install identifier; ang pagsama sa mga ito ay sinasadyang opt-in na may babala dahil magagamit ang mga ito ng sinumang may file na iyon. Panatilihing pribado ang mga na-export na file, at tandaan na maaaring may mga lihim ang mas lumang backup. Sa parehong lugar, hinahayaan ka ng Danger zone na magbura, ayon sa kategorya at may bilang ng mabubura: mga summary at archive, highlights, feeds, podcasts, API keys / sign-in / license, send targets (Kindle, LocalSend) at preferences. <em>Burahin ang lahat ng data</em> ay nagbubura ng lahat ng iniimbak ng extension sa device at sinisimulan ito nang bago. Ang pag-alis ng extension ay nag-aalis din ng data nito. Lokal na data lang ang binubura ng mga aksyong ito. Ang iyong account at ang mga record na hawak namin sa aming server (tingnan sa ibaba) ay pinamamahalaan mo sa <a href="https://byphil.eu/#account" target="_blank" rel="noopener">byphil.eu/#account</a>: doon mo maaaring i-export ang iyong data at burahin ang iyong account. Naka-link ito mula sa account settings ng extension at ng Android app.</p>
+
+        <h3>Mga RSS feed</h3>
+        <p>Iniimbak ng built-in na Feeds reader ang iyong mga subscription at ang mga nakuhang feed item nang lokal sa iyong browser — hindi kailanman sini-sync, hindi kailanman ipinapadala sa amin. Kapag nagdagdag o nag-refresh ka ng feed, direktang hinihingi ng extension ang address ng feed na iyon mula sa server ng publisher, gaya ng gagawin ng iyong browser kapag binisita ang site, kaya nakikita ng publisher ang request. Hindi namin pinapasa, nilo-log o nakikita ang iyong mga subscription o reading list. Ang OPML import ay ganap na pinoproseso sa iyong device. Naka-on bilang default ang mga background check at maaaring i-off sa Feeds settings: habang bukas ang browser, muling hinihingi ng extension ang iyong mga feed sa interval na pinili mo, para lang magpakita ng bilang sa toolbar icon. Ang pag-summarize ng feed item ay gumagana gaya ng pag-summarize ng anumang page: ipinapadala lang ang nilalaman nito sa AI provider na pinili mo, at kapag nag-trigger ka lang ng summary. Ganoon din ang opsyonal na AI day recap at AI tone scoring: kapag kini-click mo lang ang mga ito, nagpapadala ang extension ng mga pamagat ng item, pangalan ng source at maiikling snippet (hindi buong artikulo) sa AI provider na pinili mo, at naka-cache sa iyong device ang resultang recap. Ang mga podcast episode sa isang feed ay direktang ini-stream mula sa server ng publisher kapag pinindot mo ang Play.</p>
+
+        <h3>Pagpapadala ng mga artikulo: Kindle, LocalSend at ang share sheet</h3>
+        <p>May dalawang magkaibang daan, at isa lang sa mga ito ang dumadaan sa aming server:</p>
+        <ul>
+          <li><strong>Dumadaan sa aming server ang Send to Kindle.</strong> Tumatanggap lang ang Amazon ng mga dokumento sa email mula sa mga aprubadong sender, kaya ipinapadala ng extension ang artikulo (pamagat, summary, text, highlights at source address) sa byphil backend, na nag-e-email nito sa Kindle address na inilagay mo. Idinadagdag mo ang aming sender address (kindle@byphil.eu) sa listahan ng aprubadong sender sa iyong Amazon account. Ginagamit lang ang nilalaman para gawin at ipadala ang email na iyon. Kailangang naka-sign in o may license para sa Kindle delivery; kasama sa libreng tier ang 3 send.</li>
+          <li><strong>Direkta ang LocalSend at ang system share sheet (halimbawa AirDrop).</strong> Ang file ay direktang napupunta mula sa iyong browser sa device na pinili mo sa iyong lokal na network, o sa app na pinili mo sa share sheet. Hindi kami kasangkot at hindi namin nakikita o iniimbak ang nilalamang ito. Gumagana ang LocalSend sa mga phone, tablet, computer at e-reader na may compatible na app.</li>
+        </ul>
+
+        <h3>Library sync, backup at pag-publish (opsyonal)</h3>
+        <p>Naka-off hangga't hindi ka nagdadagdag ng lugar sa Settings → Backup &amp; sync. Ang lugar ay isang folder sa server na pinili mo (Nextcloud o ibang WebDAV server, o isang S3-compatible na bucket gaya ng AWS S3, Cloudflare R2 o Backblaze B2) o isang folder sa sarili mong computer. Hindi namin pinapatakbo ang mga server na ito, hindi kami kasangkot, at hindi namin kailanman nakikita ang inilalagay mo roon. Ang tanging eksepsiyon ay ang Kaivo Cloud, na ipinaliliwanag sa susunod, na kami ang nagpapatakbo.</p>
+        <ul>
+          <li><strong>Mga naka-encrypt na lugar</strong> pinananatiling magkatugma ang buo mong library sa pagitan ng iyong mga device o nag-iingat ng backup: mga artikulo, summary, buong text, highlights, notes, collections at tags. Naka-encrypt ang lahat sa iyong browser (AES-256-GCM, gamit ang key na hinango mula sa iyong passphrase) bago ito lumabas sa device, at ginugulo ang mga pangalan ng file. Naka-encrypt na file, ang laki nila at kung kailan sila nagbago lang ang nakikita ng server o folder. Nananatili sa local storage ng browser na ito ang key na hinango mula sa iyong passphrase, para tumakbo ang sync sa background. Kung gagamitin mo ang iminungkahing random na salita, doon din itinatago ang mga salita, para makita mo ang mga ito sa settings ng lugar; hindi iniimbak ang passphrase na ikaw mismo ang pumili. Wala sa mga ito ang kailanman sini-sync o kasama sa backup. Kung mawala mo ang passphrase, walang makakabasa ng mga file, kasama kami.</li>
+          <li><strong>Mga nababasang lugar</strong> nagpa-publish ng mga plain file (at, kung gusto mo, isang maliit na viewer page) para sa sarili mong website o tools. Ang mga artikulo lang na tugma sa tag filter na itinakda mo ang lumalabas. Hindi kailanman ipina-publish ang notes, reminders at buong text ng artikulo maliban kung ikaw mismo ang mag-on nito sa danger zone, at sa gayon mababasa ang mga ito ng sinumang makakabukas sa folder na iyon.</li>
+          <li><strong>Paano ito ipinapadala.</strong> Direktang napupunta ang mga request mula sa iyong browser sa address na inilagay mo, sa HTTPS, gamit ang login o access key na ibinigay mo. Lokal na naka-store ang login na iyon, hindi kailanman sini-sync, at hindi kasama sa backup maliban kung mag-opt in ka. Nakikita ng operator ng server ang iyong IP address at kung kailan ka nagsi-sync.</li>
+          <li><strong>Isang folder sa computer na ito</strong> ay gumagamit ng folder access ng browser. Ikaw ang pipili ng folder at hihingi ng pahintulot ang browser, na maaari nitong hingin muli pagkatapos ng restart. Ang handle lang ng browser sa folder na iyon ang iniingatan namin. Anuman ang gamitin mo para dalhin ang folder na iyon sa ibang device (Syncthing, iCloud Drive, Dropbox) ay may sariling privacy terms.</li>
+        </ul>
+
+        <h3 id="kaivo-cloud">Kaivo Cloud (opsyonal, bahagi ng Support Pass)</h3>
+        <p>Naka-off hangga't hindi mo ito idinadagdag bilang lugar. Ang Kaivo Cloud ay isang naka-encrypt na lugar na iniingatan namin para sa iyo, para hindi mo kailangan ng sariling server. Hawak nito ang parehong library gaya ng anumang naka-encrypt na lugar: mga artikulo, summary, buong text, highlights, notes, collections, tags at ang listahan ng iyong feeds.</p>
+        <ul>
+          <li><strong>Hindi namin ito mababasa.</strong> Naka-encrypt ang lahat sa iyong device (AES-256-GCM, gamit ang key na hinango mula sa iyong anim na salita) bago ito i-upload, at ginugulo ang mga pangalan ng file. Hindi kailanman umaabot sa amin ang mga salita at ang key. Kung mawala mo ang mga salita, walang makakapagbalik ng library, kasama kami.</li>
+          <li><strong>Ang nakikita namin:</strong> kung kaninong account nabibilang ang mga file, ilan ang mga ito, ang laki nila, kung kailan sila nagbago, at ang teknikal na data ng mga request (halimbawa ang IP address).</li>
+          <li><strong>Nasaan ito:</strong> sa object storage ng IONOS SE sa Berlin, Germany. Ipinapasa lang ng aming server ang mga file; walang access key ang app at ang extension.</li>
+          <li><strong>Gaano katagal:</strong> habang tumatakbo ang iyong pass. Pagkatapos nitong matapos, nananatiling nababasa ang naka-store na library at maaari mo itong burahin, pero walang bagong isusulat; 90 araw pagkatapos ng pagtatapos, maaari namin itong burahin.</li>
+          <li><strong>Pagbura:</strong> ang pagbura ng iyong account ay nagbubura ng iyong cloud storage. Ang pag-alis ng lugar sa isang device ay nagdidiskonekta lang sa device na iyon; para mabura ang mga naka-store na file habang pinananatili ang account, sumulat sa amin.</li>
+        </ul>
+
+        <h2 id="ios-app">Ang app para sa iPhone at iPad</h2>
+        <p>Naka-store sa iyong device ang iyong library, notes, highlights, feeds at settings; doon ito binabasa at dinadagdagan ng widgets at share extension. Itinatago sa system keychain ang mga login at key. Walang analytics, advertising o tracking code ang app.</p>
+        <ul>
+          <li><strong>Feeds at podcasts</strong> ay direktang hinihingi mula sa kanilang mga publisher. Nananatili sa device ang mga na-download na episode.</li>
+          <li><strong>Mga summary at tanong</strong> ay gumagamit ng model na pinili mo: ang nakatakda sa Kaivo sa Safari, isang model server sa sarili mong network, ang model sa iyong device kung may iniaalok ang system, o byphil Cloud kasama ang Support Pass. Bago mapunta ang unang text sa isang serbisyo sa internet, pinapangalanan ng app ang tatanggap at tinatanong ka.</li>
+          <li><strong>Pagbasa nang malakas</strong> ay gumagamit ng mga boses ng iyong device, at ang <strong>wake alarm</strong> ay nakatakda sa iyong device.</li>
+          <li><strong>Camera</strong> (kapag nag-scan ka lang ng code): binabasa nito ang code ng iyong library sa iyong device. Walang larawang iniimbak o ipinapadala.</li>
+          <li><strong>Sync</strong> ay umaabot lang sa lugar na ikinonekta mo: sarili mong server, S3-compatible na storage, isang folder sa Files o iCloud Drive (read only), o Kaivo Cloud. Kung hahayaan mong tandaan ng app ang anim na salita ng iyong cloud library, iniimbak ang mga ito sa iyong iCloud Keychain, na end-to-end na ine-encrypt ng Apple.</li>
+        </ul>
+
+        <h3 id="apple">Pag-sign in gamit ang Apple at pagbili sa app</h3>
+        <ul>
+          <li><strong>Sign in with Apple:</strong> nakakatanggap kami mula sa Apple ng identifier para sa iyo at ng email address na pinili mong ibahagi, na maaaring relay address mula sa “Hide My Email”. Hindi kami humihingi ng pangalan. Kapag binura mo ang account na nagsa-sign in sa ganitong paraan, hinihiling ng app na kumpirmahin mo sa Apple, at hinihiling namin sa Apple na bawiin ang access.</li>
+          <li><strong>Ang Support Pass na binili sa app:</strong> Ang Apple ang tumatanggap ng bayad; hindi namin kailanman nakikita ang detalye ng iyong card o bangko. Natatanggap namin ang signed record ng Apple sa pagbili at mga sumunod na abiso tungkol dito (halimbawa renewal, pag-expire o refund) at iniimbak namin ang transaction number, ang produkto, ang petsa ng pagtatapos, kung ito ay nagre-renew o na-refund, at kung test purchase ito. Isang numerong hinango mula sa iyong account ang nagpapakilala nito sa amin. Pinamamahalaan at kinakansela mo ang subscription sa settings ng iyong Apple Account.</li>
+        </ul>
+
+        <h3>AI apps sa iyong computer (MCP)</h3>
+        <p>Naka-off bilang default. Kapag in-on mo ang Settings → AI apps (MCP), mababasa ng mga AI app sa iyong computer na ikinonekta mo (halimbawa Claude Desktop, LM Studio, Cursor o VS Code) ang mga bahagi ng iyong library na pinapayagan mo: ang iyong mga naka-save na artikulo kasama ang kanilang summary at highlights, at, kung io-on mo lang, ang buong text ng artikulo, ang iyong feed items, at ang pag-save ng mga link sa iyong inbox. Napupunta ang data mula sa iyong browser sa pamamagitan ng isang maliit na helper program sa iyong computer (<code>kaivo-mcp</code>) papunta sa app na iyon. Hindi ito kailanman dumadaan sa aming server, at hindi namin ito kailanman nakikita. Tumatanggap lang ang helper ng mga koneksyon mula sa sarili mong computer at nangangailangan ng pairing code; wala itong iniimbak na artikulo at walang talaan ng ipinapasa nito. Ang mga artikulong may tag na ini-exclude mo (<code>pribado</code> bilang default) ay hindi kailanman ibinabahagi. Nag-iingat ang extension ng listahan ng huling 50 tawag (pangalan ng tool, oras at bilang ng resulta, walang nilalaman) sa iyong device, na makikita mo sa parehong settings panel. Ang ipinapadala pagkatapos ng AI app sa model nito ay nakadepende sa app at sa model na pinili mo: sa lokal na model, walang lumalabas sa iyong computer. I-off ang setting o piliin ang Disconnect anumang oras.</p>
+
+        <h2 id="analytics">Analytics at cookies</h2>
+        <p><strong>Maikling bersyon:</strong> ang website na ito ay naglalagay ng <strong>walang cookies</strong> at hindi gumagamit ng advertising o cross-site tracker. Binibilang namin ang mga anonymous na pagbisita gamit ang self-hosted na Matomo instance, at maaari mo itong i-off anumang oras.</p>
+        <p><strong>Walang analytics, telemetry o tracking code ang browser extension mismo.</strong> Ang tanging network request nito ay napupunta sa AI provider na na-configure mo, sa feeds na naka-subscribe ka, sa mga page na pinakukuha mo rito, sa mga server na in-set up mo para sa library sync, backup o pag-publish, at (kung ginagamit mo) sa byphil backend para sa byphil Cloud, Kaivo Cloud, sign-in, license check at Send to Kindle. Ang feedback form, kung bubuksan mo ito, ay naka-host sa Formbricks.</p>
+        <h3>Ano ang sinusukat namin</h3>
+        <p>Mga page view, wika ng page, referrer, tantiyang bansa/browser/klase ng device, at kung aling bahagi ng site ang ginagamit mo (halimbawa mga click sa "Add to Chrome", ang pricing toggle, FAQ items, mga seksyong ini-scroll mo, at mga hakbang ng bookmarklet generator). Hindi kailanman naglalaman ang mga event ng email address, API key, one-time code, nilalaman ng page o data ng artikulo.</p>
+        <h3>Paano ito naka-configure</h3>
+        <p>Tumatakbo ang Matomo sa sarili naming server (analytics.philwornath.de, Germany), hindi sa third party. Nilo-load ito nang naka-disable ang cookies at walang browser-feature fingerprinting; ina-anonymize ang mga IP address bago iimbak; walang user ID o cross-site identifier na itinatalaga, kaya hindi maiuugnay ang mga pagbisita sa iba't ibang araw o device. Hindi ibinebenta o ibinabahagi ang data sa mga third party.</p>
+        <p>Dahil walang iniimbak o binabasa sa iyong device para sa tracking, nakabatay ang pagsukat na ito sa aming lehitimong interes na maunawaan kung paano ginagamit ang site (Art. 6(1)(f) GDPR) at hindi nangangailangan ng cookie consent banner ayon sa § 25 TDDDG / ePrivacy Directive. May karapatan kang tumutol (Art. 21 GDPR) anumang oras.</p>
+        <h3>Ang iyong mga pagpipilian</h3>
+        <p>Awtomatikong naka-off ang analytics kung nagpapadala ang iyong browser ng <em>Do Not Track</em> o <em>Global Privacy Control</em>. Maaari ka ring mag-opt out nang manual sa <a href="#" data-analytics-settings="">Mga setting ng analytics</a> (nasa footer din ng bawat page). <span id="analyticsStatusInline"></span></p>
+        <h3>Ano ang naka-store sa iyong browser</h3>
+        <p>Mga functional na preference lang, hindi kailanman para sa tracking: <code>aish_analytics</code> (ang iyong opt-out na pagpili), <code>aish_analytics_notice</code> (na isinara mo ang info notice), at, kung ginamit, ang napiling theme, ang pagsara sa language suggestion at ang settings ng bookmarklet generator. Nananatili ang mga ito sa iyong device at hindi ipinapadala sa amin.</p>
+        <h3>Mga font at external na resource</h3>
+        <p>Ang mga font (Inter, Space Grotesk, JetBrains Mono; SIL Open Font License) ay mula mismo sa site na ito, kaya hindi naipapasa ang iyong IP address sa Google o anumang font provider dahil lang sa pagbisita. Ang tanging external na request ay mga link na kini-click mo, at ang opsyonal na byPhil account / Stripe checkout page na pinili mong buksan.</p>
+
+
+        <h2>Mga legal na batayan at tagal ng pag-iingat</h2>
+        <p>Halos lahat ay pinoproseso sa iyong device at hindi kailanman umaabot sa amin. Kung saan nagpoproseso kami ng data, ito ang batayan at kung gaano katagal namin ito iniingatan:</p>
+        <ul>
+          <li><strong>Account at sign-in</strong> (email address, one-time code, license key, status ng plan) — para ibigay ang account na hiniling mo, Art. 6(1)(b) GDPR. Iniingatan habang umiiral ang account; kapag binura mo ang account, binubura ito.</li>
+          <li><strong>byphil Cloud</strong> (pagpasa ng text na sina-summarize mo, usage counters, paggamit ng token, huling request, huling model) — para isagawa ang serbisyo, Art. 6(1)(b). Ipinapasa lang ang text at hindi iniimbak. Iniingatan ang usage metadata habang umiiral ang account at binubura kasama nito.</li>
+          <li><strong>Kaivo Cloud</strong> (ang iyong mga naka-encrypt na file, ang laki at oras nila) — para ibigay ang storage na in-on mo, Art. 6(1)(b). Tagal ng pag-iingat gaya ng inilarawan sa itaas.</li>
+          <li><strong>Subscription na binili sa Apple at Sign in with Apple</strong> (ang data na nakalista sa itaas) — para isagawa ang kontrata at i-sign in ka, Art. 6(1)(b), at para tuparin ang mga tungkulin sa accounting, Art. 6(1)(c). Iniingatan habang umiiral ang account; ang billing records hangga't hinihingi ng batas.</li>
+          <li><strong>Server logs</strong> (mga sign-in gamit ang email address, teknikal na data ng mga request) — ang aming lehitimong interes na patakbuhin at seguruhin ang serbisyo, Art. 6(1)(f). Binubura pagkalipas ng hindi hihigit sa 90 araw.</li>
+          <li><strong>Send to Kindle</strong> (ang artikulong ipinapadala mo, ang iyong Kindle address) — para isagawa ang pagpapadalang sinimulan mo, Art. 6(1)(b). Ginagamit lang para gawin at ipadala ang email na iyon.</li>
+          <li><strong>Mga bayad at pag-verify ng license</strong> — para isagawa ang kontrata at tuparin ang mga tungkulin sa accounting, Art. 6(1)(b) at (c). Iniingatan ang billing records hangga't hinihingi ng batas.</li>
+          <li><strong>Website analytics at feedback sa pag-uninstall</strong> — ang aming lehitimong interes na pagbutihin ang site at ang extension, Art. 6(1)(f). Anonymous ang data (tingnan ang Analytics at cookies).</li>
+        </ul>
+        <p>Maaari mong i-export ang data ng iyong account at burahin ang iyong account anumang oras sa <a href="https://byphil.eu/#account" target="_blank" rel="noopener">byphil.eu/#account</a>. Ang pagbura ng account ay nagbubura ng data na naka-store para rito.</p>
+
+        <h2>Mga Pahintulot na Hinihingi Namin, at Bakit</h2>
+        <table>
+          <thead>
+            <tr><th>Pahintulot</th><th>Bakit namin ito kailangan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>activeTab</code></td><td>Basahin ang nilalaman ng page na aktibo mong piniling i-summarize</td></tr>
+            <tr><td><code>storage</code></td><td>I-save nang lokal ang iyong settings, article history at highlights</td></tr>
+            <tr><td><code>contextMenus</code></td><td>Magbigay ng mga right-click action (Summarize, Highlight, atbp.)</td></tr>
+            <tr><td><code>notifications</code></td><td>Magpakita ng nakatakdang paalala para sa mga artikulong na-save mo para mamaya</td></tr>
+            <tr><td><code>alarms</code></td><td>I-schedule ang mga notification ng paalalang iyon</td></tr>
+            <tr><td><code>tabs</code></td><td>Awtomatikong isara ang tab pagkatapos ng "Summarize &amp; Close"</td></tr>
+            <tr><td><code>sidePanel</code></td><td>Suportahan ang native side panel ng Chrome bilang opsyon sa pagtingin</td></tr>
+            <tr><td><code>scripting</code></td><td>Mag-inject ng content script na kailangan para basahin at i-summarize ang isang page</td></tr>
+            <tr><td><code>offscreen</code>, <code>tts</code></td><td>I-play ang podcast audio at basahin nang malakas ang mga summary sa background habang nakasara ang popup</td></tr>
+            <tr><td>File System Access (napiling folder)</td><td>Kapag pumili ka lang ng folder sa iyong computer bilang lugar ng sync o backup; hihingi ng pahintulot ang browser at ang folder lang na iyon ang maaabot</td></tr>
+            <tr><td><code>unlimitedStorage</code></td><td>Mag-ingat ng malaking lokal na archive ng mga artikulo at highlight nang hindi naaabot ang default na storage quota</td></tr>
+            <tr><td><code>bookmarks</code> (opsyonal)</td><td>Kapag pinili mo lang ang “Save in browser bookmarks” sa reading view; magtatanong muna ang browser. Nagdadagdag o nag-a-update kami ng isang bookmark para sa artikulong iyon sa folder na “AI Summary Helper”; sariling folder lang namin ang hinahanap at binabago, hindi ang iba mo pang bookmark</td></tr>
+            <tr><td><code>search</code> (opsyonal)</td><td>Kapag pinili mo lang ang “Search the web” sa search box ng home page o sa command palette; magtatanong muna ang browser. Ipinapasa nito ang mga salitang na-type mo sa sariling default na search engine ng iyong browser, gaya ng kung na-type mo ang mga ito sa address bar. Hindi namin nakikita, iniimbak o ipinapadala ang mga ito saanman</td></tr>
+            <tr><td><code>host_permissions (&lt;all_urls&gt;)</code></td><td>Hayaan kang mag-summarize ng anumang page na binibisita mo — binabasa at ipinapadala lang ang nilalaman kapag aktibo kang nag-trigger ng summary, hindi kailanman nang pasibo. Hinahayaan din nitong maabot ng extension ang sync server o bucket na inilagay mo, na maaaring nasa anumang address</td></tr>
+          </tbody>
+        </table>
+        <p>Hindi namin ginagamit ang mga pahintulot na ito para subaybayan ang iyong pag-browse, bumuo ng advertising profile, o mangolekta ng data nang higit sa pagbibigay ng mga feature na inilarawan sa itaas.</p>
+        <p>Ang paggamit ng impormasyong natanggap mula sa Google APIs ay susunod sa <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, kasama ang mga kinakailangan sa Limited Use.</p>
+
+        <h2>Ang Hindi Namin Ginagawa</h2>
+        <ul>
+          <li>Hindi kami nagpapatakbo o nagpapakita ng ads, at hindi namin ibinebenta, pinauupahan o ipinagpapalit ang iyong data sa mga advertiser o data broker.</li>
+          <li>Hindi kami nangangailangan ng account o sign-in para sa anumang pangunahing feature.</li>
+          <li>Hindi namin nilo-log o iniingatan ang nilalaman ng mga page na sina-summarize mo gamit ang sarili mong API key o lokal na model, at hindi namin kailanman nakikita ang ipinapadala mo sa LocalSend o sa share sheet.</li>
+          <li>Wala kaming access sa iyong lokal na naka-store na article history, highlights o API keys — hindi kailanman lumalabas ang mga ito sa iyong device maliban kung tahasan mong i-export ang mga ito o mag-set up ng lugar para sa sync, backup o pag-publish, at saka lang sila napupunta kung saan mo sila itinuro.</li>
+        </ul>
+
+        <h2>Mga Third-Party na Serbisyo</h2>
+        <p>Depende sa kung paano mo kino-configure ang extension, maaaring maipadala ang nilalaman ng iyong page sa:</p>
+        <ul>
+          <li>OpenAI, Anthropic (Claude), Google (Gemini), Mistral AI, DeepSeek, o OpenRouter (na nagpapasa sa model na pinili mo roon) — kung naglagay ka lang ng sarili mong API key para sa provider na iyon, at para lang sa page na aktibo mong sina-summarize.</li>
+          <li>Ang aming byphil backend, ang database nito at ang Kaivo Cloud storage, na naka-host sa IONOS SE sa Germany — kung mag-sign in ka lang, o gagamit ng byphil Cloud, Kaivo Cloud o Send to Kindle.</li>
+          <li>Apple — para sa Sign in with Apple, para sa mga pagbili sa app at, kung pipiliin mo, para itago ang iyong anim na salita sa iCloud Keychain, sa ilalim ng sariling privacy terms ng Apple.</li>
+          <li>Formbricks — kung bubuksan mo lang ang feedback form.</li>
+          <li>OpenRouter, kung saan kumokonekta ang byphil Cloud sa mga model, at ang model provider na pinupuntahan nito — ipinapasa ang text na sina-summarize mo sa model na ginagamit mo, para lang sa request na iyon.</li>
+          <li>Stripe — mga bayad at pamamahala ng subscription para sa mga pagbiling ginawa sa web, bilang Merchant of Record.</li>
+          <li>Amazon — kung magpapadala ka ng artikulo sa iyong Kindle, ihahatid ito ng Amazon sa ilalim ng sarili nitong privacy terms.</li>
+          <li>Ang sarili mong lokal na Ollama instance — hindi third party; nananatili sa iyong makina.</li>
+        </ul>
+        <p>Hindi kami responsable sa mga gawi sa privacy ng mga third-party AI provider na pinili mong ikonekta. Hinihikayat ka naming suriin ang kanilang mga patakaran bago ikonekta ang isang account.</p>
+        <p><strong>Ikaw ang magpapasya kung aling model ang magpoproseso ng iyong text.</strong> Gumamit ka man ng sarili mong key o byphil Cloud, ikaw ang pipili ng provider at model sa settings, at responsibilidad mong suriin ang mga tuntunin ng provider na iyon at kung saan nito pinoproseso ang data. Maaaring iproseso ng OpenRouter, ng mga model provider sa likod nito at ng Amazon ang data sa labas ng EU/EEA sa ilalim ng sarili nilang mga safeguard (halimbawa standard contractual clauses); hindi kami mismo naglilipat ng iyong data sa mga third country.</p>
+
+        <h2>Seguridad ng Data</h2>
+        <p>Gumagamit kami ng makatwirang teknikal na hakbang na angkop sa data na kasangkot — karamihan dito ay hindi man lang umaabot sa aming mga server, dahil lokal itong naka-store sa iyong browser. Naka-encrypt habang ipinapadala ang komunikasyon sa aming backend (para sa byphil Cloud at pag-verify ng license). Walang paraan ng pagpapadala o pag-iimbak na 100% ligtas, at hindi namin magagarantiya ang ganap na seguridad, pero hindi kami nangongolekta ng higit sa kailangan para maibigay ang mga inilarawang feature.</p>
+
+        <h2>Privacy ng mga Bata</h2>
+        <p>Hindi nakatuon ang AI Summary Helper sa mga batang wala pang 13 taong gulang (o sa kaukulang minimum na edad sa iyong hurisdiksyon), at hindi kami sadyang nangongolekta ng personal na impormasyon mula sa mga bata.</p>
+
+        <h2>Ang Iyong mga Karapatan (GDPR / CCPA at katulad)</h2>
+        <p>Dahil halos lahat ng iyong data ay lokal na naka-store sa sarili mong device, may direkta ka nang kontrol dito — maaari mo itong tingnan, i-export o burahin anumang oras sa Settings ng extension, o sa pag-uninstall ng extension. Para sa anumang data na hawak namin sa aming mga server (data ng account at subscription, usage counters at ang iyong naka-encrypt na Kaivo Cloud files), maaari mong pamahalaan at i-export ang data ng iyong account, at burahin ang iyong account (sa app sa ilalim ng Settings, o sa <a href="https://byphil.eu/#account" target="_blank" rel="noopener">byphil.eu/#account</a>), o makipag-ugnayan sa amin sa ibaba.</p>
+        <p>May karapatan ka sa access (Art. 15), pagwawasto (Art. 16), pagbura (Art. 17), paghihigpit (Art. 18), data portability (Art. 20) at pagtutol (Art. 21), at bawiin ang pahintulot anumang oras. May karapatan ka ring magsampa ng reklamo sa isang supervisory authority (Art. 77), lalo na sa member state kung saan ka nakatira. Hindi namin ginagamit ang iyong data para sa mga awtomatikong desisyong may legal na epekto o para sa profiling.</p>
+
+        <h2>Mga Pagbabago sa Patakarang Ito</h2>
+        <p>Maaari naming i-update ang Patakaran sa Privacy na ito habang nagbabago ang mga feature ng extension. Ang mahahalagang pagbabago ay makikita rito na may na-update na petsang "Huling na-update". Ang patuloy na paggamit ng extension pagkatapos ng pagbabago ay nangangahulugan ng pagtanggap sa na-update na patakaran.</p>
+
+        <h2>Makipag-ugnayan sa Amin</h2>
+        <p>May tanong tungkol sa Patakaran sa Privacy na ito? Makipag-ugnayan sa amin sa <a href="mailto:info@byphil.eu">info@byphil.eu</a>, o sa pamamagitan ng <a href="https://github.com/philffm/kaivo/issues">GitHub Issues</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="wordmark"><img src="../assets/icon.svg" alt="">AI Summary Helper</div>
+      <div class="foot-links">
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Source sa GitHub</a>
+        <a href="../bookmarklet.html">Bookmarklet (walang install)</a>
+        <a href="../education/">Para sa edukasyon</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#" data-analytics-settings="">Mga setting ng analytics</a>
+        <a href="https://byphil.eu/terms.html#terms-of-service" target="_blank" rel="noopener">Mga Tuntunin ng Serbisyo</a>
+        <a href="https://byphil.eu/terms.html#refunds" target="_blank" rel="noopener">Mga Refund at Return</a>
+        <a href="https://byphil.eu/terms.html#impressum" target="_blank" rel="noopener">Impressum</a>
+      </div>
+    </div>
+    <div class="foot-eco">
+      <span class="foot-eco-h">Iba pa mula sa byphil</span>
+      <div class="foot-links">
+        <a href="https://petsetlife.byphil.eu/" target="_blank" rel="noopener">PetSetLife</a>
+        <a href="https://matrix.byphil.eu/" target="_blank" rel="noopener">Matrix</a>
+        <a href="https://byphil.eu/" target="_blank" rel="noopener">Lahat ng byphil tool ↗</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Phil Wornath. Bahagi ng <a href="https://byphil.eu/" class="credit-link">byphil.<span style="color:inherit;">eu</span> ↗</a> — independent na software na ginawa sa Germany. Ang mga bayad ay hinahawakan ng Stripe bilang Merchant of Record.<br>
+      <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">EU Consumer Dispute Resolution</a> · Dinisenyo at ginawa ng <a href="https://philwornath.com/" target="_blank" rel="noopener" class="credit-link">philwornath.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/hero-i18n.js"></script>
+<script src="../assets/main.js"></script>
+
+
+</body></html>

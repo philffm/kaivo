@@ -4703,6 +4703,219 @@
     </video:video>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/komplett-en.jpg</video:thumbnail_loc>
+      <video:title>AI Summary Helper sa loob ng dalawang minuto</video:title>
+      <video:description>Bawat feature sa isang mabilis na takbo: mga summary, source, research mode, library, feeds, AI apps at iba pa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/komplett-en.mp4</video:content_loc>
+      <video:duration>122</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-en.jpg</video:thumbnail_loc>
+      <video:title>Suriin ang isang sagot laban sa pinagmulan nito</video:title>
+      <video:description>Magtanong pa at tumalon diretso sa bahaging pinagmulan ng sagot.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-en.jpg</video:thumbnail_loc>
+      <video:title>Magtanong tungkol sa iyong mga highlight</video:title>
+      <video:description>I-highlight ang isang bahagi, magtanong tungkol dito, at makakuha ng sagot na bumabanggit dito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>Isang recap sa halip na 40 feed</video:title>
+      <video:description>Isang buong araw ng feeds sa isang briefing.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong binabasa bilang knowledge graph</video:title>
+      <video:description>Mga artikulong konektado sa kanilang mga paksa, may briefing sa anumang paksa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg</video:thumbnail_loc>
+      <video:title>Isang digest sa halip na tambak</video:title>
+      <video:description>Tatlong naka-save na artikulo ang nagiging isang magazine sa iyong Kindle.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Sarili mong key. Sarili mong model. Sarili mong data.</video:title>
+      <video:description>Sarili mong API key, lokal na model gamit ang Ollama, o byPhil Cloud.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.jpg</video:thumbnail_loc>
+      <video:title>Isang alternatibo sa Pocket</video:title>
+      <video:description>I-save, i-summarize at ipadala sa iyong Kindle.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/senden-en.jpg</video:thumbnail_loc>
+      <video:title>Mula summary hanggang Kindle</video:title>
+      <video:description>Ang nakasanayang pinagmulan ng proyektong ito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/senden-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.jpg</video:thumbnail_loc>
+      <video:title>Isang 72-minutong lecture, na-summarize</video:title>
+      <video:description>Mga summary mula sa captions ng video, at mga follow-up na bumabanggit sa mismong bahagi.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.jpg</video:thumbnail_loc>
+      <video:title>Isang 84-pahinang PDF sa loob ng ilang segundo</video:title>
+      <video:description>Magbukas ng PDF sa browser at i-summarize ito, sa iyong wika.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.jpg</video:thumbnail_loc>
+      <video:title>Mga paper na nakikilala sa kanilang DOI</video:title>
+      <video:description>Trial, review o preprint sa isang tingin, mga pangunahing detalye at citation mula sa DOI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.jpg</video:thumbnail_loc>
+      <video:title>Isang tanong, limang source</video:title>
+      <video:description>Inihahambing ng Collections kung saan nagkakasundo, nagkakaiba at ano ang hindi binabanggit ng iyong mga source.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg</video:thumbnail_loc>
+      <video:title>Ghost highlights</video:title>
+      <video:description>Minamarkahan ng AI ang mahahalagang bahagi ng artikulo. Itago ang isa, o i-dismiss ito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.jpg</video:thumbnail_loc>
+      <video:title>May mood ang iyong news diet</video:title>
+      <video:description>Isang good-news filter at mood chart sa loob ng mga linggo.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg</video:thumbnail_loc>
+      <video:title>Instant read</video:title>
+      <video:description>Binabasa nang malakas ang summary habang isinusulat pa ito ng AI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa iyong AI apps</video:title>
+      <video:description>Hinahanap ng Claude Desktop, LM Studio at Cursor ang iyong library, sinisipi ang iyong mga highlight at binabanggit ang iyong mga source.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian at iba pa</video:title>
+      <video:description>Bawat summary ay lumalabas bilang malinis na note: Obsidian, Markdown, Word, ODT o PDF.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong pagbabasa, bilang report</video:title>
+      <video:description>Streak, oras na natipid, aktibidad at mga paksa sa loob ng mga linggo.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg</video:thumbnail_loc>
+      <video:title>Totoong search, sa device</video:title>
+      <video:description>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/mcp/</loc>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
@@ -6070,6 +6283,59 @@
       <video:duration>26</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/mcp/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>May built-in na RSS reader</video:title>
+      <video:description>Sundan ang mga blog at news site, mag-filter ayon sa source, tag, petsa o mood, mag-import ng OPML, at i-summarize ang anumang item sa isang click. I-play ang podcast feeds sa extension at makakuha ng opsyonal na AI recap; nananatili sa iyong device ang feeds at favorites.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Mga AI summary, ikaw ang pipili ng model</video:title>
+      <video:description>Piliin ang OpenAI, Gemini, Mistral, DeepSeek, isang custom endpoint, o lokal na Ollama para sa mga summary na hindi kailangang lumabas sa iyong device.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg</video:thumbnail_loc>
+      <video:title>Totoong search, sa device</video:title>
+      <video:description>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
     </video:video>
   </url>
   <url>
@@ -9638,6 +9904,165 @@
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/e-reader/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg</video:thumbnail_loc>
+      <video:title>Ghost highlights, mismo sa page</video:title>
+      <video:description>Hina-highlight ng AI ang mahahalagang bahagi, salita por salita para mabilis mong makita ang mahahalagang insight at ma-export ang mga ito kasama ng summary sa Kindle, LocalSend o Markdown.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg</video:thumbnail_loc>
+      <video:title>Instant read: makinig habang sumusulat ito</video:title>
+      <video:description>Makinig habang isinusulat ang summary: una ang pamagat, saka pangungusap kada pangungusap, may pause, mute at kontrol sa bilis. I-replay ito mula sa anumang card.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg</video:thumbnail_loc>
+      <video:title>Isang digest na kusang pumipili</video:title>
+      <video:description>Isang tap lang para sa iba't ibang digest sa halip na limang bersyon ng iisang kuwento, saka ito ibinubuklod para sa Kindle o LocalSend.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/local-ai/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>May built-in na RSS reader</video:title>
+      <video:description>Sundan ang mga blog at news site, mag-filter ayon sa source, tag, petsa o mood, mag-import ng OPML, at i-summarize ang anumang item sa isang click. I-play ang podcast feeds sa extension at makakuha ng opsyonal na AI recap; nananatili sa iyong device ang feeds at favorites.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Mga AI summary, ikaw ang pipili ng model</video:title>
+      <video:description>Piliin ang OpenAI, Gemini, Mistral, DeepSeek, isang custom endpoint, o lokal na Ollama para sa mga summary na hindi kailangang lumabas sa iyong device.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg</video:thumbnail_loc>
+      <video:title>Totoong search, sa device</video:title>
+      <video:description>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/rss-news/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>May built-in na RSS reader</video:title>
+      <video:description>Sundan ang mga blog at news site, mag-filter ayon sa source, tag, petsa o mood, mag-import ng OPML, at i-summarize ang anumang item sa isang click. I-play ang podcast feeds sa extension at makakuha ng opsyonal na AI recap; nananatili sa iyong device ang feeds at favorites.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.jpg</video:thumbnail_loc>
+      <video:title>Mga YouTube video, mula sa kanilang captions</video:title>
+      <video:description>I-summarize ang mga YouTube video mula sa kanilang captions, makuha ang mga pangunahing punto sa iyong wika, at magtanong ng follow-up na may source citation.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg</video:thumbnail_loc>
+      <video:title>Instant read: makinig habang sumusulat ito</video:title>
+      <video:description>Makinig habang isinusulat ang summary: una ang pamagat, saka pangungusap kada pangungusap, may pause, mute at kontrol sa bilis. I-replay ito mula sa anumang card.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.jpg</video:thumbnail_loc>
+      <video:title>Mood filter at mood sa paglipas ng panahon</video:title>
+      <video:description>I-rate ang mga headline mula mabigat hanggang maganda, mag-filter para sa magagandang balita, at subaybayan ang mood ng iyong pagbabasa kada araw, linggo o buwan.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Isang analytics report ng iyong pagbabasa</video:title>
+      <video:description>Tingnan ang reading streak, oras na natipid sa mga summary, aktibidad, lingguhang paksa at word cloud na kinuwenta mula sa sarili mong library.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
     </video:video>
   </url>
   <url>
@@ -13943,6 +14368,99 @@
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
       <video:title>Vie Obsidianiin, Markdowniin, Wordiin ja PDF:ksi</video:title>
       <video:description>Vie tiivistelmät Obsidianiin, Markdowniin, Wordiin (DOCX), OpenDocumentiin tai PDF:ään niin, että otsikko, lähde, tunnisteet ja korostukset ovat samassa muistiinpanossa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/pdf-summarizer/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.jpg</video:thumbnail_loc>
+      <video:title>Mga PDF, gaya ng ibang page</video:title>
+      <video:description>I-summarize ang mga PDF sa browser o mga file mula sa disk gaya ng anumang page. Ipinapakita ng “What I used” ang mga salita, token at model na binasa ng AI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Mga AI summary, ikaw ang pipili ng model</video:title>
+      <video:description>Piliin ang OpenAI, Gemini, Mistral, DeepSeek, isang custom endpoint, o lokal na Ollama para sa mga summary na hindi kailangang lumabas sa iyong device.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg</video:thumbnail_loc>
+      <video:title>Ghost highlights, mismo sa page</video:title>
+      <video:description>Hina-highlight ng AI ang mahahalagang bahagi, salita por salita para mabilis mong makita ang mahahalagang insight at ma-export ang mga ito kasama ng summary sa Kindle, LocalSend o Markdown.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.jpg</video:thumbnail_loc>
+      <video:title>Research mode: mga paper na nakikilala sa kanilang DOI</video:title>
+      <video:description>Kilalanin ang mga research paper sa DOI at citation metadata, markahan kung trial, review o preprint, at kunin ang design, sample, limitasyon at DOI registry citation.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.jpg</video:thumbnail_loc>
+      <video:title>Paghambingin ang mga source sa iisang tanong</video:title>
+      <video:description>Pagsama-samahin ang mga artikulo, lagyan ng label ang mga source bilang peer-reviewed, preprint, balita o opinyon, magpatakbo ng lateral-reading check, at ihambing kung saan nagkakasundo, nagkakaiba o kulang sa konteksto ang mga summary.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Isang knowledge graph, hindi lang listahan</video:title>
+      <video:description>Tingnan kung paano nagkakaugnay ang mga naka-save na artikulo sa pamamagitan ng magkaparehong tags at pagkakahawig ng paksa, kahit wala silang tag na pareho.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian, Markdown, Word at PDF</video:title>
+      <video:description>I-export ang mga summary sa Obsidian, Markdown, Word (DOCX), OpenDocument o PDF kasama ang pamagat, source, tags at highlights sa iisang note.</video:description>
       <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
@@ -20063,6 +20581,375 @@
     </video:video>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/blog/videos.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/komplett-en.jpg</video:thumbnail_loc>
+      <video:title>AI Summary Helper sa loob ng wala pang isang minuto</video:title>
+      <video:description>Bawat feature sa isang mabilis na takbo: mga summary, source, research mode, library, feeds, AI apps at iba pa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/komplett-en.mp4</video:content_loc>
+      <video:duration>122</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-en.jpg</video:thumbnail_loc>
+      <video:title>Suriin ang isang sagot laban sa pinagmulan nito</video:title>
+      <video:description>Magtanong pa at tumalon diretso sa bahaging pinagmulan ng sagot.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/quellen-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-en.jpg</video:thumbnail_loc>
+      <video:title>Magtanong tungkol sa iyong mga highlight</video:title>
+      <video:description>I-highlight ang isang bahagi, magtanong tungkol dito, at makakuha ng sagot na bumabanggit dito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/highlights-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>Isang recap sa halip na 40 feed</video:title>
+      <video:description>Isang buong araw ng feeds sa isang briefing.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong binabasa bilang knowledge graph</video:title>
+      <video:description>Mga artikulong konektado sa kanilang mga paksa, may briefing sa anumang paksa, ginawa sa iyong device.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg</video:thumbnail_loc>
+      <video:title>Isang digest sa halip na tambak</video:title>
+      <video:description>Tatlong naka-save na artikulo ang nagiging isang magazine sa iyong Kindle.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Sarili mong key. Sarili mong model. Sarili mong data.</video:title>
+      <video:description>Lumipat sa pagitan ng sarili mong API key, lokal na model gamit ang Ollama, at byPhil Cloud.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.jpg</video:thumbnail_loc>
+      <video:title>Isang alternatibo sa Pocket</video:title>
+      <video:description>I-save, i-summarize at ipadala sa iyong Kindle.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/senden-en.jpg</video:thumbnail_loc>
+      <video:title>Mula summary hanggang Kindle</video:title>
+      <video:description>Ang nakasanayang pinagmulan ng proyektong ito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/senden-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.jpg</video:thumbnail_loc>
+      <video:title>Isang 72-minutong lecture, na-summarize</video:title>
+      <video:description>Mga summary mula sa captions ng video, at mga follow-up na bumabanggit sa mismong bahagi.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.jpg</video:thumbnail_loc>
+      <video:title>Isang 84-pahinang PDF sa loob ng ilang segundo</video:title>
+      <video:description>Magbukas ng PDF sa browser at i-summarize ito, sa iyong wika.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.jpg</video:thumbnail_loc>
+      <video:title>Mga paper na nakikilala sa kanilang DOI</video:title>
+      <video:description>Trial, review o preprint sa isang tingin, mga pangunahing detalye at citation mula sa DOI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.jpg</video:thumbnail_loc>
+      <video:title>Isang tanong, limang source</video:title>
+      <video:description>Inihahambing ng Collections kung saan nagkakasundo, nagkakaiba at ano ang hindi binabanggit ng iyong mga source.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg</video:thumbnail_loc>
+      <video:title>Ghost highlights</video:title>
+      <video:description>Minamarkahan ng AI ang mahahalagang bahagi ng artikulo. Itago ang isa, o i-dismiss ito.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.jpg</video:thumbnail_loc>
+      <video:title>May mood ang iyong news diet</video:title>
+      <video:description>Isang good-news filter at mood chart sa loob ng mga linggo.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg</video:thumbnail_loc>
+      <video:title>Instant read</video:title>
+      <video:description>Binabasa nang malakas ang summary habang isinusulat pa ito ng AI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa iyong AI apps</video:title>
+      <video:description>Hinahanap ng Claude Desktop, LM Studio at Cursor ang iyong library, sinisipi ang iyong mga highlight at binabanggit ang iyong mga source.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian at iba pa</video:title>
+      <video:description>Bawat summary ay lumalabas bilang malinis na note: Obsidian, Markdown, Word, ODT o PDF.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong pagbabasa, bilang report</video:title>
+      <video:description>Streak, oras na natipid, aktibidad at mga paksa sa loob ng mga linggo.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/knowledge-graph/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg</video:thumbnail_loc>
+      <video:title>Totoong search, sa device</video:title>
+      <video:description>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Isang knowledge graph, hindi lang listahan</video:title>
+      <video:description>Tingnan kung paano nagkakaugnay ang mga naka-save na artikulo sa pamamagitan ng magkaparehong tags at pagkakahawig ng paksa, kahit wala silang tag na pareho.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.jpg</video:thumbnail_loc>
+      <video:title>I-save para mamaya, nang may layunin</video:title>
+      <video:description>I-save ang isang desisyon kasama ang dahilan at takdang panahon nito, saka makatanggap ng paalala bago ito mawala sa tambak ng hindi nababasa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg</video:thumbnail_loc>
+      <video:title>Isang digest na kusang pumipili</video:title>
+      <video:description>Isang tap lang para sa iba't ibang digest sa halip na limang bersyon ng iisang kuwento, saka ito ibinubuklod para sa Kindle o LocalSend.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian, Markdown, Word at PDF</video:title>
+      <video:description>I-export ang mga summary sa Obsidian, Markdown, Word (DOCX), OpenDocument o PDF kasama ang pamagat, source, tags at highlights sa iisang note.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Isang analytics report ng iyong pagbabasa</video:title>
+      <video:description>Tingnan ang reading streak, oras na natipid sa mga summary, aktibidad, lingguhang paksa at word cloud na kinuwenta mula sa sarili mong library.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/research-papers/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.jpg</video:thumbnail_loc>
+      <video:title>Mga PDF, gaya ng ibang page</video:title>
+      <video:description>I-summarize ang mga PDF sa browser o mga file mula sa disk gaya ng anumang page. Ipinapakita ng “What I used” ang mga salita, token at model na binasa ng AI.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pdf-en.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.jpg</video:thumbnail_loc>
+      <video:title>Mga AI summary, ikaw ang pipili ng model</video:title>
+      <video:description>Piliin ang OpenAI, Gemini, Mistral, DeepSeek, isang custom endpoint, o lokal na Ollama para sa mga summary na hindi kailangang lumabas sa iyong device.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/privat-en.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.jpg</video:thumbnail_loc>
+      <video:title>Ghost highlights, mismo sa page</video:title>
+      <video:description>Hina-highlight ng AI ang mahahalagang bahagi, salita por salita para mabilis mong makita ang mahahalagang insight at ma-export ang mga ito kasama ng summary sa Kindle, LocalSend o Markdown.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ghost-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.jpg</video:thumbnail_loc>
+      <video:title>Research mode: mga paper na nakikilala sa kanilang DOI</video:title>
+      <video:description>Kilalanin ang mga research paper sa DOI at citation metadata, markahan kung trial, review o preprint, at kunin ang design, sample, limitasyon at DOI registry citation.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/paper-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.jpg</video:thumbnail_loc>
+      <video:title>Paghambingin ang mga source sa iisang tanong</video:title>
+      <video:description>Pagsama-samahin ang mga artikulo, lagyan ng label ang mga source bilang peer-reviewed, preprint, balita o opinyon, magpatakbo ng lateral-reading check, at ihambing kung saan nagkakasundo, nagkakaiba o kulang sa konteksto ang mga summary.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/recherche-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Isang knowledge graph, hindi lang listahan</video:title>
+      <video:description>Tingnan kung paano nagkakaugnay ang mga naka-save na artikulo sa pamamagitan ng magkaparehong tags at pagkakahawig ng paksa, kahit wala silang tag na pareho.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian, Markdown, Word at PDF</video:title>
+      <video:description>I-export ang mga summary sa Obsidian, Markdown, Word (DOCX), OpenDocument o PDF kasama ang pamagat, source, tags at highlights sa iisang note.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/obsidian-integration/</loc>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
@@ -21902,6 +22789,69 @@
     </video:video>
   </url>
   <url>
+    <loc>https://kaivo.byphil.eu/fil/youtube-summarizer/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.jpg</video:thumbnail_loc>
+      <video:title>May built-in na RSS reader</video:title>
+      <video:description>Sundan ang mga blog at news site, mag-filter ayon sa source, tag, petsa o mood, mag-import ng OPML, at i-summarize ang anumang item sa isang click. I-play ang podcast feeds sa extension at makakuha ng opsyonal na AI recap; nananatili sa iyong device ang feeds at favorites.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/feeds-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.jpg</video:thumbnail_loc>
+      <video:title>Mga YouTube video, mula sa kanilang captions</video:title>
+      <video:description>I-summarize ang mga YouTube video mula sa kanilang captions, makuha ang mga pangunahing punto sa iyong wika, at magtanong ng follow-up na may source citation.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/ytvideo-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.jpg</video:thumbnail_loc>
+      <video:title>Instant read: makinig habang sumusulat ito</video:title>
+      <video:description>Makinig habang isinusulat ang summary: una ang pamagat, saka pangungusap kada pangungusap, may pause, mute at kontrol sa bilis. I-replay ito mula sa anumang card.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/instant-en.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.jpg</video:thumbnail_loc>
+      <video:title>Mood filter at mood sa paglipas ng panahon</video:title>
+      <video:description>I-rate ang mga headline mula mabigat hanggang maganda, mag-filter para sa magagandang balita, at subaybayan ang mood ng iyong pagbabasa kada araw, linggo o buwan.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/stimmung-en.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-21T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Isang analytics report ng iyong pagbabasa</video:title>
+      <video:description>Tingnan ang reading streak, oras na natipid sa mga summary, aktibidad, lingguhang paksa at word cloud na kinuwenta mula sa sarili mong library.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+  </url>
+  <url>
     <loc>https://kaivo.byphil.eu/ar/obsidian-integration/</loc>
     <video:video>
       <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
@@ -23667,6 +24617,89 @@
       <video:duration>18</video:duration>
       <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kaivo.byphil.eu/fil/obsidian-integration/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.jpg</video:thumbnail_loc>
+      <video:title>20+ wika, cross-platform</video:title>
+      <video:description>Magbasa at mag-summarize sa 20+ wika gamit ang extension, ang native side panel, o ang bookmarklet kapag hindi maabot ng extension ang isang page.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/sprache-en.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.jpg</video:thumbnail_loc>
+      <video:title>Totoong search, sa device</video:title>
+      <video:description>Hanapin ang mga pamagat, tags at nilalaman ng artikulo gamit ang TF-IDF index sa browser. Nananatili sa device ang full-text search, walang round-trip.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/bibliothek-en.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.jpg</video:thumbnail_loc>
+      <video:title>Isang knowledge graph, hindi lang listahan</video:title>
+      <video:description>Tingnan kung paano nagkakaugnay ang mga naka-save na artikulo sa pamamagitan ng magkaparehong tags at pagkakahawig ng paksa, kahit wala silang tag na pareho.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/graph-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.jpg</video:thumbnail_loc>
+      <video:title>I-save para mamaya, nang may layunin</video:title>
+      <video:description>I-save ang isang desisyon kasama ang dahilan at takdang panahon nito, saka makatanggap ng paalala bago ito mawala sa tambak ng hindi nababasa.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/pocket-en.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.jpg</video:thumbnail_loc>
+      <video:title>Isang digest na kusang pumipili</video:title>
+      <video:description>Isang tap lang para sa iba't ibang digest sa halip na limang bersyon ng iisang kuwento, saka ito ibinubuklod para sa Kindle o LocalSend.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/digest-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-20T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.jpg</video:thumbnail_loc>
+      <video:title>Ang iyong library sa loob ng Claude, LM Studio at Cursor</video:title>
+      <video:description>Kayang hanapin ng Claude Desktop, LM Studio, Cursor at iba pang MCP app ang iyong library, sipiin ang mga highlight at ilista ang mga dapat balikan. Ikaw ang may kontrol sa access; walang dumadaan sa aming server.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/mcp-en.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.jpg</video:thumbnail_loc>
+      <video:title>I-export sa Obsidian, Markdown, Word at PDF</video:title>
+      <video:description>I-export ang mga summary sa Obsidian, Markdown, Word (DOCX), OpenDocument o PDF kasama ang pamagat, source, tags at highlights sa iisang note.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/export-en.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.jpg</video:thumbnail_loc>
+      <video:title>Isang analytics report ng iyong pagbabasa</video:title>
+      <video:description>Tingnan ang reading streak, oras na natipid sa mga summary, aktibidad, lingguhang paksa at word cloud na kinuwenta mula sa sarili mong library.</video:description>
+      <video:content_loc>https://kaivo.byphil.eu/assets/blog/video/analytics-en.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-10-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>English original</video:tag>
     </video:video>
   </url>
   <url>

@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="fil"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<title>I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Folder, Naka-encrypt — AI Summary Helper</title>
+<meta name="description" content="Hakbang-hakbang: panatilihing naka-sync ang iyong mga naka-save na artikulo, highlights at notes sa pagitan ng mga device sa sarili mong Nextcloud, S3 bucket o lokal na folder, naka-encrypt sa browser.">
+
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('aish_theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="stylesheet" href="../../assets/styles.css">
+<script src="../../assets/analytics.js" defer=""></script>
+<link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/sync-to-nextcloud-s3-or-a-folder.html"><link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html"><link rel="canonical" href="https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html"><meta property="og:site_name" content="AI Summary Helper"><meta property="og:locale" content="fil"><meta property="og:type" content="article"><meta property="og:title" content="I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Folder, Naka-encrypt — AI Summary Helper"><meta property="og:description" content="Hakbang-hakbang: panatilihing naka-sync ang iyong mga naka-save na artikulo, highlights at notes sa pagitan ng mga device sa sarili mong Nextcloud, S3 bucket o lokal na folder, naka-encrypt sa browser."><meta property="og:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Folder, Naka-encrypt — AI Summary Helper"><meta name="twitter:description" content="Hakbang-hakbang: panatilihing naka-sync ang iyong mga naka-save na artikulo, highlights at notes sa pagitan ng mga device sa sarili mong Nextcloud, S3 bucket o lokal na folder, naka-encrypt sa browser."><meta name="twitter:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><script type="application/ld+json" data-seo="ld">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html#post","headline":"Paano I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Lokal na Folder, Naka-encrypt","description":"Hakbang-hakbang: panatilihing naka-sync ang iyong mga naka-save na artikulo, highlights at notes sa pagitan ng mga device sa sarili mong Nextcloud, S3 bucket o lokal na folder, naka-encrypt sa browser.","inLanguage":"fil","image":"https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp","mainEntityOfPage":"https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html","author":{"@id":"https://byphil.eu/#org"},"publisher":{"@type":"Organization","@id":"https://byphil.eu/#org","name":"byphil","url":"https://byphil.eu/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Summary Helper","item":"https://kaivo.byphil.eu/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kaivo.byphil.eu/fil/blog/"},{"@type":"ListItem","position":3,"name":"Paano I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Lokal na Folder, Naka-encrypt","item":"https://kaivo.byphil.eu/fil/blog/sync-to-nextcloud-s3-or-a-folder.html"}]}]}</script></head>
+<body>
+
+<a href="#main" class="skip-link">Lumaktaw sa nilalaman</a>
+
+<header class="nav nav--pill" id="siteNav">
+  <div class="wrap nav-pill-row">
+    <a href="../index.html" class="wordmark" aria-label="AI Summary Helper">
+      <img src="../../assets/icon.svg" alt="">
+      AI Summary Helper
+    </a>
+    <div class="nav-island"><a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-sync-to-nextcloud-s3-or-a-folder&amp;utm_campaign=nav" class="pill-cta nav-cta" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+    <div class="nav-tools">
+      <button type="button" class="tool-btn" id="sendBtn" data-send="" hidden="" aria-label="Ipadala ang page na ito sa aking computer" title="Ipadala sa aking computer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 20h8M12 16.5V20M12 13V8m0 0-2.2 2.2M12 8l2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="Wika" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Lumipat sa light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button></div>
+  </div>
+    <nav class="pill" aria-label="Pangunahin">
+      <a href="../index.html" data-sec="hero">Pangkalahatang-ideya</a>
+      <a href="../index.html#see-it" data-sec="see-it">Tingnan</a>
+      <a href="../index.html#features" data-sec="features">Mga feature</a>
+      <a href="./" data-dock-blog="">Blog</a>
+    </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden="">
+    <div class="wrap mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="../index.html#features"><span class="mm-n">01</span>Mga feature</a>
+        <a href="../index.html#see-it"><span class="mm-n">02</span>Demo</a>
+        <a href="../../education/"><span class="mm-n">03</span>Edukasyon</a>
+        <a href="./" aria-current="page"><span class="mm-n">04</span>Blog</a>
+          <a href="pocket-alternative.html" class="mm-sub">Alternatibo sa Pocket: ano ang mahalaga</a>
+          <a href="bring-your-own-key.html" class="mm-sub">Sarili mong key. Sarili mong model. Sarili mong data.</a>
+          <a href="verify-ai-summary.html" class="mm-sub">Suriin ang isang summary laban sa pinagmulan nito</a>
+          <a href="highlighting-vs-asking.html" class="mm-sub">Magtanong tungkol sa iyong mga highlight</a>
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener"><span class="mm-n">05</span>GitHub</a>
+      </nav>
+      <div class="mm-lang">
+        <button type="button" class="lang-card" id="langCard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="lang-card-cur">English</span><small>25 na wika</small><b aria-hidden="true">→</b></button>
+        <p class="mm-lang-h">Wika · 25</p>
+        <div class="lang-groups" id="langGroups">
+          <div class="lang-pills" data-no-translate=""><a href="/id/" class="lang-pill" data-loc="id" lang="id" hreflang="id" data-q="bahasa indonesia indonesian id">Bahasa Indonesia</a><a href="/da/" class="lang-pill" data-loc="da" lang="da" hreflang="da" data-q="dansk danish da">Dansk</a><a href="/de/" class="lang-pill" data-loc="de" lang="de" hreflang="de" data-q="deutsch german de">Deutsch</a><a href="/" class="lang-pill" data-loc="en" lang="en" hreflang="en" data-q="english english en">English</a><a href="/es/" class="lang-pill" data-loc="es" lang="es" hreflang="es" data-q="español spanish es">Español</a><a href="/fil/" class="lang-pill" data-loc="fil" lang="fil" hreflang="fil" data-q="filipino tagalog fil">Filipino</a><a href="/fr/" class="lang-pill" data-loc="fr" lang="fr" hreflang="fr" data-q="français french fr">Français</a><a href="/it/" class="lang-pill" data-loc="it" lang="it" hreflang="it" data-q="italiano italian it">Italiano</a><a href="/nl/" class="lang-pill" data-loc="nl" lang="nl" hreflang="nl" data-q="nederlands dutch nl">Nederlands</a><a href="/no/" class="lang-pill" data-loc="no" lang="nb" hreflang="nb" data-q="norsk norwegian no">Norsk</a><a href="/pl/" class="lang-pill" data-loc="pl" lang="pl" hreflang="pl" data-q="polski polish pl">Polski</a><a href="/pt/" class="lang-pill" data-loc="pt" lang="pt" hreflang="pt" data-q="português portuguese pt">Português</a><a href="/fi/" class="lang-pill" data-loc="fi" lang="fi" hreflang="fi" data-q="suomi finnish fi">Suomi</a><a href="/sv/" class="lang-pill" data-loc="sv" lang="sv" hreflang="sv" data-q="svenska swedish sv">Svenska</a><a href="/vi/" class="lang-pill" data-loc="vi" lang="vi" hreflang="vi" data-q="tiếng việt vietnamese vi">Tiếng Việt</a><a href="/tr/" class="lang-pill" data-loc="tr" lang="tr" hreflang="tr" data-q="türkçe turkish tr">Türkçe</a><a href="/ru/" class="lang-pill" data-loc="ru" lang="ru" hreflang="ru" data-q="русский russian ru">Русский</a><a href="/uk/" class="lang-pill" data-loc="uk" lang="uk" hreflang="uk" data-q="українська ukrainian uk">Українська</a><a href="/ar/" class="lang-pill" data-loc="ar" lang="ar" hreflang="ar" data-q="العربية arabic ar">العربية</a><a href="/hi/" class="lang-pill" data-loc="hi" lang="hi" hreflang="hi" data-q="हिन्दी hindi hi">हिन्दी</a><a href="/th/" class="lang-pill" data-loc="th" lang="th" hreflang="th" data-q="ไทย thai th">ไทย</a><a href="/ko/" class="lang-pill" data-loc="ko" lang="ko" hreflang="ko" data-q="한국어 korean ko">한국어</a><a href="/ja/" class="lang-pill" data-loc="ja" lang="ja" hreflang="ja" data-q="日本語 japanese ja">日本語</a><a href="/zh/" class="lang-pill" data-loc="zh" lang="zh-CN" hreflang="zh-CN" data-q="简体中文 chinese simplified zh">简体中文</a><a href="/zh-tw/" class="lang-pill" data-loc="zh-tw" lang="zh-TW" hreflang="zh-TW" data-q="繁體中文 chinese traditional zh-tw">繁體中文</a></div>
+        </div>
+      </div>
+      <div class="mm-posts" aria-label="Blog">
+          <p class="mm-posts-h">Mula sa blog</p>
+          <a href="pocket-alternative.html" class="mm-post"><span class="mega-tag">Paghahambing</span><strong>Alternatibo sa Pocket: Ano ang Mahalaga</strong><span>Lumipat ng read-later tool nang hindi nawawala ang iyong archive</span></a>
+          <a href="bring-your-own-key.html" class="mm-post"><span class="mega-tag">Privacy</span><strong>Sarili Mong Key. Sarili Mong Model. Sarili Mong Data.</strong><span>Bakit mas mainam ang sariling key kaysa isa pang subscription</span></a>
+          <a href="verify-ai-summary.html" class="mm-post"><span class="mega-tag">Tiwala</span><strong>Suriin ang Isang AI Summary Laban sa Source Nito</strong><span>Suriin ang AI output sa loob ng isang minuto</span></a>
+          <a href="highlighting-vs-asking.html" class="mm-post"><span class="mega-tag">Paano gawin</span><strong>Magtanong Tungkol sa Iyong mga Highlight</strong><span>Gawing sagot ang mga minarkahan mo</span></a>
+          <a href="feeds-recap.html" class="mm-post"><span class="mega-tag">Mga feed</span><strong>Isang Recap sa Halip na 40 Feed</strong><span>Araw-araw na digest ng lahat ng sinusundan mo</span></a>
+          <a href="on-device-architecture.html" class="mm-post"><span class="mega-tag">Sa likod ng makina</span><strong>Search at Tags Nang Walang Cloud</strong><span>Paano nananatili ang lahat sa iyong device</span></a>
+          <a href="./" class="mm-all">Lahat ng post →</a>
+        </div>
+      <div class="mm-bottom">
+        <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-sync-to-nextcloud-s3-or-a-folder&amp;utm_campaign=menu" class="pill-cta mm-cta" data-desktop-cta="" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+        <button type="button" class="pill-cta mm-cta mm-cta--secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        <div class="mm-row">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-summary-helper/?utm_source=website&amp;utm_medium=fil-blog-sync-to-nextcloud-s3-or-a-folder&amp;utm_campaign=link" target="_blank" rel="noopener">Firefox</a>
+          <a href="../index.html#phone">Android · Beta</a>
+          <a href="https://byphil.eu/#account">Aking account</a>
+        </div>
+
+        <button type="button" class="theme-toggle-mobile" id="themeToggleMobile">
+          <span id="themeToggleMobileLabel">Lumipat sa light mode</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero--photo post-stage">
+    <img class="hero-bg" src="../../assets/photo/nas-shelf-laptop-phone-800.webp" srcset="../../assets/photo/nas-shelf-laptop-phone-800.webp 800w, ../../assets/photo/nas-shelf-laptop-phone-1600.webp 1600w" sizes="100vw" width="1600" height="893" alt="" fetchpriority="high" decoding="async" style="--bgpos:60% 55%">
+    <p class="hero-credit">Ilustrasyon, gawa ng AI</p>
+    <div class="wrap">
+      <div class="post-hero">
+      <span class="blog-date">Paano gawin · Oktubre 2026</span>
+      <h1>Paano I-sync ang Iyong Reading Library sa Nextcloud, S3 o isang Lokal na Folder, Naka-encrypt</h1>
+      <p class="post-sub">Ang iyong mga naka-save na artikulo, summary, highlights at notes sa lahat ng iyong computer, naka-store kung saan mo pinasya, nababasa lang gamit ang iyong key. Sampung minuto, walang account sa amin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose">
+        <p><strong>Ang maikling bersyon.</strong> Sa AI Summary Helper, buksan ang <em>Settings → Sync &amp; backup → Add a place</em>, piliin ang Nextcloud/WebDAV, S3-compatible storage o isang folder sa iyong computer, at itago ang iminungkahing passphrase. Naka-encrypt ang lahat sa iyong browser bago ito i-upload. Sa iyong pangalawang computer, idagdag ang parehong lugar at ilagay ang passphrase. Iyan na ang buong setup. Sinasaklaw ng natitirang bahagi ng page na ito ang bawat uri ng storage, ano ang sini-sync, at ano ang gagawin kapag may problema.</p>
+        <figure class="post-figure post-video post-video--center" data-blog-video="sync">
+          <div class="post-video-in">
+            <video muted="" autoplay="" loop="" playsinline="" controls="" preload="metadata" width="360" height="520" poster="../../assets/blog/video/sync-en.jpg" aria-label="Ikonekta ang iyong reading library sa Nextcloud, S3 o isang folder at panatilihin itong naka-encrypt.">
+              <source src="../../assets/blog/video/sync-en.mp4" type="video/mp4">
+            <track data-seo-video="" kind="captions" src="../../assets/blog/video/sync-en.vtt" srclang="en" label="English"></video>
+            <figcaption>Ikonekta ang Nextcloud, S3 o isang lokal na folder — naka-encrypt sa browser.</figcaption>
+          <div data-seo-video="" class="vtext"><p class="vtext-h">Transcript · 0:16</p><ul><li>Your library.</li><li>Your storage.</li><li>Keep your library where you want it.</li><li>Connect Nextcloud, WebDAV, S3 or a folder.</li><li>Your data is encrypted in the browser, and the same passphrase opens your library on a second device.</li></ul></div></div>
+        </figure>
+        <figure class="post-figure post-figure--photo"><img src="../../assets/photo/commuter-train-reading-800.webp" srcset="../../assets/photo/commuter-train-reading-800.webp 800w, ../../assets/photo/commuter-train-reading-1600.webp 1600w" sizes="(max-width: 720px) 92vw, 680px" width="1600" height="893" loading="lazy" decoding="async" alt="Ilustrasyon: isang pasahero sa regional na tren, may hawak na e-reader at phone"><figcaption>Isang library, ilang device. Ilustrasyon, gawa ng AI.</figcaption></figure>
+        <p>Bakit pa ito gagawin? Dahil sulit itago ang isang reading library, at maaaring mawala ang isang tool na inaasahan mo (<a href="digital-sovereignty-for-individuals.html">higit pa tungkol diyan dito</a>). Ang pag-sync sa storage na pagmamay-ari mo ay nangangahulugang mas tatagal ang library kaysa sa anumang app o account.</p>
+
+        <h2>Ano ang sini-sync, at ano ang hindi</h2>
+        <ul>
+          <li><strong>Sini-sync:</strong> mga naka-save na artikulo kasama ang buong text at summary, tags, highlights, ang iyong notes at komento, at collections.</li>
+          <li><strong>Hindi sini-sync:</strong> ang iyong mga API key, sign-in details, ang sync login mismo, at mga setting kada device. Sinadyang hindi isinasama ng backup at sync ang mga iyon.</li>
+          <li><strong>Isang artikulo kada page:</strong> kung na-save mo ang parehong page sa dalawang computer, isang artikulo lang ang magiging resulta (pinagsasama ang tags at mga kulang na field).</li>
+          <li><strong>Pinagsasama ang mga edit kada field:</strong> parehong nananatili ang pamagat na binago sa isang computer at ang tag na idinagdag sa iba. Kung parehong binago ang iisang field, ang mas huling pagbabago ang mananalo, pareho sa bawat device.</li>
+        </ul>
+
+        <h2>Hakbang 1: piliin kung saan ito titira</h2>
+        <h3>Nextcloud o ibang WebDAV server</h3>
+        <p>Pinakamainam kung nagpapatakbo ka na ng Nextcloud, o gumagamit ng hosted (maraming European provider ang nag-aalok nito). Kailangan mo ng tatlong bagay:</p>
+        <ol>
+          <li><strong>Ang address ng iyong mga file.</strong> Para sa Nextcloud, ganito ang itsura nito: <code>https://your-server/remote.php/dav/files/your-username/</code>. Sa Nextcloud, buksan ang <em>Files → Settings</em> at kopyahin ang WebDAV address na ipinapakita roon.</li>
+          <li><strong>Ang iyong username.</strong></li>
+          <li><strong>Isang app password, hindi ang iyong pangunahing password.</strong> Sa Nextcloud: <em>Settings → Security → Devices &amp; sessions → create a new app password</em>. Kung gusto mong putulin ang access, buburahin mo lang ang isang entry na iyon.</li>
+        </ol>
+        <p>Pumili ng pangalan ng folder gaya ng <code>aish-sync</code>. Ginagawa ito para sa iyo. Pareho ang paraan sa ibang WebDAV server (maraming NAS box, ownCloud); iba lang ang format ng address.</p>
+
+        <h3>Isang S3-compatible na bucket</h3>
+        <p>Pinakamainam kung mas gusto mo ang object storage: AWS S3, Cloudflare R2, Backblaze B2, MinIO at mga katulad. Gumawa ng bucket, saka gumawa ng access key <strong>para lang sa bucket na ito</strong> na may pahintulot na magbasa, magsulat, maglista at magbura rito. Huwag kailanman gamitin ang pangunahing key ng iyong account. Sa extension, ilalagay mo ang endpoint address (halimbawa <code>https://s3.eu-central-1.amazonaws.com</code>, o ang address na ipinapakita ng iyong provider), ang pangalan ng bucket, ang region (iwan ang default kung hindi ito hinihingi ng provider), ang access key ID at ang secret key.</p>
+
+        <h3>Isang folder sa iyong computer</h3>
+        <p>Pinakamainam kung may ibang bagay nang nagdadala ng folder sa pagitan ng iyong mga device: Syncthing, ang iyong desktop sync client, iCloud Drive, isang USB drive. Piliin ang <em>Isang folder sa computer na ito</em> at pumili ng isang <strong>bago at walang lamang folder na sa iyo</strong>, halimbawa <code>Documents/AISH-sync</code>. Hindi tinatanggap ng Chrome ang Desktop, Documents o Downloads mismo bilang folder para dito, kaya pumili ng subfolder. Gumagana ito sa Chrome at Edge sa isang computer. Dalawang bagay na dapat malaman: maaaring hilingin ng browser na payagan mo ulit ang access pagkatapos ng restart (may button para dito sa settings screen), at patuloy lang na nagsi-sync ang folder habang tumatakbo ang browser.</p>
+
+        <h2>Hakbang 2: piliin ang naka-encrypt, at itago ang mga salita</h2>
+        <p>Kapag idinagdag mo ang lugar, <em>Encrypted</em> ang napili bilang default at <em>Sync my devices</em> ang layunin. Nagmumungkahi ang extension ng anim na random na salita bilang iyong passphrase. Maaari mong pindutin ang <em>Another suggestion</em> hanggang magustuhan mo ang kombinasyon, o pumili ng sarili mo (hindi bababa sa 12 character, may pahiwatig kung mahina ito).</p>
+        <p>Pagkatapos mong kumonekta, makikita mo ang anim na salita nang isang beses. I-save ang mga ito sa isang password manager; inilalagay ng Copy button ang mga ito sa clipboard bilang isang piraso, pinagdugtong ng mga gitling, na nakakaligtas sa config files at chat apps. Sa kanila, mabubuksan mo ang lugar sa anumang device; kung wala sila, walang makakabasa ng mga file, kasama kami. Sa computer kung saan mo ito in-set up, makikita mo ulit sila sa settings ng lugar, <em>Show passphrase</em>. Kung sariling passphrase ang pinili mo, hindi ito iniingatan kahit saan, kaya hindi ito maipapakita ng extension.</p>
+        <p>Ang nakikita ng storage provider: ginulong mga file na may ginulong pangalan, ilan ang mga ito, gaano kalaki, at kailan sila nagbabago. Hindi nito nakikita ang mga pamagat, link o text. Naka-encrypt ang iyong library sa iyong browser gamit ang AES-256-GCM bago ito lumabas sa device.</p>
+
+        <h2>Hakbang 3: idagdag ang iyong pangalawang computer</h2>
+        <ol>
+          <li>I-install ang extension at buksan ang <em>Settings → Sync &amp; backup → Add a place</em>.</li>
+          <li>Ilagay ang parehong detalye ng server (o piliin ang parehong folder).</li>
+          <li>Nakikita ng extension na may naka-encrypt na library na ang folder at hinihingi ang passphrase. Gumagana ang pag-type ng mga salita sa anumang capitalization, may espasyo o gitling.</li>
+          <li>Hinihiling nitong kumpirmahin mong nag-backup ka muna ng device na ito, dahil pinagsasama ng pagsali ang library ng computer na ito sa nasa folder, at kung saan magkaiba sila, ang folder ang mananalo. Gamitin ang <em>Make a backup now</em>.</li>
+          <li>Pindutin ang <em>Connect</em>. Maaaring tumagal ang unang sync para sa isang malaking library; ipinapakita ng screen ang progreso.</li>
+        </ol>
+
+        <h2>Backup lang, restore at pag-publish</h2>
+        <ul>
+          <li><strong>Backup lang.</strong> Piliin ang <em>Backup only</em> sa halip na <em>Sync my devices</em> at magsusulat lang ang computer sa lugar at hindi kailanman magbabasa mula rito. Mag-restore mula sa settings ng lugar kapag kailangan mo: ibinabalik nito ang lahat, at kung saan naiiba ang computer na ito, ang lugar ang mananalo. Walang binubura.</li>
+          <li><strong>I-publish sa iyong website.</strong> Isang hiwalay na uri ng lugar, <em>Readable</em>, ay nagsusulat ng plain files para sa sarili mong site, para lang sa mga artikulong tina-tag mo, may opsyonal na viewer page. Hindi kasama ang notes at buong text maliban kung io-on mo ang mga ito, dahil mababasa ito ng sinumang makakabukas sa folder na iyon. Huwag gumamit ng nababasang lugar para sa pribadong data.</li>
+        </ul>
+
+        <h2>Kapag may problema</h2>
+        <h3>"Allow access to the folder again"</h3>
+        <p>Binabawi ng browser ang folder access pagkatapos ng restart. Pindutin ang button sa itaas ng <em>Sync &amp; backup</em>. Kung patuloy itong pumapalya, maaaring isa itong folder na pinoprotektahan ng Chrome (Desktop, Documents, Downloads o ang iyong home folder): pumili ng subfolder na ginawa mo.</p>
+        <h3>"The server did not accept the username and password"</h3>
+        <p>Para sa Nextcloud, gumamit ng app password. Tingnan kung nagtatapos ang address sa iyong username folder at kung hindi hinaharangan ng two-factor login ang app password.</p>
+        <h3>"Wrong passphrase"</h3>
+        <p>Suriin ang mga salita: hindi mahalaga ang capitalization, espasyo at gitling, pero dapat tama ang bawat salita. Sa computer na naka-set up na, buksan ang settings ng lugar at pindutin ang <em>Show passphrase</em>. Kung nawala mo ito sa lahat ng lugar, walang makakabukas ng mga file: alisin ang lugar dito, gumawa ng bago at magsimula ulit mula sa library sa iyong computer.</p>
+        <h3>May baha ng pagbura na naghihintay sa akin</h3>
+        <p>Kung bumura ang ibang device ng maraming artikulo nang sabay-sabay, ilan lang ang inilalapat ng extension at nagtatanong muna bago ang iba, kaya hindi kayang ubusin ng isang pagkakamali ang iyong library. Suriin, saka pindutin ang button para ilapat ang mga ito.</p>
+        <h3>Ilang buwang nawala ang isang computer</h3>
+        <p>Pagkalipas ng humigit-kumulang tatlong buwan, ang mga nagbago lang mula noon ang ipinapadala ng computer at wala itong binubura nang kusa, kaya hindi aksidenteng bumabalik ang mga lumang artikulong binura sa ibang lugar.</p>
+
+        <h2>Mga tanong</h2>
+        <h3>Kailangan ko ba ng account sa inyo?</h3>
+        <p>Hindi. Direktang nakikipag-usap ang sync mula sa iyong browser sa storage na inilagay mo. Wala kaming pinapatakbong sync server.</p>
+        <h3>Gumagana ba ito sa aking phone?</h3>
+        <p>Sa Android, oo. Ang companion app (isang APK mula sa <a href="https://github.com/philffm/kaivo/releases/latest" rel="noopener">ang GitHub releases</a>; wala pa ito sa Google Play) ay maaaring sumali sa iyong library sa ilalim ng <em>Settings → Library sync</em>. Ang pinakamabilis na paraan ay ang code: sa browser, buksan ang settings ng iyong lugar, pindutin ang <em>Show code for the phone</em> at i-scan ito. Hawak nito ang iyong server login, kaya ipakita lang ito sa sarili mong phone. Ipinapakita ng phone ang iyong mga naka-save na artikulo kasama ang kanilang summary at highlights, at nagsi-sync ang notes sa magkabilang direksyon. Napupunta rin sa iyong library ang mga page na sina-summarize mo sa phone, at ang mga bahaging minamarkahan mo roon, pero mga page lang na wala pa rito: hindi kailanman pinapalitan ang sariling text ng browser. Wala pang iPhone app.</p>
+        <h3>Maaari ba akong gumamit ng higit sa isang lugar?</h3>
+        <p>Oo. Karaniwang setup ang isang naka-encrypt na lugar para sa pag-sync sa pagitan ng mga computer at isang backup-only na lugar sa ibang provider.</p>
+        <h3>Ligtas bang ilagay ang aking library sa cloud?</h3>
+        <p>Mas ligtas kaysa sa karamihan ng setup, dahil naka-encrypt na file lang ang hawak ng provider. Kasinlakas pa rin lang ito ng iyong passphrase at ng iyong device. Basahin ang <a href="digital-sovereignty-for-individuals.html">ang tapat na mga limitasyon</a>, kasama na hindi pa independyenteng na-audit ang encryption.</p>
+
+        <div class="post-cta">
+          <p>Ang AI Summary Helper ay isang libre at open-source na browser extension. Naka-off ang sync hangga't hindi ka nagdadagdag ng lugar.</p>
+          <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-sync-to-nextcloud-s3-or-a-folder&amp;utm_campaign=cta" target="_blank" rel="noopener" class="btn-primary">Idagdag sa Chrome</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="wordmark"><img src="../../assets/icon.svg" alt="">AI Summary Helper</div>
+      <div class="foot-links">
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Source sa GitHub</a>
+        <a href="../../education/">Para sa edukasyon</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="#" data-analytics-settings="">Mga setting ng analytics</a>
+        <a href="https://byphil.eu/terms.html#impressum" target="_blank" rel="noopener">Impressum</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Phil Wornath. Bahagi ng <a href="https://byphil.eu/" class="credit-link">byphil.eu ↗</a> — independent na software na ginawa sa Germany.<br>
+      Dinisenyo at ginawa ng <a href="https://philwornath.com/" target="_blank" rel="noopener" class="credit-link">philwornath.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/main.js"></script>
+
+
+</body></html>

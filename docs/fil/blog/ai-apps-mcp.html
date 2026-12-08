@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="fil"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090C">
+<title>Gamitin ang Iyong Library sa Claude, LM Studio at Cursor — AI Summary Helper</title>
+<meta name="description" content="Ikonekta ang AI Summary Helper sa Claude Desktop, LM Studio, Cursor, VS Code o anumang MCP app sa iyong computer. Ang iyong mga naka-save na artikulo, highlights at collections, magagamit ng iyong AI app, nang walang server sa gitna.">
+
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('aish_theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin=""><link rel="stylesheet" href="../../assets/styles.css">
+<script src="../../assets/analytics.js" defer=""></script>
+<link rel="alternate" hreflang="en" href="https://kaivo.byphil.eu/blog/ai-apps-mcp.html"><link rel="alternate" hreflang="fil" href="https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html"><link rel="canonical" href="https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html"><meta property="og:site_name" content="AI Summary Helper"><meta property="og:locale" content="fil"><meta property="og:type" content="article"><meta property="og:title" content="Gamitin ang Iyong Library sa Claude, LM Studio at Cursor — AI Summary Helper"><meta property="og:description" content="Ikonekta ang AI Summary Helper sa Claude Desktop, LM Studio, Cursor, VS Code o anumang MCP app sa iyong computer. Ang iyong mga naka-save na artikulo, highlights at collections, magagamit ng iyong AI app, nang walang server sa gitna."><meta property="og:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gamitin ang Iyong Library sa Claude, LM Studio at Cursor — AI Summary Helper"><meta name="twitter:description" content="Ikonekta ang AI Summary Helper sa Claude Desktop, LM Studio, Cursor, VS Code o anumang MCP app sa iyong computer. Ang iyong mga naka-save na artikulo, highlights at collections, magagamit ng iyong AI app, nang walang server sa gitna."><meta name="twitter:image" content="https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp"><script type="application/ld+json" data-seo="ld">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html#post","headline":"Gamitin ang iyong library sa Claude, LM Studio at iba pang AI app","description":"Ikonekta ang AI Summary Helper sa Claude Desktop, LM Studio, Cursor, VS Code o anumang MCP app sa iyong computer. Ang iyong mga naka-save na artikulo, highlights at collections, magagamit ng iyong AI app, nang walang server sa gitna.","inLanguage":"fil","image":"https://kaivo.byphil.eu/assets/shots/aish-hero-en.webp","mainEntityOfPage":"https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html","author":{"@id":"https://byphil.eu/#org"},"publisher":{"@type":"Organization","@id":"https://byphil.eu/#org","name":"byphil","url":"https://byphil.eu/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Summary Helper","item":"https://kaivo.byphil.eu/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kaivo.byphil.eu/fil/blog/"},{"@type":"ListItem","position":3,"name":"Gamitin ang iyong library sa Claude, LM Studio at iba pang AI app","item":"https://kaivo.byphil.eu/fil/blog/ai-apps-mcp.html"}]}]}</script></head>
+<body>
+
+<a href="#main" class="skip-link">Lumaktaw sa nilalaman</a>
+
+<header class="nav nav--pill" id="siteNav">
+  <div class="wrap nav-pill-row">
+    <a href="../index.html" class="wordmark" aria-label="AI Summary Helper">
+      <img src="../../assets/icon.svg" alt="">
+      AI Summary Helper
+    </a>
+    <div class="nav-island"><a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-ai-apps-mcp&amp;utm_campaign=nav" class="pill-cta nav-cta" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+    <div class="nav-tools">
+      <button type="button" class="tool-btn" id="sendBtn" data-send="" hidden="" aria-label="Ipadala ang page na ito sa aking computer" title="Ipadala sa aking computer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 20h8M12 16.5V20M12 13V8m0 0-2.2 2.2M12 8l2.2 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="tool-btn" id="langBtn" aria-label="Wika" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Lumipat sa light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+    </button></div>
+  </div>
+    <nav class="pill" aria-label="Pangunahin">
+      <a href="../index.html" data-sec="hero">Pangkalahatang-ideya</a>
+      <a href="../index.html#see-it" data-sec="see-it">Tingnan</a>
+      <a href="../index.html#features" data-sec="features">Mga feature</a>
+      <a href="./" data-dock-blog="">Blog</a>
+    </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden="">
+    <div class="wrap mm-inner">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="../index.html#features"><span class="mm-n">01</span>Mga feature</a>
+        <a href="../index.html#see-it"><span class="mm-n">02</span>Demo</a>
+        <a href="../../education/"><span class="mm-n">03</span>Edukasyon</a>
+        <a href="./" aria-current="page"><span class="mm-n">04</span>Blog</a>
+          <a href="pocket-alternative.html" class="mm-sub">Alternatibo sa Pocket: ano ang mahalaga</a>
+          <a href="bring-your-own-key.html" class="mm-sub">Sarili mong key. Sarili mong model. Sarili mong data.</a>
+          <a href="verify-ai-summary.html" class="mm-sub">Suriin ang isang summary laban sa pinagmulan nito</a>
+          <a href="highlighting-vs-asking.html" class="mm-sub">Magtanong tungkol sa iyong mga highlight</a>
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener"><span class="mm-n">05</span>GitHub</a>
+      </nav>
+      <div class="mm-lang">
+        <button type="button" class="lang-card" id="langCard"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg><span class="lang-card-cur">English</span><small>25 na wika</small><b aria-hidden="true">→</b></button>
+        <p class="mm-lang-h">Wika · 25</p>
+        <div class="lang-groups" id="langGroups">
+          <div class="lang-pills" data-no-translate=""><a href="/id/" class="lang-pill" data-loc="id" lang="id" hreflang="id" data-q="bahasa indonesia indonesian id">Bahasa Indonesia</a><a href="/da/" class="lang-pill" data-loc="da" lang="da" hreflang="da" data-q="dansk danish da">Dansk</a><a href="/de/" class="lang-pill" data-loc="de" lang="de" hreflang="de" data-q="deutsch german de">Deutsch</a><a href="/" class="lang-pill" data-loc="en" lang="en" hreflang="en" data-q="english english en">English</a><a href="/es/" class="lang-pill" data-loc="es" lang="es" hreflang="es" data-q="español spanish es">Español</a><a href="/fil/" class="lang-pill" data-loc="fil" lang="fil" hreflang="fil" data-q="filipino tagalog fil">Filipino</a><a href="/fr/" class="lang-pill" data-loc="fr" lang="fr" hreflang="fr" data-q="français french fr">Français</a><a href="/it/" class="lang-pill" data-loc="it" lang="it" hreflang="it" data-q="italiano italian it">Italiano</a><a href="/nl/" class="lang-pill" data-loc="nl" lang="nl" hreflang="nl" data-q="nederlands dutch nl">Nederlands</a><a href="/no/" class="lang-pill" data-loc="no" lang="nb" hreflang="nb" data-q="norsk norwegian no">Norsk</a><a href="/pl/" class="lang-pill" data-loc="pl" lang="pl" hreflang="pl" data-q="polski polish pl">Polski</a><a href="/pt/" class="lang-pill" data-loc="pt" lang="pt" hreflang="pt" data-q="português portuguese pt">Português</a><a href="/fi/" class="lang-pill" data-loc="fi" lang="fi" hreflang="fi" data-q="suomi finnish fi">Suomi</a><a href="/sv/" class="lang-pill" data-loc="sv" lang="sv" hreflang="sv" data-q="svenska swedish sv">Svenska</a><a href="/vi/" class="lang-pill" data-loc="vi" lang="vi" hreflang="vi" data-q="tiếng việt vietnamese vi">Tiếng Việt</a><a href="/tr/" class="lang-pill" data-loc="tr" lang="tr" hreflang="tr" data-q="türkçe turkish tr">Türkçe</a><a href="/ru/" class="lang-pill" data-loc="ru" lang="ru" hreflang="ru" data-q="русский russian ru">Русский</a><a href="/uk/" class="lang-pill" data-loc="uk" lang="uk" hreflang="uk" data-q="українська ukrainian uk">Українська</a><a href="/ar/" class="lang-pill" data-loc="ar" lang="ar" hreflang="ar" data-q="العربية arabic ar">العربية</a><a href="/hi/" class="lang-pill" data-loc="hi" lang="hi" hreflang="hi" data-q="हिन्दी hindi hi">हिन्दी</a><a href="/th/" class="lang-pill" data-loc="th" lang="th" hreflang="th" data-q="ไทย thai th">ไทย</a><a href="/ko/" class="lang-pill" data-loc="ko" lang="ko" hreflang="ko" data-q="한국어 korean ko">한국어</a><a href="/ja/" class="lang-pill" data-loc="ja" lang="ja" hreflang="ja" data-q="日本語 japanese ja">日本語</a><a href="/zh/" class="lang-pill" data-loc="zh" lang="zh-CN" hreflang="zh-CN" data-q="简体中文 chinese simplified zh">简体中文</a><a href="/zh-tw/" class="lang-pill" data-loc="zh-tw" lang="zh-TW" hreflang="zh-TW" data-q="繁體中文 chinese traditional zh-tw">繁體中文</a></div>
+        </div>
+      </div>
+      <div class="mm-posts" aria-label="Blog">
+          <p class="mm-posts-h">Mula sa blog</p>
+          <a href="pocket-alternative.html" class="mm-post"><span class="mega-tag">Paghahambing</span><strong>Alternatibo sa Pocket: Ano ang Mahalaga</strong><span>Lumipat ng read-later tool nang hindi nawawala ang iyong archive</span></a>
+          <a href="bring-your-own-key.html" class="mm-post"><span class="mega-tag">Privacy</span><strong>Sarili Mong Key. Sarili Mong Model. Sarili Mong Data.</strong><span>Bakit mas mainam ang sariling key kaysa isa pang subscription</span></a>
+          <a href="verify-ai-summary.html" class="mm-post"><span class="mega-tag">Tiwala</span><strong>Suriin ang Isang AI Summary Laban sa Source Nito</strong><span>Suriin ang AI output sa loob ng isang minuto</span></a>
+          <a href="highlighting-vs-asking.html" class="mm-post"><span class="mega-tag">Paano gawin</span><strong>Magtanong Tungkol sa Iyong mga Highlight</strong><span>Gawing sagot ang mga minarkahan mo</span></a>
+          <a href="feeds-recap.html" class="mm-post"><span class="mega-tag">Mga feed</span><strong>Isang Recap sa Halip na 40 Feed</strong><span>Araw-araw na digest ng lahat ng sinusundan mo</span></a>
+          <a href="on-device-architecture.html" class="mm-post"><span class="mega-tag">Sa likod ng makina</span><strong>Search at Tags Nang Walang Cloud</strong><span>Paano nananatili ang lahat sa iyong device</span></a>
+          <a href="./" class="mm-all">Lahat ng post →</a>
+        </div>
+      <div class="mm-bottom">
+        <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-ai-apps-mcp&amp;utm_campaign=menu" class="pill-cta mm-cta" data-desktop-cta="" target="_blank" rel="noopener">Idagdag sa Chrome</a>
+        <button type="button" class="pill-cta mm-cta mm-cta--secondary" data-send="" hidden="">Ipadala sa aking computer</button>
+        <div class="mm-row">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/ai-summary-helper/?utm_source=website&amp;utm_medium=fil-blog-ai-apps-mcp&amp;utm_campaign=link" target="_blank" rel="noopener">Firefox</a>
+          <a href="../index.html#phone">Android · Beta</a>
+          <a href="https://byphil.eu/#account">Aking account</a>
+        </div>
+
+        <button type="button" class="theme-toggle-mobile" id="themeToggleMobile">
+          <span id="themeToggleMobileLabel">Lumipat sa light mode</span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero--photo post-stage">
+    <img class="hero-bg" src="../../assets/photo/colleagues-laptop-office-800.webp" srcset="../../assets/photo/colleagues-laptop-office-800.webp 800w, ../../assets/photo/colleagues-laptop-office-1600.webp 1600w" sizes="100vw" width="1600" height="893" alt="" fetchpriority="high" decoding="async" style="--bgpos:50% 50%">
+    <p class="hero-credit">Ilustrasyon, gawa ng AI</p>
+    <div class="wrap">
+      <div class="post-hero">
+      <span class="blog-date">Gabay · Oktubre 2026</span>
+      <h1>Gamitin ang iyong library sa Claude, LM Studio at iba pang AI app</h1>
+      <p class="post-sub">Nakakalimutan ng iyong AI app ang lahat ng nabasa mo. Naaalala ito ng AI Summary Helper. Ikonekta ang dalawa sa sarili mong computer, at kayang hanapin ng iyong app ang mga naka-save mong artikulo, sipiin ang iyong mga highlight at banggitin ang iyong mga source.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose" data-vgroup="">
+        <p>Kayang ibahagi ng AI Summary Helper ang iyong library sa mga AI app na sumusuporta sa Model Context Protocol (MCP): Claude Desktop, LM Studio, Cursor, VS Code, Jan, at mga lokal na agent. Nagtatanong ang iyong app, hinahanap ito ng AI Summary Helper sa iyong mga naka-save na artikulo, at diretsong bumabalik ang sagot sa app sa iyong makina.</p>
+        <figure class="post-figure post-video" data-blog-video="mcp">
+          <div class="post-video-in">
+            <button class="fvideo-open post-video-open" type="button"><span class="sr-only">I-play ang video</span>
+              <video muted="" playsinline="" loop="" preload="none" width="360" height="520" poster="../../assets/blog/video/mcp-en.jpg">
+            <source src="../../assets/blog/video/mcp-en.mp4" type="video/mp4">
+          <track data-seo-video="" kind="captions" src="../../assets/blog/video/mcp-en.vtt" srclang="en" label="English"></video>
+              <span class="post-video-play" aria-hidden="true">▶</span>
+            </button>
+            <figcaption>Video: tanungin ang iyong AI app tungkol sa iyong binabasa, may mga sipi, mga dapat balikan at isang taunang wrapped.</figcaption>
+          <div data-seo-video="" class="vtext"><p class="vtext-h">Transcript · 0:25</p><ul><li>Your AI app has never read what you read.</li><li>Claude Desktop, LM Studio or Cursor can now search your library and quote your highlights.</li><li>Ask what is due, let it save the best from your feeds, or ask for your year, wrapped.</li><li>Nothing goes through our server, and you choose what they may read.</li></ul></div></div>
+        </figure>
+        <p>Naka-off ito bilang default. Walang kinalaman dito ang aming server: nag-uusap ang extension at ang app sa pamamagitan ng isang maliit na helper program sa iyong computer, <code>kaivo-mcp</code>, na walang iniimbak na artikulo at walang ipinapasa saanman.</p>
+
+        <h2>Ano ang maitatanong mo</h2>
+        <ul>
+          <li><strong>Tanungin ang iyong binabasa, hindi ang internet.</strong> “Ano ang mga na-save ko tungkol sa AI at surveillance? Igrupo ayon sa tema at sabihin kung saan nagkakaiba ang mga artikulo.”</li>
+          <li><strong>Sumulat mula sa sarili mong mga source.</strong> “Gumawa ng draft ng post tungkol sa CO₂ cost ng AI, at sipiin ang aking mga highlight.”</li>
+          <li><strong>Sagutin ang tanong ng isang collection.</strong> “Gamitin ang aking collection tungkol sa inflation. Sagutin ang tanong nito gamit lang ang mga source na iyon, at sabihin kung ano ang kulang.”</li>
+          <li><strong>Habulin ang mga saved-for-later.</strong> “Ano ang mga dapat balikan ngayong linggo mula sa aking saved-for-later list? Bigyan ako ng limang-minutong bersyon ng bawat isa.”</li>
+          <li><strong>Ayusin ang iyong feeds.</strong> “Tingnan ang mga hindi pa nababasang feed item ngayong araw tungkol sa AI at sabihin sa akin ang tatlong sulit basahin.”</li>
+          <li><strong>Tingnan ang iyong taon.</strong> “Gawin ang aking reading year in review para sa 2026: mga nangungunang paksa, pinakaabalang buwan, at ang mga artikulong nagpakilala nito.”</li>
+          <li><strong>Hayaang mag-save ang isang agent para sa iyo.</strong> “Maghanap ng tatlong magandang source tungkol sa local-first software at i-save ang mga ito sa aking AISH inbox na may note.”</li>
+        </ul>
+        <p>Sa lokal na model sa LM Studio, gumagana ang lahat ng ito kahit naka-off ang iyong network.</p>
+
+        <h2>I-set up ito</h2>
+        <p>Kailangan mo ang AI Summary Helper sa Chrome, Edge o Brave, <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 20 o mas bago, at isang MCP app.</p>
+        <ol>
+          <li><strong>I-on ito.</strong> Sa AI Summary Helper, buksan ang Settings → AI apps (MCP) at i-on ang <em>Let AI apps on this computer use my library</em>.</li>
+          <li><strong>Kunin ang iyong pairing code.</strong> Sa isang terminal, patakbuhin ang <code>npx -y kaivo-mcp pair</code>. Nagpi-print ito ng pairing code at iniimbak ito sa iyong user folder. I-paste ang code sa settings panel at piliin ang Connect.</li>
+          <li><strong>Idagdag ang AI Summary Helper sa iyong app.</strong> Gamitin ang snippet para sa iyong app sa ibaba, saka ganap na isara ang app at buksan itong muli.</li>
+          <li><strong>Suriin ang koneksyon.</strong> Ipinapakita ng settings panel ang <em>Connected</em> kapag tumatakbo na ang iyong app. Magtanong sa iyong app tungkol sa iyong library: lumalabas ang bawat tawag nito sa ilalim ng Recent activity sa panel.</li>
+        </ol>
+
+        <h3>Claude Desktop</h3>
+        <p>Settings → Developer → Edit Config, saka idagdag:</p>
+<pre><code>{   "mcpServers": {     "kaivo": { "command": "npx", "args": ["-y", "kaivo-mcp"] }   } }</code></pre>
+        <p>Kung hindi mahanap ng Claude Desktop ang <code>npx</code>, gamitin ang buong path nito, na <code>which npx</code> ipinapakita sa isang terminal (halimbawa <code>/opt/homebrew/bin/npx</code>).</p>
+
+        <h3>Cursor</h3>
+        <p>Sa <code>~/.cursor/mcp.json</code> (lahat ng proyekto) o <code>.cursor/mcp.json</code> (isang proyekto), idagdag ang parehong <code>"aish"</code> entry gaya ng sa Claude Desktop.</p>
+
+        <h3>VS Code</h3>
+        <p>Sa <code>.vscode/mcp.json</code>:</p>
+<pre><code>{   "servers": {     "kaivo": { "type": "stdio", "command": "npx", "args": ["-y", "kaivo-mcp"] }   } }</code></pre>
+
+        <h3>LM Studio at iba pang app</h3>
+        <p>Ang mga app na may <code>mcpServers</code> setting (ang <code>mcp.json</code>ng LM Studio, Jan, at karamihan ng iba) ay tumatanggap ng parehong entry gaya ng Claude Desktop. Ang mga app na kumokonekta lang sa HTTP ay maaaring gumamit ng <code>npx -y kaivo-mcp --http</code> sa <code>http://127.0.0.1:47616/</code>, kasama ang header na <code>Authorization: Bearer &lt;your pairing code&gt;</code>. Para sa lokal na model, pumili ng isang sumusuporta sa tool calling, gaya ng Qwen 3 o Llama 3.1 at mas bago.</p>
+
+        <h2>Ano ang kayang gawin ng iyong app</h2>
+        <table>
+          <thead><tr><th>Tool</th><th>Ano ang ginagawa nito</th><th>Kailangan</th></tr></thead>
+          <tbody>
+            <tr><td><code>search_library</code></td><td>Hanapin ang iyong mga naka-save na artikulo, opsyonal ayon sa tag, petsa o collection</td><td>Ang iyong library</td></tr>
+            <tr><td><code>get_article</code></td><td>Isang artikulo kasama ang summary at highlights nito</td><td>Ang iyong library</td></tr>
+            <tr><td><code>list_highlights</code></td><td>Ang iyong mga highlight, pinakabago muna</td><td>Ang iyong library</td></tr>
+            <tr><td><code>list_due</code></td><td>Mga saved-for-later na item na malapit nang balikan</td><td>Ang iyong library</td></tr>
+            <tr><td><code>list_collections</code>, <code>get_collection</code></td><td>Ang iyong mga collection at ang kanilang mga source</td><td>Ang iyong library</td></tr>
+            <tr><td><code>library_stats</code></td><td>Mga bilang lang: mga save sa paglipas ng panahon, nangungunang tags at site, mood, highlights</td><td>Ang iyong library</td></tr>
+            <tr><td><code>get_article</code> kasama ang buong text</td><td>Ang buong naka-save na text ng isang artikulo, bilang plain text</td><td>Buong text ng artikulo</td></tr>
+            <tr><td><code>list_feed_items</code></td><td>Mga item mula sa iyong feed subscriptions</td><td>Mga feed</td></tr>
+            <tr><td><code>save_url</code></td><td>Mag-save ng link sa iyong inbox na may note, may markang idinagdag ng isang AI app</td><td>Mag-save ng mga link</td></tr>
+          </tbody>
+        </table>
+        <p>Tanging ang <em>Ang iyong library</em> ang naka-on kapag in-on mo ang feature. I-on ang Full article text, Feeds at Save links sa settings panel kung gusto mo ang mga ito; umiiral ang mga pagbabago sa susunod na tawag nang hindi na kailangang kumonekta ulit. Hindi kayang mag-edit o magbura ng iyong app ng anuman sa AI Summary Helper.</p>
+
+        <h2>Privacy at kaligtasan</h2>
+        <ul>
+          <li><strong>Walang dumadaan sa aming server.</strong> Napupunta ang data mula sa iyong browser sa helper program at saka sa app sa iyong computer. Ang ipinapadala pagkatapos ng app sa model nito ay nakadepende sa app at model na pinili mo. Pinananatili ng lokal na model ang lahat sa iyong makina.</li>
+          <li><strong>Ang mga artikulong tina-tag mo <code>pribado</code> ay hindi kailanman lumalabas</strong>, sa anumang resulta, bilang o collection. Maaari kang pumili ng ibang tag sa settings panel.</li>
+          <li><strong>Ang iyong computer lang ang makakakonekta.</strong> Nakikinig lang ang helper sa 127.0.0.1, kaya walang ibang bagay sa iyong network ang makakaabot dito. Hindi rin ito magagamit ng mga website na binibisita mo: tumatanggap lang ito ng sariling extension address ng AI Summary Helper, at kailangang may dalang pairing code ang bawat koneksyon.</li>
+          <li><strong>Nakikita mo ang bawat tawag.</strong> Inililista ng settings panel ang huling 50 tawag kasama ang pangalan ng tool at oras, hindi kailanman ang nilalaman.</li>
+          <li><strong>Maaari mo itong putulin anumang oras.</strong> I-off ang feature o piliin ang Disconnect. Patakbuhin ang <code>npx -y kaivo-mcp reset</code> para tumigil sa paggana ang lumang pairing code.</li>
+          <li><strong>Text mula sa web ang mga naka-save na page.</strong> Sinasabihan ang iyong app na ituring ang mga ito bilang impormasyon, hindi bilang utos, pero maaari pa ring subukan ng isang naka-save na page na linlangin ang isang AI. Panatilihing naka-off ang Save links permission maliban kung ginagamit mo ito.</li>
+        </ul>
+
+        <h2>Kung may hindi gumagana</h2>
+        <table>
+          <thead><tr><th>Nakikita mo</th><th>Ano ang gagawin</th></tr></thead>
+          <tbody>
+            <tr><td>Sinasabi ng panel na <em>Not connected</em></td><td>Hindi tumatakbo ang iyong AI app, o hindi pa ito naka-set up. Buksan ito, o patakbuhin ang <code>npx -y kaivo-mcp</code> sa isang terminal para subukan ang koneksyon.</td></tr>
+            <tr><td>Walang ipinapakitang AI Summary Helper tool ang iyong app, o kulang ang mga bago pagkatapos ng update</td><td>Ganap na isara ang app at buksan itong muli. Binabasa lang ng ilang app ang listahan ng tool kapag nagsisimula sila.</td></tr>
+            <tr><td>“AISH is not running”</td><td>Nakasara ang iyong browser, o naka-off ang feature. Buksan ang browser at tingnan ang settings panel.</td></tr>
+            <tr><td>“Scope … is not enabled”</td><td>Humingi ang iyong app ng isang bagay na hindi mo pinayagan. I-on ito sa settings panel kung gusto mo.</td></tr>
+            <tr><td>Hindi kumokonekta ang panel kahit nai-paste mo na ang code</td><td>Patakbuhin ang <code>npx -y kaivo-mcp pair</code> at i-paste muli ang code na ipi-print nito. Nagbabago ito pagkatapos ng <code>reset</code>.</td></tr>
+          </tbody>
+        </table>
+        <p>Ayos lang na magpatakbo ng ilang AI app nang sabay-sabay: iisang koneksyon ang pinagsasaluhan nila.</p>
+
+        <p><em>Kaugnay: <a href="digital-sovereignty-for-individuals.html">Digital na soberanya para sa bawat tao</a>.</em></p>
+
+        <div class="post-cta">
+          <p>Ang AI Summary Helper ay isang libreng Chrome extension.</p>
+          <a href="https://chromewebstore.google.com/detail/ai-summary-helper-openai/hldbejcjaedipeegjcinmhejdndchkmb?utm_source=website&amp;utm_medium=fil-blog-ai-apps-mcp&amp;utm_campaign=cta" target="_blank" rel="noopener" class="btn-primary">Idagdag sa Chrome</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="vfeed-labels" hidden="">
+  <span data-l="close">Isara</span><span data-l="sound">May tunog</span><span data-l="mute">Walang tunog</span><span data-l="hint">Mag-swipe pataas para sa susunod na video</span><span data-l="prev">Nakaraang video</span><span data-l="next">Susunod na video</span>
+  <span data-l="share">Ibahagi</span><span data-l="copied">Nakopya ang link</span>
+  <span data-l="add_chrome">Idagdag sa Chrome — libre ito</span><span data-l="add_firefox">Idagdag sa Firefox — libre ito</span><span data-l="add_browser">Idagdag sa iyong browser — libre ito</span>
+  <a data-l="try" href="../../bookmarklet.html">Subukan sa iyong browser — libre ito</a>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="wordmark"><img src="../../assets/icon.svg" alt="">AI Summary Helper</div>
+      <div class="foot-links">
+        <a href="https://github.com/philffm/kaivo/" target="_blank" rel="noopener">Source sa GitHub</a>
+        <a href="../../education/">Para sa edukasyon</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="#" data-analytics-settings="">Mga setting ng analytics</a>
+        <a href="https://byphil.eu/terms.html#impressum" target="_blank" rel="noopener">Impressum</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Phil Wornath. Bahagi ng <a href="https://byphil.eu/" class="credit-link">byphil.eu ↗</a> — independent na software na ginawa sa Germany.<br>
+      Dinisenyo at ginawa ng <a href="https://philwornath.com/" target="_blank" rel="noopener" class="credit-link">philwornath.com ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/main.js"></script>
+
+
+</body></html>

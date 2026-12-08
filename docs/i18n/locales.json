@@ -52,7 +52,7 @@
   "translationPriorities": {
     "1": ["de"],
     "2": ["fr", "es", "pt", "it", "nl", "ja", "zh", "zh-TW", "ko"],
-    "3": ["hi", "vi", "ru", "uk", "tr", "id", "pl", "th", "ar", "sv", "da", "no", "fi"]
+    "3": ["hi", "vi", "ru", "uk", "tr", "id", "pl", "th", "ar", "sv", "da", "no", "fi", "fil"]
   },
   "locales": {
     "de": {
@@ -200,6 +200,12 @@
       "dir": "fi",
       "hreflang": "fi",
       "marketNotes": "Finland. Natural modern Finnish, informal \"sinä\" implied, concise UI verbs (avoid stiff literal translations of English). Emphasize privacy, local processing with Ollama and bring-your-own-key. Do not claim GDPR compliance. Keep tech terms (Ollama, Kindle, LocalSend, Markdown, API key) in English."
+    },
+    "fil": {
+      "name": "Filipino",
+      "dir": "fil",
+      "hreflang": "fil",
+      "marketNotes": "Philippines. Natural modern Filipino (Tagalog-based) as used in Philippine tech and education copy: friendly, clear, respectful (use 'ka/mo/iyong' for direct address, 'po' not needed in UI copy). Taglish is acceptable where Filipinos would naturally keep the English term: keep tech terms in English (browser, extension, AI, summary, highlight, Ollama, PDF, Markdown). Emphasize free to start, works with English-language sources, private local AI with Ollama, and help for students and teachers. Keep EUR pricing as-is."
     }
   }
 }
