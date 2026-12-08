@@ -1,13 +1,13 @@
 {
   "id": "kaivo",
   "slug": "kaivo",
-  "name": "Kaivo",
+  "name": "Kaivo Hub",
   "short": "Kaivo",
   "tagline": "Go to the source. Take it with you.",
   "siteHost": "kaivo.byphil.eu",
   "provisional": [
     "name: decided 17 Nov 2026 (Kaivo, Finnish 'well'); TMview Is/Similar in cl. 9/41/42 and native check (Finnish, Japanese) still open",
-    "icons: the extension uses the iOS icon (book, water, knowledge net) drawn flat from mobile/ios/App/AppIcon.icon; at 16 px without the net. icons/icon.svg (mark F, book on water) is the website's"
+    "icons: extension and website use the iOS icon (book, water, knowledge net) drawn flat from mobile/ios/App/AppIcon.icon; at 16 px without the net"
   ],
   "colors": {
     "#2563eb": "#0F6675",
@@ -46,6 +46,7 @@
     }
   },
   "notes": [
-    "manifest.firefox gecko id stays ai-summary-helper@byphil.eu on purpose: the existing AMO listing and its users keep getting updates. Same for the Chrome item, iOS bundle id and Android applicationId."
+    "manifest.firefox gecko id stays ai-summary-helper@byphil.eu on purpose: the existing AMO listing and its users keep getting updates. Same for the Chrome item, iOS bundle id and Android applicationId.",
+    "name: full name 'Kaivo Hub' since 8 Dec 2026 (many apps are called Kaivo; App Store name 'Kaivo Hub: Save & Read Later'); short stays 'Kaivo' in running text"
   ]
 }
