@@ -11,10 +11,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadBrand, brandIdFromArgs, brandBuild, warnProvisional, isDefault, REPO } from '../brands/index.mjs';
 
-// The brand's own pictures: brands/<id>/site/<path under assets/> replaces assets/<path> (names stay, pages need no change).
+// The brand's own pictures and videos: brands/<id>/site/<path under assets/> replaces assets/<path> (names stay, pages need no change).
 function overlayArtwork(out, from) {
   if (!fs.existsSync(from)) return;
-  const files = fs.readdirSync(from, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => !f.startsWith('i18n/') && /\.(webp|png|jpg)$/.test(f));
+  const files = fs.readdirSync(from, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => !f.startsWith('i18n/') && /\.(webp|png|jpg|mp4)$/.test(f));
   for (const f of files) { fs.mkdirSync(path.dirname(path.join(out, 'assets', f)), { recursive: true }); fs.copyFileSync(path.join(from, f), path.join(out, 'assets', f)); }
   console.log(`  ✓ brand artwork: ${files.length} pictures`);
 }
@@ -37,6 +37,22 @@ function localizeArtwork(out, from) {
   console.log(`  ✓ localized artwork: ${pictures} pictures on ${pages} pages`);
 }
 
+// The brand's own link preview (1200x627, drawn by hand): brands/<id>/site/og-preview.jpg replaces the generated hero on every
+// page that still shows the English one (pages with a localized hero keep theirs).
+function socialPreview(out, from) {
+  if (!fs.existsSync(from)) return;
+  let pages = 0;
+  for (const page of fs.readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+    const file = path.join(out, page), html = fs.readFileSync(file, 'utf8');
+    if (!html.includes('/assets/shots/aish-hero-en.webp')) continue;
+    const next = html.replaceAll('/assets/shots/aish-hero-en.webp', '/assets/og-preview.jpg')
+      .replace(/(<meta property="og:image:width" content=")1280(")/, '$11200$2').replace(/(<meta property="og:image:height" content=")800(")/, '$1627$2')
+      .replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${brand.name}: a marked article and the knowledge graph on two phones.$2`);
+    fs.writeFileSync(file, next); pages++;
+  }
+  console.log(`  ✓ link preview: ${pages} pages`);
+}
+
 const args = process.argv.slice(2);
 const brand = loadBrand(brandIdFromArgs(args));
 if (isDefault(brand)) { console.log('docs/ is already the source brand: nothing to copy.'); process.exit(0); }
@@ -49,4 +65,5 @@ warnProvisional(brand);
 brandBuild(out, brand, 'site', { strict: args.includes('--strict') });
 overlayArtwork(out, path.join(brand.dir, 'site'));
 localizeArtwork(out, path.join(brand.dir, 'site', 'i18n'));
+socialPreview(out, path.join(brand.dir, 'site', 'og-preview.jpg'));
 console.log(`✅ ${brand.name} site written to ${path.relative(REPO, out)}/`);
