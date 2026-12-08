@@ -274,7 +274,7 @@ struct RootView: View {
                 Tab("Notes", systemImage: "note.text", value: "notes") { NotesView() }
                 // a phone: what ⌘K finds and does, as a tab of its own at the thumb (beside the others from iOS 26 on)
                 if width == .compact {
-                    Tab("Search", systemImage: "magnifyingglass", value: "search", role: .search) {
+                    Tab("Find", systemImage: "text.magnifyingglass", value: "search", role: .search) {
                         CommandPalette(actions: actions, asTab: true)
                     }
                 }

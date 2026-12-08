@@ -94,6 +94,26 @@ final class StoreShotsTests: XCTestCase {
         shot("feeds", after: 6)
         start(["-KaivoStartTab", "library", "-KaivoStartArticle", "story-woodpecker"])
         shot("research", after: 4)
+
+        // find anything: the search with what it finds for one word (iPhone: the Search tab; iPad: ⌘K over the split view)
+        let word = environment["KAIVO_SEARCH"] ?? "sleep"
+        if pad {
+            start(["-KaivoStartTab", "library"] + beside)
+            Thread.sleep(forTimeInterval: 3)
+            app.typeKey("k", modifierFlags: .command)
+        } else {
+            start(["-KaivoStartTab", "search"])
+        }
+        let field = app.textFields["palette-field"]
+        if field.waitForExistence(timeout: 10) {
+            field.tap()
+            field.typeText(word)
+            shot("search", after: 2.5)
+        }
+
+        // highlights and notes in one place (the grid on iPad)
+        start(["-KaivoStartTab", "notes"])
+        shot("notes", after: 4)
         XCUIDevice.shared.appearance = .light
     }
 }

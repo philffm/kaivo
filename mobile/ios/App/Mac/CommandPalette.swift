@@ -42,8 +42,13 @@ struct CommandPalette: View {
                     .onSubmit { run(shown) }
                     .onKeyPress(.downArrow) { move(1, in: shown); return .handled }
                     .onKeyPress(.upArrow) { move(-1, in: shown); return .handled }
-                    .onKeyPress(.escape) { dismiss(); return .handled }
+                    .onKeyPress(.escape) { close(); return .handled }
                     .accessibilityIdentifier("palette-field")
+                if asTab {
+                    // the phone's Search tab: back to where the search was started from, like Cancel beside a search field
+                    Button("Cancel", action: close)
+                        .accessibilityIdentifier("palette-close")
+                }
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
             Divider()
@@ -98,7 +103,7 @@ struct CommandPalette: View {
                 if !entry.detail.isEmpty { Text(verbatim: entry.detail).font(.footnote).lineLimit(1).opacity(0.7) }
             }
             Spacer(minLength: 8)
-            if !entry.shortcut.isEmpty { Text(verbatim: entry.shortcut).font(.footnote.monospaced()).opacity(0.7) }
+            if !entry.shortcut.isEmpty && !asTab { Text(verbatim: entry.shortcut).font(.footnote.monospaced()).opacity(0.7) }
         }
         .foregroundStyle(selected ? .white : .primary)
         .padding(.horizontal, 8).padding(.vertical, 5)
@@ -113,6 +118,13 @@ struct CommandPalette: View {
     private func move(_ by: Int, in shown: [Entry]) {
         guard !shown.isEmpty else { return }
         chosen = (chosen + by + shown.count) % shown.count
+    }
+
+    private func close() {
+        guard asTab else { dismiss(); return }
+        query = ""
+        typing = false
+        router.tab = router.tabBeforeSearch
     }
 
     private func run(_ shown: [Entry]) {

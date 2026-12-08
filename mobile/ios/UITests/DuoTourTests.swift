@@ -50,17 +50,35 @@ final class DuoTourTests: XCTestCase {
         if keep.waitForExistence(timeout: 5) { keep.tap() }
         pause(1.6)
 
-        // a topic narrows the list; one of the longer stories is in it
+        // a topic narrows the list; one of the longer stories is in it (only where the topics stand above the list)
         let topic = app.buttons["Topic software"]
-        XCTAssertTrue(topic.waitForExistence(timeout: 10))
-        mark("topics")
-        topic.tap()
-        let toaster = app.staticTexts["My toaster has opinions about newsletters"].firstMatch
-        XCTAssertTrue(toaster.waitForExistence(timeout: 10), "the longer story is in the list")
-        pause(1.2)
-        mark("story")
-        toaster.tap()
-        pause(2.8)
+        if topic.waitForExistence(timeout: 4) {
+            mark("topics")
+            topic.tap()
+            let toaster = app.staticTexts["My toaster has opinions about newsletters"].firstMatch
+            if toaster.waitForExistence(timeout: 10) {
+                pause(1.2)
+                mark("story")
+                toaster.tap()
+                pause(2.8)
+            }
+        }
+
+        // pull the list down: the search opens, finds a word in articles and in what was marked
+        mark("search")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.18, dy: 0.32))
+            .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.18, dy: 0.72)), withVelocity: .slow, thenHoldForDuration: 0.4)
+        let field = app.textFields["palette-field"]
+        if field.waitForExistence(timeout: 6) {
+            pause(0.6)
+            field.typeText("sleep")
+            pause(2.4)
+            let found = app.staticTexts["How sleep consolidates memory"].firstMatch
+            if found.exists && found.isHittable { found.tap() } else { app.typeKey(XCUIKeyboardKey.escape, modifierFlags: []) }
+            pause(2.0)
+        } else {
+            print("DUO the pull did not open the search")
+        }
 
         mark("feeds")
         app.buttons["Feeds"].firstMatch.tap()

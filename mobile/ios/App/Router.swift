@@ -9,7 +9,11 @@ enum Route: Hashable {
 /// Which tab is shown and what is open in it, so a widget or link can lead to an article.
 @Observable
 final class Router {
-    var tab = LaunchOptions.startTab
+    var tab = LaunchOptions.startTab {
+        didSet { if oldValue != "search" && tab != oldValue { tabBeforeSearch = oldValue } }
+    }
+    /// Where the phone's Search tab goes back to when it is closed.
+    var tabBeforeSearch = "today"
     var todayPath: [Route] = []
     var feedsPath: [Route] = []
     var notesPath: [Route] = []
