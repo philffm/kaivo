@@ -8012,17 +8012,17 @@
   "f_look_0bb6": {
     "message": "Estilo"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "Para un lector electrónico con KOReader: copia kaivo-library.txt en su carpeta de inicio y luego Tools → Kaivo library → Connect with a code. El archivo contiene tus datos de acceso: bórralo de este ordenador después."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "Para un lector electrónico con KOReader: copia kaivo-library.txt en su carpeta de inicio y luego Tools → Kaivou library → Connect with a code. El archivo contiene tus datos de acceso: bórralo de este ordenador después."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Escanea el código con la cámara de tu iPhone: Kaivo se abre allí. Inicia sesión con la misma cuenta. Muestra el código solo a tus propios dispositivos. Se oculta al cabo de un minuto."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Escanea el código con la cámara de tu iPhone: Kaivou se abre allí. Inicia sesión con la misma cuenta. Muestra el código solo a tus propios dispositivos. Se oculta al cabo de un minuto."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "Las palabras de esta biblioteca no se guardan en este navegador. Escríbelas en el otro dispositivo."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "Para un lector electrónico con KOReader: copia kaivo-library.txt en su carpeta de inicio y luego Tools → Kaivo library → Connect with a code. El lector te pedirá que inicies sesión. Borra después el archivo de este ordenador."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "Para un lector electrónico con KOReader: copia kaivo-library.txt en su carpeta de inicio y luego Tools → Kaivou library → Connect with a code. El lector te pedirá que inicies sesión. Borra después el archivo de este ordenador."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Vincular kaivo-mcp"
@@ -8342,17 +8342,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Se cifra en este dispositivo y se guarda en el almacenamiento de byPhil. Sin servidor que configurar."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "¿Olvidaste las palabras? Borrar todo en Kaivo Cloud…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "¿Olvidaste las palabras? Borrar todo en Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Borrar todo en Kaivo Cloud…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Borrar todo en Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "¿Borrar todo en Kaivo Cloud?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "¿Borrar todo en Kaivou Cloud?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivo Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivou Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
   },
   "f_delete_everything_6e57": {
     "message": "Borrar todo"
@@ -8399,8 +8399,8 @@
   "f_add_a_device_d713": {
     "message": "Añadir un dispositivo"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Escanea el código con Kaivo en tu teléfono. Contiene el acceso a tu servidor, así que muéstralo solo a tus propios dispositivos. Se oculta al cabo de un minuto."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Escanea el código con Kaivou en tu teléfono. Contiene el acceso a tu servidor, así que muéstralo solo a tus propios dispositivos. Se oculta al cabo de un minuto."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Puedes cerrar este panel. La sincronización continúa."
@@ -8483,8 +8483,8 @@
   "f_is_in_your_library_8170": {
     "message": "«{name}» está en tu biblioteca."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo admite libros EPUB y archivos PDF."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou admite libros EPUB y archivos PDF."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Preguntando por el libro…"

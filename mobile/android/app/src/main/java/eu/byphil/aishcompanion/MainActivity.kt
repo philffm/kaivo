@@ -55,7 +55,7 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
 /**
- * Kaivo on the phone: Today, Feeds, Library and Notes, as on the iPhone.
+ * Kaivou on the phone: Today, Feeds, Library and Notes, as on the iPhone.
  * Join the library of the browser once (Settings → Library sync) to read what you saved there and to send links back. The layout follows the window width, so it also fits foldables: the Fold's inner screen shows
  * a side rail and list + detail side by side. The activity handles size changes itself (see the manifest), so folding and
  * unfolding keeps the open article and the scroll position.
@@ -148,7 +148,7 @@ class MainActivity : ComponentActivity() {
     override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>, menu: android.view.Menu?, deviceId: Int) {
         val ctrl = android.view.KeyEvent.META_CTRL_ON
         val items = Keys.SHORTCUTS.map { (label, key) -> android.view.KeyboardShortcutInfo(label, key, ctrl) }
-        data.add(android.view.KeyboardShortcutGroup("Kaivo", items))
+        data.add(android.view.KeyboardShortcutGroup("Kaivou", items))
     }
 
     private object Keys {

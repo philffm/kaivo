@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * A recommendation as it travels: a small web page anyone can read, which carries the same as data for Kaivo. It holds the article's
+ * A recommendation as it travels: a small web page anyone can read, which carries the same as data for Kaivou. It holds the article's
  * address and title, what the sender adds, and nothing that identifies them beyond the name they give. The same form as the iPhone app's
  * (mobile/ios/Shared/Recommendation.swift); both read the pages in plugin/tests/fixtures.
  */

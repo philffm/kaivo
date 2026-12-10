@@ -10,7 +10,7 @@
         "swatch-kaivo": {
           "$type": "color",
           "$value": "{color.scheme.kaivo}",
-          "$description": "Colour dot of the Kaivo colour scheme."
+          "$description": "Colour dot of the Kaivou colour scheme."
         },
         "swatch-aish": {
           "$type": "color",

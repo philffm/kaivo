@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 import VisionKit
 
-/// "Scan code": the camera inside the app, for the code of a library that Kaivo on the computer shows. Only such a code
+/// "Scan code": the camera inside the app, for the code of a library that Kaivou on the computer shows. Only such a code
 /// is taken; the picture goes nowhere.
 struct CodeScanner: View {
     let found: (String) -> Void
@@ -19,7 +19,7 @@ struct CodeScanner: View {
                                            description: Text("Use the Camera app, or paste the code."))
                 } else if allowed == false {
                     ContentUnavailableView {
-                        Label("Kaivo may not use the camera.", systemImage: "camera")
+                        Label("Kaivou may not use the camera.", systemImage: "camera")
                     } actions: {
                         Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }
                     }

@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** A recommendation as a file, the same form on both phones: what one writes the other reads, and a stranger's file is held to limits. */
 class RecommendationTest {
-    private val words = Recommendation.Words("Recommended by Phil", "Read the article", "Open with Kaivo")
+    private val words = Recommendation.Words("Recommended by Phil", "Read the article", "Open with Kaivou")
 
     /** The same words as in the iPhone app's test, whose page is one of the shared fixtures. */
     private fun full() = Recommendation(

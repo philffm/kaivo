@@ -187,7 +187,7 @@ function M.highlights(lib, max)
     return out
 end
 
---- Title, where from and summary of a Kaivo article (`values` of its record).
+--- Title, where from and summary of a Kaivou article (`values` of its record).
 function M.article(values)
     local a = {}
     for k, v in pairs(values or {}) do a[k] = json.val(v) end

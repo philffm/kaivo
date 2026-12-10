@@ -5,11 +5,11 @@
 
 const NAME = 'AI Summary Helper';
 const SHORT = 'AISH';
-const SITE = 'https://kaivo.byphil.eu';
+const SITE = 'https://kaivou.byphil.eu';
 import { PALETTES, SCHEME_IDS, paletteFor, cssFor, lookFrom } from './palettes.js';
 
 const FULL = SHORT === NAME ? NAME : `${NAME} (${SHORT})`;
-const DEFAULT_SCHEME = SHORT.toLowerCase();   // the build's own colours: a scheme of the same name (Aish, Kaivo), else Kaivo   // a brand whose short name is its name says it once
+const DEFAULT_SCHEME = SHORT.toLowerCase();   // the build's own colours: a scheme of the same name (Aish, Kaivou), else Kaivou   // a brand whose short name is its name says it once
 
 const hexOf = (p) => `background ${p.bg}, cards ${p.card} with a soft 1px outline ${p.outline}; text ${p.text}, secondary ${p.text2}, muted ${p.muted}; accent ${p.accent} (buttons, active states, key numbers), lighter accent ${p.accent2}, links ${p.link}`;
 

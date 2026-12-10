@@ -4,4 +4,4 @@ DEVELOPMENT_TEAM = XXXXXXXXXX
 // A test app beside the store's on your own iPhone, with its own id, icon and name:
 // KAIVO_BUNDLE_ID[sdk=iphoneos*] = eu.byphil.kaivo.dev
 // KAIVO_ICON[sdk=iphoneos*] = AppIcon-Dev
-// KAIVO_NAME[sdk=iphoneos*] = Kaivo Dev
+// KAIVO_NAME[sdk=iphoneos*] = Kaivou Dev

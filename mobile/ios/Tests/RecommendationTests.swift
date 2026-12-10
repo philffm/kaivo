@@ -5,7 +5,7 @@ import XCTest
 /// limits.
 @MainActor
 final class RecommendationTests: XCTestCase {
-    private let words = Recommendation.Words(recommendedBy: "Recommended by Phil", read: "Read the article", hint: "Open with Kaivo")
+    private let words = Recommendation.Words(recommendedBy: "Recommended by Phil", read: "Read the article", hint: "Open with Kaivou")
 
     private func full() -> Recommendation {
         Recommendation(url: "https://example.org/a?x=1&y=2", title: "Why <b> \"quotes\" & </script> matter", note: "Look at the second part.\nIt's good.",

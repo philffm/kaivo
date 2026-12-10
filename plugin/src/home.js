@@ -404,7 +404,7 @@ function wireLook(initial) {
     menu.replaceChildren(
       seg(T('Brightness'), 'theme', [['system', T('Auto')], ['light', T('Light')], ['dark', T('Dark')]], n.theme),
       seg(T('Look'), 'design', [['standard', T('Standard')], ['postil', 'Postil'], ['contrast', T('High contrast')]], n.design),
-      seg(T('Color scheme'), 'colorScheme', [['default', T('Default')], ['kaivo', 'Kaivo'], ['aish', 'Aish'], ['viola', 'Viola'], ['valencia', 'Valencia'], ['graphite', T('Graphite')]], scheme, true),
+      seg(T('Color scheme'), 'colorScheme', [['default', T('Default')], ['kaivo', 'Kaivou'], ['aish', 'Aish'], ['viola', 'Viola'], ['valencia', 'Valencia'], ['graphite', T('Graphite')]], scheme, true),
       seg(T('Font'), 'fontStyle', [['serif', T('Serif')], ['sans', T('Sans-serif')]], cfg.fontStyle === 'sans' ? 'sans' : 'serif'),
       seg(T('Animations'), 'reduceMotion', [[false, T('On')], [true, T('Off')]], !!cfg.reduceMotion));   // the same setting as Settings › Accessibility › Reduce motion
     const size = el('div', 'hm-look-row'); size.append(el('span', 'hm-look-label-row', T('Text size')));
@@ -450,7 +450,7 @@ async function init() {
   dock = createDockSheet({ host: $('hmDock'), startScreen: 'history', titles: SECTION, getPosition: () => dockPrefs.pos, savePosition: (p) => { dockPrefs.pos = p; savePrefs(); }, onChange: (isOpen, screen) => document.querySelectorAll('[data-screen]').forEach((b) => b.setAttribute('aria-pressed', String(isOpen && b.dataset.screen === screen))), getMode: () => dockPrefs.sheet, saveMode: (m) => { dockPrefs.sheet = m; savePrefs(); } });
   watchFileDrop((file) => {
     const kind = fileKind(file);
-    if (!kind) { const st = $('hmStatus'); st.textContent = T('Kaivo takes EPUB books and PDF files.'); st.hidden = false; setTimeout(() => { st.hidden = true; }, 6000); return; }
+    if (!kind) { const st = $('hmStatus'); st.textContent = T('Kaivou takes EPUB books and PDF files.'); st.hidden = false; setTimeout(() => { st.hidden = true; }, 6000); return; }
     dock.open(kind === 'book' ? 'history' : 'main');
     const hand = (tries) => { const w = $('hmDock').querySelector('.dsheet-frame')?.contentWindow; if (w?.aishTakeFile) w.aishTakeFile(file); else if (tries) setTimeout(() => hand(tries - 1), 150); };
     setTimeout(() => hand(60), 300);

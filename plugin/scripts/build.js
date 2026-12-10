@@ -398,8 +398,8 @@ async function main() {
     for (const dir of built.filter((d) => d && /-ios$/.test(d))) { useStoreBuild(dir); useIosDescriptions(dir); }
     if (stripeTest) for (const dir of built.filter(Boolean)) useStripeTestMode(dir);
     if (apiBase) for (const dir of built.filter(Boolean)) pointAtApi(dir, apiBase);
-    // The source stylesheets are written in Kaivo colours (design-system/config.json), the source text in AISH: the plain build is the
-    // AISH build, so its token regions go back to the AISH blue. `--kaivo` (below) copies this build and writes the Kaivo regions.
+    // The source stylesheets are written in Kaivou colours (design-system/config.json), the source text in AISH: the plain build is the
+    // AISH build, so its token regions go back to the AISH blue. `--kaivo` (below) copies this build and writes the Kaivou regions.
     for (const dir of built.filter(Boolean)) execFileSync(process.execPath, [path.join(ROOT, '..', 'design-system', 'build.mjs'), '--brand=aish', '--into', dir, '--context', 'app'], { stdio: 'inherit' });
     await brandCopies(built.filter(Boolean), args);
     console.log('✅ Build complete.');
@@ -415,7 +415,7 @@ function copyTree(from, to) {
 
 /**
  * The source-brand build in dev/aish-extension-<platform> stays as it is, and a rebranded copy goes to
- * dev/<slug>-extension-<platform>: Kaivo unless `--<brand>` / `--brand=<id>` names another (`--aish`: no copy; see
+ * dev/<slug>-extension-<platform>: Kaivou unless `--<brand>` / `--brand=<id>` names another (`--aish`: no copy; see
  * brands/README.md). `--strict` fails when the old name is still visible.
  * Without brands/ in the checkout (it is git-excluded) the flag is ignored with a warning.
  */

@@ -16,7 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// The Kaivo look, following the extension's design tokens (design-system, brand Kaivo): the same teals, the same neutral
+// The Kaivou look, following the extension's design tokens (design-system, brand Kaivou): the same teals, the same neutral
 // surfaces in light and dark, 12/16 px radii. Fixed colours on purpose (no Android 12 dynamic colour) so the app
 // matches the extension and the website.
 private val Light = lightColorScheme(

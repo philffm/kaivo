@@ -4,12 +4,12 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** What a successful sign-in hands back: the account's email, its Pro license key (empty on the free plan) and the session (for Kaivo Cloud). */
+/** What a successful sign-in hands back: the account's email, its Pro license key (empty on the free plan) and the session (for Kaivou Cloud). */
 data class Signed(val email: String, val license: String, val token: String = "")
 
 /**
  * The same email-code sign-in as the browser extension (api.byphil.eu): ask for a code, type the four digits from the email.
- * It identifies the account, so its plan and cloud AI allowance work here, and its session opens the account's Kaivo Cloud. What lies
+ * It identifies the account, so its plan and cloud AI allowance work here, and its session opens the account's Kaivou Cloud. What lies
  * there is encrypted on the devices: the account holds it but cannot read it.
  */
 object Login {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// A recommendation as it travels: a small web page anyone can read, which carries the same as data for Kaivo. It holds
+/// A recommendation as it travels: a small web page anyone can read, which carries the same as data for Kaivou. It holds
 /// the article's address and title, what the sender adds, and nothing that identifies them beyond the name they give.
 struct Recommendation: Codable, Hashable {
     var v = 1

@@ -39,7 +39,7 @@ const dataHooks = { count: countWords, compose: (base, turns) => withQuestions(b
 function createSync({ storage, log = () => {}, writeBack = false, engine = {}, folder = null, session = async () => '', cloudApi = undefined }) {
     const stampStore = createStampStore({ storage });
     storage.onChanged.addListener((changes) => stampStore.onChanged(changes));
-    // a place in a folder of Files is read by Swift; Kaivo Cloud is reached with the account signed in in the app;
+    // a place in a folder of Files is read by Swift; Kaivou Cloud is reached with the account signed in in the app;
     // other servers are reached as in the browser
     const stores = (connection, place, secret) => {
         if (connection && connection.service === 'folder') return createPlaceFolderStore(folder, place ? place.root : '');
@@ -80,10 +80,10 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
      */
     async function join({ code, passphrase, account }) {
         const given = parsePhoneCode(code);
-        if (!given) throw new Error('This is not a Kaivo library code.');
+        if (!given) throw new Error('This is not a Kaivou library code.');
         const words = passphrase || given.words || '';
         if (!words) throw new Error('Enter the passphrase of the library.');
-        // a code of Kaivo Cloud holds no login: the account signed in here is the login
+        // a code of Kaivou Cloud holds no login: the account signed in here is the login
         if (given.kind === 'cloud') return joinCloud({ passphrase: words, account, root: given.root });
         const connection = cleanConnection({
             service: given.kind, url: given.url, username: given.username,
@@ -94,7 +94,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         const secret = { password: given.password };
         // looked at before anything else: testing a place would make its folder
         const store = await makeStore(connection, { root: given.root }, secret);
-        if (!(await store.get('meta.json'))) throw new Error('There is no Kaivo library in that folder yet. Set up sync in the browser first, then join it here.');
+        if (!(await store.get('meta.json'))) throw new Error('There is no Kaivou library in that folder yet. Set up sync in the browser first, then join it here.');
         const before = await service.placesNow();
         const place = await service.add({ connection, secret, place: { mode: 'encrypted', direction: 'twoway', root: given.root, passphrase: words, ackBackup: true } });
         for (const old of before) await service.remove(old.id);
@@ -112,7 +112,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     async function joinFolder({ root, name, passphrase }) {
         if (!passphrase) throw new Error('Enter the passphrase of the library.');
         const connection = cleanConnection({ service: 'folder', name });
-        if (!(await createPlaceFolderStore(folder, root).get('meta.json'))) throw new Error('There is no Kaivo library in that folder yet.');
+        if (!(await createPlaceFolderStore(folder, root).get('meta.json'))) throw new Error('There is no Kaivou library in that folder yet.');
         const before = await service.placesNow();
         const place = await service.add({ connection, secret: {}, place: { mode: 'encrypted', direction: 'twoway', root, passphrase, ackBackup: true } });
         for (const old of before) await service.remove(old.id);
@@ -134,24 +134,24 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         for (const old of before) await service.remove(old.id);
         return place;
     }
-    /** Joins the library in the account's Kaivo Cloud with its words. Like any joined library it is only fetched from at first. */
+    /** Joins the library in the account's Kaivou Cloud with its words. Like any joined library it is only fetched from at first. */
     async function joinCloud({ passphrase, account, root }) {
         if (!passphrase) throw new Error('Enter the passphrase of the library.');
-        if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
+        if (!account) throw new Error('Sign in under Settings › Account to use Kaivou Cloud.');
         const there = await cloudLibrary(root);
-        if (!there.exists) throw new Error('There is no Kaivo library in your cloud yet.');
+        if (!there.exists) throw new Error('There is no Kaivou library in your cloud yet.');
         const place = await connectCloud(passphrase, account, there.root);
         await setWriteBack({ on: false });
         await library.enter(['cloud', account, place.root].join('|'));
         return { id: place.id, root: place.root };
     }
     /**
-     * The one library the app makes itself: a new one in the account's own, still empty Kaivo Cloud, for readers without
+     * The one library the app makes itself: a new one in the account's own, still empty Kaivou Cloud, for readers without
      * a computer. It starts with writing back on: nothing is there that could be changed, and what is saved here is what
      * it is for. `passphrase`: the suggested six words (syncService refuses others for the cloud).
      */
     async function createCloudLibrary({ passphrase, account }) {
-        if (!account) throw new Error('Sign in under Settings › Account to use Kaivo Cloud.');
+        if (!account) throw new Error('Sign in under Settings › Account to use Kaivou Cloud.');
         if ((await cloudLibrary()).exists) throw new Error('Your cloud already holds a library. Join it with its words.');
         const place = await connectCloud(passphrase, account);
         await library.enter(['cloud', account, place.root].join('|'));
@@ -159,7 +159,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return { id: place.id, root: place.root };
     }
 
-    /** Deletes everything in the account's Kaivo Cloud, for good. A library connected from there is left; what was fetched stays. */
+    /** Deletes everything in the account's Kaivou Cloud, for good. A library connected from there is left; what was fetched stays. */
     async function deleteCloud() {
         const before = await service.placesNow();
         await service.deleteCloud();
@@ -247,7 +247,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     function look(code) {
         const given = parsePhoneCode(code);
         if (!given) return null;
-        let host = given.kind === 'cloud' ? 'Kaivo Cloud' : given.url;
+        let host = given.kind === 'cloud' ? 'Kaivou Cloud' : given.url;
         try { host = new URL(given.url).host; } catch (_) { /* shown as written */ }
         return { service: given.kind, server: host, folder: given.kind === 's3' ? `${given.bucket}/${given.root}` : given.root, words: !!given.words, plain: /^http:/i.test(given.url) };
     }

@@ -1,5 +1,5 @@
 --[[--
-Kaivo home: one screen with four panes (Today · Read · Write · Highlights). The head and the tab bar stay, the middle is
+Kaivou home: one screen with four panes (Today · Read · Write · Highlights). The head and the tab bar stay, the middle is
 swapped, so there is no closing and reopening between them. Lists are paged (no scrolling). Everything can be tapped; with
 a keyboard: T R W H switch the pane, Enter continues, N writes about the highlight, S syncs, Back goes to Today, then out.
 
@@ -373,7 +373,7 @@ function Hub:pane_today(c)
             { border = px(2), pad = px(14) })
         c.add(VerticalGroup:new{ align = "left", c.label(k.label), c.gap(6), c.tap(card, function() hub:leave(function() o.open(k.file) end) end) })
     else
-        c.add(c.frame(c.para(_("Nothing to read yet. Sync to fetch your Kaivo Inbox."), SERIF, 18, inner - 2 * px(18)), { border = px(2), pad = px(16) }))
+        c.add(c.frame(c.para(_("Nothing to read yet. Sync to fetch your Kaivou Inbox."), SERIF, 18, inner - 2 * px(18)), { border = px(2), pad = px(16) }))
     end
 
     self:goals(c)

@@ -8293,17 +8293,17 @@
   "f_look_0bb6": {
     "message": "Stil"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivo library → Connect with a code. Dosya giriş bilgilerinizi içerir: sonra bu bilgisayardan silin."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivou library → Connect with a code. Dosya giriş bilgilerinizi içerir: sonra bu bilgisayardan silin."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Kodu iPhone kameranızla tarayın: Kaivo orada açılır. Aynı hesapla oturum açın. Kodu yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Kodu iPhone kameranızla tarayın: Kaivou orada açılır. Aynı hesapla oturum açın. Kodu yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "Bu kitaplığın sözcükleri bu tarayıcıda saklanmıyor. Onları diğer cihazda yazın."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivo library → Connect with a code. Okuyucu oturum açmanızı ister. Sonra dosyayı bu bilgisayardan silin."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "KOReader yüklü bir e-okuyucu için: kaivo-library.txt dosyasını ana klasörüne kopyalayın, ardından Tools → Kaivou library → Connect with a code. Okuyucu oturum açmanızı ister. Sonra dosyayı bu bilgisayardan silin."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp'yi eşle"
@@ -8623,17 +8623,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Bu cihazda şifrelenir ve byPhil deposunda tutulur. Sunucu kurmak gerekmez."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "Sözcükleri mi unuttunuz? Kaivo Cloud’daki her şeyi sil…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "Sözcükleri mi unuttunuz? Kaivou Cloud’daki her şeyi sil…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Kaivo Cloud’daki her şeyi sil…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Kaivou Cloud’daki her şeyi sil…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Kaivo Cloud’daki her şey silinsin mi?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Kaivou Cloud’daki her şey silinsin mi?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "Bu geri alınamaz. Kaivo Cloud’unuzdaki tüm kitaplıklar ve yedekler silinir. Diğer cihazlarınızın yeni sözcüklerle yeniden bağlanması gerekir ve gönderilmemiş değişiklikler kaybolur. Cihazlarınızdaki yazılar kalır."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "Bu geri alınamaz. Kaivou Cloud’unuzdaki tüm kitaplıklar ve yedekler silinir. Diğer cihazlarınızın yeni sözcüklerle yeniden bağlanması gerekir ve gönderilmemiş değişiklikler kaybolur. Cihazlarınızdaki yazılar kalır."
   },
   "f_delete_everything_6e57": {
     "message": "Her şeyi sil"
@@ -8680,8 +8680,8 @@
   "f_add_a_device_d713": {
     "message": "Cihaz ekle"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Kodu telefonunuzdaki Kaivo ile tarayın. Sunucu giriş bilgilerinizi içerir; yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Kodu telefonunuzdaki Kaivou ile tarayın. Sunucu giriş bilgilerinizi içerir; yalnızca kendi cihazlarınıza gösterin. Bir dakika sonra gizlenir."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Bu paneli kapatabilirsiniz. Eşitleme sürer."
@@ -8765,8 +8765,8 @@
   "f_is_in_your_library_8170": {
     "message": "“{name}” kitaplığında."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo EPUB kitapları ve PDF dosyaları alır."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou EPUB kitapları ve PDF dosyaları alır."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Kitap soruluyor…"

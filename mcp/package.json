@@ -1,7 +1,7 @@
 {
   "name": "kaivo-mcp",
   "version": "0.2.0",
-  "description": "Local relay that exposes your Kaivo library to any MCP-capable app on this computer (Claude Desktop, LM Studio, Cursor, VS Code, Jan, …). No library data leaves your device; the relay stores and logs nothing of what it forwards.",
+  "description": "Local relay that exposes your Kaivou library to any MCP-capable app on this computer (Claude Desktop, LM Studio, Cursor, VS Code, Jan, …). No library data leaves your device; the relay stores and logs nothing of what it forwards.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -27,7 +27,7 @@
     "local",
     "privacy"
   ],
-  "homepage": "https://kaivo.byphil.eu/blog/ai-apps-mcp.html",
+  "homepage": "https://kaivou.byphil.eu/blog/ai-apps-mcp.html",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/philffm/kaivo.git",

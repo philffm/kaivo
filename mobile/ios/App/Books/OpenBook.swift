@@ -62,7 +62,7 @@ struct OpenBookView: View {
                     else { Text("A book from another app is kept on this device only. Your library does not take books from the phone yet.") }
                 }
             }
-            .navigationTitle("Open in Kaivo")
+            .navigationTitle("Open in Kaivou")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }

@@ -8012,17 +8012,17 @@
   "f_look_0bb6": {
     "message": "शैली"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "KOReader वाले ई-रीडर के लिए: kaivo-library.txt को उसके होम फ़ोल्डर में कॉपी करें, फिर Tools → Kaivo library → Connect with a code। इस फ़ाइल में आपका लॉगिन है: बाद में इसे इस कंप्यूटर से हटा दें।"
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "KOReader वाले ई-रीडर के लिए: kaivo-library.txt को उसके होम फ़ोल्डर में कॉपी करें, फिर Tools → Kaivou library → Connect with a code। इस फ़ाइल में आपका लॉगिन है: बाद में इसे इस कंप्यूटर से हटा दें।"
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "अपने iPhone के कैमरे से कोड स्कैन करें: वहाँ Kaivo खुलेगा। उसी खाते से साइन इन करें। कोड सिर्फ़ अपने डिवाइस को दिखाएँ। एक मिनट बाद यह छिप जाता है।"
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "अपने iPhone के कैमरे से कोड स्कैन करें: वहाँ Kaivou खुलेगा। उसी खाते से साइन इन करें। कोड सिर्फ़ अपने डिवाइस को दिखाएँ। एक मिनट बाद यह छिप जाता है।"
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "इस लाइब्रेरी के शब्द इस ब्राउज़र में नहीं रखे गए हैं। उन्हें दूसरे डिवाइस पर टाइप करें।"
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "KOReader वाले ई-रीडर के लिए: kaivo-library.txt को उसके होम फ़ोल्डर में कॉपी करें, फिर Tools → Kaivo library → Connect with a code। रीडर आपसे साइन इन करने को कहेगा। बाद में फ़ाइल को इस कंप्यूटर से हटा दें।"
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "KOReader वाले ई-रीडर के लिए: kaivo-library.txt को उसके होम फ़ोल्डर में कॉपी करें, फिर Tools → Kaivou library → Connect with a code। रीडर आपसे साइन इन करने को कहेगा। बाद में फ़ाइल को इस कंप्यूटर से हटा दें।"
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp पेयर करें"
@@ -8342,17 +8342,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "इस डिवाइस पर एन्क्रिप्ट होकर byPhil के स्टोरेज में रखा जाता है। कोई सर्वर सेट नहीं करना।"
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "शब्द भूल गए? Kaivo Cloud में सब कुछ हटाएँ…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "शब्द भूल गए? Kaivou Cloud में सब कुछ हटाएँ…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Kaivo Cloud में सब कुछ हटाएँ…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Kaivou Cloud में सब कुछ हटाएँ…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Kaivo Cloud में सब कुछ हटाएँ?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Kaivou Cloud में सब कुछ हटाएँ?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "इसे वापस नहीं लिया जा सकता। आपके Kaivo Cloud की हर लाइब्रेरी और बैकअप हट जाएगा। आपके दूसरे डिवाइस को नए शब्दों से फिर जुड़ना होगा, और जो बदलाव भेजे नहीं गए वे खो जाएँगे। आपके डिवाइस पर लेख बने रहेंगे।"
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "इसे वापस नहीं लिया जा सकता। आपके Kaivou Cloud की हर लाइब्रेरी और बैकअप हट जाएगा। आपके दूसरे डिवाइस को नए शब्दों से फिर जुड़ना होगा, और जो बदलाव भेजे नहीं गए वे खो जाएँगे। आपके डिवाइस पर लेख बने रहेंगे।"
   },
   "f_delete_everything_6e57": {
     "message": "सब कुछ हटाएँ"
@@ -8399,8 +8399,8 @@
   "f_add_a_device_d713": {
     "message": "डिवाइस जोड़ें"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "अपने फ़ोन पर Kaivo से कोड स्कैन करें। इसमें आपके सर्वर का लॉगिन है, इसलिए इसे सिर्फ़ अपने डिवाइस को दिखाएँ। एक मिनट बाद यह छिप जाता है।"
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "अपने फ़ोन पर Kaivou से कोड स्कैन करें। इसमें आपके सर्वर का लॉगिन है, इसलिए इसे सिर्फ़ अपने डिवाइस को दिखाएँ। एक मिनट बाद यह छिप जाता है।"
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "आप यह पैनल बंद कर सकते हैं। सिंक चलता रहेगा।"
@@ -8483,8 +8483,8 @@
   "f_is_in_your_library_8170": {
     "message": "“{name}” आपकी लाइब्रेरी में है।"
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo EPUB किताबें और PDF फ़ाइलें लेता है।"
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou EPUB किताबें और PDF फ़ाइलें लेता है।"
   },
   "f_asking_about_the_book_6be1": {
     "message": "किताब के बारे में पूछा जा रहा है…"

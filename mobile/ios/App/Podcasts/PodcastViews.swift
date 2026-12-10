@@ -77,7 +77,7 @@ struct DownloadLine: View {
     }
 }
 
-/// What Kaivo keeps on this device besides the episodes and the books: the library with its articles and pictures, and
+/// What Kaivou keeps on this device besides the episodes and the books: the library with its articles and pictures, and
 /// what the app, its widgets and Safari share.
 enum DeviceStorage {
     static func libraryBytes(library: URL = LibraryStore.folder, shared: URL = SharedStore.directory) -> Int64 {
@@ -96,7 +96,7 @@ enum DeviceStorage {
     }
 }
 
-/// "Storage": what Kaivo keeps on this device and what it takes: the library, the books taken down and the episodes, and
+/// "Storage": what Kaivou keeps on this device and what it takes: the library, the books taken down and the episodes, and
 /// what happens to these.
 struct StorageView: View {
     @Environment(SyncModel.self) private var sync

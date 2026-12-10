@@ -8293,17 +8293,17 @@
   "f_look_0bb6": {
     "message": "Stijl"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "Voor een e-reader met KOReader: kopieer kaivo-library.txt naar de thuismap en kies dan Tools → Kaivo library → Connect with a code. Het bestand bevat je inloggegevens: verwijder het daarna van deze computer."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "Voor een e-reader met KOReader: kopieer kaivo-library.txt naar de thuismap en kies dan Tools → Kaivou library → Connect with a code. Het bestand bevat je inloggegevens: verwijder het daarna van deze computer."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Scan de code met de camera van je iPhone: Kaivo opent daar. Log in met hetzelfde account. Toon de code alleen aan je eigen apparaten. Na een minuut verdwijnt hij."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Scan de code met de camera van je iPhone: Kaivou opent daar. Log in met hetzelfde account. Toon de code alleen aan je eigen apparaten. Na een minuut verdwijnt hij."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "De woorden van deze bibliotheek worden niet in deze browser bewaard. Typ ze op het andere apparaat."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "Voor een e-reader met KOReader: kopieer kaivo-library.txt naar de thuismap en kies dan Tools → Kaivo library → Connect with a code. De reader vraagt je in te loggen. Verwijder het bestand daarna van deze computer."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "Voor een e-reader met KOReader: kopieer kaivo-library.txt naar de thuismap en kies dan Tools → Kaivou library → Connect with a code. De reader vraagt je in te loggen. Verwijder het bestand daarna van deze computer."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp koppelen"
@@ -8623,17 +8623,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Versleuteld op dit apparaat en bewaard in de opslag van byPhil. Geen server instellen."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "Woorden vergeten? Alles in Kaivo Cloud verwijderen…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "Woorden vergeten? Alles in Kaivou Cloud verwijderen…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Alles in Kaivo Cloud verwijderen…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Alles in Kaivou Cloud verwijderen…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Alles in Kaivo Cloud verwijderen?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Alles in Kaivou Cloud verwijderen?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "Dit kan niet ongedaan worden gemaakt. Elke bibliotheek en back-up in je Kaivo Cloud wordt verwijderd. Je andere apparaten moeten opnieuw verbinden met nieuwe woorden, en wijzigingen die niet zijn verzonden gaan verloren. Artikelen op je apparaten blijven."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "Dit kan niet ongedaan worden gemaakt. Elke bibliotheek en back-up in je Kaivou Cloud wordt verwijderd. Je andere apparaten moeten opnieuw verbinden met nieuwe woorden, en wijzigingen die niet zijn verzonden gaan verloren. Artikelen op je apparaten blijven."
   },
   "f_delete_everything_6e57": {
     "message": "Alles verwijderen"
@@ -8680,8 +8680,8 @@
   "f_add_a_device_d713": {
     "message": "Apparaat toevoegen"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Scan de code met Kaivo op je telefoon. Hij bevat je serverlogin, toon hem dus alleen aan je eigen apparaten. Na een minuut verdwijnt hij."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Scan de code met Kaivou op je telefoon. Hij bevat je serverlogin, toon hem dus alleen aan je eigen apparaten. Na een minuut verdwijnt hij."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Je kunt dit paneel sluiten. De synchronisatie gaat door."
@@ -8765,8 +8765,8 @@
   "f_is_in_your_library_8170": {
     "message": "“{name}” staat in je bibliotheek."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo accepteert EPUB-boeken en PDF-bestanden."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou accepteert EPUB-boeken en PDF-bestanden."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Vraag over het boek loopt…"

@@ -239,7 +239,7 @@ struct CommandPalette: View {
     private var settingsPages: [Entry] {
         let pages: [(SettingsView.Page, String, String, String)] = [
             (.sync, String(localized: "Sync"), "arrow.triangle.2.circlepath", "library folder server write back"),
-            (.safari, String(localized: "Kaivo in Safari"), "safari", "extension"),
+            (.safari, String(localized: "Kaivou in Safari"), "safari", "extension"),
             (.look, String(localized: "Appearance"), "textformat.size", "font size text spacing theme dark"),
             (.model, String(localized: "Model for summaries"), "cpu", "ai on device server ollama"),
             (.storage, String(localized: "Storage"), "internaldrive", "space delete books podcasts"),

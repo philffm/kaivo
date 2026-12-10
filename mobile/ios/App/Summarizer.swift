@@ -38,7 +38,7 @@ enum SummaryError: LocalizedError {
         case .noServer: String(localized: "Set up a model server first.")
         case .unreachable(let why): String(localized: "The model server cannot be reached: \(why)")
         case .refused(let code): String(localized: "The model server answered with error \(code).")
-        case .signIn: String(localized: "The key or sign-in from Safari was not accepted. Open Kaivo in Safari once, then try again.")
+        case .signIn: String(localized: "The key or sign-in from Safari was not accepted. Open Kaivou in Safari once, then try again.")
         case .pass: String(localized: "Your sign-in or Support Pass was not accepted. Open Settings → Account.")
         case .empty: String(localized: "The model gave no usable summary.")
         }

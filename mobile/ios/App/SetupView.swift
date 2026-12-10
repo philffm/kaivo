@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Settings": the synced library first, then the model, then Kaivo in Safari. Shown as a sheet.
+/// "Settings": the synced library first, then the model, then Kaivou in Safari. Shown as a sheet.
 struct SettingsView: View {
     enum Page: Hashable { case sync, model, safari, storage, account, look }
 
@@ -10,7 +10,7 @@ struct SettingsView: View {
     @Environment(Account.self) private var account
     @State private var path: [Page]
     @State private var welcoming = false
-    /// What Kaivo keeps on this device, once counted.
+    /// What Kaivou keeps on this device, once counted.
     @State private var stored: Int64?
 
     /// `start`: a page to open right away, as if its row had been tapped.
@@ -49,7 +49,7 @@ struct SettingsView: View {
                  words: "library folder server write back", go: .page(.sync)),
             Item(id: "settings-feeds", title: String(localized: "Your feeds"), icon: "dot.radiowaves.up.forward", detail: nil, area: .sources,
                  words: "rss opml import export tags mute", go: .feeds),
-            Item(id: "settings-safari", title: String(localized: "Kaivo in Safari"), icon: "safari", detail: safariText, area: .sources,
+            Item(id: "settings-safari", title: String(localized: "Kaivou in Safari"), icon: "safari", detail: safariText, area: .sources,
                  words: "extension", go: .page(.safari)),
             Item(id: "settings-look", title: String(localized: "Appearance"), icon: "textformat.size", detail: nil, area: .reading,
                  words: "font size text spacing theme dark reader look", go: .page(.look)),
@@ -176,9 +176,9 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var linkViews: some View {
-        if let url = URL(string: "https://kaivo.byphil.eu/privacy.html") { Link("Privacy policy", destination: url) }
-        if let url = URL(string: "https://kaivo.byphil.eu/") {
-            Link(destination: url) { Text(verbatim: "kaivo.byphil.eu") }.accessibilityLabel("Kaivo website")
+        if let url = URL(string: "https://kaivou.byphil.eu/privacy.html") { Link("Privacy policy", destination: url) }
+        if let url = URL(string: "https://kaivou.byphil.eu/") {
+            Link(destination: url) { Text(verbatim: "kaivou.byphil.eu") }.accessibilityLabel("Kaivou website")
         }
     }
 
@@ -227,7 +227,7 @@ struct SafariSetupView: View {
                         .frame(width: 72, height: 72)
                         .clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
                         .accessibilityHidden(true)
-                    Text(verbatim: "Kaivo").font(.largeTitle.weight(.semibold)).fontDesign(.serif)
+                    Text(verbatim: "Kaivou").font(.largeTitle.weight(.semibold)).fontDesign(.serif)
                     Text("Go to the source. Take it with you.").foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -235,14 +235,14 @@ struct SafariSetupView: View {
             }
             if status.state == .on {
                 Section {
-                    Label("Kaivo is on in Safari", systemImage: "checkmark.circle.fill")
+                    Label("Kaivou is on in Safari", systemImage: "checkmark.circle.fill")
                 } footer: {
-                    Text("Open an article in Safari, tap the page menu in the address bar and choose Kaivo.")
+                    Text("Open an article in Safari, tap the page menu in the address bar and choose Kaivou.")
                 }
             } else {
-                Section("Switch on Kaivo in Safari") {
+                Section("Switch on Kaivou in Safari") {
                     Label("Open Settings → Apps → Safari → Extensions.", systemImage: "1.circle")
-                    Label("Turn on Kaivo.", systemImage: "2.circle")
+                    Label("Turn on Kaivou.", systemImage: "2.circle")
                     Label("Allow it on websites, then open an article and tap the page menu in the address bar.", systemImage: "3.circle")
                     if #available(iOS 26.2, *) {
                         Button("Open extension settings") { status.openSettings() }
@@ -255,7 +255,7 @@ struct SafariSetupView: View {
                 feature("books.vertical", "Library", "What you save stays on your device.")
             }
         }
-        .navigationTitle("Kaivo in Safari")
+        .navigationTitle("Kaivou in Safari")
         .navigationBarTitleDisplayMode(.inline)
     }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The first start, for someone who knows nothing of Kaivo yet: what it does, how to switch it on in Safari, and how a
+/// The first start, for someone who knows nothing of Kaivou yet: what it does, how to switch it on in Safari, and how a
 /// page gets in. Shown once, and again from "Settings".
 struct WelcomeView: View {
     static let seenKey = "welcomeSeen"
@@ -10,7 +10,7 @@ struct WelcomeView: View {
     static func isDue(empty: Bool, seen: Bool, arguments: [String] = ProcessInfo.processInfo.arguments) -> Bool {
         #if DEBUG
         if arguments.contains("-KaivoWelcome") { return true }
-        if arguments.contains(where: { $0.hasPrefix("-Kaivo") }) { return false }
+        if arguments.contains(where: { $0.hasPrefix("-Kaivou") }) { return false }
         #endif
         return empty && !seen
     }
@@ -112,19 +112,19 @@ struct WelcomeView: View {
 
     @ViewBuilder private var hello: some View {
         Image("Logo").resizable().frame(width: 84, height: 84).clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous)).accessibilityHidden(true)
-        title("Welcome to Kaivo", "Save what you want to read. Read it in peace, whenever you like.")
+        title("Welcome to Kaivou", "Save what you want to read. Read it in peace, whenever you like.")
         row("bookmark", "Save articles from Safari or any app.")
         row("text.alignleft", "Get a short version and ask questions, with the AI model you choose.")
         row("highlighter", "Mark what matters and find it again.")
     }
 
     @ViewBuilder private var safari: some View {
-        title("Switch on Kaivo in Safari", "Kaivo adds a button to Safari. You switch it on once.")
+        title("Switch on Kaivou in Safari", "Kaivou adds a button to Safari. You switch it on once.")
         if status.state == .on {
-            row("checkmark.circle.fill", "Kaivo is on in Safari")
+            row("checkmark.circle.fill", "Kaivou is on in Safari")
         } else {
             row("1.circle", "Open Settings → Apps → Safari → Extensions.")
-            row("2.circle", "Turn on Kaivo.")
+            row("2.circle", "Turn on Kaivou.")
             row("3.circle", "Under “Permissions”, allow it on all websites.")
             if #available(iOS 26.2, *) {
                 Button("Open extension settings") { status.openSettings() }.buttonStyle(.bordered).controlSize(.large)
@@ -135,9 +135,9 @@ struct WelcomeView: View {
     @ViewBuilder private var save: some View {
         title("Save your first page", "Two ways, both work.")
         Text("In Safari").font(.headline).accessibilityAddTraits(.isHeader)
-        row("safari", "Open an article, tap the page menu in the address bar and choose Kaivo.")
+        row("safari", "Open an article, tap the page menu in the address bar and choose Kaivou.")
         Text("From any app").font(.headline).accessibilityAddTraits(.isHeader)
-        row("square.and.arrow.up", "Tap Share and choose Kaivo. The text is fetched when you open Kaivo.")
+        row("square.and.arrow.up", "Tap Share and choose Kaivou. The text is fetched when you open Kaivou.")
     }
 
     @ViewBuilder private var done: some View {

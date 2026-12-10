@@ -1,5 +1,5 @@
 {
-  "$description": "Viola: violet ramp, an alternative theme to Kaivo (same structure, only the colour changes). Taken from the AISH-042 theme bench; the 325/330/375/450 steps are interpolated. AA-checked by the gate.",
+  "$description": "Viola: violet ramp, an alternative theme to Kaivou (same structure, only the colour changes). Taken from the AISH-042 theme bench; the 325/330/375/450 steps are interpolated. AA-checked by the gate.",
   "brand": {
     "accent": {
       "50": {

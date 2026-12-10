@@ -76,7 +76,7 @@ fun AccountCard(model: AppModel) {
             Text("Signed in as ${model.accountEmail}", style = MaterialTheme.typography.titleMedium)
             Text(plan ?: "Checking your plan…", style = MaterialTheme.typography.bodyMedium)
             // signed in before sessions were kept
-            if (!remember(model.accountEmail) { CloudSession(context).signedIn }) Text("To use Kaivo Cloud, sign out and sign in again.", style = MaterialTheme.typography.bodySmall)
+            if (!remember(model.accountEmail) { CloudSession(context).signedIn }) Text("To use Kaivou Cloud, sign out and sign in again.", style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { model.signOut() }) { Text("Sign out") }
             TextButton(onClick = { uriHandler.openUri("https://byphil.eu/#account") }) { Text("Manage account: export or delete your data") }
         } else if (otpId == null) {

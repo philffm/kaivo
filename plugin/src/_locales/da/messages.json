@@ -8293,17 +8293,17 @@
   "f_look_0bb6": {
     "message": "Stil"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "Til en e-bogslæser med KOReader: kopiér kaivo-library.txt til dens hjemmemappe, og vælg derefter Tools → Kaivo library → Connect with a code. Filen indeholder dit login: slet den fra denne computer bagefter."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "Til en e-bogslæser med KOReader: kopiér kaivo-library.txt til dens hjemmemappe, og vælg derefter Tools → Kaivou library → Connect with a code. Filen indeholder dit login: slet den fra denne computer bagefter."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Scan koden med kameraet på din iPhone: Kaivo åbner der. Log ind med den samme konto. Vis kun koden til dine egne enheder. Den skjuler sig efter et minut."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Scan koden med kameraet på din iPhone: Kaivou åbner der. Log ind med den samme konto. Vis kun koden til dine egne enheder. Den skjuler sig efter et minut."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "Ordene til dette bibliotek gemmes ikke i denne browser. Skriv dem på den anden enhed."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "Til en e-bogslæser med KOReader: kopiér kaivo-library.txt til dens hjemmemappe, og vælg derefter Tools → Kaivo library → Connect with a code. Læseren beder dig om at logge ind. Slet filen fra denne computer bagefter."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "Til en e-bogslæser med KOReader: kopiér kaivo-library.txt til dens hjemmemappe, og vælg derefter Tools → Kaivou library → Connect with a code. Læseren beder dig om at logge ind. Slet filen fra denne computer bagefter."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Par kaivo-mcp"
@@ -8623,17 +8623,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Krypteres på denne enhed og gemmes i byPhils lager. Ingen server at opsætte."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "Glemt ordene? Slet alt i Kaivo Cloud…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "Glemt ordene? Slet alt i Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Slet alt i Kaivo Cloud…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Slet alt i Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Slet alt i Kaivo Cloud?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Slet alt i Kaivou Cloud?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "Det kan ikke fortrydes. Alle biblioteker og sikkerhedskopier i din Kaivo Cloud slettes. Dine andre enheder skal forbinde igen med nye ord, og ændringer, de ikke har sendt, går tabt. Artiklerne på dine enheder bliver."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "Det kan ikke fortrydes. Alle biblioteker og sikkerhedskopier i din Kaivou Cloud slettes. Dine andre enheder skal forbinde igen med nye ord, og ændringer, de ikke har sendt, går tabt. Artiklerne på dine enheder bliver."
   },
   "f_delete_everything_6e57": {
     "message": "Slet alt"
@@ -8680,8 +8680,8 @@
   "f_add_a_device_d713": {
     "message": "Tilføj en enhed"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Skan koden med Kaivo på din telefon. Den indeholder dit serverlogin, så vis den kun til dine egne enheder. Den skjuler sig efter et minut."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Skan koden med Kaivou på din telefon. Den indeholder dit serverlogin, så vis den kun til dine egne enheder. Den skjuler sig efter et minut."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Du kan lukke dette panel. Synkroniseringen fortsætter."
@@ -8765,8 +8765,8 @@
   "f_is_in_your_library_8170": {
     "message": "“{name}” er i dit bibliotek."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo tager imod EPUB-bøger og PDF-filer."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou tager imod EPUB-bøger og PDF-filer."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Spørger om bogen…"

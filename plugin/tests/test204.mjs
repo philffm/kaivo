@@ -62,7 +62,7 @@ doc.createElement = (tag, ...r) => { const e = origCreate(tag, ...r); if (String
 click(byText('button', 'Save code as file (KOReader)'));
 doc.createElement = origCreate; Object.assign(globalThis.URL, { createObjectURL: realURL.c, revokeObjectURL: realURL.r });
 assert.equal(fileName, 'kaivo-library.txt'); assert.match(await blob.text(), /^aish-library:\/\/v1\?k=webdav&.*&w=/, 'the code with the words');
-assert.match(text(), /home folder, then Tools → Kaivo library → Connect with a code/);
+assert.match(text(), /home folder, then Tools → Kaivou library → Connect with a code/);
 click(byText('button', 'Not now')); await until(() => root().querySelector('.settings-row'));
 assert.equal(store[SK.syncPlaces].length, 1); assert.equal(store[SK.syncPlaces][0].mode, 'encrypted');
 assert.ok(!JSON.stringify(store[SK.syncPlaces]).includes(words), 'the passphrase does not sit with the place');
@@ -76,7 +76,7 @@ click(byText('button', 'Connect')); await until(() => /A library is already here
 assert.ok($('syncPassphrase') && !$('syncName') && !$('syncRoot') && !$('syncWords') && !byText('button', 'Test connection'), 'the words, and nothing that is settled');
 assert.ok(!/press Connect again/.test(text()));
 assert.match(text(), /Where are the words\?/i); assert.match(text(), /Backup & sync → your place → Show passphrase/);
-assert.ok(!byText('button', 'Delete everything in Kaivo Cloud'), 'a server of one’s own is not emptied from here');
+assert.ok(!byText('button', 'Delete everything in Kaivou Cloud'), 'a server of one’s own is not emptied from here');
 // another folder instead: back to the form, nothing saved
 click(byText('button', 'Use another folder')); await until(() => $('syncRoot') && $('syncWords'));
 assert.equal(store[SK.syncPlaces].length, 1);
@@ -107,7 +107,7 @@ click(byText('button', 'Backup & sync')); await until(() => byText('button', 'Ad
 click(byText('button', 'Add a device')); await until(() => /Add a device/.test(text()) && byText('button', 'Show code for the phone'));
 assert.ok(!/is set up/.test(text()) && !byText('button', 'Not now') && !root().querySelector('.phone-inbox-qr'));
 assert.equal(root().querySelectorAll('[role="radiogroup"] .mcp-chip').length, 2, 'two libraries: which one');
-assert.match(text(), /Scan the code with Kaivo on your phone/);
+assert.match(text(), /Scan the code with Kaivou on your phone/);
 click(byText('button', 'Show passphrase')); await until(() => root().querySelector('.sync-recovery'));
 assert.equal(root().querySelector('.sync-recovery').textContent, words);
 click(byText('button', 'Show code for the phone')); await until(() => root().querySelector('.phone-inbox-qr'));

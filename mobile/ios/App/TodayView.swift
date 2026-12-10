@@ -71,7 +71,7 @@ struct TodayView: View {
         if status.state != .on && !LaunchOptions.screenshots && !LaunchOptions.touches {
             Section {
                 Button { settings = .safari } label: {
-                    Label("Switch on Kaivo in Safari", systemImage: "puzzlepiece.extension")
+                    Label("Switch on Kaivou in Safari", systemImage: "puzzlepiece.extension")
                 }
             }
         }

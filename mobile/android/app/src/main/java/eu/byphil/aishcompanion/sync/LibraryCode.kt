@@ -4,7 +4,7 @@ import java.net.URLDecoder
 
 /**
  * What the browser's QR code carries for joining a library: aish-library://v1?k=webdav&u=<address>&n=<user>&p=<password>&r=<folder>[&w=<words>]
- * (S3: k=s3 with g=<region> and b=<bucket>; u = endpoint, n = access key id, p = secret key; Kaivo Cloud: k=cloud with r and w only). The Kotlin side of syncPhoneCode.js in the extension, checked
+ * (S3: k=s3 with g=<region> and b=<bucket>; u = endpoint, n = access key id, p = secret key; Kaivou Cloud: k=cloud with r and w only). The Kotlin side of syncPhoneCode.js in the extension, checked
  * against a shared vector. The code holds secrets: it is read once and never stored as it is.
  */
 object LibraryCode {
@@ -20,7 +20,7 @@ object LibraryCode {
             if (i > 0) q[part.substring(0, i)] = runCatching { URLDecoder.decode(part.substring(i + 1).replace("+", "%2B"), "UTF-8") }.getOrNull() ?: return null
         }
         val kind = q["k"]
-        // Kaivo Cloud: the code names the folder and may carry the words; the login is the account signed in on this phone
+        // Kaivou Cloud: the code names the folder and may carry the words; the login is the account signed in on this phone
         if (kind == "cloud") return Parsed(LibrarySync.Config(kind, root = q["r"].orEmpty().ifEmpty { LibrarySync.ROOT }), q["w"]?.takeIf { it.isNotBlank() })
         if (kind != "webdav" && kind != "s3") return null
         val url = q["u"].orEmpty(); if (!url.startsWith("https://")) return null   // the app talks to servers over HTTPS only

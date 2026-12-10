@@ -17,7 +17,7 @@ export function createPlaceFolderStore(folder, root) {
     };
     return {
         async ping() {
-            if (!(await get('meta.json'))) throw new TargetError({ kind: 'permanent', message: 'There is no Kaivo library in that folder yet.' });
+            if (!(await get('meta.json'))) throw new TargetError({ kind: 'permanent', message: 'There is no Kaivou library in that folder yet.' });
             return true;
         },
         get,

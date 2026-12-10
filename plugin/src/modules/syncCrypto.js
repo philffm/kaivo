@@ -62,7 +62,7 @@ export async function decryptJson(keys, bytes) {
 }
 
 /** A file as it is (a book): version 1 | nonce | AES-GCM of the bytes, not gzipped (an EPUB is a zip already). The first byte
- *  is the one Kaivo Cloud asks of every encrypted file; which kind it is, the path says. */
+ *  is the one Kaivou Cloud asks of every encrypted file; which kind it is, the path says. */
 export async function encryptBytes(keys, bytes, nonce = randomBytes(12)) {
     const ct = new Uint8Array(await subtle().encrypt({ name: 'AES-GCM', iv: nonce }, keys.enc, bytes));
     const out = new Uint8Array(13 + ct.length);

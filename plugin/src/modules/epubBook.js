@@ -1,4 +1,4 @@
-// modules/epubBook.js — what Kaivo needs to know about an EPUB before it takes it into the library (plugin/formats/book-v1.md):
+// modules/epubBook.js — what Kaivou needs to know about an EPUB before it takes it into the library (plugin/formats/book-v1.md):
 // title, authors, language, cover, whether it is locked (DRM), and the fingerprint KOReader gives the same file, so highlights
 // made on a reader find their book. Reads only the parts it needs from the Blob; nothing is kept and nothing leaves.
 

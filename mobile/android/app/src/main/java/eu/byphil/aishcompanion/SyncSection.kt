@@ -107,7 +107,7 @@ fun syncLibrarySoon(context: Context) {
     WorkManager.getInstance(context.applicationContext).enqueueUniqueWork("aish-library-sync-soon", androidx.work.ExistingWorkPolicy.REPLACE, req)
 }
 
-/** Joins the encrypted library the browser made, in Kaivo Cloud, a Nextcloud/WebDAV folder or an S3 bucket, and shows how its sync stands. */
+/** Joins the encrypted library the browser made, in Kaivou Cloud, a Nextcloud/WebDAV folder or an S3 bucket, and shows how its sync stands. */
 @Composable
 fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -157,18 +157,18 @@ fun LibrarySyncCard(model: AppModel, onScan: ((String?) -> Unit) -> Unit = {}) {
     }
 
     if (!connected) {
-        SyncHeader("Your library from the computer", "Articles, highlights and notes from your encrypted place: Kaivo Cloud, Nextcloud, WebDAV or S3.")
+        SyncHeader("Your library from the computer", "Articles, highlights and notes from your encrypted place: Kaivou Cloud, Nextcloud, WebDAV or S3.")
         Button(onClick = { onScan { readCode(it) } }, Modifier.fillMaxWidth().height(54.dp), enabled = !busy) { Text(if (busy) "Connecting…" else "Scan code", style = MaterialTheme.typography.titleMedium) }
         Text("On your computer: Settings → Backup & sync → your place → Show code for the phone. Or fill in the details below.", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         SettingsGroup {
             @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = kind == "cloud", onClick = { kind = "cloud"; root = LibrarySync.ROOT }, label = { Text("Kaivo Cloud") }, shape = PillShape)
+                FilterChip(selected = kind == "cloud", onClick = { kind = "cloud"; root = LibrarySync.ROOT }, label = { Text("Kaivou Cloud") }, shape = PillShape)
                 FilterChip(selected = kind == "webdav", onClick = { kind = "webdav" }, label = { Text("Nextcloud / WebDAV") }, shape = PillShape)
                 FilterChip(selected = kind == "s3", onClick = { kind = "s3" }, label = { Text("S3") }, shape = PillShape)
             }
             if (kind == "cloud") {
-                Text(if (session.signedIn) "The library you keep in Kaivo Cloud. It needs the Support Pass." else "Sign in under Settings → Account with the account you use on your computer, then come back here.",
+                Text(if (session.signedIn) "The library you keep in Kaivou Cloud. It needs the Support Pass." else "Sign in under Settings → Account with the account you use on your computer, then come back here.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else if (kind == "webdav") {
                 OutlinedTextField(url, { url = it }, Modifier.fillMaxWidth().keepVisible(), label = { Text("WebDAV address") }, placeholder = { Text("https://cloud.example.com/remote.php/dav/files/you/") }, singleLine = true)

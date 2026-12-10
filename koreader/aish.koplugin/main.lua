@@ -1,20 +1,20 @@
 --[[--
-Kaivo library for KOReader.
+Kaivou library for KOReader.
 
-Connects to the encrypted sync place of the Kaivo browser extension (a folder on your Nextcloud/WebDAV server, or Kaivo
+Connects to the encrypted sync place of the Kaivou browser extension (a folder on your Nextcloud/WebDAV server, or Kaivou
 Cloud), decrypts it
-on the reader and keeps a folder of HTML files: per article the AI summary, the full text and your notes. Kaivo collections
-become KOReader collections ("Kaivo: <name>").
+on the reader and keeps a folder of HTML files: per article the AI summary, the full text and your notes. Kaivou collections
+become KOReader collections ("Kaivou: <name>").
 
-Highlights are KOReader's own: Kaivo highlights appear as KOReader highlights when an article is opened (AI ones underlined,
-comments as notes), and highlights and notes made on the reader go back to Kaivo, like deleting one and opening an article
-(it counts as read). Changes made on the reader are sent at the next sync, and when a Kaivo article is closed while online.
+Highlights are KOReader's own: Kaivou highlights appear as KOReader highlights when an article is opened (AI ones underlined,
+comments as notes), and highlights and notes made on the reader go back to Kaivou, like deleting one and opening an article
+(it counts as read). Changes made on the reader are sent at the next sync, and when a Kaivou article is closed while online.
 
-Kaivo Cloud: the reader signs in to the account with a code sent by e-mail and keeps that session as its login
+Kaivou Cloud: the reader signs in to the account with a code sent by e-mail and keeps that session as its login
 (aishlib/cloud.lua), sealed by the PIN like any other.
 
 Security: "Connect with Nextcloud" logs the reader in with its own token (Login Flow v2: a QR code opened on the phone).
-"Wipe device" in Nextcloud then removes the Kaivo library from the reader the next time it is online; the token can be
+"Wipe device" in Nextcloud then removes the Kaivou library from the reader the next time it is online; the token can be
 revoked there at once. An optional PIN seals the login and the library key in KOReader's settings (aishlib/vault.lua).
 
 The passphrase is not kept: the key made from it is (like the extension's background worker does), so later syncs do not
@@ -44,9 +44,9 @@ local util = require("util")
 local _ = require("gettext")
 local T = ffiUtil.template
 
-local COLL_PREFIX = "Kaivo: "    -- your Kaivo collections
-local TAB_PREFIX = "Kaivo · "     -- the Kaivo tabs: Inbox, Read, Archive
-local TAG_PREFIX = "Kaivo #"      -- the most used tags
+local COLL_PREFIX = "Kaivou: "    -- your Kaivou collections
+local TAB_PREFIX = "Kaivou · "     -- the Kaivou tabs: Inbox, Read, Archive
+local TAG_PREFIX = "Kaivou #"      -- the most used tags
 -- the names before the rename (AISH): still ours, so a sync removes them and the new names take their place
 local LEGACY_PREFIXES = { "AISH: ", "AISH · ", "AISH #" }
 local function isOurName(name)
@@ -117,11 +117,11 @@ function AISH:init()
 end
 
 function AISH:onDispatcherRegisterActions()
-    Dispatcher:registerAction("aish_sync", { category = "none", event = "AishSync", title = _("Kaivo: sync library"), general = true })
-    Dispatcher:registerAction("aish_newest", { category = "none", event = "AishOpenNewest", title = _("Kaivo: open newest unread"), general = true })
-    Dispatcher:registerAction("aish_home", { category = "none", event = "AishShowHome", title = _("Kaivo: home"), general = true })
-    Dispatcher:registerAction("aish_desk", { category = "none", event = "AishShowDesk", title = _("Kaivo: writing desk"), general = true })
-    Dispatcher:registerAction("aish_inbox", { category = "none", event = "AishShowInbox", title = _("Kaivo: show Inbox"), general = true })
+    Dispatcher:registerAction("aish_sync", { category = "none", event = "AishSync", title = _("Kaivou: sync library"), general = true })
+    Dispatcher:registerAction("aish_newest", { category = "none", event = "AishOpenNewest", title = _("Kaivou: open newest unread"), general = true })
+    Dispatcher:registerAction("aish_home", { category = "none", event = "AishShowHome", title = _("Kaivou: home"), general = true })
+    Dispatcher:registerAction("aish_desk", { category = "none", event = "AishShowDesk", title = _("Kaivou: writing desk"), general = true })
+    Dispatcher:registerAction("aish_inbox", { category = "none", event = "AishShowInbox", title = _("Kaivou: show Inbox"), general = true })
 end
 
 -- ── messages ──────────────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ end
 --- A message that has to be read (every error, a sync with problems): a window that scrolls and has a Close button.
 --- A popup shows no way to close it, and one taller than the screen cannot be scrolled or may leave no place to tap.
 local function report(text)
-    UIManager:show(TextViewer:new{ title = _("Kaivo library"), text = text })
+    UIManager:show(TextViewer:new{ title = _("Kaivou library"), text = text })
 end
 
 -- ── settings ────────────────────────────────────────────────────────────────
@@ -220,7 +220,7 @@ end
 function AISH:addToMainMenu(menu_items)
     local entries
     menu_items.aish_library = {
-        text = _("Kaivo library"),
+        text = _("Kaivou library"),
         sorting_hint = "tools",
         sub_item_table_func = function() return self:menuEntries(entries) end,
     }
@@ -241,19 +241,19 @@ function AISH:addToMainMenu(menu_items)
                 callback = function() self:onAishShowInbox() end,
             },
             {
-                text = _("Go to Kaivo folder"),
+                text = _("Go to Kaivou folder"),
                 enabled_func = function() return lfs.attributes(self:outDir(), "mode") == "directory" end,
                 callback = function() self:goToFolder() end,
             },
             {
-                text = _("Kaivo home"),
+                text = _("Kaivou home"),
                 help_text = _("What to go on reading, one of your highlights and your week, with tabs to your Inbox, the writing desk and your highlights."),
                 enabled_func = function() return self:isConnected() end,
                 callback = function() self:onAishShowHome() end,
             },
             {
                 text = _("Daily goals"),
-                help_text = _("Choose what counts each day (reading time, highlights, words written) and how much: the ring on the Kaivo home screen, and the days in a row on which it was closed."),
+                help_text = _("Choose what counts each day (reading time, highlights, words written) and how much: the ring on the Kaivou home screen, and the days in a row on which it was closed."),
                 sub_item_table_func = function() return self:goalEntries() end,
             },
             {
@@ -262,15 +262,15 @@ function AISH:addToMainMenu(menu_items)
                 callback = function() self:onAishShowDesk() end,
             },
             {
-                text = _("Kaivo home at start"),
-                help_text = _("Opens the Kaivo home screen when KOReader starts. “Close” on it leads to KOReader as usual."),
+                text = _("Kaivou home at start"),
+                help_text = _("Opens the Kaivou home screen when KOReader starts. “Close” on it leads to KOReader as usual."),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("desk_at_start") end,
                 callback = function() self.settings:saveSetting("desk_at_start", not self.settings:isTrue("desk_at_start")); self:save() end,
             },
             {
                 text = _("Drafts"),
-                help_text = _("Your Kaivo notes tagged #draft. Each is also a Markdown file in the folder Write inside the Kaivo folder; what you write goes to Kaivo at the next sync."),
+                help_text = _("Your Kaivou notes tagged #draft. Each is also a Markdown file in the folder Write inside the Kaivou folder; what you write goes to Kaivou at the next sync."),
                 enabled_func = function() return self:isConnected() end,
                 sub_item_table_func = function() return self:draftEntries() end,
             },
@@ -289,10 +289,10 @@ function AISH:addToMainMenu(menu_items)
             {
                 text_func = function()
                     local c = self:conn()
-                    if c and c.kind == "cloud" then return T(_("Kaivo Cloud: %1"), c.username or "?") end
-                    return _("Connect with Kaivo Cloud")
+                    if c and c.kind == "cloud" then return T(_("Kaivou Cloud: %1"), c.username or "?") end
+                    return _("Connect with Kaivou Cloud")
                 end,
-                help_text = _([[For accounts with the Support Pass: the library lies encrypted in Kaivo Cloud, no server of your own needed. Switch it on in the Kaivo extension first (Settings → Sync & backup → Add a place → Kaivo Cloud).
+                help_text = _([[For accounts with the Support Pass: the library lies encrypted in Kaivou Cloud, no server of your own needed. Switch it on in the Kaivou extension first (Settings → Sync & backup → Add a place → Kaivou Cloud).
 
 The reader signs in with a code sent to your e-mail address, then asks for the six words of the library.]]),
                 keep_menu_open = true,
@@ -302,15 +302,15 @@ The reader signs in with a code sent to your e-mail address, then asks for the s
                 text = _("Connect with Nextcloud (QR code)"),
                 help_text = _([[The reader gets its own Nextcloud login: scan the code with your phone, log in there and allow access. Nothing to type on the reader.
 
-If the reader is lost: Nextcloud → Settings → Security → Devices & sessions → "Kaivo KOReader" → Wipe device. The login stops working at once, and the next time the reader is online the plugin deletes the Kaivo library, its login and key from it.
+If the reader is lost: Nextcloud → Settings → Security → Devices & sessions → "Kaivou KOReader" → Wipe device. The login stops working at once, and the next time the reader is online the plugin deletes the Kaivou library, its login and key from it.
 
-Tip: give the reader a Nextcloud user of its own that only has the Kaivo folder shared with it.]]),
+Tip: give the reader a Nextcloud user of its own that only has the Kaivou folder shared with it.]]),
                 keep_menu_open = true,
                 callback = function(touchmenu) self:connectWithNextcloud(touchmenu) end,
             },
             {
                 text = _("Connect with a code"),
-                help_text = T(_([[In the Kaivo extension: Settings → Sync & backup → your encrypted place → "Show code for the phone" → "Save code as file (KOReader)".
+                help_text = T(_([[In the Kaivou extension: Settings → Sync & backup → your encrypted place → "Show code for the phone" → "Save code as file (KOReader)".
 
 Copy the file %1 into KOReader's home folder (over USB), or paste the code (aish-library://…) here. The file is deleted after it was read: it holds your login.]]), CODE_FILE),
                 keep_menu_open = true,
@@ -350,7 +350,7 @@ It keeps a lost reader's settings from giving away your login. A short PIN can s
                 sub_item_table = {
                     {
                         text = _("EPUB: book information and cover"),
-                        help_text = _([[Each article is a small book: the source as author, the date saved, the tags, the summary as description, the Kaivo collection as series, a cover with the title, and a table of contents. KOReader shows it in its lists, the cover view and Book information.
+                        help_text = _([[Each article is a small book: the source as author, the date saved, the tags, the summary as description, the Kaivou collection as series, a cover with the title, and a table of contents. KOReader shows it in its lists, the cover view and Book information.
 
 Writing takes longer, mostly for the covers: the first time, a library of a few hundred articles can take minutes. After that only new or changed articles are written.]]),
                         checked_func = function() return (self.settings:readSetting("format") or "epub") == "epub" end,
@@ -373,7 +373,7 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                     if n and self.settings:isTrue("include_favorites") then text = text .. " + " .. _("favourites") end
                     return text
                 end,
-                help_text = _("Only the newest articles (by the date saved in Kaivo) are put on the reader. Older ones are removed from it after their highlights and notes went out; they stay in Kaivo and come back when you raise the limit. The download still covers the whole library (it is encrypted: the reader cannot tell beforehand which files are the newest)."),
+                help_text = _("Only the newest articles (by the date saved in Kaivou) are put on the reader. Older ones are removed from it after their highlights and notes went out; they stay in Kaivou and come back when you raise the limit. The download still covers the whole library (it is encrypted: the reader cannot tell beforehand which files are the newest)."),
                 sub_item_table_func = function()
                     local items = {}
                     for __, n in ipairs({ 20, 50, 100, 250, 0 }) do
@@ -393,7 +393,7 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                     }
                     items[#items + 1] = {
                         text = _("Include archive"),
-                        help_text = _("Off: articles archived in Kaivo are not put on the reader (and are removed from it)."),
+                        help_text = _("Off: articles archived in Kaivou are not put on the reader (and are removed from it)."),
                         checked_func = function() return self.settings:nilOrTrue("include_archive") end,
                         callback = function() self.settings:flipNilOrTrue("include_archive"); self:setLimit() end,
                     }
@@ -416,8 +416,8 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
                 callback = function() self.settings:flipNilOrTrue("auto_sync"); self:save() end,
             },
             {
-                text = _("Finished articles go to the Kaivo archive"),
-                help_text = _("When you mark a Kaivo article as finished in KOReader (or reach its end with that setting), it is archived in Kaivo."),
+                text = _("Finished articles go to the Kaivou archive"),
+                help_text = _("When you mark a Kaivou article as finished in KOReader (or reach its end with that setting), it is archived in Kaivou."),
                 checked_func = function() return self.settings:nilOrTrue("finished_archive") end,
                 callback = function() self.settings:flipNilOrTrue("finished_archive"); self:save() end,
             },
@@ -428,9 +428,9 @@ Writing takes longer, mostly for the covers: the first time, a library of a few 
             },
             {
                 text = _("Highlights from other books"),
-                help_text = _([[Sends the highlights and notes of the other books in KOReader's history to your Kaivo library, at each sync. They show there with the book's title.
+                help_text = _([[Sends the highlights and notes of the other books in KOReader's history to your Kaivou library, at each sync. They show there with the book's title.
 
-The book files are never changed. A comment you write or change in Kaivo becomes the note of that highlight here (if both changed, this reader's wins). A highlight you remove on the reader is removed in Kaivo; one you delete in Kaivo stays in the book.]]),
+The book files are never changed. A comment you write or change in Kaivou becomes the note of that highlight here (if both changed, this reader's wins). A highlight you remove on the reader is removed in Kaivou; one you delete in Kaivou stays in the book.]]),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("book_highlights") end,
                 keep_menu_open = true,
@@ -438,13 +438,13 @@ The book files are never changed. A comment you write or change in Kaivo becomes
             },
             {
                 text = _("Send changes when closing an article"),
-                help_text = _("Highlights, notes and read marks made on the reader go to Kaivo as soon as you close the article, when Wi-Fi is on. Otherwise they go at the next sync."),
+                help_text = _("Highlights, notes and read marks made on the reader go to Kaivou as soon as you close the article, when Wi-Fi is on. Otherwise they go at the next sync."),
                 checked_func = function() return self.settings:nilOrTrue("send_on_close") end,
                 callback = function() self.settings:flipNilOrTrue("send_on_close"); self:save() end,
             },
             {
                 text = _("Download everything again"),
-                help_text = _("Removes the Kaivo articles from this reader and downloads the whole library again, with the newest layout. Highlights and notes made on the reader are sent to Kaivo first and come back; reading positions start over."),
+                help_text = _("Removes the Kaivou articles from this reader and downloads the whole library again, with the newest layout. Highlights and notes made on the reader are sent to Kaivou first and come back; reading positions start over."),
                 enabled_func = function() return self:isConnected() end,
                 keep_menu_open = true,
                 callback = function() self:downloadAgain() end,
@@ -469,10 +469,10 @@ end
 function AISH:applyCode(text, touchmenu)
     local Code = require("aishlib.code")
     local c = Code.parse(text)
-    if not c then notify(_("This is not a Kaivo library code. It starts with aish-library://")); return end
+    if not c then notify(_("This is not a Kaivou library code. It starts with aish-library://")); return end
     if c.kind == "cloud" then
         local now = self:conn()
-        -- signed in to Kaivo Cloud already: the code brings the folder and the words
+        -- signed in to Kaivou Cloud already: the code brings the folder and the words
         if now and now.kind == "cloud" and self:isLocked() then return self:askPin(function() self:applyCode(text, touchmenu) end) end
         if now and now.kind == "cloud" and self:secret("password") then
             if now.root ~= c.root then self:saveConnection({ kind = "cloud", url = now.url, username = now.username, root = c.root }, { password = self:secret("password") }) end
@@ -481,7 +481,7 @@ function AISH:applyCode(text, touchmenu)
         end
         return self:connectWithCloud(touchmenu, { root = c.root, words = c.words })
     end
-    if c.kind ~= "webdav" then notify(_("This reader can only use Kaivo Cloud or a Nextcloud/WebDAV place for now, not S3.")); return end
+    if c.kind ~= "webdav" then notify(_("This reader can only use Kaivou Cloud or a Nextcloud/WebDAV place for now, not S3.")); return end
     self:saveConnection({ url = c.url, username = c.username, root = c.root }, { password = c.password })
     if touchmenu then touchmenu:updateItems() end
     self:syncNow(c.words)
@@ -521,13 +521,13 @@ function AISH:connectWithCode(touchmenu)
     local path, text = self:findCodeFile()
     if path then
         os.remove(path)
-        logger.info("Kaivo: read the connection code from", path, "and removed the file")
+        logger.info("Kaivou: read the connection code from", path, "and removed the file")
         self:applyCode(text:match("aish%-library://%S+"), touchmenu)
         return
     end
     local dialog
     dialog = InputDialog:new{
-        title = _("Kaivo library code"),
+        title = _("Kaivou library code"),
         description = T(_("Paste the code from the extension, or put it in a file named %1 in your home folder."), CODE_FILE),
         input_hint = "aish-library://v1?…",
         buttons = { {
@@ -543,7 +543,7 @@ function AISH:connectWithCode(touchmenu)
     dialog:onShowKeyboard()
 end
 
---- The connection the Nextcloud and WebDAV forms start from: never the Kaivo Cloud one, whose password is the session.
+--- The connection the Nextcloud and WebDAV forms start from: never the Kaivou Cloud one, whose password is the session.
 function AISH:davConn()
     local c = self:conn()
     if c and c.kind == "cloud" then return nil end
@@ -554,12 +554,12 @@ function AISH:connectManually(touchmenu)
     local c = self:davConn() or {}
     local dialog
     dialog = MultiInputDialog:new{
-        title = _("Kaivo library on Nextcloud/WebDAV"),
+        title = _("Kaivou library on Nextcloud/WebDAV"),
         fields = {
             { text = c.url or "", hint = _("WebDAV address, e.g. https://cloud.example.com/remote.php/dav/files/you/") },
             { text = c.username or "", hint = _("User") },
             { text = self:davConn() and self:secret("password") or "", text_type = "password", hint = _("App password") },
-            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivou place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -585,9 +585,9 @@ end
 --- Files and notes brought together; a draft that is open in the editor waits.
 function AISH:reconcileDrafts(drafts, pulled)
     local ok, res = pcall(function() return drafts.reconcile({ pulled = pulled, open = shared.editing_draft }) end)
-    if not ok then logger.err("Kaivo: drafts failed", res); return nil end
-    for __, f in ipairs(res.tooLong) do logger.warn("Kaivo: draft too long, not sent", f) end
-    for __, f in ipairs(res.conflicts) do logger.warn("Kaivo: draft changed in two places, copy", f) end
+    if not ok then logger.err("Kaivou: drafts failed", res); return nil end
+    for __, f in ipairs(res.tooLong) do logger.warn("Kaivou: draft too long, not sent", f) end
+    for __, f in ipairs(res.conflicts) do logger.warn("Kaivou: draft changed in two places, copy", f) end
     return res
 end
 
@@ -755,7 +755,7 @@ function AISH:readingByDay(from)
         if not ok2 then error(rows) end
         return rows
     end)
-    if not ok then logger.warn("Kaivo: statistics not read", res) end
+    if not ok then logger.warn("Kaivou: statistics not read", res) end
     return ok and res or nil
 end
 
@@ -878,8 +878,8 @@ function AISH:homeSync()
 end
 
 function AISH:onAishShowHome(tab)
-    if not self:isConnected() then notify(_("Connect the Kaivo library first."), 3); return true end
-    if self:isLocked() then notify(_("Unlock the Kaivo library first (Kaivo menu)."), 3); return true end
+    if not self:isConnected() then notify(_("Connect the Kaivou library first."), 3); return true end
+    if self:isLocked() then notify(_("Unlock the Kaivou library first (Kaivou menu)."), 3); return true end
     local ok, err = pcall(function()
         local o = self:homeModel(type(tab) == "string" and tab or nil)
         local function back(pane) return function() self:onAishShowHome(pane) end end
@@ -902,7 +902,7 @@ function AISH:onAishShowHome(tab)
         shared.home = require("aishlib.hubview").show(o)
         self:homeSync()
     end)
-    if not ok then logger.err("Kaivo: home screen failed", err); notify(_("The home screen could not be opened."), 3) end
+    if not ok then logger.err("Kaivou: home screen failed", err); notify(_("The home screen could not be opened."), 3) end
     return true
 end
 
@@ -930,8 +930,8 @@ function AISH:deskModel()
 end
 
 function AISH:onAishShowDesk(closed)
-    if not self:isConnected() then notify(_("Connect the Kaivo library first."), 3); return true end
-    if self:isLocked() then notify(_("Unlock the Kaivo library first (Kaivo menu)."), 3); return true end
+    if not self:isConnected() then notify(_("Connect the Kaivou library first."), 3); return true end
+    if self:isLocked() then notify(_("Unlock the Kaivou library first (Kaivou menu)."), 3); return true end
     local ok, err = pcall(function()
         local o = self:deskModel()
         local back = function() self:onAishShowDesk(closed) end
@@ -943,7 +943,7 @@ function AISH:onAishShowDesk(closed)
         o.sync = function() self:syncNow() end
         require("aishlib.deskview").show(o)
     end)
-    if not ok then logger.err("Kaivo: writing desk failed", err); notify(_("The writing desk could not be opened."), 3) end
+    if not ok then logger.err("Kaivou: writing desk failed", err); notify(_("The writing desk could not be opened."), 3) end
     return true
 end
 
@@ -953,7 +953,7 @@ function AISH:deskAtStart()
     if not self.settings:isTrue("desk_at_start") or not self:isConnected() or self:isLocked() then return end
     if self.settings:isTrue("desk_starting") then
         self.settings:saveSetting("desk_at_start", false); self.settings:delSetting("desk_starting"); self:save()
-        notify(_("The home screen was not opened: KOReader did not get through it last time. “Kaivo home at start” is off."), 6)
+        notify(_("The home screen was not opened: KOReader did not get through it last time. “Kaivou home at start” is off."), 6)
         return
     end
     self.settings:saveSetting("desk_starting", true); self:save()
@@ -1004,7 +1004,7 @@ function AISH:editDraft(id, touchmenu, after, start)
     local function heading(s, saved) return T(saved and _("%1 words · saved") or _("%1 words"), D.words(s)) end
     local function save(content)
         local ok, res = pcall(function() return self:saveDraft(id, content) end)
-        if not ok then logger.err("Kaivo: draft not saved", res); return false end
+        if not ok then logger.err("Kaivou: draft not saved", res); return false end
         id, saved_text = res, content; shared.editing_draft = id
         return true
     end
@@ -1045,7 +1045,7 @@ end
 
 function AISH:deleteDraft(d, touchmenu)
     UIManager:show(ConfirmBox:new{
-        text = T(_("Delete the draft “%1” here and in Kaivo?"), d.title),
+        text = T(_("Delete the draft “%1” here and in Kaivou?"), d.title),
         ok_text = _("Delete"),
         ok_callback = function()
             if shared.syncing then notify(_("Wait until the sync has finished."), 3); return end
@@ -1060,7 +1060,7 @@ end
 
 function AISH:disconnect(touchmenu)
     UIManager:show(ConfirmBox:new{
-        text = _("Forget the login and the key of the Kaivo library on this reader?\n\nThe downloaded articles and your drafts stay in the Kaivo folder; delete it in the file browser if you no longer want them."),
+        text = _("Forget the login and the key of the Kaivou library on this reader?\n\nThe downloaded articles and your drafts stay in the Kaivou folder; delete it in the file browser if you no longer want them."),
         ok_text = _("Disconnect"),
         ok_callback = function()
             local c, pw = self:conn(), self:secret("password")
@@ -1085,7 +1085,7 @@ function AISH:connectWithNextcloud(touchmenu)
         title = _("Connect with Nextcloud"),
         fields = {
             { text = c.server or N.serverOf(c.url) or "", hint = _("Address of your Nextcloud, e.g. cloud.example.com") },
-            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivo place") },
+            { text = c.root or require("aishlib.code").ROOT, hint = _("Folder of the Kaivou place") },
         },
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -1143,7 +1143,7 @@ function AISH:askPin(onOk, title)
     local Vault = require("aishlib.vault")
     local dialog
     dialog = InputDialog:new{
-        title = title or _("PIN of the Kaivo library"),
+        title = title or _("PIN of the Kaivou library"),
         text_type = "password", input_type = "number",
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() self.fresh = nil; UIManager:close(dialog) end },
@@ -1233,7 +1233,7 @@ function AISH:checkWipe()
     self:wipeAll()
     pcall(nc.wipeDone, server, pw)
     self:endProgress()
-    UIManager:show(InfoMessage:new{ text = _("This reader was removed in your Nextcloud (Wipe device). The Kaivo library, its login and key were deleted from it.") })
+    UIManager:show(InfoMessage:new{ text = _("This reader was removed in your Nextcloud (Wipe device). The Kaivou library, its login and key were deleted from it.") })
     return true
 end
 
@@ -1258,7 +1258,7 @@ function AISH:wipeAll()
     self:save()
 end
 
--- ── Kaivo Cloud ─────────────────────────────────────────────────────────────
+-- ── Kaivou Cloud ─────────────────────────────────────────────────────────────
 --- Runs `work` (a request, which blocks the reader) with a message on the screen.
 local function busy(text, work)
     local msg = InfoMessage:new{ text = text, dismissable = false }
@@ -1276,7 +1276,7 @@ function AISH:connectWithCloud(touchmenu, given)
     local waiting = self:davConn() and self:isConnected() and tonumber(self.settings:readSetting("pending")) or 0
     if waiting > 0 and not given.anyway then
         UIManager:show(ConfirmBox:new{
-            text = T(_("%1 changes made on this reader are not sent yet. Highlights stay on the reader and are sent to Kaivo Cloud; marks such as “read” may be lost. To send everything to the library connected now first, choose “Sync now”."), waiting),
+            text = T(_("%1 changes made on this reader are not sent yet. Highlights stay on the reader and are sent to Kaivou Cloud; marks such as “read” may be lost. To send everything to the library connected now first, choose “Sync now”."), waiting),
             ok_text = _("Connect anyway"),
             ok_callback = function() self:connectWithCloud(touchmenu, { root = given.root, words = given.words, anyway = true }) end,
         })
@@ -1290,8 +1290,8 @@ end
 function AISH:askEmail(email, touchmenu, given)
     local dialog
     dialog = InputDialog:new{
-        title = _("Kaivo Cloud: your e-mail address"),
-        description = _("The address of your Kaivo account. A code is sent to it."),
+        title = _("Kaivou Cloud: your e-mail address"),
+        description = _("The address of your Kaivou account. A code is sent to it."),
         input = email,
         input_hint = "name@example.com",
         buttons = { {
@@ -1347,14 +1347,14 @@ end
 --- The new session: the connection is only replaced when there is something in the cloud to connect to.
 function AISH:cloudSignedIn(cloud, session, address, touchmenu, given)
     local status, reason = cloud.status()
-    if not status then return report(T(_("Signed in, but Kaivo Cloud did not answer:\n%1"), reason or "?")) end
-    if not status.available then return report(_("Signed in, but Kaivo Cloud is not available yet. The connection of this reader was not changed.")) end
+    if not status then return report(T(_("Signed in, but Kaivou Cloud did not answer:\n%1"), reason or "?")) end
+    if not status.available then return report(_("Signed in, but Kaivou Cloud is not available yet. The connection of this reader was not changed.")) end
     local empty = (tonumber(status.files) or 0) == 0
     if empty and not status.pass then
-        return report(_("Signed in, but Kaivo Cloud needs the Support Pass and this account has none. The connection of this reader was not changed.\n\nSigned in with the right address?"))
+        return report(_("Signed in, but Kaivou Cloud needs the Support Pass and this account has none. The connection of this reader was not changed.\n\nSigned in with the right address?"))
     end
     if empty and self:isConnected() and self:davConn() then
-        return report(_("Signed in, but there is no Kaivo library in your cloud yet. The connection of this reader was not changed. Switch Kaivo Cloud on in the Kaivo extension first, then connect again."))
+        return report(_("Signed in, but there is no Kaivou library in your cloud yet. The connection of this reader was not changed. Switch Kaivou Cloud on in the Kaivou extension first, then connect again."))
     end
     local Cloud = require("aishlib.cloud")
     local c, username, root = self:conn(), session.email or address, given.root or Cloud.ROOT
@@ -1373,10 +1373,10 @@ function AISH:onAishSync() self:syncNow(); return true end
 
 function AISH:downloadAgain()
     if self.ui and self.ui.document and self.open_article then
-        notify(_("Close the Kaivo article first."), 3); return
+        notify(_("Close the Kaivou article first."), 3); return
     end
     UIManager:show(ConfirmBox:new{
-        text = _("Remove the Kaivo articles from this reader and download the whole library again?\n\nHighlights and notes made on the reader are sent to Kaivo first and come back. Reading positions start over."),
+        text = _("Remove the Kaivou articles from this reader and download the whole library again?\n\nHighlights and notes made on the reader are sent to Kaivou first and come back. Reading positions start over."),
         ok_text = _("Download again"),
         ok_callback = function() self.fresh = true; self:syncNow() end,
     })
@@ -1405,14 +1405,14 @@ function AISH:newestUnread()
 end
 function AISH:onAishOpenNewest()
     local f = self:newestUnread()
-    if not f then notify(_("Nothing unread in the Kaivo Inbox."), 3); return true end
+    if not f then notify(_("Nothing unread in the Kaivou Inbox."), 3); return true end
     if self.ui.document then self.ui:switchDocument(f)
     else require("apps/reader/readerui"):showReader(f) end
     return true
 end
 function AISH:onAishShowInbox()
     local name = TAB_PREFIX .. _("Inbox")
-    if not require("readcollection").coll[name] then notify(_("Sync the Kaivo library first."), 3); return true end
+    if not require("readcollection").coll[name] then notify(_("Sync the Kaivou library first."), 3); return true end
     if self.ui.collections then self.ui.collections:onShowColl(name) end
     return true
 end
@@ -1436,7 +1436,7 @@ function AISH:onNetworkConnected() UIManager:scheduleIn(3, function() self:autoS
 function AISH:onResume() UIManager:scheduleIn(5, function() self:autoSync() end) end
 
 function AISH:syncNow(words)
-    if not self:isConnected() then notify(_("Connect the Kaivo library first (Tools → Kaivo library).")); return end
+    if not self:isConnected() then notify(_("Connect the Kaivou library first (Tools → Kaivou library).")); return end
     if shared.syncing then return end
     if shared.editing_draft then notify(_("Close the draft first."), 3); return end   -- the sync and the editor would write over each other
     if self:isLocked() then
@@ -1476,7 +1476,7 @@ function AISH:stopped(text)
     self.fresh, self.stop_requested = nil, nil
     shared.failed = os.time()
     self:endProgress()
-    logger.info("Kaivo: sync stopped at", tostring(self.step))
+    logger.info("Kaivou: sync stopped at", tostring(self.step))
     if self.quiet then self.quiet = false; return end
     report(text)
 end
@@ -1484,7 +1484,7 @@ function AISH:fail(text)
     self.fresh = nil   -- a "download everything again" that did not get through is not done later by surprise
     self:endProgress()
     shared.failed = os.time()
-    logger.warn(self.quiet and "Kaivo: quiet sync failed:" or "Kaivo: sync failed:", text)   -- crash.log keeps what was shown
+    logger.warn(self.quiet and "Kaivou: quiet sync failed:" or "Kaivou: sync failed:", text)   -- crash.log keeps what was shown
     if self.quiet then self.quiet = false; return end
     report(text)
 end
@@ -1496,7 +1496,7 @@ function AISH:library(store)
         favorites = self.settings:isTrue("include_favorites"),
         cover = function(info) return self:makeCover(info) end,
         sidecarCover = function(file, bytes) self:setSidecarCover(file, bytes) end,
-        labels = { summary = _("Summary"), notes = _("Notes"), noText = _("The full text of this article was not saved in Kaivo.") },
+        labels = { summary = _("Summary"), notes = _("Notes"), noText = _("The full text of this article was not saved in Kaivou.") },
     })
 end
 
@@ -1504,7 +1504,7 @@ local function beforeRequest() socketutil:set_timeout(socketutil.FILE_BLOCK_TIME
 local function beforeBook() socketutil:set_timeout(30, 600) end   -- up to 15 MB over a reader's Wi-Fi
 local function afterRequest() socketutil:reset_timeout() end
 
---- Kaivo Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
+--- Kaivou Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
 function AISH:cloud(token, root, before)
     return require("aishlib.cloud").new({ token = token, root = root, base = self.cloud_api, http = require("socket.http"),
         beforeRequest = before or beforeRequest, afterRequest = afterRequest })
@@ -1519,7 +1519,7 @@ function AISH:makeStore(before)
     })
 end
 
---- Books lie beside the Kaivo folder, not in it: they are the reader's own books (their highlights go to Kaivo).
+--- Books lie beside the Kaivou folder, not in it: they are the reader's own books (their highlights go to Kaivou).
 function AISH:booksDir() return self:outDir() .. " Books" end
 
 function AISH:shelf(keys)
@@ -1540,7 +1540,7 @@ function AISH:syncShelf(keys)
     end)
     if not ok or not res then
         local reason = tostring(ok and why or res)
-        logger.warn("Kaivo: books failed", reason)
+        logger.warn("Kaivou: books failed", reason)
         -- books are for those who add them: without one on this reader, a library that cannot list them says nothing
         if not lfs.attributes(self.data_dir .. "/shelf.json", "mode") then return {} end
         return { T(_("Books could not be read from the library: %1"), reason) }
@@ -1548,7 +1548,7 @@ function AISH:syncShelf(keys)
     local lines = {}
     if #res.fetched > 0 then lines[#lines + 1] = T(_("%1 new books in the folder %2."), #res.fetched, self:booksDir():match("[^/]+$")) end
     if res.waiting > 0 then lines[#lines + 1] = T(_("%1 more books follow at the next sync."), res.waiting) end
-    for __, f in ipairs(res.failed) do logger.warn("Kaivo: book not fetched", f.name, f.reason) end
+    for __, f in ipairs(res.failed) do logger.warn("Kaivou: book not fetched", f.name, f.reason) end
     if #res.failed > 0 then lines[#lines + 1] = T(_("%1 books could not be downloaded: %2"), #res.failed, res.failed[1].reason) end
     return lines
 end
@@ -1609,7 +1609,7 @@ end
 function AISH:askPassphrase(onOk)
     local dialog
     dialog = InputDialog:new{
-        title = _("Passphrase of the Kaivo library"),
+        title = _("Passphrase of the Kaivou library"),
         description = _("The words (or your own passphrase) you chose when you made the encrypted place in the extension. It is not saved; the key made from it is."),
         text_type = "password",
         buttons = { {
@@ -1629,7 +1629,7 @@ end
 function AISH:sync(words)
     shared.syncing = true
     self.stop_requested = nil
-    self:progress(_("Connecting to the Kaivo library…"))
+    self:progress(_("Connecting to the Kaivou library…"))
     UIManager:nextTick(function() Trapper:wrap(function()
         local ok, err = pcall(function()
             local json = require("aishlib.json")
@@ -1640,16 +1640,16 @@ function AISH:sync(words)
             store, raw, gerr, status = self:findLibrary(store)
             if cloud and (status == 401 or status == 402) then return self:fail(gerr) end
             if (status == 401 or status == 403) and self:checkWipe() then return end
-            if raw == false and cloud then return self:fail(_("There is no Kaivo library in your cloud yet. Switch Kaivo Cloud on in the Kaivo extension first (Settings → Sync & backup → Add a place), then sync again.")) end
-            if raw == false then return self:fail(_("No Kaivo library in this folder. Check the folder name of the place.")) end
+            if raw == false and cloud then return self:fail(_("There is no Kaivou library in your cloud yet. Switch Kaivou Cloud on in the Kaivou extension first (Settings → Sync & backup → Add a place), then sync again.")) end
+            if raw == false then return self:fail(_("No Kaivou library in this folder. Check the folder name of the place.")) end
             if not raw then return self:fail(T(_("Could not reach the library:\n%1"), gerr or "?")) end
             local meta = json.decode(raw)
             if type(meta) ~= "table" or meta.mode ~= "encrypted" then
-                return self:fail(_("This folder holds a readable (not encrypted) Kaivo place. This plugin opens encrypted places."))
+                return self:fail(_("This folder holds a readable (not encrypted) Kaivou place. This plugin opens encrypted places."))
             end
             self:withKeys(meta, words, function(keys) self:pullAndWrite(store, meta, keys) end)
         end)
-        if not ok then logger.err("Kaivo: sync failed", err); self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
+        if not ok then logger.err("Kaivou: sync failed", err); self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
     end) end)
 end
 
@@ -1664,7 +1664,7 @@ function AISH:setLimit(n)
 end
 
 --- EPUB or HTML. Nothing is downloaded again: the articles are on the reader already and are written in the other format
---- (KOReader's reading positions start over; highlights come back from Kaivo).
+--- (KOReader's reading positions start over; highlights come back from Kaivou).
 function AISH:setFormat(fmt)
     if (self.settings:readSetting("format") or "epub") == fmt then return end
     self.settings:saveSetting("format", fmt); self:save()
@@ -1695,14 +1695,14 @@ function AISH:pullAndWrite(store, meta, keys)
             if todo > 0 then return every(T(_("Downloading %1 of %2…"), done, todo)) end
         end, {
             seconds = self.quiet and DOWNLOAD_SECONDS_QUIET or nil,
-            plan = function(todo, new, total) logger.info("Kaivo: to download", todo, "of", total, "files: new", new, "changed", todo - new) end,
+            plan = function(todo, new, total) logger.info("Kaivou: to download", todo, "of", total, "files: new", new, "changed", todo - new) end,
         })
         local got = res or part   -- also what came in before the connection was lost
         if got and got.back then   -- records the server holds an older form of: they are sent again; the log says what differs
             local list = {}
             for k, count in pairs(got.why) do list[#list + 1] = k .. "=" .. count end
             table.sort(list)
-            logger.info("Kaivo: to send back", got.back, "downloaded records:", table.concat(list, " "))
+            logger.info("Kaivou: to send back", got.back, "downloaded records:", table.concat(list, " "))
         end
         if not res then return self:fail(T(_("Could not read the library:\n%1"), perr or "?")) end
         if res.stopped then
@@ -1719,7 +1719,7 @@ function AISH:pullAndWrite(store, meta, keys)
             if m.stopped or self.stop_requested then return self:stopped(_("Stopped. The remaining articles are written at the next sync.")) end
             lap("write (" .. #m.written .. " files, " .. self.covers_drawn .. " covers drawn in " .. math.floor(self.cover_time) .. " s)")
         end
-        -- highlights and notes of every article in KOReader ↔ Kaivo, then what changed here goes out
+        -- highlights and notes of every article in KOReader ↔ Kaivou, then what changed here goes out
         self:progress(_("Highlights and notes…"))
         local hl = self:reconcileAll(lib)
         local fromBooks = self.settings:isTrue("book_highlights") and self:syncBooks(lib) or nil
@@ -1745,14 +1745,14 @@ function AISH:pullAndWrite(store, meta, keys)
             sent = lib.push(keys, function(done, todo)
                 if done > 0 then return every(T(_("Sending changes: %1 of %2…"), done, todo)) end
             end, { seconds = seconds })
-            logger.info("Kaivo: sent", sent.pushed, "changes; failed", #sent.failed, "; waiting", sent.waiting or 0)
+            logger.info("Kaivou: sent", sent.pushed, "changes; failed", #sent.failed, "; waiting", sent.waiting or 0)
             if sent.stopped or self.stop_requested then return self:stopped(T(_("Stopped. %1 changes made on this reader are sent at the next sync."), lib.pendingCount())) end
         end
         if sent.pushed > 0 or #drafts.copies > 0 then   -- what arrived is now agreed on; a copy kept during the push goes next time
             local after = self:reconcileDrafts(drafts, false); lib.flush()
             if drafted and after then for __, f in ipairs(after.conflicts) do drafted.conflicts[#drafted.conflicts + 1] = f end end
         end
-        if self.fresh then   -- "Download everything again": what the reader changed is in Kaivo now; then start over
+        if self.fresh then   -- "Download everything again": what the reader changed is in Kaivou now; then start over
             self.fresh = nil
             if lib.pendingCount() > 0 then
                 return self:fail(T(_("%1 changes made on this reader could not be sent, so nothing was deleted. Try again when the reader is online."), lib.pendingCount()))
@@ -1777,21 +1777,21 @@ function AISH:pullAndWrite(store, meta, keys)
         self.stop_requested = nil
         if not self.quiet then lap("books") end
         if #m.written > 0 then self:pruneCovers() end
-        logger.info("Kaivo: sync took", table.concat(times, ", "))
+        logger.info("Kaivou: sync took", table.concat(times, ", "))
         self.settings:saveSetting("last_sync", { time = os.time(), articles = m2.articles, pending = lib.pendingCount() })
         self.settings:saveSetting("pending", lib.pendingCount()); self:save()
         self:endProgress()
         local FileManager = require("apps/filemanager/filemanager")
         if FileManager.instance then FileManager.instance:onRefresh() end
-        for __, f in ipairs(res.failed) do logger.warn("Kaivo: skipped", f.name, f.reason) end
-        for __, f in ipairs(m2.failed) do logger.warn("Kaivo: not written", f.id, f.reason) end
+        for __, f in ipairs(res.failed) do logger.warn("Kaivou: skipped", f.name, f.reason) end
+        for __, f in ipairs(m2.failed) do logger.warn("Kaivou: not written", f.id, f.reason) end
         shared.failed = #res.failed + #sent.failed + #m2.failed > 0 and os.time() or nil
         if self.quiet then
             self.quiet = false
-            if #sent.failed > 0 then logger.warn("Kaivo: not sent", #sent.failed) end
+            if #sent.failed > 0 then logger.warn("Kaivou: not sent", #sent.failed) end
             return
         end
-        local text = T(_("Kaivo library: %1 articles on this reader.\n%2 downloaded, %3 files written, %4 removed."), m2.articles, res.fetched, #m.written, #m.removed)
+        local text = T(_("Kaivou library: %1 articles on this reader.\n%2 downloaded, %3 files written, %4 removed."), m2.articles, res.fetched, #m.written, #m.removed)
         if m2.left > 0 then text = text .. "\n" .. T(_("%1 older or archived articles are left out (Articles on this reader)."), m2.left) end
         if sent.pushed > 0 or hl.added > 0 then
             text = text .. "\n" .. T(_("Highlights and notes: %1 sent, %2 placed in articles."), sent.pushed, hl.added)
@@ -1801,13 +1801,13 @@ function AISH:pullAndWrite(store, meta, keys)
             text = text .. "\n" .. T(_("Highlights from your books: %1 new, %2 changed, %3 removed."), fromBooks.new, fromBooks.changed, fromBooks.removed)
         end
         if drafted and #drafted.conflicts > 0 then
-            text = text .. "\n" .. T(_("%1 drafts were changed here and in Kaivo: both versions are kept."), #drafted.conflicts)
+            text = text .. "\n" .. T(_("%1 drafts were changed here and in Kaivou: both versions are kept."), #drafted.conflicts)
         end
         if drafted and #drafted.tooLong > 0 then
             text = text .. "\n" .. T(_("%1 drafts are too long and were not sent."), #drafted.tooLong)
         end
         if fromBooks and fromBooks.received > 0 then
-            text = text .. "\n" .. T(_("%1 comments from Kaivo are now notes in your books."), fromBooks.received)
+            text = text .. "\n" .. T(_("%1 comments from Kaivou are now notes in your books."), fromBooks.received)
         end
         if fromBooks and fromBooks.waiting > 0 then
             text = text .. "\n" .. T(_("%1 more highlights from your books follow at the next sync."), fromBooks.waiting)
@@ -1820,22 +1820,22 @@ function AISH:pullAndWrite(store, meta, keys)
         end
         if #sent.failed > 0 then
             text = text .. "\n\n" .. T(_("%1 changes could not be sent yet. They are sent at the next sync."), #sent.failed + (sent.waiting or 0))
-            for __, f in ipairs(sent.failed) do logger.warn("Kaivo: not sent", f.key, f.reason) end
-            -- Kaivo Cloud says in a sentence what to do (the pass ended, the storage is full)
+            for __, f in ipairs(sent.failed) do logger.warn("Kaivou: not sent", f.key, f.reason) end
+            -- Kaivou Cloud says in a sentence what to do (the pass ended, the storage is full)
             if self:conn().kind == "cloud" and sent.failed[1].reason then text = text .. "\n" .. tostring(sent.failed[1].reason) end
         elseif (sent.waiting or 0) > 0 then
             text = text .. "\n" .. T(_("%1 more changes are sent at the next sync."), sent.waiting)
         end
         if #res.failed + #sent.failed + #m2.failed > 0 then report(text) else notify(text, 4) end
     end)
-    if not ok then logger.err("Kaivo: sync failed at", tostring(self.step), err); self.quiet = false; self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
+    if not ok then logger.err("Kaivou: sync failed at", tostring(self.step), err); self.quiet = false; self:fail(T(_("Sync failed:\n%1"), tostring(err))) end
 end
 
 -- ── covers ──────────────────────────────────────────────────────────────────
 --[[--
 One layout for every article's cover, drawn with KOReader's own fonts (600 × 800, grey levels for e-ink):
   a black band with the site and the date · the title, large · the article's best image, or the start of the summary
-  · a thin rule and "Kaivo" at the foot. The title is always there; KOReader fits it by shrinking the font.
+  · a thin rule and "Kaivou" at the foot. The title is always there; KOReader fits it by shrinking the font.
 ]]
 local COVER_VERSION = "2"   -- the layout; a change draws every cover again
 
@@ -1948,8 +1948,8 @@ function AISH:drawCover(info, dir, path)
     end
     -- the foot
     bb:paintRect(M, H - 64, W - 2 * M, 2, Blitbuffer.COLOR_BLACK)
-    -- the foot: the article's tags on the left (up to four, cut with "…" when long), Kaivo on the right
-    local brand = TextWidget:new{ text = "Kaivo", face = Font:getFace("cfont", 18), bold = true }
+    -- the foot: the article's tags on the left (up to four, cut with "…" when long), Kaivou on the right
+    local brand = TextWidget:new{ text = "Kaivou", face = Font:getFace("cfont", 18), bold = true }
     local bs = brand:getSize()
     brand:paintTo(bb, W - M - bs.w, H - 52); brand:free()
     local tags = {}
@@ -1983,7 +1983,7 @@ local function koDate(iso)
     return os.date("%Y-%m-%d %H:%M:%S")
 end
 
---- Finds a Kaivo highlight in the open book: the whole quote (its saved context picks the place where it occurs more
+--- Finds a Kaivou highlight in the open book: the whole quote (its saved context picks the place where it occurs more
 --- than once), or for a long one its first and last words.
 function AISH:findInDocument(ui, h)
     local doc = ui.document
@@ -2082,7 +2082,7 @@ function AISH:reconcileArticle(lib, id, ui)
         self.seen[id] = sig
     end
     Annots.apply(lib, id, act, base)
-    -- finished in KOReader → archived in Kaivo (once per finish: un-archiving in Kaivo is not undone here)
+    -- finished in KOReader → archived in Kaivou (once per finish: un-archiving in Kaivou is not undone here)
     local summary
     if ui then summary = ui.doc_settings and ui.doc_settings:readSetting("summary")
     else
@@ -2102,7 +2102,7 @@ function AISH:reconcileArticle(lib, id, ui)
     return act
 end
 
---- How far the article was read on this reader → Kaivo (`progress`: the deepest point, only ever more; `finishedAt` from 90 % or when
+--- How far the article was read on this reader → Kaivou (`progress`: the deepest point, only ever more; `finishedAt` from 90 % or when
 --- KOReader marks the book finished, which also makes it read). The open book is measured from its page, a closed one from its sidecar.
 local FINISHED_AT = 0.9
 function AISH:recordProgress(lib, id, ui, done)
@@ -2131,7 +2131,7 @@ function AISH:recordProgress(lib, id, ui, done)
     if next(changes) then lib.edit("article:" .. id, changes) end
 end
 
---- Every Kaivo article: the open one through the reader, the others through their sidecars (only books opened before).
+--- Every Kaivou article: the open one through the reader, the others through their sidecars (only books opened before).
 function AISH:reconcileAll(lib)
     local total = { added = 0 }
     self.gone = lib.goneHighlights()
@@ -2139,7 +2139,7 @@ function AISH:reconcileAll(lib)
     local openFile = normPath(self.ui and self.ui.document and self.ui.document.file)
     for id, st in pairs(lib.state) do
         local ok, act = pcall(self.reconcileArticle, self, lib, id, (openFile and st.file:gsub("//+", "/") == openFile) and self.ui or nil)
-        if not ok then logger.warn("Kaivo: highlights of", st.file, act)
+        if not ok then logger.warn("Kaivou: highlights of", st.file, act)
         elseif act then total.added = total.added + act.added end
     end
     self.gone = nil
@@ -2149,7 +2149,7 @@ function AISH:reconcileAll(lib)
 end
 
 -- ── highlights of other books (aishlib/books.lua) ───────────────────────────
---- The files of the books in KOReader's history (and the open one) that are not Kaivo's.
+--- The files of the books in KOReader's history (and the open one) that are not Kaivou's.
 function AISH:otherBooks(lib)
     local history = require("readhistory")
     pcall(function() history:reload() end)
@@ -2213,7 +2213,7 @@ function AISH:syncBooks(lib)
     local total = { new = 0, changed = 0, removed = 0, waiting = 0, received = 0 }
     local budget = { left = Books.MAX_NEW }
     self:progress(_("Highlights from your books…"))
-    local pending = Books.pending(lib.books.links, lib.commentOf)   -- comments written in Kaivo since the last look
+    local pending = Books.pending(lib.books.links, lib.commentOf)   -- comments written in Kaivou since the last look
     for __, file in ipairs(self:otherBooks(lib)) do
         local ok, err = pcall(function()
             local open = self:isOpenBook(file)
@@ -2222,7 +2222,7 @@ function AISH:syncBooks(lib)
             if mtime and lib.books.files[file] == mtime and not pending[file] then return end   -- nothing new on either side
             local book, items = self:readBook(file)
             if not book then return end
-            -- a comment from Kaivo goes into the book's sidecar; not into the open book, which KOReader saves over it on closing
+            -- a comment from Kaivou goes into the book's sidecar; not into the open book, which KOReader saves over it on closing
             local settings, list
             local function write(change)
                 settings = settings or DocSettings:open(file)
@@ -2247,12 +2247,12 @@ function AISH:syncBooks(lib)
             lib.books.files[file] = act.waiting == 0 and mtime or nil
             lib.touch()
         end)
-        if not ok then logger.warn("Kaivo: highlights of the book", file, err) end
+        if not ok then logger.warn("Kaivou: highlights of the book", file, err) end
     end
     return total
 end
 
---- On: first says how much would be sent. Off: nothing more is sent; what is in Kaivo stays.
+--- On: first says how much would be sent. Off: nothing more is sent; what is in Kaivou stays.
 function AISH:toggleBookHighlights(touchmenu)
     local function set(on)
         self.settings:saveSetting("book_highlights", on or nil); self:save()
@@ -2264,18 +2264,18 @@ function AISH:toggleBookHighlights(touchmenu)
     UIManager:nextTick(function()
         local ok, highlights, books = pcall(function() return self:countBookHighlights(self:library()) end)
         if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
-        if not ok then logger.warn("Kaivo: counting the highlights of the books", highlights); notify(_("Your books could not be looked through.")); return end
+        if not ok then logger.warn("Kaivou: counting the highlights of the books", highlights); notify(_("Your books could not be looked through.")); return end
         UIManager:show(ConfirmBox:new{
             text = highlights > 0
-                and T(_("Highlights found: %1, in %2 books.\n\nThey are sent to your Kaivo library now, and new ones at each sync. Your books are not changed."), highlights, books)
-                or _("There are no highlights in your other books yet. New ones are sent to your Kaivo library at each sync."),
+                and T(_("Highlights found: %1, in %2 books.\n\nThey are sent to your Kaivou library now, and new ones at each sync. Your books are not changed."), highlights, books)
+                or _("There are no highlights in your other books yet. New ones are sent to your Kaivou library at each sync."),
             ok_text = highlights > 0 and _("Send") or _("Turn on"),
             ok_callback = function() set(true); if highlights > 0 then self:syncNow() end end,
         })
     end)
 end
 
---- Opening a Kaivo article: its highlights in step, and it counts as read in Kaivo.
+--- Opening a Kaivou article: its highlights in step, and it counts as read in Kaivou.
 function AISH:onReaderReady()
     local file = normPath(self.ui and self.ui.document and self.ui.document.file)
     if not file or not self:isConnected() then return end
@@ -2300,11 +2300,11 @@ function AISH:onReaderReady()
             lib.flush()
         end)
         self.reconciling = false
-        if not ok then logger.warn("Kaivo: on open", err) end
+        if not ok then logger.warn("Kaivou: on open", err) end
     end)
 end
 
---- A highlight or note made, changed or removed in an open Kaivo article: linked to Kaivo right away, so the link is saved
+--- A highlight or note made, changed or removed in an open Kaivou article: linked to Kaivou right away, so the link is saved
 --- with the book's own settings (our own changes raise this event too: ignored).
 function AISH:onAnnotationsModified()
     if not self.open_article or self.reconciling then return end
@@ -2316,7 +2316,7 @@ function AISH:onAnnotationsModified()
         self.reconciling = true
         local ok, err = pcall(function() local lib = self:library(); self:reconcileArticle(lib, self.open_article, self.ui); lib.flush() end)
         self.reconciling = false
-        if not ok then logger.warn("Kaivo: highlights", err) end
+        if not ok then logger.warn("Kaivou: highlights", err) end
     end)
 end
 
@@ -2345,10 +2345,10 @@ function AISH:onCloseDocument()
         end
     end)
     self.reconciling = false
-    if not ok then logger.warn("Kaivo: on close", err) end
+    if not ok then logger.warn("Kaivou: on close", err) end
 end
 
---- An article deleted in Kaivo: the file, KOReader's sidecar for it, and its place in history and collections.
+--- An article deleted in Kaivou: the file, KOReader's sidecar for it, and its place in history and collections.
 function AISH:removeArticle(path)
     os.remove(path)
     pcall(function() DocSettings.updateLocation(path) end)
@@ -2356,12 +2356,12 @@ function AISH:removeArticle(path)
     pcall(function() require("readcollection"):removeItem(path) end)
 end
 
---- Kaivo collections → KOReader collections "Kaivo: <name>", for the files this plugin made (others are never touched).
+--- Kaivou collections → KOReader collections "Kaivou: <name>", for the files this plugin made (others are never touched).
 --[[--
 KOReader collections for the files this plugin made (other files are never touched), each newest first:
-  "Kaivo · Inbox" / "Kaivo · Read" / "Kaivo · Archive"   the Kaivo tabs (not read yet / read / archived)
-  "Kaivo: <name>"                                         your Kaivo collections
-  "Kaivo #<tag>"                                          the 10 most used tags
+  "Kaivou · Inbox" / "Kaivou · Read" / "Kaivou · Archive"   the Kaivou tabs (not read yet / read / archived)
+  "Kaivou: <name>"                                         your Kaivou collections
+  "Kaivou #<tag>"                                          the 10 most used tags
 ]]
 -- where a file really lies, asked of the file system once (it is asked for every file in every collection otherwise)
 local realPaths = {}
@@ -2430,7 +2430,7 @@ function AISH:updateCollections(m, ourFiles)
         for cn in pairs(want) do if not RC.coll[cn] then complete = false; break end end
         if complete and self.settings:readSetting("collections_stamp") == stamp then
             lap("sorted")
-            logger.info("Kaivo: collections unchanged,", table.concat(laps, ", "))
+            logger.info("Kaivou: collections unchanged,", table.concat(laps, ", "))
             self.inbox = want[TAB_PREFIX .. _("Inbox")]
             return
         end
@@ -2456,7 +2456,7 @@ function AISH:updateCollections(m, ourFiles)
         end
         local gone = {}
         for cn in pairs(RC.coll) do
-            if ourColl(cn) and not want[cn] then   -- a Kaivo collection or tag that is no longer there
+            if ourColl(cn) and not want[cn] then   -- a Kaivou collection or tag that is no longer there
                 local foreign = false
                 for f in pairs(RC.coll[cn]) do if not ours[f] then foreign = true end end
                 if not foreign then gone[#gone + 1] = cn end
@@ -2467,10 +2467,10 @@ function AISH:updateCollections(m, ourFiles)
         if next(touched) then RC:write(touched) end
         lap("written")
         self.settings:saveSetting("collections_stamp", stamp)
-        logger.info("Kaivo: collections,", table.concat(laps, ", "))
+        logger.info("Kaivou: collections,", table.concat(laps, ", "))
         self.inbox = want[TAB_PREFIX .. _("Inbox")]
     end)
-    if not ok then logger.warn("Kaivo: collections not updated", err) end
+    if not ok then logger.warn("Kaivou: collections not updated", err) end
 end
 
 return AISH

@@ -65,7 +65,7 @@ dependencies {
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 }
 
-// Books are read in the extension's own reading view: the Kaivo build of the extension is made (plugin/scripts/build.js, needs node)
+// Books are read in the extension's own reading view: the Kaivou build of the extension is made (plugin/scripts/build.js, needs node)
 // and what the view loads is copied into the app's assets, under reader/. The page that opens it is src/main/assets/bookpage.
 val repo = rootProject.projectDir.resolve("../..")
 val readerAssets = layout.buildDirectory.dir("reader-assets")

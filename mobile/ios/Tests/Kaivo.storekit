@@ -12,14 +12,14 @@
         {
           "adHocOffers" : [], "codeOffers" : [], "displayPrice" : "4.99", "familyShareable" : false, "groupNumber" : 1,
           "internalID" : "6841165309", "introductoryOffer" : null,
-          "localizations" : [ { "description" : "Cloud AI summaries / storage in Kaivo", "displayName" : "Support Pass (Monthly)", "locale" : "en_US" } ],
+          "localizations" : [ { "description" : "Cloud AI summaries / storage in Kaivou", "displayName" : "Support Pass (Monthly)", "locale" : "en_US" } ],
           "productID" : "eu.byphil.kaivo.pass.monthly", "recurringSubscriptionPeriod" : "P1M", "referenceName" : "Support Pass Monthly",
           "subscriptionGroupID" : "22646879", "type" : "RecurringSubscription"
         },
         {
           "adHocOffers" : [], "codeOffers" : [], "displayPrice" : "29.99", "familyShareable" : false, "groupNumber" : 1,
           "internalID" : "6841165728", "introductoryOffer" : null,
-          "localizations" : [ { "description" : "Cloud AI summaries / storage in Kaivo", "displayName" : "Support Pass (Yearly)", "locale" : "en_US" } ],
+          "localizations" : [ { "description" : "Cloud AI summaries / storage in Kaivou", "displayName" : "Support Pass (Yearly)", "locale" : "en_US" } ],
           "productID" : "eu.byphil.kaivo.pass.yearly", "recurringSubscriptionPeriod" : "P1Y", "referenceName" : "Support Pass Yearly",
           "subscriptionGroupID" : "22646879", "type" : "RecurringSubscription"
         }

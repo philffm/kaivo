@@ -8012,17 +8012,17 @@
   "f_look_0bb6": {
     "message": "スタイル"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivo library → Connect with a code を選びます。ファイルにはログイン情報が含まれるため、後でこのコンピューターから削除してください。"
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivou library → Connect with a code を選びます。ファイルにはログイン情報が含まれるため、後でこのコンピューターから削除してください。"
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "iPhone のカメラでコードを読み取ると、Kaivo が開きます。同じアカウントでサインインしてください。コードは自分のデバイスにだけ見せてください。1 分後に非表示になります。"
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "iPhone のカメラでコードを読み取ると、Kaivou が開きます。同じアカウントでサインインしてください。コードは自分のデバイスにだけ見せてください。1 分後に非表示になります。"
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "このライブラリの単語はこのブラウザーに保存されていません。もう一方のデバイスで入力してください。"
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivo library → Connect with a code を選びます。リーダーでサインインを求められます。後でこのコンピューターからファイルを削除してください。"
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "KOReader 搭載の電子書籍リーダーの場合：kaivo-library.txt をホームフォルダにコピーし、Tools → Kaivou library → Connect with a code を選びます。リーダーでサインインを求められます。後でこのコンピューターからファイルを削除してください。"
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "kaivo-mcp をペアリング"
@@ -8342,17 +8342,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "この端末で暗号化してbyPhilのストレージに保管します。サーバー設定は不要です。"
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "単語を忘れましたか？ Kaivo Cloud のすべてを削除…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "単語を忘れましたか？ Kaivou Cloud のすべてを削除…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Kaivo Cloud のすべてを削除…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Kaivou Cloud のすべてを削除…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Kaivo Cloud のすべてを削除しますか？"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Kaivou Cloud のすべてを削除しますか？"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "元に戻せません。Kaivo Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "元に戻せません。Kaivou Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
   },
   "f_delete_everything_6e57": {
     "message": "すべて削除"
@@ -8399,8 +8399,8 @@
   "f_add_a_device_d713": {
     "message": "デバイスを追加"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "スマートフォンのKaivoでコードを読み取ってください。サーバーのログイン情報が含まれるため、自分のデバイスにだけ見せてください。1分後に非表示になります。"
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "スマートフォンのKaivouでコードを読み取ってください。サーバーのログイン情報が含まれるため、自分のデバイスにだけ見せてください。1分後に非表示になります。"
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "このパネルは閉じて大丈夫です。同期は続きます。"
@@ -8483,8 +8483,8 @@
   "f_is_in_your_library_8170": {
     "message": "「{name}」をライブラリに追加しました。"
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivoが受け付けるのはEPUBの本とPDFファイルです。"
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivouが受け付けるのはEPUBの本とPDFファイルです。"
   },
   "f_asking_about_the_book_6be1": {
     "message": "本について問い合わせています…"

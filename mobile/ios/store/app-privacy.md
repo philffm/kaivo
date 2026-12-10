@@ -11,7 +11,7 @@ Tracking: **No.**
 | Identifiers: User ID | only with a byPhil account | yes | App Functionality |
 | Usage Data: Other Usage Data (request and token counts, last model) | byPhil Cloud, Send to Kindle | yes | App Functionality |
 | Purchases: Purchase History (plan and license status; the signed App Store transaction) | account with a pass | yes | App Functionality |
-| User Content: Other User Content (the library in Kaivo Cloud: encrypted on the device, we hold no key) | Kaivo Cloud | decide, see below | App Functionality |
+| User Content: Other User Content (the library in Kaivou Cloud: encrypted on the device, we hold no key) | Kaivou Cloud | decide, see below | App Functionality |
 | User Content: Other User Content (text sent for a summary) | byPhil Cloud relays it | decide, see below | App Functionality |
 
 Open decisions
@@ -20,7 +20,7 @@ Open decisions
    it, "linked: yes" if the request carries the account (it does, to apply the plan's limits).
 2. **Own API key or own model server:** the text goes straight to the provider the reader chose; we receive nothing.
 3. **Send to Kindle** (extension): article and Kindle address pass through our server to send one e-mail.
-4. **Kaivo Cloud:** files are encrypted on the device and cannot be read by us; we see the account, file counts, sizes,
+4. **Kaivou Cloud:** files are encrypted on the device and cannot be read by us; we see the account, file counts, sizes,
    times and IP addresses. Whether Apple's "collect" covers data we cannot read is not settled here: the careful answer
    is to declare it, linked.
 
@@ -30,9 +30,9 @@ Once confirmed, the same types go into `App/PrivacyInfo.xcprivacy` (`NSPrivacyCo
 
 Tracking: No. Collected, **linked to the user**, purpose **App Functionality** only, none used for tracking:
 Email Address · User ID · Other Usage Data · Purchase History · Other User Content (text relayed for a byPhil Cloud
-summary, and the encrypted library in Kaivo Cloud). Nothing else (no location, contacts, diagnostics, advertising data).
+summary, and the encrypted library in Kaivou Cloud). Nothing else (no location, contacts, diagnostics, advertising data).
 The camera reads a code on the device only: nothing is collected from it.
 
 ## The privacy policy
-Since 2026-12-01 the English and German page cover the app (storage, sync, Kaivo Cloud, Apple sign-in and purchases,
+Since 2026-12-01 the English and German page cover the app (storage, sync, Kaivou Cloud, Apple sign-in and purchases,
 camera). The other website languages still show an older policy without the app.

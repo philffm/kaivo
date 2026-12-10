@@ -93,7 +93,7 @@ rm -f "$PROD_DIR"/*.zip   # only the zips of earlier builds: anything else kept 
 # scripts/build.js does the whole job: design-token gate (WCAG AA, up to date), the platform copies and manifests, the bundled
 # content script and workers, slimmed _locales, and the AISH colours for the plain build. Arguments go straight to it, so
 #   ./build.sh                 the AISH build, 4 platforms
-#   ./build.sh --kaivo         plus the Kaivo build (dev/kaivo-extension-<platform>); needs the local brands/ folder
+#   ./build.sh --kaivo         plus the Kaivou build (dev/kaivo-extension-<platform>); needs the local brands/ folder
 #   ./build.sh --brand=<id>    any other brand;  ./build.sh chrome  only one platform;  ./build.sh --kaivo --strict
 #   ./build.sh --version 2.3.0 build and stamp exactly that version (default: the next patch; KEEP_VERSION=1 keeps the current one)
 # Every dev/<brand>-extension-<platform> then becomes prod/<brand>-extension-<platform>-<version>.zip.

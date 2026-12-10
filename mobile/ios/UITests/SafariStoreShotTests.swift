@@ -1,6 +1,6 @@
 import XCTest
 
-/// The Kaivo extension in Safari for the App Store pictures: switches the extension on in Settings (a fresh store simulator
+/// The Kaivou extension in Safari for the App Store pictures: switches the extension on in Settings (a fresh store simulator
 /// has it off), opens the page named by TEST_RUNNER_KAIVO_PAGE and then the extension's own panel. Skipped unless
 /// TEST_RUNNER_KAIVO_SHOTS names a folder and TEST_RUNNER_KAIVO_PAGE a page.
 final class SafariStoreShotTests: XCTestCase {
@@ -16,7 +16,7 @@ final class SafariStoreShotTests: XCTestCase {
             try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
         }
 
-        // Settings › Apps › Safari › Extensions › Kaivo: on, and allowed on every website
+        // Settings › Apps › Safari › Extensions › Kaivou: on, and allowed on every website
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         settings.terminate()
         settings.activate()
@@ -34,7 +34,7 @@ final class SafariStoreShotTests: XCTestCase {
             let search = settings.searchFields.firstMatch
             if search.waitForExistence(timeout: 3) { search.tap(); search.typeText("Safari") }
         }
-        if open("Safari"), open("Extensions"), open("Kaivo") {
+        if open("Safari"), open("Extensions"), open("Kaivou") {
         let toggle = settings.switches.firstMatch
         if toggle.waitForExistence(timeout: 5), (toggle.value as? String) == "0" { toggle.tap() }
         Thread.sleep(forTimeInterval: 1)
@@ -56,7 +56,7 @@ final class SafariStoreShotTests: XCTestCase {
         safari.open(page)
         XCTAssertTrue(safari.webViews.firstMatch.waitForExistence(timeout: 30))
         shot("safari-page", after: 4)
-        // mark the first sentence on the page with Kaivo, then select the next one: Kaivo's bar stands over it
+        // mark the first sentence on the page with Kaivou, then select the next one: Kaivou's bar stands over it
         func at(_ x: Double, _ y: Double) -> XCUICoordinate { safari.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
         func select(from a: (Double, Double), to b: (Double, Double)) {
             at(a.0, a.1).press(forDuration: 1.0)

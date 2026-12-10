@@ -364,7 +364,7 @@
 :root {
   /* semantic · swatch */
   --swatch-default: #1C7F8E; /* Colour dot of the Default colour scheme: this build's own accent. */
-  --swatch-kaivo: #1C7F8E; /* Colour dot of the Kaivo colour scheme. */
+  --swatch-kaivo: #1C7F8E; /* Colour dot of the Kaivou colour scheme. */
   --swatch-aish: #3B82F6; /* Colour dot of the Aish colour scheme. */
   --swatch-viola: #7445F8; /* Colour dot of the Viola colour scheme. */
   --swatch-valencia: #E86A14; /* Colour dot of the Valencia colour scheme. */
@@ -6784,7 +6784,7 @@ body:has(> .controls-bar.notes-dock) #notesScreen .notes-root { padding-bottom: 
 @media (pointer: coarse) { :is(.coll-actions, .confirm-actions, .mcp-actions, .st-edit-row, .export-choice, .settings-action-row, .sendsheet-body) > :is(.button-primary, .button-secondary, .button-danger, .button-danger-outline):not(.btn-sm):not(.btn-md) { min-height: 44px; } }
 
 /* ── iPhone sheet (modules/compactNav.js, html[data-compact]) ──
-   Safari's sheet opens half high and already says "Kaivo": no header of our own, one row above each list (pick what to
+   Safari's sheet opens half high and already says "Kaivou": no header of our own, one row above each list (pick what to
    see, search), the rest behind "More" in the bar. The controls that are replaced stay in the page and are pressed from here. */
 :root[data-compact] { --header-h: 0px; }   /* as strong as the light theme's token block (:root[data-theme='light']), which sets it too */
 html[data-compact] .header { display: none; }

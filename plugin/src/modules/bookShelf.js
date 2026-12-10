@@ -1,4 +1,4 @@
-// modules/bookShelf.js — files dropped anywhere into Kaivo, and the books above the Library list: an EPUB becomes a book,
+// modules/bookShelf.js — files dropped anywhere into Kaivou, and the books above the Library list: an EPUB becomes a book,
 // a PDF goes to Summarize. Books need a library sync; without one the shelf stays away.
 import { T } from './feedI18n.js';
 import { SK } from './storageKeys.js';
@@ -20,7 +20,7 @@ import { iconEl } from './icons.js';
 /** What a dropped file is for: 'book', 'pdf' or ''. */
 export const fileKind = (f) => (!f ? '' : /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' ? 'book' : /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf' ? 'pdf' : '');
 
-/** Files from outside, dropped anywhere on this page (drags inside Kaivo carry no files). */
+/** Files from outside, dropped anywhere on this page (drags inside Kaivou carry no files). */
 export function watchFileDrop(take, doc = document) {
     const hasFiles = (e) => !!e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
     const mark = (on) => doc.body.classList.toggle('drop-file', on);
@@ -79,7 +79,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
     const button = (label, cls, on) => { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', on); return b; };
 
-    // For now a feature one finds: nothing offers it. A book is added by dropping it into Kaivo, and only then (or when
+    // For now a feature one finds: nothing offers it. A book is added by dropping it into Kaivou, and only then (or when
     // the library already holds books) is there a shelf.
     const search = document.getElementById('searchInput');
     let pick = null;
@@ -215,7 +215,7 @@ export function initBookShelf(ui, { attachPdf } = {}) {
         const kind = fileKind(file);
         if (kind === 'book') { ui.showScreen('history'); addBook(file); }
         else if (kind === 'pdf' && attachPdf) { ui.showScreen('main'); attachPdf(file); }
-        else say(T('Kaivo takes EPUB books and PDF files.'));
+        else say(T('Kaivou takes EPUB books and PDF files.'));
     }
     watchFileDrop(take);
     // a file dropped on the home page is handed to the window it opens. Made again here: what an object of the other window

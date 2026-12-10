@@ -4,11 +4,11 @@ KAIVO_BUNDLE_ID = eu.byphil.kaivo
 // The app's icon and name on the home screen. Test builds take others, so that they are told apart from the store's app:
 // scripts/upload-testflight.sh sets AppIcon-Beta, a device build with a test id sets AppIcon-Dev (Local.xcconfig).
 KAIVO_ICON = AppIcon
-KAIVO_NAME = Kaivo
-// What Safari calls the extension: "Kaivo", and for the test builds "Kaivo Dev" or "Kaivo Beta" (from the icon they take).
+KAIVO_NAME = Kaivou
+// What Safari calls the extension: "Kaivou", and for the test builds "Kaivou Dev" or "Kaivou Beta" (from the icon they take).
 KAIVO_MARK_AppIcon_Dev = $() Dev
 KAIVO_MARK_AppIcon_Beta = $() Beta
-KAIVO_EXT_NAME = Kaivo$(KAIVO_MARK_$(KAIVO_ICON:identifier))
+KAIVO_EXT_NAME = Kaivou$(KAIVO_MARK_$(KAIVO_ICON:identifier))
 // Shared between the app and the widgets (and later the Safari extension).
 KAIVO_APP_GROUP = group.$(KAIVO_BUNDLE_ID)
 

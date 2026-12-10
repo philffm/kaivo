@@ -1,4 +1,4 @@
-# Kaivo for iPhone and iPad: a SwiftUI app that carries the Safari Web Extension built from plugin/src.
+# Kaivou for iPhone and iPad: a SwiftUI app that carries the Safari Web Extension built from plugin/src.
 # The Xcode project is generated (xcodegen) and not committed: run ./build.sh, or `xcodegen generate` after it ran once.
 name: Kaivo
 options:
@@ -66,15 +66,15 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         ITSAppUsesNonExemptEncryption: false
-        NSAlarmKitUsageDescription: Kaivo sets the wake alarm you switch on, so that it rings even when the phone is silent.
+        NSAlarmKitUsageDescription: Kaivou sets the wake alarm you switch on, so that it rings even when the phone is silent.
         NSSupportsLiveActivities: true
         # "Scan code": the code of a sync library on the computer (App/Sync/CodeScanner.swift)
-        NSCameraUsageDescription: Kaivo uses the camera to scan the code of your library that your computer shows.
+        NSCameraUsageDescription: Kaivou uses the camera to scan the code of your library that your computer shows.
         UIBackgroundModes: [audio, fetch]
         # feeds and the library now and then without the app being opened (App/BackgroundRefresh.swift)
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
         # summaries come from a model server in the reader's own network, which speaks plain http
-        NSLocalNetworkUsageDescription: Kaivo asks the model server you set up in your network to summarize articles.
+        NSLocalNetworkUsageDescription: Kaivou asks the model server you set up in your network to summarize articles.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         # an article can be open in a window of its own, and continued on another device
@@ -83,7 +83,7 @@ targets:
         NSUserActivityTypes: [eu.byphil.kaivo.reading]
         KaivoExtensionBundleId: $(KAIVO_BUNDLE_ID).extension
         KaivoAppGroup: $(KAIVO_APP_GROUP)
-        # EPUBs from Files, Mail or another app's share sheet open in Kaivo
+        # EPUBs from Files, Mail or another app's share sheet open in Kaivou
         CFBundleDocumentTypes:
           - CFBundleTypeName: EPUB
             CFBundleTypeRole: Viewer
@@ -119,7 +119,7 @@ targets:
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: Kaivo
+        CFBundleDisplayName: Kaivou
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         KaivoAppGroup: $(KAIVO_APP_GROUP)
@@ -211,7 +211,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(KAIVO_BUNDLE_ID).uitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: Kaivo
+        TEST_TARGET_NAME: Kaivou
   KaivoExtension:
     type: app-extension
     platform: iOS

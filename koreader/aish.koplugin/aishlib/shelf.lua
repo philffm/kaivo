@@ -1,10 +1,10 @@
 --[[--
 The books of the library (plugin/formats/book-v1.md): `b/<name>.card` (encrypted JSON about a book) and `b/<name>.epub`
-(the EPUB, encrypted as it is) → EPUB files in a folder of their own. That folder lies beside the Kaivo folder, not in it:
-these are the reader's own books, and their highlights go to Kaivo like those of every other book.
+(the EPUB, encrypted as it is) → EPUB files in a folder of their own. That folder lies beside the Kaivou folder, not in it:
+these are the reader's own books, and their highlights go to Kaivou like those of every other book.
 
 A book comes once. One that was deleted on the reader does not come back ("Download everything again" brings it), and one
-that was removed in Kaivo stays: it holds the reader's place and highlights.
+that was removed in Kaivou stays: it holds the reader's place and highlights.
 ]]
 local M = {}
 
@@ -79,7 +79,7 @@ function M.new(o)
         -- the content is what was sent (the encryption checks that); another fingerprint only means that highlights of
         -- this book would not be matched to its card
         local print_ = o.fingerprint(file)
-        if print_ ~= card.id then o.log("Kaivo: book fingerprint differs: card", card.id, "file", tostring(print_)) end
+        if print_ ~= card.id then o.log("Kaivou: book fingerprint differs: card", card.id, "file", tostring(print_)) end
         return file
     end
 
@@ -98,7 +98,7 @@ function M.new(o)
             end
         end
         table.sort(todo)
-        o.log("Kaivo: books in the library", cards, "new", #todo)
+        o.log("Kaivou: books in the library", cards, "new", #todo)
         local res = { cards = cards, fetched = {}, failed = {}, waiting = 0 }
         for i, name in ipairs(todo) do
             local card, why = readCard(name)

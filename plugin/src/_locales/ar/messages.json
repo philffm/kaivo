@@ -8012,17 +8012,17 @@
   "f_look_0bb6": {
     "message": "النمط"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivo library → Connect with a code. يحتوي الملف على بيانات دخولك: احذفه من هذا الحاسوب بعد ذلك."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivou library → Connect with a code. يحتوي الملف على بيانات دخولك: احذفه من هذا الحاسوب بعد ذلك."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "امسح الرمز بكاميرا iPhone: يُفتح Kaivo هناك. سجّل الدخول بالحساب نفسه. لا تعرض الرمز إلا على أجهزتك. يختفي بعد دقيقة."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "امسح الرمز بكاميرا iPhone: يُفتح Kaivou هناك. سجّل الدخول بالحساب نفسه. لا تعرض الرمز إلا على أجهزتك. يختفي بعد دقيقة."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "كلمات هذه المكتبة غير محفوظة في هذا المتصفح. اكتبها على الجهاز الآخر."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivo library → Connect with a code. سيطلب منك القارئ تسجيل الدخول. احذف الملف من هذا الحاسوب بعد ذلك."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "لقارئ إلكتروني مع KOReader: انسخ kaivo-library.txt إلى مجلده الرئيسي، ثم Tools → Kaivou library → Connect with a code. سيطلب منك القارئ تسجيل الدخول. احذف الملف من هذا الحاسوب بعد ذلك."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "اقرن kaivo-mcp"
@@ -8342,17 +8342,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "يُشفَّر على هذا الجهاز ويُحفظ في تخزين byPhil. لا حاجة لإعداد خادم."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "نسيت الكلمات؟ احذف كل شيء في Kaivo Cloud…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "نسيت الكلمات؟ احذف كل شيء في Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "احذف كل شيء في Kaivo Cloud…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "احذف كل شيء في Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "حذف كل شيء في Kaivo Cloud؟"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "حذف كل شيء في Kaivou Cloud؟"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivo Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivou Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
   },
   "f_delete_everything_6e57": {
     "message": "احذف كل شيء"
@@ -8399,8 +8399,8 @@
   "f_add_a_device_d713": {
     "message": "إضافة جهاز"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "امسح الرمز بتطبيق Kaivo على هاتفك. يحتوي على بيانات دخول خادمك، فلا تعرضه إلا على أجهزتك. يختفي بعد دقيقة."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "امسح الرمز بتطبيق Kaivou على هاتفك. يحتوي على بيانات دخول خادمك، فلا تعرضه إلا على أجهزتك. يختفي بعد دقيقة."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "يمكنك إغلاق هذه اللوحة. تستمر المزامنة."
@@ -8483,8 +8483,8 @@
   "f_is_in_your_library_8170": {
     "message": "«{name}» في مكتبتك."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "يقبل Kaivo كتب EPUB وملفات PDF."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "يقبل Kaivou كتب EPUB وملفات PDF."
   },
   "f_asking_about_the_book_6be1": {
     "message": "جارٍ السؤال عن الكتاب…"

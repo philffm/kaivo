@@ -312,7 +312,7 @@ struct ManageFeedsView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Button("Import OPML…", systemImage: "square.and.arrow.down") { importing = true }
-                        ShareLink(item: exported, preview: SharePreview("Kaivo feeds.opml")) { Label("Export OPML", systemImage: "square.and.arrow.up") }
+                        ShareLink(item: exported, preview: SharePreview("Kaivou feeds.opml")) { Label("Export OPML", systemImage: "square.and.arrow.up") }
                     } label: { Label("More", systemImage: "ellipsis.circle") }
                 }
                 ToolbarItemGroup(placement: .bottomBar) {
@@ -354,7 +354,7 @@ struct ManageFeedsView: View {
 
     /// The file to share: written when the menu is drawn, small enough for that.
     private var exported: URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Kaivo feeds.opml")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Kaivou feeds.opml")
         try? OPML.export(feeds.feeds).write(to: url)
         return url
     }

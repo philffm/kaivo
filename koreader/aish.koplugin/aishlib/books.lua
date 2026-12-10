@@ -1,24 +1,24 @@
 --[[--
-Highlights of the reader's other books → Kaivo, and their comments back. The book files are never changed; the one
-thing written here is the note of a highlight, in KOReader's own list, when its comment was written or changed in Kaivo.
+Highlights of the reader's other books → Kaivou, and their comments back. The book files are never changed; the one
+thing written here is the note of a highlight, in KOReader's own list, when its comment was written or changed in Kaivou.
 
-A book highlight is an ordinary Kaivo highlight (hl:kb_…, its note as the comment on it) that belongs to no web page. Its
+A book highlight is an ordinary Kaivou highlight (hl:kb_…, its note as the comment on it) that belongs to no web page. Its
 address is made up from the book file's fingerprint (books.invalid is reserved: it never resolves), so the same book has the
 same address on every reader. What marks it as one from a book, for a view of its own, is the field
 
     book = { id = <fingerprint of the file>, title = …, authors = … }
 
-(`source = "koreader"` alone also stands on highlights made on the reader in Kaivo articles).
+(`source = "koreader"` alone also stands on highlights made on the reader in Kaivou articles).
 
 What happens to a highlight:
   new on the reader          sent (at most MAX_NEW per sync, the rest follows)
   text or note changed       sent
-  comment changed in Kaivo   becomes the highlight's note (also removed there); changed on both sides, the reader's wins
-  removed on the reader      deleted in Kaivo (only when the book it came from was read and no longer lists it)
-  deleted in Kaivo           stays deleted; it stays in the book
+  comment changed in Kaivou   becomes the highlight's note (also removed there); changed on both sides, the reader's wins
+  removed on the reader      deleted in Kaivou (only when the book it came from was read and no longer lists it)
+  deleted in Kaivou           stays deleted; it stays in the book
   book gone from the reader  nothing: what was sent stays
 
-`links` remembers per book what was sent: id → { dt, pos, text, note, there, file } (`there`: the comment as Kaivo had
+`links` remembers per book what was sent: id → { dt, pos, text, note, there, file } (`there`: the comment as Kaivou had
 it when both sides were last in step; false: removed there). KOReader never changes a highlight's creation
 time (`datetime`), also when its ends are moved, so that is what tells which one it is.
 
@@ -60,7 +60,7 @@ local function place(v)
 end
 
 --[[--
-The highlights in KOReader's list, in a fixed order: marked passages, not page bookmarks, and not those of a Kaivo article
+The highlights in KOReader's list, in a fixed order: marked passages, not page bookmarks, and not those of a Kaivou article
 (they carry `aish_id`). One without words (an area of a picture in a PDF) is listed with an empty text: it is never sent.
 ]]
 function M.highlights(items)
@@ -82,12 +82,12 @@ function M.count(items)
     return n
 end
 
--- what the reader's note would be for a comment as the library has it (false: removed in Kaivo)
+-- what the reader's note would be for a comment as the library has it (false: removed in Kaivou)
 local function wanted(there) if there then return noteOf(there) end return nil end
 
 --[[--
-Files with a comment that changed in Kaivo and is not on the reader yet: their sidecars did not change, so a sync would
-not look at them otherwise. comment(id) → the text, false when removed in Kaivo, nil when the library has none.
+Files with a comment that changed in Kaivou and is not on the reader yet: their sidecars did not change, so a sync would
+not look at them otherwise. comment(id) → the text, false when removed in Kaivou, nil when the library has none.
 ]]
 function M.pending(links, comment)
     local files = {}
@@ -123,7 +123,7 @@ o = {
   links   book id → { hl id → link } (changed in place),
   exists  function(file) → whether it is still there,
   state   function(record key) → nil (unknown to the library) | "live" | "deleted",
-  comment function(hl id) → the comment's text, false when removed in Kaivo, nil when there is none (optional),
+  comment function(hl id) → the comment's text, false when removed in Kaivou, nil when there is none (optional),
   write   function({ dt, pos, note }) → true once that note is saved with the book (optional: without it nothing goes back),
   edit    function(record key, values),   delete  function(record key),
   hash    function(text) → hex,
@@ -180,7 +180,7 @@ function M.reconcile(o)
             -- notes are kept in step with one file: a second copy's older note would otherwise undo the newer one
             local own, note = l.file == o.file, h.note
             if h.text ~= "" then
-                -- a highlight deleted in Kaivo stays deleted: nothing of it is sent again
+                -- a highlight deleted in Kaivou stays deleted: nothing of it is sent again
                 if o.state("hl:" .. h.id) == "live" then
                     local changed = false
                     if h.text ~= l.text then o.edit("hl:" .. h.id, { text = h.text, chapter = h.chapter or json.null }); changed = true end
@@ -219,7 +219,7 @@ function M.reconcile(o)
                     if h.note then comment(id, h.note) end
                     act.new = act.new + 1
                 end
-                -- linked to what the library has: a note the reader already has is not replaced until Kaivo's changes
+                -- linked to what the library has: a note the reader already has is not replaced until Kaivou's changes
                 local there
                 if state and h.note and o.comment then there = o.comment(id) end
                 mine[id] = { dt = h.dt, pos = h.pos, text = h.text, note = h.note, there = there, file = o.file }

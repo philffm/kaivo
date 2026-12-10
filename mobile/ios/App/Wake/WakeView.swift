@@ -62,7 +62,7 @@ struct WakeView: View {
                     }
                     Button("Choose an audio file…") { importing = true }
                 } footer: {
-                    Text("The alarm shows Stop and one more button: Play opens Kaivo and reads to you, Snooze rings again later.")
+                    Text("The alarm shows Stop and one more button: Play opens Kaivou and reads to you, Snooze rings again later.")
                 }
                 Section {
                     Button("Preview") { dismiss(); WakeCenter.shared.playing = WakeRequest(mode: settings.mode, noBadNews: settings.noBadNews) }
@@ -126,7 +126,7 @@ struct WakeView: View {
             } catch WakeAlarm.Failure.noDays {
                 problem = "Pick at least one day."
             } catch {
-                problem = "The alarm could not be set. Check that Kaivo may use alarms."
+                problem = "The alarm could not be set. Check that Kaivou may use alarms."
                 settings.enabled = false
             }
         }
@@ -138,7 +138,7 @@ struct WakeView: View {
                 try await WakeAlarm.test(settings)
                 ringing = true
             } catch {
-                problem = "The alarm could not be set. Check that Kaivo may use alarms."
+                problem = "The alarm could not be set. Check that Kaivou may use alarms."
             }
         }
     }

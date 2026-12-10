@@ -1,6 +1,6 @@
 import Foundation
 
-/// A link given to Kaivo through the system's share sheet.
+/// A link given to Kaivou through the system's share sheet.
 struct SharedLink: Codable, Equatable {
     var url: String
     var title: String

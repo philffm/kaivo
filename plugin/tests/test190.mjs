@@ -45,8 +45,8 @@ assert.match(text(), /Where should your library live/);
 assert.ok(document.querySelector('#settingsPanel-sync .settings-panel-head').hidden, 'one header per screen: the add screen brings its own');
 let rows = [...root().querySelectorAll('.settings-row')];
 assert.equal(rows.length, 5);
-// Kaivo Cloud stands among the others, marked as the easiest and saying what it needs; signed out nothing is asked
-assert.match(rows[0].textContent, /Kaivo Cloud.*Sign in to use it\..*Easiest|Kaivo Cloud.*Easiest.*Sign in to use it\./);
+// Kaivou Cloud stands among the others, marked as the easiest and saying what it needs; signed out nothing is asked
+assert.match(rows[0].textContent, /Kaivou Cloud.*Sign in to use it\..*Easiest|Kaivou Cloud.*Easiest.*Sign in to use it\./);
 assert.ok(!rows[0].disabled && rows[0].className === rows[1].className, 'drawn like its neighbours');
 assert.match(text(), /With your own storage you need no account and no pass/);
 rows = rows.slice(1);

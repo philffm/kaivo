@@ -415,7 +415,7 @@ final class Library {
         changed { try await $0.hide(id) }
     }
 
-    /// Takes over what was shared to Kaivo: the article is there at once, its text follows (see `fill`).
+    /// Takes over what was shared to Kaivou: the article is there at once, its text follows (see `fill`).
     func takeShared(from folder: URL = SharedLinks.directory) async {
         guard !samples else { return }
         // what is here already must be known first

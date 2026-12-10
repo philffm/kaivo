@@ -1934,7 +1934,7 @@
       "props": {
         "Selected": {
           "type": "TEXT",
-          "default": "Kaivo"
+          "default": "Kaivou"
         }
       },
       "tokens": [

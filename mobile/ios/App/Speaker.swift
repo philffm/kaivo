@@ -59,7 +59,7 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate, Listenable {
     static let paces: [(factor: Double, rate: Float)] = [(0.8, 0.44), (1, AVSpeechUtteranceDefaultSpeechRate), (1.25, 0.54), (1.5, 0.58)]
     static let paceKey = "speechPace"
 
-    func toggle(_ id: String, text: String, title: String = "Kaivo") {
+    func toggle(_ id: String, text: String, title: String = "Kaivou") {
         toggle(id, parts: [Part(passage: nil, text: text)], title: title)
     }
 
@@ -106,7 +106,7 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate, Listenable {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    private func show() { NowPlaying.shared.show(self, title: title, artist: "Kaivo") }
+    private func show() { NowPlaying.shared.show(self, title: title, artist: "Kaivou") }
 
     // MARK: - From outside
 

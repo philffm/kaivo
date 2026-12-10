@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// kaivo-mcp — local relay between your Kaivo library (in the browser extension) and any
+// kaivo-mcp — local relay between your Kaivou library (in the browser extension) and any
 // MCP-capable app on this computer. See ../README.md for setup, and
 // claude/prd-local-mcp.md in the ai-summary-helper repo for the design.
 import { ensureToken, resetToken, currentToken, configDir } from '../src/pairing.js';
@@ -23,7 +23,7 @@ const HTTP_PORT = Number(value('--http-port', RELAY_PORT + 1));
 
 function printPairingCode(token) {
     console.error('');
-    console.error('  Kaivo pairing code (paste into Kaivo → Settings → AI apps):');
+    console.error('  Kaivou pairing code (paste into Kaivou → Settings → AI apps):');
     console.error('');
     console.error(`    ${token}`);
     console.error('');

@@ -11,7 +11,7 @@ struct BriefingWidgetView: View {
             switch family {
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "Kaivo").font(.caption2.weight(.bold))
+                    Text(verbatim: "Kaivou").font(.caption2.weight(.bold))
                     Text(verbatim: first.title).font(.caption).lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -44,7 +44,7 @@ struct BriefingWidgetView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else {
-            EmptyWidgetView(text: "Add a feed in Kaivo.")
+            EmptyWidgetView(text: "Add a feed in Kaivou.")
         }
     }
 }
@@ -91,7 +91,7 @@ struct EmptyWidgetView: View {
     let text: LocalizedStringKey
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(verbatim: "Kaivo").font(.caption.weight(.bold)).foregroundStyle(KaivoTokens.accent)
+            Text(verbatim: "Kaivou").font(.caption.weight(.bold)).foregroundStyle(KaivoTokens.accent)
             Text(text).font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

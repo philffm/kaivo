@@ -72,7 +72,7 @@ if (process.argv.includes('--check')) {
     if (missing.length) { console.error('demo-shim does not know these popup→background actions (add a case, or list them as quiet):\n  ' + missing.join('\n  ')); process.exit(1); }
     console.log(`demo contract ok: ${used.size} actions covered`);
 }
-// The source stylesheets are Kaivo-coloured, the source text is AISH: the plain demo gets the AISH regions back (a brand below rewrites them again).
+// The source stylesheets are Kaivou-coloured, the source text is AISH: the plain demo gets the AISH regions back (a brand below rewrites them again).
 execFileSync(process.execPath, [path.join(ROOT, '..', 'design-system', 'build.mjs'), '--brand=aish', '--into', APP, '--context', 'app'], { stdio: 'inherit' });
 // Brand: `--<brand>` / `--brand=<id>` applies a white-label brand to the finished demo (videos/public/demo points here, so the
 // clips render in that brand). brands/ is a local, uncommitted layer: without it the flag is reported and the default demo stays.

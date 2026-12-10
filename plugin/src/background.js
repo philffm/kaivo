@@ -95,7 +95,7 @@ const SK = {
     activityView: 'ui:activityView',
     workspace: 'ui:workspace',
     reviewPrompt: 'ui:reviewPrompt',
-    renameNotice: 'ui:renameNotice',       // { pending } set by an update from before the rename to Kaivo, { done } once seen (or on a fresh install)
+    renameNotice: 'ui:renameNotice',       // { pending } set by an update from before the rename to Kaivou, { done } once seen (or on a fresh install)
     exportAllQuestions: 'ui:exportAllQuestions',
     lastCollection: 'ui:lastCollection',   // id of the collection a page was last added to (pre-selected in the "Add to collection" sheet)
     collStats: 'ui:collStats',             // local counters for the collections feature ({event: count}); no content, never leaves the device
@@ -299,7 +299,7 @@ function arrayBufferToBase64(buffer) {
 // ── Uninstall feedback + review timing ───────────────────────────────────────
 // Chrome opens this page after the extension is removed. Only the version and the days of use are
 // appended — no ids, no content. Re-set on every worker start so "days" stays current.
-const GOODBYE_URL = 'https://kaivo.byphil.eu/goodbye.html';
+const GOODBYE_URL = 'https://kaivou.byphil.eu/goodbye.html';
 async function refreshUninstallUrl() {
     try {
         const { [SK.installedAt]: installedAt } = await localGet(SK.installedAt);
@@ -1314,7 +1314,7 @@ function targetMessage(start, sendResponse) {
 }
 
 // Our website (keep in sync with loader.js): the only page that may ask to open AISH.
-const OWN_SITE = 'kaivo.byphil.eu';
+const OWN_SITE = 'kaivou.byphil.eu';
 function isOwnSite(url) {
     try { const u = new URL(String(url || '')); return u.protocol === 'https:' && u.hostname === OWN_SITE; } catch (_) { return false; }
 }

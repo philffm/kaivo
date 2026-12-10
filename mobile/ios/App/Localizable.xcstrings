@@ -2205,78 +2205,78 @@
         }
       }
     },
-    "Add a feed in Kaivo.": {
+    "Add a feed in Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "أضف خلاصة في Kaivo."
+            "value": "أضف خلاصة في Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Füge in Kaivo einen Feed hinzu."
+            "value": "Füge in Kaivou einen Feed hinzu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Añade una fuente en Kaivo."
+            "value": "Añade una fuente en Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Lisää syöte Kaivossa."
+            "value": "Lisää syöte Kaivoussa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ajoutez un flux dans Kaivo."
+            "value": "Ajoutez un flux dans Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoでフィードを追加してください。"
+            "value": "Kaivouでフィードを追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo에서 피드를 추가하세요."
+            "value": "Kaivou에서 피드를 추가하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Adicione um feed no Kaivo."
+            "value": "Adicione um feed no Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Добавьте ленту в Kaivo."
+            "value": "Добавьте ленту в Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Додайте стрічку в Kaivo."
+            "value": "Додайте стрічку в Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请在 Kaivo 中添加订阅源。"
+            "value": "请在 Kaivou 中添加订阅源。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "請在 Kaivo 中加入訂閱來源。"
+            "value": "請在 Kaivou 中加入訂閱來源。"
           }
         }
       }
@@ -4181,78 +4181,78 @@
         }
       }
     },
-    "Apple did not share an e-mail address. Remove Kaivo under Settings → Apple Account → Sign in with Apple, then try again.": {
+    "Apple did not share an e-mail address. Remove Kaivou under Settings → Apple Account → Sign in with Apple, then try again.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لم تشارك Apple عنوان بريد. أزل Kaivo من الإعدادات ← حساب Apple ← تسجيل الدخول بحساب Apple ثم أعد المحاولة."
+            "value": "لم تشارك Apple عنوان بريد. أزل Kaivou من الإعدادات ← حساب Apple ← تسجيل الدخول بحساب Apple ثم أعد المحاولة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple hat keine E-Mail-Adresse mitgegeben. Entferne Kaivo unter Einstellungen → Apple Account → Mit Apple anmelden und versuche es erneut."
+            "value": "Apple hat keine E-Mail-Adresse mitgegeben. Entferne Kaivou unter Einstellungen → Apple Account → Mit Apple anmelden und versuche es erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple no compartió ningún correo. Quita Kaivo en Ajustes → Cuenta de Apple → Iniciar sesión con Apple y vuelve a intentarlo."
+            "value": "Apple no compartió ningún correo. Quita Kaivou en Ajustes → Cuenta de Apple → Iniciar sesión con Apple y vuelve a intentarlo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple ei jakanut sähköpostiosoitetta. Poista Kaivo kohdasta Asetukset → Apple-tili → Kirjaudu Applella ja yritä uudelleen."
+            "value": "Apple ei jakanut sähköpostiosoitetta. Poista Kaivou kohdasta Asetukset → Apple-tili → Kirjaudu Applella ja yritä uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple n’a pas transmis d’adresse e-mail. Retirez Kaivo dans Réglages → Compte Apple → Se connecter avec Apple, puis réessayez."
+            "value": "Apple n’a pas transmis d’adresse e-mail. Retirez Kaivou dans Réglages → Compte Apple → Se connecter avec Apple, puis réessayez."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Appleからメールアドレスが共有されませんでした。「設定」→ Apple Account →「Appleでサインイン」でKaivoを削除してから、もう一度お試しください。"
+            "value": "Appleからメールアドレスが共有されませんでした。「設定」→ Apple Account →「Appleでサインイン」でKaivouを削除してから、もう一度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple이 이메일 주소를 전달하지 않았습니다. 설정 → Apple 계정 → Apple로 로그인에서 Kaivo를 제거한 뒤 다시 시도하세요."
+            "value": "Apple이 이메일 주소를 전달하지 않았습니다. 설정 → Apple 계정 → Apple로 로그인에서 Kaivou를 제거한 뒤 다시 시도하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "A Apple não compartilhou um e-mail. Remova o Kaivo em Ajustes → Conta Apple → Iniciar sessão com a Apple e tente de novo."
+            "value": "A Apple não compartilhou um e-mail. Remova o Kaivou em Ajustes → Conta Apple → Iniciar sessão com a Apple e tente de novo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple не передала адрес почты. Удалите Kaivo в Настройки → Учётная запись Apple → Вход с Apple и повторите."
+            "value": "Apple не передала адрес почты. Удалите Kaivou в Настройки → Учётная запись Apple → Вход с Apple и повторите."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple не передала адресу пошти. Видаліть Kaivo в Параметри → Обліковий запис Apple → Вхід з Apple і спробуйте ще."
+            "value": "Apple не передала адресу пошти. Видаліть Kaivou в Параметри → Обліковий запис Apple → Вхід з Apple і спробуйте ще."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple 未提供邮箱地址。请在“设置”→ Apple 账户 →“通过 Apple 登录”中移除 Kaivo 后重试。"
+            "value": "Apple 未提供邮箱地址。请在“设置”→ Apple 账户 →“通过 Apple 登录”中移除 Kaivou 后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Apple 未提供電子郵件地址。請在「設定」→ Apple 帳號 →「使用 Apple 登入」中移除 Kaivo 後重試。"
+            "value": "Apple 未提供電子郵件地址。請在「設定」→ Apple 帳號 →「使用 Apple 登入」中移除 Kaivou 後重試。"
           }
         }
       }
@@ -6461,78 +6461,78 @@
         }
       }
     },
-    "Choose a model in Kaivo in Safari, then open any page there: the app takes it over.": {
+    "Choose a model in Kaivou in Safari, then open any page there: the app takes it over.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "اختر نموذجًا في Kaivo داخل Safari، ثم افتح أي صفحة هناك: سيأخذه التطبيق."
+            "value": "اختر نموذجًا في Kaivou داخل Safari، ثم افتح أي صفحة هناك: سيأخذه التطبيق."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Wähle in Kaivo in Safari ein Modell und öffne dort eine Seite: Die App übernimmt es."
+            "value": "Wähle in Kaivou in Safari ein Modell und öffne dort eine Seite: Die App übernimmt es."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Elige un modelo en Kaivo en Safari y abre allí cualquier página: la app lo adopta."
+            "value": "Elige un modelo en Kaivou en Safari y abre allí cualquier página: la app lo adopta."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Valitse malli Kaivossa Safarissa ja avaa siellä jokin sivu: sovellus ottaa sen käyttöön."
+            "value": "Valitse malli Kaivoussa Safarissa ja avaa siellä jokin sivu: sovellus ottaa sen käyttöön."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Choisissez un modèle dans Kaivo sur Safari, puis ouvrez-y une page : l’app le reprend."
+            "value": "Choisissez un modèle dans Kaivou sur Safari, puis ouvrez-y une page : l’app le reprend."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "SafariのKaivoでモデルを選び、ページを開くと、アプリが引き継ぎます。"
+            "value": "SafariのKaivouでモデルを選び、ページを開くと、アプリが引き継ぎます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari의 Kaivo에서 모델을 고른 뒤 아무 페이지나 열면 앱이 이어받습니다."
+            "value": "Safari의 Kaivou에서 모델을 고른 뒤 아무 페이지나 열면 앱이 이어받습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Escolha um modelo no Kaivo no Safari e abra qualquer página: o app passa a usá-lo."
+            "value": "Escolha um modelo no Kaivou no Safari e abra qualquer página: o app passa a usá-lo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Выберите модель в Kaivo в Safari и откройте там любую страницу: приложение возьмёт её."
+            "value": "Выберите модель в Kaivou в Safari и откройте там любую страницу: приложение возьмёт её."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Виберіть модель у Kaivo в Safari й відкрийте там будь-яку сторінку: застосунок перейме її."
+            "value": "Виберіть модель у Kaivou в Safari й відкрийте там будь-яку сторінку: застосунок перейме її."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 的 Kaivo 中选择模型，然后打开任意网页，应用即会沿用。"
+            "value": "在 Safari 的 Kaivou 中选择模型，然后打开任意网页，应用即会沿用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 的 Kaivo 中選擇模型，然後打開任一網頁，App 便會沿用。"
+            "value": "在 Safari 的 Kaivou 中選擇模型，然後打開任一網頁，App 便會沿用。"
           }
         }
       }
@@ -9197,78 +9197,78 @@
         }
       }
     },
-    "Delete everything in Kaivo Cloud?": {
+    "Delete everything in Kaivou Cloud?": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "حذف كل شيء في Kaivo Cloud؟"
+            "value": "حذف كل شيء في Kaivou Cloud؟"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Alles in Kaivo Cloud löschen?"
+            "value": "Alles in Kaivou Cloud löschen?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "¿Borrar todo en Kaivo Cloud?"
+            "value": "¿Borrar todo en Kaivou Cloud?"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Poistetaanko kaikki Kaivo Cloudista?"
+            "value": "Poistetaanko kaikki Kaivou Cloudista?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tout supprimer dans Kaivo Cloud ?"
+            "value": "Tout supprimer dans Kaivou Cloud ?"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud のすべてを削除しますか？"
+            "value": "Kaivou Cloud のすべてを削除しますか？"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud의 모든 것을 삭제할까요?"
+            "value": "Kaivou Cloud의 모든 것을 삭제할까요?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Excluir tudo no Kaivo Cloud?"
+            "value": "Excluir tudo no Kaivou Cloud?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Удалить всё в Kaivo Cloud?"
+            "value": "Удалить всё в Kaivou Cloud?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Видалити все в Kaivo Cloud?"
+            "value": "Видалити все в Kaivou Cloud?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "删除 Kaivo Cloud 中的所有内容？"
+            "value": "删除 Kaivou Cloud 中的所有内容？"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "要刪除 Kaivo Cloud 中的所有內容嗎？"
+            "value": "要刪除 Kaivou Cloud 中的所有內容嗎？"
           }
         }
       }
@@ -9349,78 +9349,78 @@
         }
       }
     },
-    "Delete your account in Kaivo in Safari: More → Settings → Account.": {
+    "Delete your account in Kaivou in Safari: More → Settings → Account.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "احذف حسابك من Kaivo داخل Safari: المزيد ← الإعدادات ← الحساب."
+            "value": "احذف حسابك من Kaivou داخل Safari: المزيد ← الإعدادات ← الحساب."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dein Konto löschst du in Kaivo in Safari: Mehr → Einstellungen → Konto."
+            "value": "Dein Konto löschst du in Kaivou in Safari: Mehr → Einstellungen → Konto."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Elimina tu cuenta en Kaivo en Safari: Más → Ajustes → Cuenta."
+            "value": "Elimina tu cuenta en Kaivou en Safari: Más → Ajustes → Cuenta."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Poista tilisi Kaivossa Safarissa: Lisää → Asetukset → Tili."
+            "value": "Poista tilisi Kaivoussa Safarissa: Lisää → Asetukset → Tili."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Supprimez votre compte dans Kaivo sur Safari : Plus → Réglages → Compte."
+            "value": "Supprimez votre compte dans Kaivou sur Safari : Plus → Réglages → Compte."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "アカウントの削除はSafariのKaivoで：その他 → 設定 → アカウント。"
+            "value": "アカウントの削除はSafariのKaivouで：その他 → 設定 → アカウント。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "계정 삭제는 Safari의 Kaivo에서: 더 보기 → 설정 → 계정."
+            "value": "계정 삭제는 Safari의 Kaivou에서: 더 보기 → 설정 → 계정."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Exclua sua conta no Kaivo no Safari: Mais → Ajustes → Conta."
+            "value": "Exclua sua conta no Kaivou no Safari: Mais → Ajustes → Conta."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Удалить аккаунт можно в Kaivo в Safari: Ещё → Настройки → Аккаунт."
+            "value": "Удалить аккаунт можно в Kaivou в Safari: Ещё → Настройки → Аккаунт."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Видалити обліковий запис можна в Kaivo у Safari: Ще → Налаштування → Обліковий запис."
+            "value": "Видалити обліковий запис можна в Kaivou у Safari: Ще → Налаштування → Обліковий запис."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 的 Kaivo 中删除账户：更多 → 设置 → 账户。"
+            "value": "在 Safari 的 Kaivou 中删除账户：更多 → 设置 → 账户。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 的 Kaivo 中刪除帳戶：更多 → 設定 → 帳戶。"
+            "value": "在 Safari 的 Kaivou 中刪除帳戶：更多 → 設定 → 帳戶。"
           }
         }
       }
@@ -11781,78 +11781,78 @@
         }
       }
     },
-    "For now Kaivo only fetches. Nothing on the server changes.": {
+    "For now Kaivou only fetches. Nothing on the server changes.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "حاليًا يجلب Kaivo البيانات فقط. لا يتغير شيء على الخادم."
+            "value": "حاليًا يجلب Kaivou البيانات فقط. لا يتغير شيء على الخادم."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo holt vorerst nur. Auf dem Server wird nichts geändert."
+            "value": "Kaivou holt vorerst nur. Auf dem Server wird nichts geändert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Por ahora Kaivo solo descarga. En el servidor no cambia nada."
+            "value": "Por ahora Kaivou solo descarga. En el servidor no cambia nada."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Toistaiseksi Kaivo vain hakee. Palvelimella mikään ei muutu."
+            "value": "Toistaiseksi Kaivou vain hakee. Palvelimella mikään ei muutu."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pour l’instant, Kaivo ne fait que récupérer. Rien ne change sur le serveur."
+            "value": "Pour l’instant, Kaivou ne fait que récupérer. Rien ne change sur le serveur."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "今のところ Kaivo は取得のみ行います。サーバーは変更されません。"
+            "value": "今のところ Kaivou は取得のみ行います。サーバーは変更されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "지금은 Kaivo가 가져오기만 합니다. 서버는 바뀌지 않습니다."
+            "value": "지금은 Kaivou가 가져오기만 합니다. 서버는 바뀌지 않습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Por enquanto o Kaivo só baixa. Nada muda no servidor."
+            "value": "Por enquanto o Kaivou só baixa. Nada muda no servidor."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Пока Kaivo только загружает. На сервере ничего не меняется."
+            "value": "Пока Kaivou только загружает. На сервере ничего не меняется."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Поки що Kaivo лише завантажує. На сервері нічого не змінюється."
+            "value": "Поки що Kaivou лише завантажує. На сервері нічого не змінюється."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "目前 Kaivo 只拉取内容，服务器上不会有任何改动。"
+            "value": "目前 Kaivou 只拉取内容，服务器上不会有任何改动。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "目前 Kaivo 只拉取內容，伺服器上不會有任何變更。"
+            "value": "目前 Kaivou 只拉取內容，伺服器上不會有任何變更。"
           }
         }
       }
@@ -15125,610 +15125,610 @@
         }
       }
     },
-    "Kaivo Cloud did not answer. Check your connection.": {
+    "Kaivou Cloud did not answer. Check your connection.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لم يستجب Kaivo Cloud. تحقّق من اتصالك."
+            "value": "لم يستجب Kaivou Cloud. تحقّق من اتصالك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud antwortet nicht. Prüfe deine Verbindung."
+            "value": "Kaivou Cloud antwortet nicht. Prüfe deine Verbindung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud no responde. Comprueba tu conexión."
+            "value": "Kaivou Cloud no responde. Comprueba tu conexión."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud ei vastannut. Tarkista yhteys."
+            "value": "Kaivou Cloud ei vastannut. Tarkista yhteys."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud ne répond pas. Vérifiez votre connexion."
+            "value": "Kaivou Cloud ne répond pas. Vérifiez votre connexion."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloudから応答がありません。接続を確認してください。"
+            "value": "Kaivou Cloudから応答がありません。接続を確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud가 응답하지 않습니다. 연결을 확인하세요."
+            "value": "Kaivou Cloud가 응답하지 않습니다. 연결을 확인하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo Cloud não respondeu. Verifique sua conexão."
+            "value": "O Kaivou Cloud não respondeu. Verifique sua conexão."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud не отвечает. Проверьте соединение."
+            "value": "Kaivou Cloud не отвечает. Проверьте соединение."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud не відповідає. Перевірте з’єднання."
+            "value": "Kaivou Cloud не відповідає. Перевірте з’єднання."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud 无响应，请检查网络。"
+            "value": "Kaivou Cloud 无响应，请检查网络。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud 沒有回應，請檢查網路。"
+            "value": "Kaivou Cloud 沒有回應，請檢查網路。"
           }
         }
       }
     },
-    "Kaivo Cloud needs the Support Pass.": {
+    "Kaivou Cloud needs the Support Pass.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يتطلب Kaivo Cloud الـ Support Pass."
+            "value": "يتطلب Kaivou Cloud الـ Support Pass."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud braucht den Support Pass."
+            "value": "Kaivou Cloud braucht den Support Pass."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud requiere el Support Pass."
+            "value": "Kaivou Cloud requiere el Support Pass."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud vaatii Support Passin."
+            "value": "Kaivou Cloud vaatii Support Passin."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud nécessite le Support Pass."
+            "value": "Kaivou Cloud nécessite le Support Pass."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo CloudにはSupport Passが必要です。"
+            "value": "Kaivou CloudにはSupport Passが必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud에는 Support Pass가 필요합니다."
+            "value": "Kaivou Cloud에는 Support Pass가 필요합니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo Cloud precisa do Support Pass."
+            "value": "O Kaivou Cloud precisa do Support Pass."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Для Kaivo Cloud нужен Support Pass."
+            "value": "Для Kaivou Cloud нужен Support Pass."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Для Kaivo Cloud потрібен Support Pass."
+            "value": "Для Kaivou Cloud потрібен Support Pass."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud 需要 Support Pass。"
+            "value": "Kaivou Cloud 需要 Support Pass。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud 需要 Support Pass。"
+            "value": "Kaivou Cloud 需要 Support Pass。"
           }
         }
       }
     },
-    "Kaivo adds a button to Safari. You switch it on once.": {
+    "Kaivou adds a button to Safari. You switch it on once.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يضيف Kaivo زرًا إلى Safari، وتشغّله مرة واحدة."
+            "value": "يضيف Kaivou زرًا إلى Safari، وتشغّله مرة واحدة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo bringt einen Knopf in Safari. Du schaltest ihn einmal ein."
+            "value": "Kaivou bringt einen Knopf in Safari. Du schaltest ihn einmal ein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo añade un botón a Safari. Se activa una sola vez."
+            "value": "Kaivou añade un botón a Safari. Se activa una sola vez."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo lisää Safariin painikkeen. Se otetaan käyttöön kerran."
+            "value": "Kaivou lisää Safariin painikkeen. Se otetaan käyttöön kerran."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo ajoute un bouton à Safari. Activez-le une seule fois."
+            "value": "Kaivou ajoute un bouton à Safari. Activez-le une seule fois."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "KaivoはSafariにボタンを追加します。一度オンにするだけです。"
+            "value": "KaivouはSafariにボタンを追加します。一度オンにするだけです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo는 Safari에 버튼을 추가합니다. 한 번만 켜면 됩니다."
+            "value": "Kaivou는 Safari에 버튼을 추가합니다. 한 번만 켜면 됩니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo adiciona um botão ao Safari. Você ativa uma vez."
+            "value": "O Kaivou adiciona um botão ao Safari. Você ativa uma vez."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo добавляет кнопку в Safari. Включить нужно один раз."
+            "value": "Kaivou добавляет кнопку в Safari. Включить нужно один раз."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo додає кнопку в Safari. Увімкнути треба один раз."
+            "value": "Kaivou додає кнопку в Safari. Увімкнути треба один раз."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 会在 Safari 中添加一个按钮，开启一次即可。"
+            "value": "Kaivou 会在 Safari 中添加一个按钮，开启一次即可。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 會在 Safari 加入一個按鈕，開啟一次即可。"
+            "value": "Kaivou 會在 Safari 加入一個按鈕，開啟一次即可。"
           }
         }
       }
     },
-    "Kaivo fetches the text the next time you open it.": {
+    "Kaivou fetches the text the next time you open it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يجلب Kaivo النص عند فتحه في المرة القادمة."
+            "value": "يجلب Kaivou النص عند فتحه في المرة القادمة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo holt den Text, wenn du die App das nächste Mal öffnest."
+            "value": "Kaivou holt den Text, wenn du die App das nächste Mal öffnest."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo obtiene el texto la próxima vez que lo abras."
+            "value": "Kaivou obtiene el texto la próxima vez que lo abras."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo hakee tekstin, kun avaat sen seuraavan kerran."
+            "value": "Kaivou hakee tekstin, kun avaat sen seuraavan kerran."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo récupère le texte à sa prochaine ouverture."
+            "value": "Kaivou récupère le texte à sa prochaine ouverture."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "次にKaivoを開いたときに本文を取得します。"
+            "value": "次にKaivouを開いたときに本文を取得します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "다음에 Kaivo를 열면 본문을 가져옵니다."
+            "value": "다음에 Kaivou를 열면 본문을 가져옵니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo busca o texto na próxima vez que você abrir."
+            "value": "O Kaivou busca o texto na próxima vez que você abrir."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo загрузит текст при следующем открытии."
+            "value": "Kaivou загрузит текст при следующем открытии."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo завантажить текст під час наступного відкриття."
+            "value": "Kaivou завантажить текст під час наступного відкриття."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "下次打开 Kaivo 时会获取正文。"
+            "value": "下次打开 Kaivou 时会获取正文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "下次打開 Kaivo 時會擷取內文。"
+            "value": "下次打開 Kaivou 時會擷取內文。"
           }
         }
       }
     },
-    "Kaivo in Safari": {
+    "Kaivou in Safari": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo في Safari"
+            "value": "Kaivou في Safari"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo in Safari"
+            "value": "Kaivou in Safari"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo en Safari"
+            "value": "Kaivou en Safari"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Safarissa"
+            "value": "Kaivou Safarissa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo dans Safari"
+            "value": "Kaivou dans Safari"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "SafariのKaivo"
+            "value": "SafariのKaivou"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari의 Kaivo"
+            "value": "Safari의 Kaivou"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo no Safari"
+            "value": "Kaivou no Safari"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo в Safari"
+            "value": "Kaivou в Safari"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo у Safari"
+            "value": "Kaivou у Safari"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 中的 Kaivo"
+            "value": "Safari 中的 Kaivou"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 中的 Kaivo"
+            "value": "Safari 中的 Kaivou"
           }
         }
       }
     },
-    "Kaivo in Safari is signed in to this account.": {
+    "Kaivou in Safari is signed in to this account.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "تم تسجيل دخول Kaivo في Safari بهذا الحساب."
+            "value": "تم تسجيل دخول Kaivou في Safari بهذا الحساب."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo in Safari ist mit diesem Konto angemeldet."
+            "value": "Kaivou in Safari ist mit diesem Konto angemeldet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo en Safari ha iniciado sesión con esta cuenta."
+            "value": "Kaivou en Safari ha iniciado sesión con esta cuenta."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safarin Kaivo on kirjautunut tälle tilille."
+            "value": "Safarin Kaivou on kirjautunut tälle tilille."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo dans Safari est connecté à ce compte."
+            "value": "Kaivou dans Safari est connecté à ce compte."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "SafariのKaivoはこのアカウントでサインインしています。"
+            "value": "SafariのKaivouはこのアカウントでサインインしています。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari의 Kaivo가 이 계정으로 로그인되어 있습니다."
+            "value": "Safari의 Kaivou가 이 계정으로 로그인되어 있습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo no Safari está conectado a esta conta."
+            "value": "O Kaivou no Safari está conectado a esta conta."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo в Safari выполнил вход в этот аккаунт."
+            "value": "Kaivou в Safari выполнил вход в этот аккаунт."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo в Safari увійшов у цей обліковий запис."
+            "value": "Kaivou в Safari увійшов у цей обліковий запис."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 中的 Kaivo 已登录此账户。"
+            "value": "Safari 中的 Kaivou 已登录此账户。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 裡的 Kaivo 已登入此帳號。"
+            "value": "Safari 裡的 Kaivou 已登入此帳號。"
           }
         }
       }
     },
-    "Kaivo is on in Safari": {
+    "Kaivou is on in Safari": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo مفعّل في Safari"
+            "value": "Kaivou مفعّل في Safari"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo ist in Safari eingeschaltet"
+            "value": "Kaivou ist in Safari eingeschaltet"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo está activado en Safari"
+            "value": "Kaivou está activado en Safari"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo on käytössä Safarissa"
+            "value": "Kaivou on käytössä Safarissa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo est activé dans Safari"
+            "value": "Kaivou est activé dans Safari"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "SafariでKaivoがオンです"
+            "value": "SafariでKaivouがオンです"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari에서 Kaivo가 켜져 있습니다"
+            "value": "Safari에서 Kaivou가 켜져 있습니다"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo está ativado no Safari"
+            "value": "O Kaivou está ativado no Safari"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo включён в Safari"
+            "value": "Kaivou включён в Safari"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo увімкнено в Safari"
+            "value": "Kaivou увімкнено в Safari"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 已在 Safari 中开启"
+            "value": "Kaivou 已在 Safari 中开启"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 已在 Safari 中開啟"
+            "value": "Kaivou 已在 Safari 中開啟"
           }
         }
       }
     },
-    "Kaivo may not use the camera.": {
+    "Kaivou may not use the camera.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لا يُسمح لـ Kaivo باستخدام الكاميرا."
+            "value": "لا يُسمح لـ Kaivou باستخدام الكاميرا."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo darf die Kamera nicht benutzen."
+            "value": "Kaivou darf die Kamera nicht benutzen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo no puede usar la cámara."
+            "value": "Kaivou no puede usar la cámara."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo ei saa käyttää kameraa."
+            "value": "Kaivou ei saa käyttää kameraa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo n’est pas autorisé à utiliser l’appareil photo."
+            "value": "Kaivou n’est pas autorisé à utiliser l’appareil photo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoはカメラの使用を許可されていません。"
+            "value": "Kaivouはカメラの使用を許可されていません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo는 카메라를 사용할 수 없습니다."
+            "value": "Kaivou는 카메라를 사용할 수 없습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivo não pode usar a câmera."
+            "value": "O Kaivou não pode usar a câmera."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo не имеет доступа к камере."
+            "value": "Kaivou не имеет доступа к камере."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo не має доступу до камери."
+            "value": "Kaivou не має доступу до камери."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 无权使用相机。"
+            "value": "Kaivou 无权使用相机。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 無權使用相機。"
+            "value": "Kaivou 無權使用相機。"
           }
         }
       }
@@ -22117,230 +22117,230 @@
         }
       }
     },
-    "On your computer in Kaivo, open your place and choose “Show passphrase”.": {
+    "On your computer in Kaivou, open your place and choose “Show passphrase”.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "على حاسوبك في Kaivo، افتح مكان المزامنة واختر «إظهار عبارة المرور»."
+            "value": "على حاسوبك في Kaivou، افتح مكان المزامنة واختر «إظهار عبارة المرور»."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Öffne am Rechner in Kaivo deinen Speicherort und wähle „Passphrase anzeigen“."
+            "value": "Öffne am Rechner in Kaivou deinen Speicherort und wähle „Passphrase anzeigen“."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "En tu ordenador, en Kaivo, abre tu ubicación y elige «Mostrar frase de contraseña»."
+            "value": "En tu ordenador, en Kaivou, abre tu ubicación y elige «Mostrar frase de contraseña»."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa tietokoneen Kaivossa tallennuspaikkasi ja valitse ”Näytä salalause”."
+            "value": "Avaa tietokoneen Kaivoussa tallennuspaikkasi ja valitse ”Näytä salalause”."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sur votre ordinateur, dans Kaivo, ouvrez votre emplacement et choisissez « Afficher la phrase secrète »."
+            "value": "Sur votre ordinateur, dans Kaivou, ouvrez votre emplacement et choisissez « Afficher la phrase secrète »."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "パソコンのKaivoで保存先を開き、「パスフレーズを表示」を選びます。"
+            "value": "パソコンのKaivouで保存先を開き、「パスフレーズを表示」を選びます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "컴퓨터의 Kaivo에서 저장 위치를 열고 ‘암호문 보기’를 선택하세요."
+            "value": "컴퓨터의 Kaivou에서 저장 위치를 열고 ‘암호문 보기’를 선택하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No computador, no Kaivo, abra seu local e escolha “Mostrar frase secreta”."
+            "value": "No computador, no Kaivou, abra seu local e escolha “Mostrar frase secreta”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На компьютере в Kaivo откройте хранилище и выберите «Показать парольную фразу»."
+            "value": "На компьютере в Kaivou откройте хранилище и выберите «Показать парольную фразу»."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На комп’ютері в Kaivo відкрийте сховище й виберіть «Показати парольну фразу»."
+            "value": "На комп’ютері в Kaivou відкрийте сховище й виберіть «Показати парольну фразу»."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在电脑的 Kaivo 中打开该存放位置，选择“显示密码短语”。"
+            "value": "在电脑的 Kaivou 中打开该存放位置，选择“显示密码短语”。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在電腦的 Kaivo 中打開該儲存位置，選擇「顯示通關密語」。"
+            "value": "在電腦的 Kaivou 中打開該儲存位置，選擇「顯示通關密語」。"
           }
         }
       }
     },
-    "On your computer, in Kaivo: Settings → Backup & sync → your place": {
+    "On your computer, in Kaivou: Settings → Backup & sync → your place": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "على الحاسوب، في Kaivo: الإعدادات ← النسخ والمزامنة ← موقعك"
+            "value": "على الحاسوب، في Kaivou: الإعدادات ← النسخ والمزامنة ← موقعك"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Am Rechner in Kaivo: Einstellungen → Sichern & Synchronisieren → deine Ablage"
+            "value": "Am Rechner in Kaivou: Einstellungen → Sichern & Synchronisieren → deine Ablage"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "En el ordenador, en Kaivo: Ajustes → Copias y sincronización → tu ubicación"
+            "value": "En el ordenador, en Kaivou: Ajustes → Copias y sincronización → tu ubicación"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tietokoneella Kaivossa: Asetukset → Varmuuskopiot ja synkronointi → sijaintisi"
+            "value": "Tietokoneella Kaivoussa: Asetukset → Varmuuskopiot ja synkronointi → sijaintisi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sur l’ordinateur, dans Kaivo : Réglages → Sauvegarde et synchro → ton emplacement"
+            "value": "Sur l’ordinateur, dans Kaivou : Réglages → Sauvegarde et synchro → ton emplacement"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "パソコンの Kaivo で：設定 → バックアップと同期 → 保存先"
+            "value": "パソコンの Kaivou で：設定 → バックアップと同期 → 保存先"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "컴퓨터의 Kaivo에서: 설정 → 백업 및 동기화 → 저장 위치"
+            "value": "컴퓨터의 Kaivou에서: 설정 → 백업 및 동기화 → 저장 위치"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No computador, no Kaivo: Configurações → Backup e sincronização → o seu local"
+            "value": "No computador, no Kaivou: Configurações → Backup e sincronização → o seu local"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На компьютере в Kaivo: Настройки → Копии и синхронизация → ваше хранилище"
+            "value": "На компьютере в Kaivou: Настройки → Копии и синхронизация → ваше хранилище"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На комп’ютері в Kaivo: Налаштування → Копії та синхронізація → ваше сховище"
+            "value": "На комп’ютері в Kaivou: Налаштування → Копії та синхронізація → ваше сховище"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在电脑上的 Kaivo 中：设置 → 备份与同步 → 你的存储位置"
+            "value": "在电脑上的 Kaivou 中：设置 → 备份与同步 → 你的存储位置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在電腦上的 Kaivo 中：設定 → 備份與同步 → 你的儲存位置"
+            "value": "在電腦上的 Kaivou 中：設定 → 備份與同步 → 你的儲存位置"
           }
         }
       }
     },
-    "On your computer, in Kaivo: Settings → Backup & sync → your place → Show code for the phone.": {
+    "On your computer, in Kaivou: Settings → Backup & sync → your place → Show code for the phone.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "على حاسوبك، في Kaivo: الإعدادات ← النسخ والمزامنة ← موقعك ← إظهار رمز الهاتف."
+            "value": "على حاسوبك، في Kaivou: الإعدادات ← النسخ والمزامنة ← موقعك ← إظهار رمز الهاتف."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Am Computer in Kaivo: Einstellungen → Sichern & Synchronisieren → dein Ort → Code fürs Handy anzeigen."
+            "value": "Am Computer in Kaivou: Einstellungen → Sichern & Synchronisieren → dein Ort → Code fürs Handy anzeigen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "En tu ordenador, en Kaivo: Ajustes → Copias y sincronización → tu lugar → Mostrar código para el teléfono."
+            "value": "En tu ordenador, en Kaivou: Ajustes → Copias y sincronización → tu lugar → Mostrar código para el teléfono."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tietokoneella Kaivossa: Asetukset → Varmuuskopiointi ja synkronointi → paikkasi → Näytä koodi puhelimelle."
+            "value": "Tietokoneella Kaivoussa: Asetukset → Varmuuskopiointi ja synkronointi → paikkasi → Näytä koodi puhelimelle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sur votre ordinateur, dans Kaivo : Réglages → Sauvegarde et synchronisation → votre emplacement → Afficher le code pour le téléphone."
+            "value": "Sur votre ordinateur, dans Kaivou : Réglages → Sauvegarde et synchronisation → votre emplacement → Afficher le code pour le téléphone."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "パソコンのKaivoで：設定 → バックアップと同期 → 保存先 → スマートフォン用コードを表示。"
+            "value": "パソコンのKaivouで：設定 → バックアップと同期 → 保存先 → スマートフォン用コードを表示。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "컴퓨터의 Kaivo에서: 설정 → 백업 및 동기화 → 내 장소 → 휴대폰용 코드 보기."
+            "value": "컴퓨터의 Kaivou에서: 설정 → 백업 및 동기화 → 내 장소 → 휴대폰용 코드 보기."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No computador, no Kaivo: Ajustes → Backup e sincronização → seu local → Mostrar código para o celular."
+            "value": "No computador, no Kaivou: Ajustes → Backup e sincronização → seu local → Mostrar código para o celular."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На компьютере в Kaivo: Настройки → Копии и синхронизация → ваше место → Показать код для телефона."
+            "value": "На компьютере в Kaivou: Настройки → Копии и синхронизация → ваше место → Показать код для телефона."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "На комп’ютері в Kaivo: Налаштування → Копії та синхронізація → ваше місце → Показати код для телефону."
+            "value": "На комп’ютері в Kaivou: Налаштування → Копії та синхронізація → ваше місце → Показати код для телефону."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在电脑上的 Kaivo 中：设置 → 备份与同步 → 你的位置 → 显示手机二维码。"
+            "value": "在电脑上的 Kaivou 中：设置 → 备份与同步 → 你的位置 → 显示手机二维码。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在電腦上的 Kaivo：設定 → 備份與同步 → 你的位置 → 顯示手機條碼。"
+            "value": "在電腦上的 Kaivou：設定 → 備份與同步 → 你的位置 → 顯示手機條碼。"
           }
         }
       }
@@ -22801,78 +22801,78 @@
         }
       }
     },
-    "Open Kaivo on your computer: Settings": {
+    "Open Kaivou on your computer: Settings": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "افتح Kaivo على حاسوبك: الإعدادات"
+            "value": "افتح Kaivou على حاسوبك: الإعدادات"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo am Rechner öffnen: Einstellungen"
+            "value": "Kaivou am Rechner öffnen: Einstellungen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abre Kaivo en el ordenador: Ajustes"
+            "value": "Abre Kaivou en el ordenador: Ajustes"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa Kaivo tietokoneella: Asetukset"
+            "value": "Avaa Kaivou tietokoneella: Asetukset"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ouvrez Kaivo sur l’ordinateur : Réglages"
+            "value": "Ouvrez Kaivou sur l’ordinateur : Réglages"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "パソコンでKaivoを開く：設定"
+            "value": "パソコンでKaivouを開く：設定"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "컴퓨터에서 Kaivo 열기: 설정"
+            "value": "컴퓨터에서 Kaivou 열기: 설정"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abra o Kaivo no computador: Configurações"
+            "value": "Abra o Kaivou no computador: Configurações"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Откройте Kaivo на компьютере: Настройки"
+            "value": "Откройте Kaivou на компьютере: Настройки"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Відкрийте Kaivo на комп’ютері: Налаштування"
+            "value": "Відкрийте Kaivou на комп’ютері: Налаштування"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在电脑上打开 Kaivo：设置"
+            "value": "在电脑上打开 Kaivou：设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在電腦上開啟 Kaivo：設定"
+            "value": "在電腦上開啟 Kaivou：設定"
           }
         }
       }
@@ -23029,154 +23029,154 @@
         }
       }
     },
-    "Open an article in Safari, tap the page menu in the address bar and choose Kaivo.": {
+    "Open an article in Safari, tap the page menu in the address bar and choose Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "افتح مقالة في Safari، واضغط على قائمة الصفحة في شريط العنوان واختر Kaivo."
+            "value": "افتح مقالة في Safari، واضغط على قائمة الصفحة في شريط العنوان واختر Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Öffne einen Artikel in Safari, tippe auf das Seitenmenü in der Adressleiste und wähle Kaivo."
+            "value": "Öffne einen Artikel in Safari, tippe auf das Seitenmenü in der Adressleiste und wähle Kaivou."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abre un artículo en Safari, toca el menú de página en la barra de direcciones y elige Kaivo."
+            "value": "Abre un artículo en Safari, toca el menú de página en la barra de direcciones y elige Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa artikkeli Safarissa, napauta osoiterivin sivuvalikkoa ja valitse Kaivo."
+            "value": "Avaa artikkeli Safarissa, napauta osoiterivin sivuvalikkoa ja valitse Kaivou."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ouvrez un article dans Safari, touchez le menu de page dans la barre d’adresse et choisissez Kaivo."
+            "value": "Ouvrez un article dans Safari, touchez le menu de page dans la barre d’adresse et choisissez Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safariで記事を開き、アドレスバーのページメニューをタップしてKaivoを選びます。"
+            "value": "Safariで記事を開き、アドレスバーのページメニューをタップしてKaivouを選びます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari에서 글을 열고 주소 막대의 페이지 메뉴를 눌러 Kaivo를 선택하세요."
+            "value": "Safari에서 글을 열고 주소 막대의 페이지 메뉴를 눌러 Kaivou를 선택하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abra um artigo no Safari, toque no menu da página na barra de endereço e escolha Kaivo."
+            "value": "Abra um artigo no Safari, toque no menu da página na barra de endereço e escolha Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Откройте статью в Safari, нажмите меню страницы в адресной строке и выберите Kaivo."
+            "value": "Откройте статью в Safari, нажмите меню страницы в адресной строке и выберите Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Відкрийте статтю в Safari, торкніться меню сторінки в адресному рядку та виберіть Kaivo."
+            "value": "Відкрийте статтю в Safari, торкніться меню сторінки в адресному рядку та виберіть Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 中打开文章，轻点地址栏中的页面菜单，然后选择 Kaivo。"
+            "value": "在 Safari 中打开文章，轻点地址栏中的页面菜单，然后选择 Kaivou。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 中打開文章，點一下網址列中的頁面選單，然後選擇 Kaivo。"
+            "value": "在 Safari 中打開文章，點一下網址列中的頁面選單，然後選擇 Kaivou。"
           }
         }
       }
     },
-    "Open an article, tap the page menu in the address bar and choose Kaivo.": {
+    "Open an article, tap the page menu in the address bar and choose Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "افتح مقالًا، واضغط على قائمة الصفحة في شريط العنوان واختر Kaivo."
+            "value": "افتح مقالًا، واضغط على قائمة الصفحة في شريط العنوان واختر Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Öffne einen Artikel, tippe in der Adresszeile auf das Seitenmenü und wähle Kaivo."
+            "value": "Öffne einen Artikel, tippe in der Adresszeile auf das Seitenmenü und wähle Kaivou."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abre un artículo, toca el menú de la página en la barra de direcciones y elige Kaivo."
+            "value": "Abre un artículo, toca el menú de la página en la barra de direcciones y elige Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa artikkeli, napauta osoiterivin sivuvalikkoa ja valitse Kaivo."
+            "value": "Avaa artikkeli, napauta osoiterivin sivuvalikkoa ja valitse Kaivou."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ouvrez un article, touchez le menu de page dans la barre d’adresse et choisissez Kaivo."
+            "value": "Ouvrez un article, touchez le menu de page dans la barre d’adresse et choisissez Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "記事を開き、アドレスバーのページメニューをタップしてKaivoを選びます。"
+            "value": "記事を開き、アドレスバーのページメニューをタップしてKaivouを選びます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "글을 열고 주소창의 페이지 메뉴를 눌러 Kaivo를 선택하세요."
+            "value": "글을 열고 주소창의 페이지 메뉴를 눌러 Kaivou를 선택하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abra um artigo, toque no menu da página na barra de endereço e escolha Kaivo."
+            "value": "Abra um artigo, toque no menu da página na barra de endereço e escolha Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Откройте статью, нажмите меню страницы в адресной строке и выберите Kaivo."
+            "value": "Откройте статью, нажмите меню страницы в адресной строке и выберите Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Відкрийте статтю, торкніться меню сторінки в адресному рядку й виберіть Kaivo."
+            "value": "Відкрийте статтю, торкніться меню сторінки в адресному рядку й виберіть Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "打开文章，轻点地址栏中的页面菜单并选择 Kaivo。"
+            "value": "打开文章，轻点地址栏中的页面菜单并选择 Kaivou。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "打開文章，點一下網址列的頁面選單並選擇 Kaivo。"
+            "value": "打開文章，點一下網址列的頁面選單並選擇 Kaivou。"
           }
         }
       }
@@ -23333,78 +23333,78 @@
         }
       }
     },
-    "Open in Kaivo": {
+    "Open in Kaivou": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "فتح في Kaivo"
+            "value": "فتح في Kaivou"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "In Kaivo öffnen"
+            "value": "In Kaivou öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abrir en Kaivo"
+            "value": "Abrir en Kaivou"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa Kaivossa"
+            "value": "Avaa Kaivoussa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ouvrir dans Kaivo"
+            "value": "Ouvrir dans Kaivou"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoで開く"
+            "value": "Kaivouで開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo에서 열기"
+            "value": "Kaivou에서 열기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abrir no Kaivo"
+            "value": "Abrir no Kaivou"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Открыть в Kaivo"
+            "value": "Открыть в Kaivou"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Відкрити в Kaivo"
+            "value": "Відкрити в Kaivou"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Kaivo 中打开"
+            "value": "在 Kaivou 中打开"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Kaivo 中打開"
+            "value": "在 Kaivou 中打開"
           }
         }
       }
@@ -23637,78 +23637,78 @@
         }
       }
     },
-    "Open this file with Kaivo to save the article with these notes.": {
+    "Open this file with Kaivou to save the article with these notes.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "افتح هذا الملف باستخدام Kaivo لحفظ المقال مع هذه الملاحظات."
+            "value": "افتح هذا الملف باستخدام Kaivou لحفظ المقال مع هذه الملاحظات."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Öffne diese Datei mit Kaivo, um den Artikel mit diesen Notizen zu speichern."
+            "value": "Öffne diese Datei mit Kaivou, um den Artikel mit diesen Notizen zu speichern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abre este archivo con Kaivo para guardar el artículo con estas notas."
+            "value": "Abre este archivo con Kaivou para guardar el artículo con estas notas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Avaa tiedosto Kaivolla, niin artikkeli tallentuu näiden muistiinpanojen kanssa."
+            "value": "Avaa tiedosto Kaivoulla, niin artikkeli tallentuu näiden muistiinpanojen kanssa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ouvrez ce fichier avec Kaivo pour enregistrer l’article avec ces notes."
+            "value": "Ouvrez ce fichier avec Kaivou pour enregistrer l’article avec ces notes."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "このファイルをKaivoで開くと、記事をメモと一緒に保存できます。"
+            "value": "このファイルをKaivouで開くと、記事をメモと一緒に保存できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "이 파일을 Kaivo로 열면 글을 메모와 함께 저장할 수 있습니다."
+            "value": "이 파일을 Kaivou로 열면 글을 메모와 함께 저장할 수 있습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Abra este arquivo com o Kaivo para salvar o artigo com estas notas."
+            "value": "Abra este arquivo com o Kaivou para salvar o artigo com estas notas."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Откройте этот файл в Kaivo, чтобы сохранить статью с этими заметками."
+            "value": "Откройте этот файл в Kaivou, чтобы сохранить статью с этими заметками."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Відкрийте цей файл у Kaivo, щоб зберегти статтю з цими нотатками."
+            "value": "Відкрийте цей файл у Kaivou, щоб зберегти статтю з цими нотатками."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "用 Kaivo 打开此文件，即可连同这些笔记保存文章。"
+            "value": "用 Kaivou 打开此文件，即可连同这些笔记保存文章。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "用 Kaivo 打開此檔案，即可連同這些筆記儲存文章。"
+            "value": "用 Kaivou 打開此檔案，即可連同這些筆記儲存文章。"
           }
         }
       }
@@ -28881,78 +28881,78 @@
         }
       }
     },
-    "Save %@ to Kaivo": {
+    "Save %@ to Kaivou": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "حفظ %@ في Kaivo"
+            "value": "حفظ %@ في Kaivou"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%@ in Kaivo speichern"
+            "value": "%@ in Kaivou speichern"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Guardar %@ en Kaivo"
+            "value": "Guardar %@ en Kaivou"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tallenna %@ Kaivoon"
+            "value": "Tallenna %@ Kaivouhun"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Enregistrer %@ dans Kaivo"
+            "value": "Enregistrer %@ dans Kaivou"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%@をKaivoに保存"
+            "value": "%@をKaivouに保存"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%@을(를) Kaivo에 저장"
+            "value": "%@을(를) Kaivou에 저장"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Salvar %@ no Kaivo"
+            "value": "Salvar %@ no Kaivou"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Сохранить %@ в Kaivo"
+            "value": "Сохранить %@ в Kaivou"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Зберегти %@ у Kaivo"
+            "value": "Зберегти %@ у Kaivou"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "将 %@ 保存到 Kaivo"
+            "value": "将 %@ 保存到 Kaivou"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "將 %@ 儲存到 Kaivo"
+            "value": "將 %@ 儲存到 Kaivou"
           }
         }
       }
@@ -29641,154 +29641,154 @@
         }
       }
     },
-    "Saved to Kaivo.": {
+    "Saved to Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "تم الحفظ في Kaivo."
+            "value": "تم الحفظ في Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "In Kaivo gespeichert."
+            "value": "In Kaivou gespeichert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Guardado en Kaivo."
+            "value": "Guardado en Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tallennettu Kaivoon."
+            "value": "Tallennettu Kaivouhun."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Enregistré dans Kaivo."
+            "value": "Enregistré dans Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoに保存しました。"
+            "value": "Kaivouに保存しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo에 저장했습니다."
+            "value": "Kaivou에 저장했습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Salvo no Kaivo."
+            "value": "Salvo no Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Сохранено в Kaivo."
+            "value": "Сохранено в Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Збережено в Kaivo."
+            "value": "Збережено в Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "已保存到 Kaivo。"
+            "value": "已保存到 Kaivou。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "已儲存到 Kaivo。"
+            "value": "已儲存到 Kaivou。"
           }
         }
       }
     },
-    "Saves a web page to your Kaivo library. The text is fetched the next time you open Kaivo.": {
+    "Saves a web page to your Kaivou library. The text is fetched the next time you open Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يحفظ صفحة ويب في مكتبة Kaivo. يُجلب النص عند فتح Kaivo في المرة القادمة."
+            "value": "يحفظ صفحة ويب في مكتبة Kaivou. يُجلب النص عند فتح Kaivou في المرة القادمة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Speichert eine Webseite in deiner Kaivo-Bibliothek. Der Text wird geholt, wenn du Kaivo das nächste Mal öffnest."
+            "value": "Speichert eine Webseite in deiner Kaivou-Bibliothek. Der Text wird geholt, wenn du Kaivou das nächste Mal öffnest."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Guarda una página web en tu biblioteca de Kaivo. El texto se descarga la próxima vez que abras Kaivo."
+            "value": "Guarda una página web en tu biblioteca de Kaivou. El texto se descarga la próxima vez que abras Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tallentaa verkkosivun Kaivo-kirjastoosi. Teksti haetaan, kun avaat Kaivon seuraavan kerran."
+            "value": "Tallentaa verkkosivun Kaivou-kirjastoosi. Teksti haetaan, kun avaat Kaivoun seuraavan kerran."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Enregistre une page web dans votre bibliothèque Kaivo. Le texte est récupéré à la prochaine ouverture de Kaivo."
+            "value": "Enregistre une page web dans votre bibliothèque Kaivou. Le texte est récupéré à la prochaine ouverture de Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ウェブページをKaivoのライブラリに保存します。本文は次にKaivoを開いたときに取得されます。"
+            "value": "ウェブページをKaivouのライブラリに保存します。本文は次にKaivouを開いたときに取得されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "웹 페이지를 Kaivo 보관함에 저장합니다. 본문은 다음에 Kaivo를 열 때 가져옵니다."
+            "value": "웹 페이지를 Kaivou 보관함에 저장합니다. 본문은 다음에 Kaivou를 열 때 가져옵니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Salva uma página na sua biblioteca do Kaivo. O texto é baixado na próxima vez que você abrir o Kaivo."
+            "value": "Salva uma página na sua biblioteca do Kaivou. O texto é baixado na próxima vez que você abrir o Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Сохраняет веб-страницу в библиотеке Kaivo. Текст загрузится при следующем открытии Kaivo."
+            "value": "Сохраняет веб-страницу в библиотеке Kaivou. Текст загрузится при следующем открытии Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Зберігає вебсторінку в бібліотеці Kaivo. Текст завантажиться під час наступного відкриття Kaivo."
+            "value": "Зберігає вебсторінку в бібліотеці Kaivou. Текст завантажиться під час наступного відкриття Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "将网页保存到你的 Kaivo 资料库。下次打开 Kaivo 时获取正文。"
+            "value": "将网页保存到你的 Kaivou 资料库。下次打开 Kaivou 时获取正文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "將網頁儲存到你的 Kaivo 資料庫。下次開啟 Kaivo 時取得內文。"
+            "value": "將網頁儲存到你的 Kaivou 資料庫。下次開啟 Kaivou 時取得內文。"
           }
         }
       }
@@ -31693,78 +31693,78 @@
         }
       }
     },
-    "Sign in under Settings → Account to use Kaivo Cloud.": {
+    "Sign in under Settings → Account to use Kaivou Cloud.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "سجّل الدخول من الإعدادات ← الحساب لاستخدام Kaivo Cloud."
+            "value": "سجّل الدخول من الإعدادات ← الحساب لاستخدام Kaivou Cloud."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Melde dich unter Einstellungen → Konto an, um Kaivo Cloud zu nutzen."
+            "value": "Melde dich unter Einstellungen → Konto an, um Kaivou Cloud zu nutzen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Inicia sesión en Ajustes → Cuenta para usar Kaivo Cloud."
+            "value": "Inicia sesión en Ajustes → Cuenta para usar Kaivou Cloud."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kirjaudu kohdassa Asetukset → Tili käyttääksesi Kaivo Cloudia."
+            "value": "Kirjaudu kohdassa Asetukset → Tili käyttääksesi Kaivou Cloudia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Connectez-vous dans Réglages → Compte pour utiliser Kaivo Cloud."
+            "value": "Connectez-vous dans Réglages → Compte pour utiliser Kaivou Cloud."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloudを使うには「設定」→「アカウント」でサインインしてください。"
+            "value": "Kaivou Cloudを使うには「設定」→「アカウント」でサインインしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo Cloud를 쓰려면 설정 → 계정에서 로그인하세요."
+            "value": "Kaivou Cloud를 쓰려면 설정 → 계정에서 로그인하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Entre em Ajustes → Conta para usar o Kaivo Cloud."
+            "value": "Entre em Ajustes → Conta para usar o Kaivou Cloud."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Чтобы пользоваться Kaivo Cloud, войдите в Настройки → Аккаунт."
+            "value": "Чтобы пользоваться Kaivou Cloud, войдите в Настройки → Аккаунт."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Щоб користуватися Kaivo Cloud, увійдіть у Параметри → Обліковий запис."
+            "value": "Щоб користуватися Kaivou Cloud, увійдіть у Параметри → Обліковий запис."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请在“设置”→“账户”中登录以使用 Kaivo Cloud。"
+            "value": "请在“设置”→“账户”中登录以使用 Kaivou Cloud。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "請在「設定」→「帳號」登入以使用 Kaivo Cloud。"
+            "value": "請在「設定」→「帳號」登入以使用 Kaivou Cloud。"
           }
         }
       }
@@ -34885,78 +34885,78 @@
         }
       }
     },
-    "Switch on Kaivo in Safari": {
+    "Switch on Kaivou in Safari": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "فعّل Kaivo في Safari"
+            "value": "فعّل Kaivou في Safari"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo in Safari einschalten"
+            "value": "Kaivou in Safari einschalten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activa Kaivo en Safari"
+            "value": "Activa Kaivou en Safari"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ota Kaivo käyttöön Safarissa"
+            "value": "Ota Kaivou käyttöön Safarissa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activer Kaivo dans Safari"
+            "value": "Activer Kaivou dans Safari"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "SafariでKaivoをオンにする"
+            "value": "SafariでKaivouをオンにする"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari에서 Kaivo 켜기"
+            "value": "Safari에서 Kaivou 켜기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ativar o Kaivo no Safari"
+            "value": "Ativar o Kaivou no Safari"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Включите Kaivo в Safari"
+            "value": "Включите Kaivou в Safari"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Увімкніть Kaivo в Safari"
+            "value": "Увімкніть Kaivou в Safari"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 中开启 Kaivo"
+            "value": "在 Safari 中开启 Kaivou"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在 Safari 中開啟 Kaivo"
+            "value": "在 Safari 中開啟 Kaivou"
           }
         }
       }
@@ -35721,78 +35721,78 @@
         }
       }
     },
-    "Tap Share and choose Kaivo. The text is fetched when you open Kaivo.": {
+    "Tap Share and choose Kaivou. The text is fetched when you open Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "اضغط على «مشاركة» واختر Kaivo. يُجلب النص عند فتح Kaivo."
+            "value": "اضغط على «مشاركة» واختر Kaivou. يُجلب النص عند فتح Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tippe auf Teilen und wähle Kaivo. Der Text wird geholt, wenn du Kaivo öffnest."
+            "value": "Tippe auf Teilen und wähle Kaivou. Der Text wird geholt, wenn du Kaivou öffnest."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Toca Compartir y elige Kaivo. El texto se descarga al abrir Kaivo."
+            "value": "Toca Compartir y elige Kaivou. El texto se descarga al abrir Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Napauta Jaa ja valitse Kaivo. Teksti haetaan, kun avaat Kaivon."
+            "value": "Napauta Jaa ja valitse Kaivou. Teksti haetaan, kun avaat Kaivoun."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Touchez Partager et choisissez Kaivo. Le texte est récupéré à l’ouverture de Kaivo."
+            "value": "Touchez Partager et choisissez Kaivou. Le texte est récupéré à l’ouverture de Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "共有をタップしてKaivoを選びます。本文はKaivoを開いたときに取得されます。"
+            "value": "共有をタップしてKaivouを選びます。本文はKaivouを開いたときに取得されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "공유를 누르고 Kaivo를 선택하세요. 본문은 Kaivo를 열 때 가져옵니다."
+            "value": "공유를 누르고 Kaivou를 선택하세요. 본문은 Kaivou를 열 때 가져옵니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Toque em Compartilhar e escolha Kaivo. O texto é baixado quando você abrir o Kaivo."
+            "value": "Toque em Compartilhar e escolha Kaivou. O texto é baixado quando você abrir o Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Нажмите «Поделиться» и выберите Kaivo. Текст загрузится при открытии Kaivo."
+            "value": "Нажмите «Поделиться» и выберите Kaivou. Текст загрузится при открытии Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Торкніться «Поділитися» й виберіть Kaivo. Текст завантажиться, коли відкриєте Kaivo."
+            "value": "Торкніться «Поділитися» й виберіть Kaivou. Текст завантажиться, коли відкриєте Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "轻点“共享”并选择 Kaivo。打开 Kaivo 时获取正文。"
+            "value": "轻点“共享”并选择 Kaivou。打开 Kaivou 时获取正文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "點一下「分享」並選擇 Kaivo。打開 Kaivo 時取得內文。"
+            "value": "點一下「分享」並選擇 Kaivou。打開 Kaivou 時取得內文。"
           }
         }
       }
@@ -36253,78 +36253,78 @@
         }
       }
     },
-    "That is not a web address Kaivo can save.": {
+    "That is not a web address Kaivou can save.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "هذا ليس عنوان ويب يمكن لـ Kaivo حفظه."
+            "value": "هذا ليس عنوان ويب يمكن لـ Kaivou حفظه."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Das ist keine Webadresse, die Kaivo speichern kann."
+            "value": "Das ist keine Webadresse, die Kaivou speichern kann."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Esa no es una dirección web que Kaivo pueda guardar."
+            "value": "Esa no es una dirección web que Kaivou pueda guardar."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tämä ei ole verkko-osoite, jonka Kaivo voi tallentaa."
+            "value": "Tämä ei ole verkko-osoite, jonka Kaivou voi tallentaa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ce n’est pas une adresse web que Kaivo peut enregistrer."
+            "value": "Ce n’est pas une adresse web que Kaivou peut enregistrer."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoで保存できるウェブアドレスではありません。"
+            "value": "Kaivouで保存できるウェブアドレスではありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo가 저장할 수 있는 웹 주소가 아닙니다."
+            "value": "Kaivou가 저장할 수 있는 웹 주소가 아닙니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Esse não é um endereço que o Kaivo possa salvar."
+            "value": "Esse não é um endereço que o Kaivou possa salvar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это не веб-адрес, который Kaivo может сохранить."
+            "value": "Это не веб-адрес, который Kaivou может сохранить."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це не вебадреса, яку Kaivo може зберегти."
+            "value": "Це не вебадреса, яку Kaivou може зберегти."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "这不是 Kaivo 可以保存的网址。"
+            "value": "这不是 Kaivou 可以保存的网址。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "這不是 Kaivo 可以儲存的網址。"
+            "value": "這不是 Kaivou 可以儲存的網址。"
           }
         }
       }
@@ -36633,154 +36633,154 @@
         }
       }
     },
-    "The alarm could not be set. Check that Kaivo may use alarms.": {
+    "The alarm could not be set. Check that Kaivou may use alarms.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "تعذّر ضبط المنبّه. تحقّق من السماح لـ Kaivo باستخدام المنبّهات."
+            "value": "تعذّر ضبط المنبّه. تحقّق من السماح لـ Kaivou باستخدام المنبّهات."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Der Wecker ließ sich nicht stellen. Prüfe, ob Kaivo Wecker nutzen darf."
+            "value": "Der Wecker ließ sich nicht stellen. Prüfe, ob Kaivou Wecker nutzen darf."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No se pudo poner la alarma. Comprueba que Kaivo pueda usar alarmas."
+            "value": "No se pudo poner la alarma. Comprueba que Kaivou pueda usar alarmas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Herätystä ei voitu asettaa. Tarkista, että Kaivo saa käyttää herätyksiä."
+            "value": "Herätystä ei voitu asettaa. Tarkista, että Kaivou saa käyttää herätyksiä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Impossible de régler l’alarme. Vérifiez que Kaivo peut utiliser les alarmes."
+            "value": "Impossible de régler l’alarme. Vérifiez que Kaivou peut utiliser les alarmes."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "アラームを設定できませんでした。Kaivoにアラームが許可されているか確認してください。"
+            "value": "アラームを設定できませんでした。Kaivouにアラームが許可されているか確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "알람을 설정할 수 없습니다. Kaivo의 알람 권한을 확인하세요."
+            "value": "알람을 설정할 수 없습니다. Kaivou의 알람 권한을 확인하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Não foi possível definir o alarme. Verifique se o Kaivo pode usar alarmes."
+            "value": "Não foi possível definir o alarme. Verifique se o Kaivou pode usar alarmes."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Не удалось поставить будильник. Проверьте, разрешены ли Kaivo будильники."
+            "value": "Не удалось поставить будильник. Проверьте, разрешены ли Kaivou будильники."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Не вдалося встановити будильник. Перевірте, чи дозволено Kaivo будильники."
+            "value": "Не вдалося встановити будильник. Перевірте, чи дозволено Kaivou будильники."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "无法设置闹钟。请检查是否允许 Kaivo 使用闹钟。"
+            "value": "无法设置闹钟。请检查是否允许 Kaivou 使用闹钟。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "無法設定鬧鐘。請檢查是否允許 Kaivo 使用鬧鐘。"
+            "value": "無法設定鬧鐘。請檢查是否允許 Kaivou 使用鬧鐘。"
           }
         }
       }
     },
-    "The alarm shows Stop and one more button: Play opens Kaivo and reads to you, Snooze rings again later.": {
+    "The alarm shows Stop and one more button: Play opens Kaivou and reads to you, Snooze rings again later.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يعرض المنبّه زر الإيقاف وزرًا آخر: «تشغيل» يفتح Kaivo ويقرأ لك، و«غفوة» يرنّ لاحقًا."
+            "value": "يعرض المنبّه زر الإيقاف وزرًا آخر: «تشغيل» يفتح Kaivou ويقرأ لك، و«غفوة» يرنّ لاحقًا."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Der Wecker zeigt Stopp und einen weiteren Knopf: „Abspielen“ öffnet Kaivo und liest vor, „Schlummern“ klingelt später erneut."
+            "value": "Der Wecker zeigt Stopp und einen weiteren Knopf: „Abspielen“ öffnet Kaivou und liest vor, „Schlummern“ klingelt später erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "La alarma muestra Detener y un botón más: Reproducir abre Kaivo y te lee; Posponer vuelve a sonar más tarde."
+            "value": "La alarma muestra Detener y un botón más: Reproducir abre Kaivou y te lee; Posponer vuelve a sonar más tarde."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Herätys näyttää Pysäytä-painikkeen ja yhden muun: Toista avaa Kaivon ja lukee sinulle, Torkku soi myöhemmin uudelleen."
+            "value": "Herätys näyttää Pysäytä-painikkeen ja yhden muun: Toista avaa Kaivoun ja lukee sinulle, Torkku soi myöhemmin uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "L’alarme affiche Arrêter et un autre bouton : Lire ouvre Kaivo et vous fait la lecture, Rappel sonne de nouveau plus tard."
+            "value": "L’alarme affiche Arrêter et un autre bouton : Lire ouvre Kaivou et vous fait la lecture, Rappel sonne de nouveau plus tard."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "アラームには停止ともう1つのボタンが表示されます。再生はKaivoを開いて読み上げ、スヌーズは後でもう一度鳴ります。"
+            "value": "アラームには停止ともう1つのボタンが表示されます。再生はKaivouを開いて読み上げ、スヌーズは後でもう一度鳴ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "알람에는 중단과 버튼 하나가 더 표시됩니다. 재생은 Kaivo를 열어 읽어 주고, 다시 알림은 나중에 다시 울립니다."
+            "value": "알람에는 중단과 버튼 하나가 더 표시됩니다. 재생은 Kaivou를 열어 읽어 주고, 다시 알림은 나중에 다시 울립니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O alarme mostra Parar e mais um botão: Reproduzir abre o Kaivo e lê para você; Adiar toca de novo mais tarde."
+            "value": "O alarme mostra Parar e mais um botão: Reproduzir abre o Kaivou e lê para você; Adiar toca de novo mais tarde."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Будильник показывает «Стоп» и ещё одну кнопку: «Слушать» открывает Kaivo и читает вслух, «Отложить» звонит позже."
+            "value": "Будильник показывает «Стоп» и ещё одну кнопку: «Слушать» открывает Kaivou и читает вслух, «Отложить» звонит позже."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Будильник показує «Стоп» і ще одну кнопку: «Слухати» відкриває Kaivo й читає вголос, «Відкласти» дзвонить пізніше."
+            "value": "Будильник показує «Стоп» і ще одну кнопку: «Слухати» відкриває Kaivou й читає вголос, «Відкласти» дзвонить пізніше."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "闹钟显示“停止”和另一个按钮：“播放”打开 Kaivo 并朗读，“稍后提醒”稍后再次响铃。"
+            "value": "闹钟显示“停止”和另一个按钮：“播放”打开 Kaivou 并朗读，“稍后提醒”稍后再次响铃。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "鬧鐘顯示「停止」和另一個按鈕：「播放」打開 Kaivo 並朗讀，「稍後提醒」稍後再次響鈴。"
+            "value": "鬧鐘顯示「停止」和另一個按鈕：「播放」打開 Kaivou 並朗讀，「稍後提醒」稍後再次響鈴。"
           }
         }
       }
@@ -37545,78 +37545,78 @@
         }
       }
     },
-    "The key or sign-in from Safari was not accepted. Open Kaivo in Safari once, then try again.": {
+    "The key or sign-in from Safari was not accepted. Open Kaivou in Safari once, then try again.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لم يُقبل المفتاح أو تسجيل الدخول القادم من Safari. افتح Kaivo في Safari مرة واحدة ثم أعد المحاولة."
+            "value": "لم يُقبل المفتاح أو تسجيل الدخول القادم من Safari. افتح Kaivou في Safari مرة واحدة ثم أعد المحاولة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Der Schlüssel oder die Anmeldung aus Safari wurde nicht angenommen. Öffne Kaivo einmal in Safari und versuch es dann noch einmal."
+            "value": "Der Schlüssel oder die Anmeldung aus Safari wurde nicht angenommen. Öffne Kaivou einmal in Safari und versuch es dann noch einmal."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No se aceptó la clave o el inicio de sesión de Safari. Abre Kaivo en Safari una vez y vuelve a intentarlo."
+            "value": "No se aceptó la clave o el inicio de sesión de Safari. Abre Kaivou en Safari una vez y vuelve a intentarlo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safarista tullutta avainta tai kirjautumista ei hyväksytty. Avaa Kaivo kerran Safarissa ja yritä uudelleen."
+            "value": "Safarista tullutta avainta tai kirjautumista ei hyväksytty. Avaa Kaivou kerran Safarissa ja yritä uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "La clé ou la connexion venue de Safari a été refusée. Ouvrez Kaivo une fois dans Safari, puis réessayez."
+            "value": "La clé ou la connexion venue de Safari a été refusée. Ouvrez Kaivou une fois dans Safari, puis réessayez."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safariのキーまたはサインインが受け付けられませんでした。SafariでKaivoを一度開いてから、もう一度お試しください。"
+            "value": "Safariのキーまたはサインインが受け付けられませんでした。SafariでKaivouを一度開いてから、もう一度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari에서 가져온 키 또는 로그인이 거부되었습니다. Safari에서 Kaivo를 한 번 연 뒤 다시 시도하세요."
+            "value": "Safari에서 가져온 키 또는 로그인이 거부되었습니다. Safari에서 Kaivou를 한 번 연 뒤 다시 시도하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "A chave ou o login do Safari não foi aceito. Abra o Kaivo uma vez no Safari e tente de novo."
+            "value": "A chave ou o login do Safari não foi aceito. Abra o Kaivou uma vez no Safari e tente de novo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ключ или вход из Safari не принят. Откройте Kaivo в Safari один раз и повторите."
+            "value": "Ключ или вход из Safari не принят. Откройте Kaivou в Safari один раз и повторите."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ключ або вхід із Safari не прийнято. Відкрийте Kaivo у Safari один раз і спробуйте знову."
+            "value": "Ключ або вхід із Safari не прийнято. Відкрийте Kaivou у Safari один раз і спробуйте знову."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 中的密钥或登录未被接受。请在 Safari 中打开一次 Kaivo，然后重试。"
+            "value": "Safari 中的密钥或登录未被接受。请在 Safari 中打开一次 Kaivou，然后重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Safari 的金鑰或登入未被接受。請在 Safari 中打開一次 Kaivo，然後再試。"
+            "value": "Safari 的金鑰或登入未被接受。請在 Safari 中打開一次 Kaivou，然後再試。"
           }
         }
       }
@@ -37773,78 +37773,78 @@
         }
       }
     },
-    "The link and your note go into the message, with a file that anyone can read and Kaivo can save. No account, no id, and not the article's text.": {
+    "The link and your note go into the message, with a file that anyone can read and Kaivou can save. No account, no id, and not the article's text.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يذهب الرابط وملاحظتك في الرسالة، مع ملف يمكن لأي شخص قراءته ويمكن لـ Kaivo حفظه. بلا حساب ولا معرّف، ولا نص المقال."
+            "value": "يذهب الرابط وملاحظتك في الرسالة، مع ملف يمكن لأي شخص قراءته ويمكن لـ Kaivou حفظه. بلا حساب ولا معرّف، ولا نص المقال."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Link und Notiz gehen in die Nachricht, dazu eine Datei, die jeder lesen und Kaivo speichern kann. Kein Konto, keine Kennung und nicht der Text des Artikels."
+            "value": "Link und Notiz gehen in die Nachricht, dazu eine Datei, die jeder lesen und Kaivou speichern kann. Kein Konto, keine Kennung und nicht der Text des Artikels."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "El enlace y tu nota van en el mensaje, con un archivo que cualquiera puede leer y Kaivo puede guardar. Sin cuenta, sin identificador y sin el texto del artículo."
+            "value": "El enlace y tu nota van en el mensaje, con un archivo que cualquiera puede leer y Kaivou puede guardar. Sin cuenta, sin identificador y sin el texto del artículo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Linkki ja viestisi menevät viestiin, mukana tiedosto, jonka kuka tahansa voi lukea ja Kaivo tallentaa. Ei tiliä, ei tunnistetta eikä artikkelin tekstiä."
+            "value": "Linkki ja viestisi menevät viestiin, mukana tiedosto, jonka kuka tahansa voi lukea ja Kaivou tallentaa. Ei tiliä, ei tunnistetta eikä artikkelin tekstiä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Le lien et votre note vont dans le message, avec un fichier que chacun peut lire et que Kaivo peut enregistrer. Ni compte, ni identifiant, ni le texte de l’article."
+            "value": "Le lien et votre note vont dans le message, avec un fichier que chacun peut lire et que Kaivou peut enregistrer. Ni compte, ni identifiant, ni le texte de l’article."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "リンクとひとことがメッセージに入り、誰でも読めてKaivoで保存できるファイルが付きます。アカウントもIDも記事本文も含まれません。"
+            "value": "リンクとひとことがメッセージに入り、誰でも読めてKaivouで保存できるファイルが付きます。アカウントもIDも記事本文も含まれません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "링크와 남길 말이 메시지에 들어가고, 누구나 읽을 수 있고 Kaivo가 저장할 수 있는 파일이 함께 갑니다. 계정도 식별자도 글 본문도 없습니다."
+            "value": "링크와 남길 말이 메시지에 들어가고, 누구나 읽을 수 있고 Kaivou가 저장할 수 있는 파일이 함께 갑니다. 계정도 식별자도 글 본문도 없습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O link e sua nota vão na mensagem, com um arquivo que qualquer pessoa lê e o Kaivo salva. Sem conta, sem identificador e sem o texto do artigo."
+            "value": "O link e sua nota vão na mensagem, com um arquivo que qualquer pessoa lê e o Kaivou salva. Sem conta, sem identificador e sem o texto do artigo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ссылка и заметка идут в сообщении вместе с файлом, который может прочитать любой, а Kaivo — сохранить. Без аккаунта, идентификатора и текста статьи."
+            "value": "Ссылка и заметка идут в сообщении вместе с файлом, который может прочитать любой, а Kaivou — сохранить. Без аккаунта, идентификатора и текста статьи."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Посилання й нотатка йдуть у повідомленні разом із файлом, який може прочитати кожен, а Kaivo — зберегти. Без облікового запису, ідентифікатора й тексту статті."
+            "value": "Посилання й нотатка йдуть у повідомленні разом із файлом, який може прочитати кожен, а Kaivou — зберегти. Без облікового запису, ідентифікатора й тексту статті."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "链接和留言写入消息，并附带一个任何人都能阅读、Kaivo 可以保存的文件。不含账户、标识符，也不含文章正文。"
+            "value": "链接和留言写入消息，并附带一个任何人都能阅读、Kaivou 可以保存的文件。不含账户、标识符，也不含文章正文。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "連結和留言寫入訊息，並附上任何人都能閱讀、Kaivo 可以儲存的檔案。不含帳號、識別碼，也不含文章內文。"
+            "value": "連結和留言寫入訊息，並附上任何人都能閱讀、Kaivou 可以儲存的檔案。不含帳號、識別碼，也不含文章內文。"
           }
         }
       }
@@ -39293,154 +39293,154 @@
         }
       }
     },
-    "The words Kaivo showed you when the library was made. Spaces or dashes both work.": {
+    "The words Kaivou showed you when the library was made. Spaces or dashes both work.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "الكلمات التي عرضها Kaivo عند إنشاء المكتبة. تصلح المسافات أو الشرطات."
+            "value": "الكلمات التي عرضها Kaivou عند إنشاء المكتبة. تصلح المسافات أو الشرطات."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Die Wörter, die Kaivo beim Anlegen gezeigt hat. Leerzeichen oder Bindestriche gehen beide."
+            "value": "Die Wörter, die Kaivou beim Anlegen gezeigt hat. Leerzeichen oder Bindestriche gehen beide."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Las palabras que Kaivo te mostró al crear la biblioteca. Valen espacios o guiones."
+            "value": "Las palabras que Kaivou te mostró al crear la biblioteca. Valen espacios o guiones."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sanat, jotka Kaivo näytti kirjastoa luotaessa. Välilyönnit ja viivat käyvät."
+            "value": "Sanat, jotka Kaivou näytti kirjastoa luotaessa. Välilyönnit ja viivat käyvät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Les mots affichés par Kaivo à la création de la bibliothèque. Espaces ou tirets, les deux fonctionnent."
+            "value": "Les mots affichés par Kaivou à la création de la bibliothèque. Espaces ou tirets, les deux fonctionnent."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ライブラリ作成時にKaivoが表示した単語です。空白でもハイフンでも使えます。"
+            "value": "ライブラリ作成時にKaivouが表示した単語です。空白でもハイフンでも使えます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "라이브러리를 만들 때 Kaivo가 보여 준 단어입니다. 띄어쓰기와 하이픈 모두 됩니다."
+            "value": "라이브러리를 만들 때 Kaivou가 보여 준 단어입니다. 띄어쓰기와 하이픈 모두 됩니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "As palavras que o Kaivo mostrou ao criar a biblioteca. Espaços ou hífens funcionam."
+            "value": "As palavras que o Kaivou mostrou ao criar a biblioteca. Espaços ou hífens funcionam."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Слова, которые Kaivo показал при создании библиотеки. Подойдут пробелы или дефисы."
+            "value": "Слова, которые Kaivou показал при создании библиотеки. Подойдут пробелы или дефисы."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Слова, які Kaivo показав під час створення бібліотеки. Підійдуть пробіли чи дефіси."
+            "value": "Слова, які Kaivou показав під час створення бібліотеки. Підійдуть пробіли чи дефіси."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "创建资料库时 Kaivo 显示的单词。空格或连字符均可。"
+            "value": "创建资料库时 Kaivou 显示的单词。空格或连字符均可。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "建立資料庫時 Kaivo 顯示的單字。空格或連字號皆可。"
+            "value": "建立資料庫時 Kaivou 顯示的單字。空格或連字號皆可。"
           }
         }
       }
     },
-    "The words Kaivo showed you when the place was made. Spaces or dashes both work.": {
+    "The words Kaivou showed you when the place was made. Spaces or dashes both work.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "الكلمات التي عرضها Kaivo عند إنشاء الموقع. المسافات والشرطات كلاهما مقبول."
+            "value": "الكلمات التي عرضها Kaivou عند إنشاء الموقع. المسافات والشرطات كلاهما مقبول."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Die Wörter, die Kaivo dir beim Anlegen der Ablage gezeigt hat. Leerzeichen oder Bindestriche, beides geht."
+            "value": "Die Wörter, die Kaivou dir beim Anlegen der Ablage gezeigt hat. Leerzeichen oder Bindestriche, beides geht."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Las palabras que Kaivo te mostró al crear la ubicación. Valen espacios o guiones."
+            "value": "Las palabras que Kaivou te mostró al crear la ubicación. Valen espacios o guiones."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sanat, jotka Kaivo näytti sijaintia luotaessa. Välilyönnit ja yhdysmerkit käyvät."
+            "value": "Sanat, jotka Kaivou näytti sijaintia luotaessa. Välilyönnit ja yhdysmerkit käyvät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Les mots que Kaivo t’a montrés à la création de l’emplacement. Espaces ou tirets, les deux marchent."
+            "value": "Les mots que Kaivou t’a montrés à la création de l’emplacement. Espaces ou tirets, les deux marchent."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "保存先の作成時に Kaivo が表示した単語です。スペースでもハイフンでも使えます。"
+            "value": "保存先の作成時に Kaivou が表示した単語です。スペースでもハイフンでも使えます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "저장 위치를 만들 때 Kaivo가 보여 준 단어입니다. 공백이나 붙임표 모두 됩니다."
+            "value": "저장 위치를 만들 때 Kaivou가 보여 준 단어입니다. 공백이나 붙임표 모두 됩니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "As palavras que o Kaivo mostrou quando o local foi criado. Espaços ou hífens funcionam."
+            "value": "As palavras que o Kaivou mostrou quando o local foi criado. Espaços ou hífens funcionam."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Слова, которые Kaivo показал при создании хранилища. Подойдут и пробелы, и дефисы."
+            "value": "Слова, которые Kaivou показал при создании хранилища. Подойдут и пробелы, и дефисы."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Слова, які Kaivo показав під час створення сховища. Підійдуть і пробіли, і дефіси."
+            "value": "Слова, які Kaivou показав під час створення сховища. Підійдуть і пробіли, і дефіси."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "创建存储位置时 Kaivo 显示给你的单词。用空格或连字符都可以。"
+            "value": "创建存储位置时 Kaivou 显示给你的单词。用空格或连字符都可以。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "建立儲存位置時 Kaivo 顯示給你的單字。用空格或連字號都可以。"
+            "value": "建立儲存位置時 Kaivou 顯示給你的單字。用空格或連字號都可以。"
           }
         }
       }
@@ -39521,78 +39521,78 @@
         }
       }
     },
-    "There is no Kaivo library in that folder yet. Set up sync on your computer first.": {
+    "There is no Kaivou library in that folder yet. Set up sync on your computer first.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لا توجد مكتبة Kaivo في هذا المجلد بعد. أعدّ المزامنة على الحاسوب أولًا."
+            "value": "لا توجد مكتبة Kaivou في هذا المجلد بعد. أعدّ المزامنة على الحاسوب أولًا."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "In diesem Ordner liegt noch keine Kaivo-Bibliothek. Richte den Sync zuerst am Rechner ein."
+            "value": "In diesem Ordner liegt noch keine Kaivou-Bibliothek. Richte den Sync zuerst am Rechner ein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "En esa carpeta aún no hay una biblioteca de Kaivo. Configura primero la sincronización en el ordenador."
+            "value": "En esa carpeta aún no hay una biblioteca de Kaivou. Configura primero la sincronización en el ordenador."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kansiossa ei vielä ole Kaivo-kirjastoa. Määritä synkronointi ensin tietokoneella."
+            "value": "Kansiossa ei vielä ole Kaivou-kirjastoa. Määritä synkronointi ensin tietokoneella."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Il n’y a pas encore de bibliothèque Kaivo dans ce dossier. Configure d’abord la synchro sur l’ordinateur."
+            "value": "Il n’y a pas encore de bibliothèque Kaivou dans ce dossier. Configure d’abord la synchro sur l’ordinateur."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "そのフォルダには Kaivo ライブラリがまだありません。先にパソコンで同期を設定してください。"
+            "value": "そのフォルダには Kaivou ライブラリがまだありません。先にパソコンで同期を設定してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "그 폴더에는 아직 Kaivo 보관함이 없습니다. 먼저 컴퓨터에서 동기화를 설정하세요."
+            "value": "그 폴더에는 아직 Kaivou 보관함이 없습니다. 먼저 컴퓨터에서 동기화를 설정하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ainda não há uma biblioteca do Kaivo nessa pasta. Configure primeiro a sincronização no computador."
+            "value": "Ainda não há uma biblioteca do Kaivou nessa pasta. Configure primeiro a sincronização no computador."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "В этой папке ещё нет библиотеки Kaivo. Сначала настройте синхронизацию на компьютере."
+            "value": "В этой папке ещё нет библиотеки Kaivou. Сначала настройте синхронизацию на компьютере."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "У цій теці ще немає бібліотеки Kaivo. Спершу налаштуйте синхронізацію на комп’ютері."
+            "value": "У цій теці ще немає бібліотеки Kaivou. Спершу налаштуйте синхронізацію на комп’ютері."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "该文件夹中还没有 Kaivo 资料库。请先在电脑上设置同步。"
+            "value": "该文件夹中还没有 Kaivou 资料库。请先在电脑上设置同步。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "該資料夾中還沒有 Kaivo 資料庫。請先在電腦上設定同步。"
+            "value": "該資料夾中還沒有 Kaivou 資料庫。請先在電腦上設定同步。"
           }
         }
       }
@@ -40129,154 +40129,154 @@
         }
       }
     },
-    "This can take a few minutes. Keep Kaivo open.": {
+    "This can take a few minutes. Keep Kaivou open.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "قد يستغرق هذا بضع دقائق. أبقِ Kaivo مفتوحًا."
+            "value": "قد يستغرق هذا بضع دقائق. أبقِ Kaivou مفتوحًا."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Das kann ein paar Minuten dauern. Lass Kaivo geöffnet."
+            "value": "Das kann ein paar Minuten dauern. Lass Kaivou geöffnet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Puede tardar unos minutos. Mantén Kaivo abierto."
+            "value": "Puede tardar unos minutos. Mantén Kaivou abierto."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tämä voi kestää muutaman minuutin. Pidä Kaivo auki."
+            "value": "Tämä voi kestää muutaman minuutin. Pidä Kaivou auki."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cela peut prendre quelques minutes. Gardez Kaivo ouvert."
+            "value": "Cela peut prendre quelques minutes. Gardez Kaivou ouvert."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "数分かかることがあります。Kaivoは開いたままにしてください。"
+            "value": "数分かかることがあります。Kaivouは開いたままにしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "몇 분 걸릴 수 있습니다. Kaivo를 열어 두세요."
+            "value": "몇 분 걸릴 수 있습니다. Kaivou를 열어 두세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pode levar alguns minutos. Mantenha o Kaivo aberto."
+            "value": "Pode levar alguns minutos. Mantenha o Kaivou aberto."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это может занять несколько минут. Не закрывайте Kaivo."
+            "value": "Это может занять несколько минут. Не закрывайте Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це може тривати кілька хвилин. Не закривайте Kaivo."
+            "value": "Це може тривати кілька хвилин. Не закривайте Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "可能需要几分钟。请保持 Kaivo 打开。"
+            "value": "可能需要几分钟。请保持 Kaivou 打开。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "可能需要幾分鐘。請讓 Kaivo 保持開啟。"
+            "value": "可能需要幾分鐘。請讓 Kaivou 保持開啟。"
           }
         }
       }
     },
-    "This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.": {
+    "This cannot be undone. Every library and backup in your Kaivou Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivo Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+            "value": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivou Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivo Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
+            "value": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivou Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivo Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
+            "value": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivou Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tätä ei voi kumota. Kaikki Kaivo Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+            "value": "Tätä ei voi kumota. Kaikki Kaivou Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivo Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
+            "value": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivou Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "元に戻せません。Kaivo Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+            "value": "元に戻せません。Kaivou Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "되돌릴 수 없습니다. Kaivo Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
+            "value": "되돌릴 수 없습니다. Kaivou Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivo Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
+            "value": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivou Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем Kaivo Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
+            "value": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем Kaivou Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому Kaivo Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
+            "value": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому Kaivou Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此操作无法撤销。你 Kaivo Cloud 中的所有资料库和备份都会被删除。其他设备需要用新单词重新连接，尚未发送的更改将丢失。设备上的文章会保留。"
+            "value": "此操作无法撤销。你 Kaivou Cloud 中的所有资料库和备份都会被删除。其他设备需要用新单词重新连接，尚未发送的更改将丢失。设备上的文章会保留。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "這個動作無法復原。你 Kaivo Cloud 中的所有資料庫和備份都會刪除。其他裝置需要用新的單詞重新連接，尚未傳送的變更會遺失。裝置上的文章會保留。"
+            "value": "這個動作無法復原。你 Kaivou Cloud 中的所有資料庫和備份都會刪除。其他裝置需要用新的單詞重新連接，尚未傳送的變更會遺失。裝置上的文章會保留。"
           }
         }
       }
@@ -40661,78 +40661,78 @@
         }
       }
     },
-    "This file is not a Kaivo recommendation.": {
+    "This file is not a Kaivou recommendation.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "هذا الملف ليس توصية من Kaivo."
+            "value": "هذا الملف ليس توصية من Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Diese Datei ist keine Kaivo-Empfehlung."
+            "value": "Diese Datei ist keine Kaivou-Empfehlung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Este archivo no es una recomendación de Kaivo."
+            "value": "Este archivo no es una recomendación de Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tämä tiedosto ei ole Kaivo-suositus."
+            "value": "Tämä tiedosto ei ole Kaivou-suositus."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ce fichier n’est pas une recommandation Kaivo."
+            "value": "Ce fichier n’est pas une recommandation Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "このファイルはKaivoのおすすめではありません。"
+            "value": "このファイルはKaivouのおすすめではありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "이 파일은 Kaivo 추천이 아닙니다."
+            "value": "이 파일은 Kaivou 추천이 아닙니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Este arquivo não é uma recomendação do Kaivo."
+            "value": "Este arquivo não é uma recomendação do Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Этот файл не является рекомендацией Kaivo."
+            "value": "Этот файл не является рекомендацией Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Цей файл не є рекомендацією Kaivo."
+            "value": "Цей файл не є рекомендацією Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此文件不是 Kaivo 推荐。"
+            "value": "此文件不是 Kaivou 推荐。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此檔案不是 Kaivo 推薦。"
+            "value": "此檔案不是 Kaivou 推薦。"
           }
         }
       }
@@ -40813,78 +40813,78 @@
         }
       }
     },
-    "This is not a Kaivo library code.": {
+    "This is not a Kaivou library code.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "هذا ليس رمز مكتبة Kaivo."
+            "value": "هذا ليس رمز مكتبة Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Das ist kein Code einer Kaivo-Bibliothek."
+            "value": "Das ist kein Code einer Kaivou-Bibliothek."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Esto no es un código de biblioteca de Kaivo."
+            "value": "Esto no es un código de biblioteca de Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tämä ei ole Kaivo-kirjaston koodi."
+            "value": "Tämä ei ole Kaivou-kirjaston koodi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ce n’est pas un code de bibliothèque Kaivo."
+            "value": "Ce n’est pas un code de bibliothèque Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "これは Kaivo ライブラリのコードではありません。"
+            "value": "これは Kaivou ライブラリのコードではありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo 보관함 코드가 아닙니다."
+            "value": "Kaivou 보관함 코드가 아닙니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Isto não é um código de biblioteca do Kaivo."
+            "value": "Isto não é um código de biblioteca do Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это не код библиотеки Kaivo."
+            "value": "Это не код библиотеки Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це не код бібліотеки Kaivo."
+            "value": "Це не код бібліотеки Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "这不是 Kaivo 资料库代码。"
+            "value": "这不是 Kaivou 资料库代码。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "這不是 Kaivo 資料庫代碼。"
+            "value": "這不是 Kaivou 資料庫代碼。"
           }
         }
       }
@@ -41421,154 +41421,154 @@
         }
       }
     },
-    "To answer, Kaivo sends the text of this article and your question to %@. Nothing is sent before you allow it.": {
+    "To answer, Kaivou sends the text of this article and your question to %@. Nothing is sent before you allow it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "للإجابة يرسل Kaivo نص هذا المقال وسؤالك إلى %@. لا يُرسل شيء قبل موافقتك."
+            "value": "للإجابة يرسل Kaivou نص هذا المقال وسؤالك إلى %@. لا يُرسل شيء قبل موافقتك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Zum Antworten sendet Kaivo den Text dieses Artikels und deine Frage an %@. Vorher wird nichts gesendet."
+            "value": "Zum Antworten sendet Kaivou den Text dieses Artikels und deine Frage an %@. Vorher wird nichts gesendet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para responder, Kaivo envía el texto de este artículo y tu pregunta a %@. No se envía nada antes de que lo permitas."
+            "value": "Para responder, Kaivou envía el texto de este artículo y tu pregunta a %@. No se envía nada antes de que lo permitas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Vastatakseen Kaivo lähettää artikkelin tekstin ja kysymyksesi vastaanottajalle %@. Mitään ei lähetetä ennen lupaasi."
+            "value": "Vastatakseen Kaivou lähettää artikkelin tekstin ja kysymyksesi vastaanottajalle %@. Mitään ei lähetetä ennen lupaasi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pour répondre, Kaivo envoie le texte de cet article et votre question à %@. Rien n’est envoyé sans votre accord."
+            "value": "Pour répondre, Kaivou envoie le texte de cet article et votre question à %@. Rien n’est envoyé sans votre accord."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "回答するために、Kaivoはこの記事の本文とあなたの質問を%@に送信します。許可するまで何も送信されません。"
+            "value": "回答するために、Kaivouはこの記事の本文とあなたの質問を%@に送信します。許可するまで何も送信されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "답변하기 위해 Kaivo는 이 글의 본문과 질문을 %@에 보냅니다. 허용하기 전에는 아무것도 보내지 않습니다."
+            "value": "답변하기 위해 Kaivou는 이 글의 본문과 질문을 %@에 보냅니다. 허용하기 전에는 아무것도 보내지 않습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para responder, o Kaivo envia o texto deste artigo e sua pergunta para %@. Nada é enviado antes de você permitir."
+            "value": "Para responder, o Kaivou envia o texto deste artigo e sua pergunta para %@. Nada é enviado antes de você permitir."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Чтобы ответить, Kaivo отправит текст статьи и ваш вопрос получателю: %@. Без вашего разрешения ничего не отправляется."
+            "value": "Чтобы ответить, Kaivou отправит текст статьи и ваш вопрос получателю: %@. Без вашего разрешения ничего не отправляется."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Щоб відповісти, Kaivo надсилає текст статті та ваше запитання отримувачу: %@. Без вашого дозволу нічого не надсилається."
+            "value": "Щоб відповісти, Kaivou надсилає текст статті та ваше запитання отримувачу: %@. Без вашого дозволу нічого не надсилається."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "为了回答，Kaivo 会将本文内容和你的问题发送给 %@。在你允许之前不会发送任何内容。"
+            "value": "为了回答，Kaivou 会将本文内容和你的问题发送给 %@。在你允许之前不会发送任何内容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "為了回答，Kaivo 會將本文內容和你的問題傳送給 %@。在你允許之前不會傳送任何內容。"
+            "value": "為了回答，Kaivou 會將本文內容和你的問題傳送給 %@。在你允許之前不會傳送任何內容。"
           }
         }
       }
     },
-    "To write the summary, Kaivo sends the text of this article to %@. Nothing is sent before you allow it.": {
+    "To write the summary, Kaivou sends the text of this article to %@. Nothing is sent before you allow it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لكتابة الملخص يرسل Kaivo نص هذه المقالة إلى %@. لا يُرسل شيء قبل أن تسمح."
+            "value": "لكتابة الملخص يرسل Kaivou نص هذه المقالة إلى %@. لا يُرسل شيء قبل أن تسمح."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Für die Zusammenfassung sendet Kaivo den Text dieses Artikels an %@. Vor deiner Erlaubnis wird nichts gesendet."
+            "value": "Für die Zusammenfassung sendet Kaivou den Text dieses Artikels an %@. Vor deiner Erlaubnis wird nichts gesendet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para escribir el resumen, Kaivo envía el texto de este artículo a %@. No se envía nada antes de que lo permitas."
+            "value": "Para escribir el resumen, Kaivou envía el texto de este artículo a %@. No se envía nada antes de que lo permitas."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tiivistelmää varten Kaivo lähettää tämän artikkelin tekstin vastaanottajalle %@. Mitään ei lähetetä ennen lupaasi."
+            "value": "Tiivistelmää varten Kaivou lähettää tämän artikkelin tekstin vastaanottajalle %@. Mitään ei lähetetä ennen lupaasi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pour rédiger le résumé, Kaivo envoie le texte de cet article à %@. Rien n’est envoyé sans votre autorisation."
+            "value": "Pour rédiger le résumé, Kaivou envoie le texte de cet article à %@. Rien n’est envoyé sans votre autorisation."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "要約のために、Kaivoはこの記事のテキストを %@ に送信します。許可するまで何も送信されません。"
+            "value": "要約のために、Kaivouはこの記事のテキストを %@ に送信します。許可するまで何も送信されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "요약을 위해 Kaivo는 이 글의 텍스트를 %@(으)로 보냅니다. 허용하기 전에는 아무것도 보내지 않습니다."
+            "value": "요약을 위해 Kaivou는 이 글의 텍스트를 %@(으)로 보냅니다. 허용하기 전에는 아무것도 보내지 않습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Para escrever o resumo, o Kaivo envia o texto deste artigo para %@. Nada é enviado antes da sua permissão."
+            "value": "Para escrever o resumo, o Kaivou envia o texto deste artigo para %@. Nada é enviado antes da sua permissão."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Чтобы составить сводку, Kaivo отправляет текст этой статьи получателю: %@. Без вашего разрешения ничего не отправляется."
+            "value": "Чтобы составить сводку, Kaivou отправляет текст этой статьи получателю: %@. Без вашего разрешения ничего не отправляется."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Щоб скласти підсумок, Kaivo надсилає текст цієї статті отримувачу: %@. Без вашого дозволу нічого не надсилається."
+            "value": "Щоб скласти підсумок, Kaivou надсилає текст цієї статті отримувачу: %@. Без вашого дозволу нічого не надсилається."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "为了生成摘要，Kaivo 会把这篇文章的文本发送给 %@。在你允许之前不会发送任何内容。"
+            "value": "为了生成摘要，Kaivou 会把这篇文章的文本发送给 %@。在你允许之前不会发送任何内容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "為了產生摘要，Kaivo 會把這篇文章的文字傳送給 %@。在你允許之前不會傳送任何內容。"
+            "value": "為了產生摘要，Kaivou 會把這篇文章的文字傳送給 %@。在你允許之前不會傳送任何內容。"
           }
         }
       }
@@ -41953,78 +41953,78 @@
         }
       }
     },
-    "Turn on Kaivo.": {
+    "Turn on Kaivou.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "فعّل Kaivo."
+            "value": "فعّل Kaivou."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Schalte Kaivo ein."
+            "value": "Schalte Kaivou ein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activa Kaivo."
+            "value": "Activa Kaivou."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Laita Kaivo päälle."
+            "value": "Laita Kaivou päälle."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activez Kaivo."
+            "value": "Activez Kaivou."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoをオンにします。"
+            "value": "Kaivouをオンにします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo를 켜세요."
+            "value": "Kaivou를 켜세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ative o Kaivo."
+            "value": "Ative o Kaivou."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Включите Kaivo."
+            "value": "Включите Kaivou."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Увімкніть Kaivo."
+            "value": "Увімкніть Kaivou."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "开启 Kaivo。"
+            "value": "开启 Kaivou。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "開啟 Kaivo。"
+            "value": "開啟 Kaivou。"
           }
         }
       }
@@ -43093,78 +43093,78 @@
         }
       }
     },
-    "Welcome to Kaivo": {
+    "Welcome to Kaivou": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "مرحبًا بك في Kaivo"
+            "value": "مرحبًا بك في Kaivou"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Willkommen bei Kaivo"
+            "value": "Willkommen bei Kaivou"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Te damos la bienvenida a Kaivo"
+            "value": "Te damos la bienvenida a Kaivou"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tervetuloa Kaivoon"
+            "value": "Tervetuloa Kaivouhun"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Bienvenue dans Kaivo"
+            "value": "Bienvenue dans Kaivou"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivoへようこそ"
+            "value": "Kaivouへようこそ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo에 오신 것을 환영합니다"
+            "value": "Kaivou에 오신 것을 환영합니다"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Boas-vindas ao Kaivo"
+            "value": "Boas-vindas ao Kaivou"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Добро пожаловать в Kaivo"
+            "value": "Добро пожаловать в Kaivou"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Вітаємо в Kaivo"
+            "value": "Вітаємо в Kaivou"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "欢迎使用 Kaivo"
+            "value": "欢迎使用 Kaivou"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "歡迎使用 Kaivo"
+            "value": "歡迎使用 Kaivou"
           }
         }
       }
@@ -43192,7 +43192,7 @@
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivo"
+            "value": "Kaivou"
           }
         },
         "fr": {

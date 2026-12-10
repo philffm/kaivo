@@ -1,4 +1,4 @@
-// content/inPageIcons.js — the line icons of the controls Kaivo lays over a page (selection toolbar, highlight menu, highlights
+// content/inPageIcons.js — the line icons of the controls Kaivou lays over a page (selection toolbar, highlight menu, highlights
 // button and panel): the same Lucide drawings (ISC) as the app's sprite in popup.html, which a page does not have. Built as
 // elements, so that pages with Trusted Types take them. Names are prefixed `ipi` (the content-script bundle shares one scope).
 const IPI_SHAPES = {

@@ -8293,17 +8293,17 @@
   "f_look_0bb6": {
     "message": "Tyyli"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "E-lukulaitteelle, jossa on KOReader: kopioi kaivo-library.txt sen kotikansioon ja valitse sitten Tools → Kaivo library → Connect with a code. Tiedostossa on kirjautumistietosi: poista se tältä tietokoneelta sen jälkeen."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "E-lukulaitteelle, jossa on KOReader: kopioi kaivo-library.txt sen kotikansioon ja valitse sitten Tools → Kaivou library → Connect with a code. Tiedostossa on kirjautumistietosi: poista se tältä tietokoneelta sen jälkeen."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Skannaa koodi iPhonen kameralla: Kaivo avautuu siellä. Kirjaudu samalla tilillä. Näytä koodi vain omille laitteillesi. Se piiloutuu minuutin kuluttua."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Skannaa koodi iPhonen kameralla: Kaivou avautuu siellä. Kirjaudu samalla tilillä. Näytä koodi vain omille laitteillesi. Se piiloutuu minuutin kuluttua."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "Tämän kirjaston sanoja ei säilytetä tässä selaimessa. Kirjoita ne toisella laitteella."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "E-lukulaitteelle, jossa on KOReader: kopioi kaivo-library.txt sen kotikansioon ja valitse sitten Tools → Kaivo library → Connect with a code. Lukulaite pyytää sinua kirjautumaan. Poista tiedosto sen jälkeen tältä tietokoneelta."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "E-lukulaitteelle, jossa on KOReader: kopioi kaivo-library.txt sen kotikansioon ja valitse sitten Tools → Kaivou library → Connect with a code. Lukulaite pyytää sinua kirjautumaan. Poista tiedosto sen jälkeen tältä tietokoneelta."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Yhdistä kaivo-mcp"
@@ -8623,17 +8623,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Salataan tällä laitteella ja säilytetään byPhilin tallennustilassa. Palvelinta ei tarvitse määrittää."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "Unohditko sanat? Poista kaikki Kaivo Cloudista…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "Unohditko sanat? Poista kaikki Kaivou Cloudista…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Poista kaikki Kaivo Cloudista…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Poista kaikki Kaivou Cloudista…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Poistetaanko kaikki Kaivo Cloudista?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Poistetaanko kaikki Kaivou Cloudista?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "Tätä ei voi kumota. Kaikki Kaivo Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "Tätä ei voi kumota. Kaikki Kaivou Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
   },
   "f_delete_everything_6e57": {
     "message": "Poista kaikki"
@@ -8680,8 +8680,8 @@
   "f_add_a_device_d713": {
     "message": "Lisää laite"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Skannaa koodi puhelimesi Kaivolla. Se sisältää palvelimesi kirjautumistiedot, joten näytä se vain omille laitteillesi. Se piiloutuu minuutin kuluttua."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Skannaa koodi puhelimesi Kaivoulla. Se sisältää palvelimesi kirjautumistiedot, joten näytä se vain omille laitteillesi. Se piiloutuu minuutin kuluttua."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Voit sulkea tämän paneelin. Synkronointi jatkuu."
@@ -8765,8 +8765,8 @@
   "f_is_in_your_library_8170": {
     "message": "”{name}” on kirjastossasi."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo ottaa vastaan EPUB-kirjoja ja PDF-tiedostoja."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou ottaa vastaan EPUB-kirjoja ja PDF-tiedostoja."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Kysytään kirjasta…"

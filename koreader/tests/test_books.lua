@@ -32,7 +32,7 @@ end
 local function ids() local out = {} for id, l in pairs(lib.books.links[book.id] or {}) do out[l.text] = id end return out end
 local function values(key) local r = lib.record(key); return r and r.values end
 
--- the first time: marked passages go, page bookmarks, picture areas and a Kaivo article's own do not
+-- the first time: marked passages go, page bookmarks, picture areas and a Kaivou article's own do not
 local first = item("2025-03-01 10:00:00", "Someone must have slandered Josef K.", { note = "the first line" })
 local second = item("2025-03-02 11:00:00", "Like a dog!")
 local list = { second, first, { datetime = "2025-03-03 09:00:00", page = 4 }, item("2025-03-04 09:00:00", ""), item("2025-03-05 09:00:00", "from an article", { aish_id = "ko_1" }) }
@@ -68,7 +68,7 @@ lib.flush(); lib = library()
 act = scan(list)
 assert(act.new + act.changed + act.removed == 0, "what was sent is remembered")
 
--- deleted in Kaivo: stays deleted, whatever happens in the book, also on a reader set up anew
+-- deleted in Kaivou: stays deleted, whatever happens in the book, also on a reader set up anew
 local gone = { aish = "rec/1", key = "hl:" .. id2, rev = json.object({ t = now + 1000000, d = "browser" }), f = json.object(), deleted = true }
 lib.ingest(gone, "name", "etag")
 assert(lib.stateOf("hl:" .. id2) == "deleted")
@@ -111,7 +111,7 @@ lib.books.links = {}; act = scan(many, "/books/moved.epub", 0)
 assert(ids().one == before[1] and ids().two == before[2], "and keep their ids")
 assert(act.new == 0 and act.waiting == 0, "what the library has already is only linked: no limit holds it back")
 
--- comments come back from Kaivo onto the highlight
+-- comments come back from Kaivou onto the highlight
 lib.books.links = {}
 there = { ["/books/back.epub"] = true }
 local a, b = item("2025-06-01 08:00:00", "Words to comment on"), item("2025-06-02 08:00:00", "Words with a note", { note = "mine" })
@@ -126,7 +126,7 @@ end
 sync()
 local ia, ib = ids()[a.text], ids()[b.text]
 assert(sync().received == 0 and #writes == 0, "nothing new on either side")
--- written in Kaivo
+-- written in Kaivou
 lib.edit("note:c_" .. ia, { id = "c_" .. ia, kind = "comment", highlightId = ia, text = "from the browser" })
 assert(Books.pending(lib.books.links, lib.commentOf)["/books/back.epub"], "the book is looked at although its sidecar did not change")
 assert(sync(nil, nil, false).received == 0 and a.note == nil, "the open book is left alone")
@@ -135,14 +135,14 @@ assert(act.received == 1 and a.note == "from the browser" and a.datetime_updated
 assert(next(Books.pending(lib.books.links, lib.commentOf)) == nil)
 act = sync(); assert(act.received == 0 and act.changed == 0, "and not sent back as the reader's change")
 assert(lib.record("note:c_" .. ia).values.text == "from the browser")
--- changed in Kaivo over a note of the reader's own
+-- changed in Kaivou over a note of the reader's own
 lib.edit("note:c_" .. ib, { text = "mine, improved in the browser" })
 assert(sync().received == 1 and b.note == "mine, improved in the browser")
 -- changed on both sides: the reader's wins
 lib.edit("note:c_" .. ib, { text = "browser again" }); b.note = "reader again"
 act = sync(); assert(act.received == 0 and act.changed == 1 and b.note == "reader again" and lib.record("note:c_" .. ib).values.text == "reader again")
 assert(sync().received == 0 and b.note == "reader again")
--- removed in Kaivo: removed on the reader
+-- removed in Kaivou: removed on the reader
 lib.delete("note:c_" .. ia)
 assert(sync().received == 1 and a.note == nil)
 assert(sync().changed == 0 and lib.stateOf("note:c_" .. ia) == "deleted", "stays removed")
@@ -150,7 +150,7 @@ assert(sync().changed == 0 and lib.stateOf("note:c_" .. ia) == "deleted", "stays
 there["/books/second.epub"] = true
 local copy = { item("2025-06-02 08:00:00", "Words with a note", { note = "old words" }) }
 act = sync(copy, "/books/second.epub"); assert(act.received == 0 and lib.record("note:c_" .. ib).values.text == "reader again" and copy[1].note == "old words")
--- a reader set up anew keeps its own note until Kaivo's changes
+-- a reader set up anew keeps its own note until Kaivou's changes
 lib.books.links = {}; b.note = "kept on the new reader"; writes = {}
 sync(); sync(); assert(b.note == "kept on the new reader" and lib.record("note:c_" .. ib).values.text == "reader again", "linking overwrites neither side")
 lib.edit("note:c_" .. ib, { text = "changed later" }); sync(); assert(b.note == "changed later")

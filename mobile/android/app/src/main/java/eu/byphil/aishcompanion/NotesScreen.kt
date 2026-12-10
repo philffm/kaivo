@@ -214,10 +214,10 @@ private fun SourceHeading(source: NoteSource, open: Boolean, toggle: () -> Unit)
 }
 
 private fun emptyText(filter: NoteFilter) = when (filter) {
-    NoteFilter.ALL -> "Nothing here yet. Write a note below, or share text from any app to Kaivo."
+    NoteFilter.ALL -> "Nothing here yet. Write a note below, or share text from any app to Kaivou."
     NoteFilter.MINE -> "Nothing marked by you yet. Select words in an article to mark them."
     NoteFilter.AI -> "No AI highlights yet."
-    NoteFilter.NOTES -> "No notes yet. Write one below, or share text from any app to Kaivo."
+    NoteFilter.NOTES -> "No notes yet. Write one below, or share text from any app to Kaivou."
     NoteFilter.QUESTIONS -> "No questions yet. Save an answer to your notes in the browser to see it here."
     NoteFilter.BOOKS -> "Nothing from a book."
 }

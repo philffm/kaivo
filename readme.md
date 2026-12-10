@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/press/kaivo-banner-en.png" alt="Kaivo: go to the source, take it with you" width="100%">
+  <img src="assets/press/kaivo-banner-en.png" alt="Kaivou: go to the source, take it with you" width="100%">
 </p>
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/hldbejcjaedipeegjcinmhejdndchkmb"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome_Web_Store-Add_to_Chrome-0F6675?logo=googlechrome&logoColor=white&style=for-the-badge"></a>
-  <a href="https://kaivo.byphil.eu/bookmarklet.html"><img alt="Bookmarklet" src="https://img.shields.io/badge/Bookmarklet-no_install-E4A83E?logo=bookmarkdotorg&logoColor=white&style=for-the-badge"></a>
-  <a href="https://kaivo.byphil.eu/"><img alt="Website" src="https://img.shields.io/badge/Website-kaivo.byphil.eu-0F6675?style=for-the-badge"></a>
+  <a href="https://kaivou.byphil.eu/bookmarklet.html"><img alt="Bookmarklet" src="https://img.shields.io/badge/Bookmarklet-no_install-E4A83E?logo=bookmarkdotorg&logoColor=white&style=for-the-badge"></a>
+  <a href="https://kaivou.byphil.eu/"><img alt="Website" src="https://img.shields.io/badge/Website-kaivou.byphil.eu-0F6675?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 > You are on the hunt for interesting articles around the web, open 100 tabs and end up… not reading them. Sounds familiar?
 
-**Kaivo** (formerly *AI Summary Helper*, same extension, same data) turns that pile into a reading habit. It gives you a short overview of any article, PDF or YouTube video in your own language, in the browser's side panel. Bring your own key for OpenAI, Google Gemini, Mistral AI or DeepSeek, or run an open model locally with Ollama: no account needed, and the page text goes only to the provider you chose, or nowhere at all. Follow your favorite sites in a built-in RSS reader, ask follow-up questions, and keep everything in a searchable archive. Then send a digest to your Kindle or another device, so you read what you picked on purpose.
+**Kaivou** (formerly *AI Summary Helper*, same extension, same data) turns that pile into a reading habit. It gives you a short overview of any article, PDF or YouTube video in your own language, in the browser's side panel. Bring your own key for OpenAI, Google Gemini, Mistral AI or DeepSeek, or run an open model locally with Ollama: no account needed, and the page text goes only to the provider you chose, or nowhere at all. Follow your favorite sites in a built-in RSS reader, ask follow-up questions, and keep everything in a searchable archive. Then send a digest to your Kindle or another device, so you read what you picked on purpose.
 
 ## At a glance
 
@@ -52,7 +52,7 @@ The images (and the same set in 8 more languages) live in [`assets/press/`](asse
 | Install | [Chrome Web Store](https://chromewebstore.google.com/detail/hldbejcjaedipeegjcinmhejdndchkmb), Firefox & Safari builds below | Nothing: drag one link to your bookmarks bar |
 | Works on | Chrome, Edge, Firefox, Safari, Android | **Any browser and OS, even iOS** |
 | Best for | Daily reading: history, search, RSS, highlights | Quick use on devices where extensions can't run |
-| Get it | [**Add to Chrome**](https://chromewebstore.google.com/detail/hldbejcjaedipeegjcinmhejdndchkmb) | [**Create your bookmarklet**](https://kaivo.byphil.eu/bookmarklet.html) |
+| Get it | [**Add to Chrome**](https://chromewebstore.google.com/detail/hldbejcjaedipeegjcinmhejdndchkmb) | [**Create your bookmarklet**](https://kaivou.byphil.eu/bookmarklet.html) |
 
 ## What you get
 
@@ -62,7 +62,7 @@ The images (and the same set in 8 more languages) live in [`assets/press/`](asse
 - **Split view (2.2).** On large screens, the list, knowledge graph and analytics sit side by side.
 - **A calm start page (optional).** Continue reading, today's briefing with its sources, a highlight or note, your library at a glance, your topics as soft bubbles (a click opens History searched for that topic). Off by default; switch it on in Settings › Appearance and set it as your start page. The apps of the extension (Feeds, History, Notes, Settings) open beside the page from an icon rail.
 - **⌘K command palette.** Commands, settings and a search of your library in one box, on the start page and in the reader.
-- **Your look.** Brightness (auto, light, dark), look (standard, Postil, high contrast) and a colour scheme (Kaivo, Aish, Viola, Graphite) as three separate choices.
+- **Your look.** Brightness (auto, light, dark), look (standard, Postil, high contrast) and a colour scheme (Kaivou, Aish, Viola, Graphite) as three separate choices.
 - **Read aloud.** Listen while the answer is written.
 - **Built-in RSS reader.** Follow sites, filter by source, tag, date or mood, import OPML, get an optional AI recap of the day.
 - **Highlights and ghost highlights.** Mark text yourself or let the AI mark the key passages. Start a summary straight from the on-page highlights panel.
@@ -76,7 +76,7 @@ The images (and the same set in 8 more languages) live in [`assets/press/`](asse
 
 > **How sending works.** *Send to Kindle* goes through the byPhil backend, because Amazon only accepts documents by email from approved senders: add `kindle@byphil.eu` to your approved senders in your Amazon account. The free tier includes 3 Kindle sends; unlimited Kindle sends require the [Support Pass](https://byphil.eu/#pass). *LocalSend* (and the system share sheet, e.g. AirDrop) is direct: the file goes from your browser to the device you pick, works with any device running a LocalSend-compatible app, and never touches our server. See the [privacy policy](privacy.md).
 
-<a href="https://www.producthunt.com/posts/ai-summary-helper?embed=true&utm_source=badge-featured&utm_medium=badge&utm_souce=badge-ai&#0045;summary&#0045;helper" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=461601&theme=dark" alt="Kaivo on Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+<a href="https://www.producthunt.com/posts/ai-summary-helper?embed=true&utm_source=badge-featured&utm_medium=badge&utm_souce=badge-ai&#0045;summary&#0045;helper" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=461601&theme=dark" alt="Kaivou on Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 
 <details>
 <summary><b>Bookmarklet in action</b></summary>
@@ -163,13 +163,13 @@ Checklist (what is known to differ on Safari / iOS):
 
 ### Bookmarklet Generator
 
-The bookmarklet generator lives on its own page: [kaivo.byphil.eu/bookmarklet.html](https://kaivo.byphil.eu/bookmarklet.html) (the landing page only teases it). It supports both **byPhil Cloud** (email magic-code login, no API key) and **bring-your-own-key** providers (OpenAI, DeepSeek, Mistral, Gemini, Ollama). The generated bookmarklet always inserts the summary on the page and can optionally share it via the system share sheet, Send to Kindle (byPhil Cloud proxy), or Send to LocalSend (direct P2P). It also checks `bookmarklet-version.json` on each run and warns when it is outdated.
+The bookmarklet generator lives on its own page: [kaivou.byphil.eu/bookmarklet.html](https://kaivou.byphil.eu/bookmarklet.html) (the landing page only teases it). It supports both **byPhil Cloud** (email magic-code login, no API key) and **bring-your-own-key** providers (OpenAI, DeepSeek, Mistral, Gemini, Ollama). The generated bookmarklet always inserts the summary on the page and can optionally share it via the system share sheet, Send to Kindle (byPhil Cloud proxy), or Send to LocalSend (direct P2P). It also checks `bookmarklet-version.json` on each run and warns when it is outdated.
 
 The generator's source lives in `site-src/pages/bookmarklet.html` (markup) and `docs/assets/main.js` (the `/* ── Bookmarklet generator */` component). The HTML pages are assembled from `site-src/` into `docs/` by `npm run site:build`, and GitHub Pages serves `docs/`. Do not edit the generated `docs/*.html` or `docs/lang/` by hand; translations are added as described in `docs/i18n/README.md` (the OpenRouter workflow `translate.yml` is optional and does not run on its own).
 
 ## Architecture
 
-Kaivo is a Manifest V3 extension with four runtime parts that talk to each other only through `chrome.runtime` messages and `chrome.storage`. There is no server of our own in the loop when you bring your own key or use Ollama: the background worker calls the provider directly.
+Kaivou is a Manifest V3 extension with four runtime parts that talk to each other only through `chrome.runtime` messages and `chrome.storage`. There is no server of our own in the loop when you bring your own key or use Ollama: the background worker calls the provider directly.
 
 ```mermaid
 flowchart LR
@@ -314,7 +314,7 @@ ai-summary-helper/
 │   ├── index.html                # Landing page (generated; hero switch teases the bookmarklet)
 │   ├── bookmarklet.html          # Bookmarklet generator page (generated)
 │   ├── sitemap.xml               # SEO sitemap
-│   ├── CNAME                     # Custom domain (kaivo.byphil.eu)
+│   ├── CNAME                     # Custom domain (kaivou.byphil.eu)
 │   ├── assets/                   # Site JS/CSS + icons (main.js, styles.css, icon.svg, createBookmarklet.svg)
 │   ├── bookmarklet-version.json  # Version manifest the bookmarklet checks for updates
 │   ├── blog/                     # Marketing blog (static HTML)
@@ -538,7 +538,7 @@ This extension vendors the following open-source libraries under
 
 # Compatible Tools
 <!-- table with tools, name, description, url -->
-Tools that are compatible with Kaivo.
+Tools that are compatible with Kaivou.
 Feel free to add your own tool to the list.
 
 Name | Description | URL

@@ -9,7 +9,7 @@ checklist, not legal advice.
 
 ## State 2026-11-30
 
-* TestFlight: 2.2.58 (20258.2611302107), extension named "Kaivo Beta". China mainland stays left out of availability.
+* TestFlight: 2.2.58 (20258.2611302107), extension named "Kaivou Beta". China mainland stays left out of availability.
 * Fixed for review: the store build showed a donation request with a link while writing a summary into a page (3.1.1);
   the iOS manifest asked for `file:///*` (4.4.2). Both need a new upload.
 * `App/PrivacyInfo.xcprivacy` now also declares file timestamps (a folder picked in Files).
@@ -35,7 +35,7 @@ checklist, not legal advice.
 | 2 | 3.1.1, 4.4 | Done: the iOS extension shows no prices, checkout, donation or license key field (`modules/storeBuild.js`, test294); the pass is sold in the app (see Money). | A pass bought elsewhere is honoured (3.1.3(b)). |
 | 3 | 5.1.2(i) | Done: the extension (iOS build) and the app name the recipient and ask before the first request to a host on the internet; the local network needs no yes; withdraw under Models & API (extension) and Model (app). test295, ConsentTests. | The privacy policy already names byPhil Cloud, OpenRouter and the model provider (`plugin/src/privacy.md`); check the web copy before submitting. Desktop and Android do not ask. |
 | 4 | 5.1.1(v) | Done: the app deletes the account (Settings > Account and Support Pass > Delete account); the extension too. | Apple subscriptions are cancelled by the buyer; the app says so. |
-| 5 | Developer Program | Active since 2026-11-26 (Individual, team `BZKS624HDA`; renews 2027-11-27). App record "Kaivo: Save & Read Later" (until 2026-11-27 "Kaivo: Read Later & AI Summary"), bundle ID `eu.byphil.kaivo`, SKU `kaivo-ios`. First TestFlight build 2.2.57 (20257) uploaded 2026-11-26, from uncommitted files on top of `3c4983b7`. Later uploads: `scripts/upload-testflight.sh`; 2.2.57 (20257.2611271404) on 2026-11-27 with the reader's Appearance sheet; latest 2.2.57 (20257.2611271948) the same day, with the library in the extension's format and the Sync screen (fetch only). | EU trader status entered (Hamburg service address, public phone and info@byphil.eu); e-mail verified, supporting documents to be uploaded by the owner. Trader details: Hamburg service address from philwornath.com/legal as the public address (phone and e-mail open; proof such as a bill; the membership address stays). A change of the member name to the full legal name is requested. |
+| 5 | Developer Program | Active since 2026-11-26 (Individual, team `BZKS624HDA`; renews 2027-11-27). App record "Kaivou: Save & Read Later" (until 2026-11-27 "Kaivou: Read Later & AI Summary"), bundle ID `eu.byphil.kaivo`, SKU `kaivo-ios`. First TestFlight build 2.2.57 (20257) uploaded 2026-11-26, from uncommitted files on top of `3c4983b7`. Later uploads: `scripts/upload-testflight.sh`; 2.2.57 (20257.2611271404) on 2026-11-27 with the reader's Appearance sheet; latest 2.2.57 (20257.2611271948) the same day, with the library in the extension's format and the Sync screen (fetch only). | EU trader status entered (Hamburg service address, public phone and info@byphil.eu); e-mail verified, supporting documents to be uploaded by the owner. Trader details: Hamburg service address from philwornath.com/legal as the public address (phone and e-mail open; proof such as a bill; the membership address stays). A change of the member name to the full legal name is requested. |
 
 Review notes: `store/review-notes.md`.
 
@@ -47,7 +47,7 @@ Review notes: `store/review-notes.md`.
       `store-listing/` texts mention them).
 * [ ] 2.3.1 Review notes: describe the Safari extension, how to switch it on, and give a test provider key or account.
 * [ ] 2.1(b) In-app purchases complete and visible to the reviewer.
-* [ ] 5.1.1(i) Privacy policy link in App Store Connect and in the app (the app links `kaivo.byphil.eu/privacy.html`;
+* [ ] 5.1.1(i) Privacy policy link in App Store Connect and in the app (the app links `kaivou.byphil.eu/privacy.html`;
       check that it covers the iOS app).
 * [ ] App privacy answers and `App/PrivacyInfo.xcprivacy`: list what app **and** extension collect (account e-mail, usage
       data, page content sent to AI providers). Only the UserDefaults reason is declared so far.
@@ -63,7 +63,7 @@ Review notes: `store/review-notes.md`.
 
 Entered on 2026-11-26 for version 1.0 (draft): name, subtitle and keywords in 28 languages, as listed in
 <https://claude.ai/artifact/2VNE8SCcNvQMmkfujCNyap> (read back and compared). "Touch your knowledge" goes on the first
-screenshot. Changed on 2026-11-27 for en-US, en-GB and en-AU (read back): name "Kaivo: Save & Read Later", subtitle
+screenshot. Changed on 2026-11-27 for en-US, en-GB and en-AU (read back): name "Kaivou: Save & Read Later", subtitle
 "AI summaries, highlights, RSS", and new keywords in en-US and en-GB with "pkm" and "knowledge". The other 25 languages
 keep their texts. Before submitting:
 
@@ -104,7 +104,7 @@ The Support Pass is sold in the app as an auto-renewable subscription (decided 2
 
 * App: `App/Account` (e-mail code sign-in, session in the Keychain, account deletion), `App/Pass` (StoreKit 2; a
   purchase carries the account as appAccountToken, is handed to byPhil and finished only once the service answered for
-  good; restore), Kaivo Cloud under Settings > Sync.
+  good; restore), Kaivou Cloud under Settings > Sync.
 * Local testing: `Tests/Kaivo.storekit` (used by the unit tests and when run from Xcode).
 * Server (byphilapi, `docs/APPLE.md`, `docs/CLOUD.md`): verifies Apple's signature, one pass for Stripe and Apple,
   sandbox purchases for `BILLING_TESTERS` only, or for everyone while `APPLE_SANDBOX_OPEN=true` (during the review).

@@ -103,7 +103,7 @@ struct SignInSections: View {
                     }
                     .accessibilityIdentifier("sign-in-safari")
                 } footer: {
-                    Text("Kaivo in Safari is signed in to this account.")
+                    Text("Kaivou in Safari is signed in to this account.")
                 }
             }
             Section {
@@ -166,7 +166,7 @@ struct AccountProblem: View {
                 case .offline: Text("No answer from byPhil. Check your connection.")
                 case .expired: Text("Your sign-in has ended. Please sign in again.")
                 case .other(let status): Text("That did not work (error \(String(status))).")
-                case .appleNoEmail: Text("Apple did not share an e-mail address. Remove Kaivo under Settings → Apple Account → Sign in with Apple, then try again.")
+                case .appleNoEmail: Text("Apple did not share an e-mail address. Remove Kaivou under Settings → Apple Account → Sign in with Apple, then try again.")
                 case .apple: Text("Sign in with Apple did not work. Please try again.")
                 }
             }
@@ -180,6 +180,6 @@ struct LegalLinks: View {
     var body: some View {
         // Apple's standard licence agreement applies to the app
         if let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") { Link("Terms of use", destination: terms) }
-        if let privacy = URL(string: "https://kaivo.byphil.eu/privacy.html") { Link("Privacy policy", destination: privacy) }
+        if let privacy = URL(string: "https://kaivou.byphil.eu/privacy.html") { Link("Privacy policy", destination: privacy) }
     }
 }

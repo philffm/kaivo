@@ -20,7 +20,7 @@ struct ReaderPrompts: ViewModifier {
                 Button("Allow") { summaries.answer(question, allow: true, in: library) }
                 Button("Not now", role: .cancel) { summaries.answer(question, allow: false, in: library) }
             } message: { question in
-                Text("To write the summary, Kaivo sends the text of this article to \(question.endpoint.recipient). Nothing is sent before you allow it.")
+                Text("To write the summary, Kaivou sends the text of this article to \(question.endpoint.recipient). Nothing is sent before you allow it.")
             }
             .alert("Send text to an AI service?",
                    isPresented: Binding(get: { active && questions.consentFor?.article == id }, set: { if !$0 && active { questions.consentFor = nil } }),
@@ -28,7 +28,7 @@ struct ReaderPrompts: ViewModifier {
                 Button("Allow") { questions.answer(waiting, allow: true, in: library) }
                 Button("Not now", role: .cancel) { questions.answer(waiting, allow: false, in: library) }
             } message: { waiting in
-                Text("To answer, Kaivo sends the text of this article and your question to \(waiting.endpoint.recipient). Nothing is sent before you allow it.")
+                Text("To answer, Kaivou sends the text of this article and your question to \(waiting.endpoint.recipient). Nothing is sent before you allow it.")
             }
             .alert("No answer", isPresented: Binding(get: { active && questions.failure != nil }, set: { if !$0 && active { questions.failure = nil } })) {
                 Button("Model") { showServer = true }

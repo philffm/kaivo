@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// "Share → Kaivo": keeps a link for the library. The extension only notes it down; the app fetches the text when it is
+/// "Share → Kaivou": keeps a link for the library. The extension only notes it down; the app fetches the text when it is
 /// opened, because an extension has little memory and little time.
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
@@ -134,15 +134,15 @@ struct ReceivedView: View {
                         .frame(maxWidth: .infinity)
                         .disabled(kept)
                     } footer: {
-                        Text("Kaivo fetches the text the next time you open it.")
+                        Text("Kaivou fetches the text the next time you open it.")
                     }
                 } else if recommendation == nil {
-                    Text("This file is not a Kaivo recommendation.")
+                    Text("This file is not a Kaivou recommendation.")
                 } else {
                     Text("This build cannot hand links to the app.")
                 }
             }
-            .navigationTitle(Text(verbatim: "Kaivo"))
+            .navigationTitle(Text(verbatim: "Kaivou"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: close) } }
         }
@@ -170,7 +170,7 @@ struct ShareView: View {
                     Section {
                         Toggle("Summarize it too", isOn: $summarize)
                     } footer: {
-                        Text("Kaivo fetches the text the next time you open it.")
+                        Text("Kaivou fetches the text the next time you open it.")
                     }
                     Section {
                         Button {
@@ -196,7 +196,7 @@ struct ShareView: View {
                     Text("This build cannot hand links to the app.")
                 }
             }
-            .navigationTitle(Text(verbatim: "Kaivo"))
+            .navigationTitle(Text(verbatim: "Kaivou"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: close) } }
         }

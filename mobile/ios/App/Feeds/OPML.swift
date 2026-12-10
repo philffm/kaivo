@@ -19,7 +19,7 @@ enum OPML {
     }
 
     /// The feeds as an OPML 2.0 file: one outline each, with their tags as `category`.
-    static func export(_ feeds: [Feed], title: String = "Kaivo feeds") -> Data {
+    static func export(_ feeds: [Feed], title: String = "Kaivou feeds") -> Data {
         func esc(_ s: String) -> String {
             s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
                 .replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;")

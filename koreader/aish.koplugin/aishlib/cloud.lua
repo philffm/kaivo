@@ -1,5 +1,5 @@
 --[[--
-Kaivo Cloud: the encrypted sync place byPhil keeps for accounts with the Support Pass.
+Kaivou Cloud: the encrypted sync place byPhil keeps for accounts with the Support Pass.
 
 The same store as webdav.lua (list, get, put; paths relative to the place's folder), over byPhil's API with the
 account's session, like plugin/src/modules/syncCloud.js. And the sign-in that gives the reader a session of its own:
@@ -16,11 +16,11 @@ M.API = "https://api.byphil.eu"
 M.ROOT = require("aishlib.code").ROOT   -- the folder the extension and the app use in the cloud
 M.RENEW_WITHIN = 30 * 86400       -- renewed when less than this is left …
 M.RENEW_EVERY = 86400             -- … at most this often
-M.USER_AGENT = "Kaivo KOReader"
+M.USER_AGENT = "Kaivou KOReader"
 M.ANSWER_MAX = 6 * 1024 * 1024    -- of several files at once; the reader asks for about 1 MB
 
-M.SIGN_IN = "The Kaivo sign-in on this reader has ended. Sign in again: Kaivo library → Connect with Kaivo Cloud."
-M.NO_PASS = "Kaivo Cloud needs the Support Pass. What is stored stays readable for a while."
+M.SIGN_IN = "The Kaivou sign-in on this reader has ended. Sign in again: Kaivou library → Connect with Kaivou Cloud."
+M.NO_PASS = "Kaivou Cloud needs the Support Pass. What is stored stays readable for a while."
 
 local function encode(s) return (tostring(s):gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 local function bare(etag) return (tostring(etag or ""):gsub("^W/", ""):gsub('"', "")) end
@@ -35,12 +35,12 @@ local function failure(code, said)
     if code == 401 then return M.SIGN_IN end
     if code == 402 then return M.NO_PASS end
     if code == 412 then return "changed on the server" end
-    if code == 413 then return "This file is too large for Kaivo Cloud." end
-    if code == 415 then return "Kaivo Cloud takes encrypted files only." end
-    if code == 429 then return "Too many requests to Kaivo Cloud. Please wait a bit." end
-    if code == 503 or code == 404 then return "Kaivo Cloud is not available yet." end
+    if code == 413 then return "This file is too large for Kaivou Cloud." end
+    if code == 415 then return "Kaivou Cloud takes encrypted files only." end
+    if code == 429 then return "Too many requests to Kaivou Cloud. Please wait a bit." end
+    if code == 503 or code == 404 then return "Kaivou Cloud is not available yet." end
     if code == 507 then return "Your cloud storage is full." end
-    return "Kaivo Cloud answered " .. tostring(code) .. (said and (": " .. tostring(said):sub(1, 120)) or "")
+    return "Kaivou Cloud answered " .. tostring(code) .. (said and (": " .. tostring(said):sub(1, 120)) or "")
 end
 -- answers that the next request would get too: the rest of this sync is not asked for
 local FINAL = { [401] = true, [402] = true, [429] = true, [507] = true }
@@ -75,7 +75,7 @@ function M.new(cfg)
     -- the token and the e-mail code travel encrypted; plain http is for a test server on this machine
     local here = base:match("^http://([^/]+)")
     here = here and here:gsub(":%d+$", "")
-    assert(base:match("^https://") or here == "127.0.0.1" or here == "localhost", "Kaivo Cloud needs https")
+    assert(base:match("^https://") or here == "127.0.0.1" or here == "localhost", "Kaivou Cloud needs https")
     local root = segs(cfg.root or M.ROOT)
     local token = cfg.token
     local ended   -- { reason, status } once an answer says that nothing more will work
@@ -179,14 +179,14 @@ function M.new(cfg)
         local a, b, c, d = text:byte(1, 4)
         local length = d and a * 16777216 + b * 65536 + c * 256 + d
         local list = length and answer(text:sub(5, 4 + length))
-        if not list then return nil, "Kaivo Cloud sent an answer that cannot be read.", code end
+        if not list then return nil, "Kaivou Cloud sent an answer that cannot be read.", code end
         local out, at = {}, 5 + length
         for _, f in ipairs(list) do
             local path = type(f) == "table" and back[f.path]
             if type(f) == "table" and f.status == "ok" then
                 local size = tonumber(f.size) or -1
                 local bytes = size >= 0 and text:sub(at, at + size - 1)
-                if not bytes or #bytes ~= size then return nil, "Kaivo Cloud sent an answer that was cut off.", code end
+                if not bytes or #bytes ~= size then return nil, "Kaivou Cloud sent an answer that was cut off.", code end
                 at = at + size
                 if path then out[path] = { bytes, bare(f.etag) } end
             elseif path and f.status == "gone" then out[path] = false end
@@ -225,7 +225,7 @@ function M.new(cfg)
         if code == 200 and r and r.success then return r end
         local said = r and type(r.error) == "string" and r.error
         if code == 429 then return nil, said or failure(429), 429 end
-        return nil, said or ("Kaivo answered " .. code), code
+        return nil, said or ("Kaivou answered " .. code), code
     end
 
     --- Sends a code to the address. → otpId, or nil, reason.

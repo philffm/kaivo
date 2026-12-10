@@ -36,7 +36,7 @@ class LibraryCodeTest {
     @Test fun aKaivoCloudCodeNamesTheFolderAndHoldsNoLogin() {
         val p = LibraryCode.parse("aish-library://v1?k=cloud&r=kaivo-sync&w=orbit%20lemon%20tunnel")!!
         assertEquals("cloud", p.config.kind); assertEquals("kaivo-sync", p.config.root); assertEquals("orbit lemon tunnel", p.words)
-        assertEquals("", p.config.url + p.config.password + p.config.secretKey); assertEquals("Kaivo Cloud", p.config.label())
+        assertEquals("", p.config.url + p.config.password + p.config.secretKey); assertEquals("Kaivou Cloud", p.config.label())
         assertEquals("the folder, when none is named", LibrarySync.ROOT, LibraryCode.parse("aish-library://v1?k=cloud")!!.config.root)
     }
 

@@ -39,7 +39,7 @@ struct RecommendView: View {
                         TextField("Name", text: $name).textContentType(.givenName).accessibilityIdentifier("recommend-name")
                     }
                 } footer: {
-                    Text("The link and your note go into the message, with a file that anyone can read and Kaivo can save. No account, no id, and not the article's text.")
+                    Text("The link and your note go into the message, with a file that anyone can read and Kaivou can save. No account, no id, and not the article's text.")
                 }
                 Section {
                     Button(action: share) {
@@ -75,7 +75,7 @@ struct RecommendView: View {
     static func write(_ recommendation: Recommendation) throws -> URL {
         let by = recommendation.from.isEmpty ? String(localized: "A recommendation for you") : String(localized: "Recommended by \(recommendation.from)")
         let page = recommendation.page(.init(recommendedBy: by, read: String(localized: "Read the article"),
-                                             hint: String(localized: "Open this file with Kaivo to save the article with these notes.")))
+                                             hint: String(localized: "Open this file with Kaivou to save the article with these notes.")))
         let folder = FileManager.default.temporaryDirectory.appending(path: "recommend-" + UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let name = recommendation.from.isEmpty ? String(localized: "Recommendation") : String(localized: "Recommendation from \(recommendation.from)")

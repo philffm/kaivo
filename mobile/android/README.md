@@ -1,11 +1,11 @@
 # AISH Companion (Android)
 
-A companion for the Kaivo browser extension. Everything goes through the **library** you join (Settings → Library sync: Kaivo Cloud, a Nextcloud/WebDAV
+A companion for the Kaivou browser extension. Everything goes through the **library** you join (Settings → Library sync: Kaivou Cloud, a Nextcloud/WebDAV
 folder or an S3 bucket), end-to-end encrypted:
 
 * **Browser → phone:** what you save in the browser (articles with their summaries and highlights, notes, tags, the feed list) arrives with the library
   sync and is turned into the **Reading list** and **Notes**, to read offline. Pull down in the Reading list to sync now.
-* **Phone → browser:** pages summarized on the phone, your highlights and notes go up with the same sync. A link shared from any app → **Kaivo** (or **Send to the
+* **Phone → browser:** pages summarized on the phone, your highlights and notes go up with the same sync. A link shared from any app → **Kaivou** (or **Send to the
   browser** on a feed item) is queued and becomes an article saved without AI in the library; the browser opens it and you tap **Summarize** there.
 
 * **Feeds:** a basic RSS reader (RSS, Atom, JSON Feed; own parser, no external entities). The feed *list* (URL, name, tags; the

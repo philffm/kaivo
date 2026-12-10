@@ -8293,17 +8293,17 @@
   "f_look_0bb6": {
     "message": "Gaya"
   },
-  "f_for_an_e_reader_with_koreade_b64f": {
-    "message": "Untuk e-reader dengan KOReader: salin kaivo-library.txt ke folder beranda-nya, lalu Tools → Kaivo library → Connect with a code. File ini berisi data login Anda: hapus dari komputer ini setelahnya."
+  "f_for_an_e_reader_with_koreade_51c0": {
+    "message": "Untuk e-reader dengan KOReader: salin kaivo-library.txt ke folder beranda-nya, lalu Tools → Kaivou library → Connect with a code. File ini berisi data login Anda: hapus dari komputer ini setelahnya."
   },
-  "f_scan_the_code_with_the_camer_c3f6": {
-    "message": "Pindai kode dengan kamera iPhone Anda: Kaivo terbuka di sana. Masuk dengan akun yang sama. Tunjukkan kode hanya ke perangkat Anda sendiri. Kode tersembunyi setelah satu menit."
+  "f_scan_the_code_with_the_camer_97b3": {
+    "message": "Pindai kode dengan kamera iPhone Anda: Kaivou terbuka di sana. Masuk dengan akun yang sama. Tunjukkan kode hanya ke perangkat Anda sendiri. Kode tersembunyi setelah satu menit."
   },
   "f_the_words_of_this_library_ar_21e3": {
     "message": "Kata-kata pustaka ini tidak disimpan di browser ini. Ketik di perangkat yang lain."
   },
-  "f_for_an_e_reader_with_koreade_8fd4": {
-    "message": "Untuk e-reader dengan KOReader: salin kaivo-library.txt ke folder beranda-nya, lalu Tools → Kaivo library → Connect with a code. Reader akan meminta Anda masuk. Setelah itu hapus file dari komputer ini."
+  "f_for_an_e_reader_with_koreade_6dd9": {
+    "message": "Untuk e-reader dengan KOReader: salin kaivo-library.txt ke folder beranda-nya, lalu Tools → Kaivou library → Connect with a code. Reader akan meminta Anda masuk. Setelah itu hapus file dari komputer ini."
   },
   "f_pair_kaivo_mcp_3b54": {
     "message": "Pasangkan kaivo-mcp"
@@ -8623,17 +8623,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Dienkripsi di perangkat ini dan disimpan di penyimpanan byPhil. Tanpa menyiapkan server."
   },
-  "f_forgot_the_words_delete_ever_89f5": {
-    "message": "Lupa kata-katanya? Hapus semua di Kaivo Cloud…"
+  "f_forgot_the_words_delete_ever_a020": {
+    "message": "Lupa kata-katanya? Hapus semua di Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_b487": {
-    "message": "Hapus semua di Kaivo Cloud…"
+  "f_delete_everything_in_kaivou__b786": {
+    "message": "Hapus semua di Kaivou Cloud…"
   },
-  "f_delete_everything_in_kaivo_c_2d2c": {
-    "message": "Hapus semua di Kaivo Cloud?"
+  "f_delete_everything_in_kaivou__7ee1": {
+    "message": "Hapus semua di Kaivou Cloud?"
   },
-  "f_this_cannot_be_undone_every__ca55": {
-    "message": "Ini tidak dapat dibatalkan. Setiap pustaka dan cadangan di Kaivo Cloud Anda dihapus. Perangkat lain harus terhubung lagi dengan kata-kata baru, dan perubahan yang belum terkirim hilang. Artikel di perangkat Anda tetap ada."
+  "f_this_cannot_be_undone_every__262e": {
+    "message": "Ini tidak dapat dibatalkan. Setiap pustaka dan cadangan di Kaivou Cloud Anda dihapus. Perangkat lain harus terhubung lagi dengan kata-kata baru, dan perubahan yang belum terkirim hilang. Artikel di perangkat Anda tetap ada."
   },
   "f_delete_everything_6e57": {
     "message": "Hapus semua"
@@ -8680,8 +8680,8 @@
   "f_add_a_device_d713": {
     "message": "Tambah perangkat"
   },
-  "f_scan_the_code_with_kaivo_on__7e53": {
-    "message": "Pindai kode dengan Kaivo di ponsel Anda. Kode ini memuat login server Anda, jadi tunjukkan hanya ke perangkat Anda sendiri. Kode tersembunyi setelah satu menit."
+  "f_scan_the_code_with_kaivou_on_f724": {
+    "message": "Pindai kode dengan Kaivou di ponsel Anda. Kode ini memuat login server Anda, jadi tunjukkan hanya ke perangkat Anda sendiri. Kode tersembunyi setelah satu menit."
   },
   "f_you_can_close_this_panel_syn_53e6": {
     "message": "Panel ini boleh ditutup. Sinkronisasi tetap berjalan."
@@ -8765,8 +8765,8 @@
   "f_is_in_your_library_8170": {
     "message": "“{name}” ada di Pustaka Anda."
   },
-  "f_kaivo_takes_epub_books_and_p_3f05": {
-    "message": "Kaivo menerima buku EPUB dan file PDF."
+  "f_kaivou_takes_epub_books_and__673c": {
+    "message": "Kaivou menerima buku EPUB dan file PDF."
   },
   "f_asking_about_the_book_6be1": {
     "message": "Menanyakan buku…"

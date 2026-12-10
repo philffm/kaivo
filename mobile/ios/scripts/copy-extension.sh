@@ -1,5 +1,5 @@
 #!/bin/bash
-# Xcode build phase of the extension target: builds the Kaivo web extension for iOS from plugin/src and copies it into the
+# Xcode build phase of the extension target: builds the Kaivou web extension for iOS from plugin/src and copies it into the
 # extension bundle (manifest.json at its root).
 set -euo pipefail
 export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"   # Xcode's script phases do not see Homebrew
@@ -20,6 +20,6 @@ done
 # A test build is told apart in Safari too: by its name, and by the app's marked icon (KAIVO_ICON, see Config/Base.xcconfig).
 case "${KAIVO_ICON:-AppIcon}" in
     AppIcon-Dev|AppIcon-Beta)
-        node "$REPO/mobile/ios/scripts/mark-extension.mjs" "$DEST" "${KAIVO_EXT_NAME:-Kaivo ${KAIVO_ICON#AppIcon-}}" \
+        node "$REPO/mobile/ios/scripts/mark-extension.mjs" "$DEST" "${KAIVO_EXT_NAME:-Kaivou ${KAIVO_ICON#AppIcon-}}" \
             "$REPO/mobile/ios/App/Assets.xcassets/$KAIVO_ICON.appiconset/icon-1024.png" ;;
 esac

@@ -160,7 +160,7 @@ if phase == "plugin3" then
     fresh:syncNow(); press("Unlock", "000000")
     assert(shown[#shown].text == "Wrong PIN." and fresh:isLocked())
     fresh:syncNow(); press("Unlock", "123456")
-    assert(shown[#shown].text and shown[#shown].text:find("Kaivo library: 2 articles", 1, true), "synced after the PIN: " .. tostring(shown[#shown].text))
+    assert(shown[#shown].text and shown[#shown].text:find("Kaivou library: 2 articles", 1, true), "synced after the PIN: " .. tostring(shown[#shown].text))
     local books = fsu.ls(home .. "/Kaivo Books")
     assert(#books == 1 and books[1]:find("^Wells %- Ada Quell %(%x+%)%.epub$"), "the book added in the browser is on the reader: " .. table.concat(books, ", "))
     assert(#fsu.read(home .. "/Kaivo Books/" .. books[1]) == 4000)
@@ -174,7 +174,7 @@ if phase == "plugin3" then
     assert(c.flow and c.username == "phil" and c.url == os.getenv("AISH_URL") .. "remote.php/dav/files/phil/" and not c.password, "connected with its own login: " .. tostring(c.url))
     assert(settingsStore[settingsFile].sealed and AISH._shared.secrets.password == "app pass/ü", "the new login sealed with the PIN")
     press("Unlock", "orbit lemon tunnel paper river cloud")   -- the library key was for the old connection: the passphrase once
-    assert(shown[#shown].text:find("Kaivo library: 2 articles", 1, true), "synced through the new login: " .. tostring(shown[#shown].text))
+    assert(shown[#shown].text:find("Kaivou library: 2 articles", 1, true), "synced through the new login: " .. tostring(shown[#shown].text))
     -- lost: "Wipe device" in Nextcloud. The server refuses the login; the reader asks, deletes everything, confirms
     AISH._shared.secrets.password = "revoked"
     assert(fsu.exists(home .. "/Kaivo/Write/Draft from the reader.md"))
@@ -201,7 +201,7 @@ if phase == "plugin2" then
     sidecars[sleepFile].summary = { status = "complete" }; saveSidecars()
     shown = {}
     plugin:syncNow()
-    assert(shown[#shown].text:find("Kaivo library: 2 articles", 1, true), shown[#shown].text)
+    assert(shown[#shown].text:find("Kaivou library: 2 articles", 1, true), shown[#shown].text)
     local items = sidecars[sleepFile].annotations
     local ko, h3
     for _, it in ipairs(items) do
@@ -212,7 +212,7 @@ if phase == "plugin2" then
     assert(fsu.read(home .. "/Kaivo/Write/Draft from the reader.md") == "Draft from the reader\n\nfinished in the browser\n", "the draft edited in the browser → its file")
     assert(not h3, "highlight deleted in the browser → gone from the book")
     local RCo = require("readcollection")
-    local arch = {}; for f in pairs(RCo.coll["Kaivo · Archive"] or {}) do arch[#arch + 1] = f end
+    local arch = {}; for f in pairs(RCo.coll["Kaivou · Archive"] or {}) do arch[#arch + 1] = f end
     assert(#arch == 1 and arch[1]:find("Why we sleep", 1, true), "finished in KOReader → archived in AISH")
     -- a new layout (render version) reaches the articles already on the reader
     local L = require("aishlib.library")
@@ -235,7 +235,7 @@ if phase == "plugin2" then
     end
     shown = {}
     plugin:downloadAgain(); press("Download again")
-    assert(shown[#shown].text:find("Kaivo library: 2 articles on this reader.\n%d+ downloaded, 2 files written"), "downloaded again: " .. tostring(shown[#shown].text))
+    assert(shown[#shown].text:find("Kaivou library: 2 articles on this reader.\n%d+ downloaded, 2 files written"), "downloaded again: " .. tostring(shown[#shown].text))
     local lib = plugin:library()
     local hls = lib.highlightsOf("k-a1")
     local found = false
@@ -264,17 +264,17 @@ offered[1].callback()
 assert(#offered == 25 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
-assert(last.kind == "info" and last.text:find("Kaivo library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
+assert(last.kind == "info" and last.text:find("Kaivou library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
 local files = fsu.ls(home .. "/Kaivo")
-assert(#files == 2, "2 files in the Kaivo folder of the home folder: " .. table.concat(files, ", "))
-local exam = RC.coll["Kaivo: Exam prep"]
+assert(#files == 2, "2 files in the Kaivou folder of the home folder: " .. table.concat(files, ", "))
+local exam = RC.coll["Kaivou: Exam prep"]
 local n = 0; for _ in pairs(exam or {}) do n = n + 1 end
-assert(n == 1 and RC.writes == 1, "KOReader collection Kaivo: Exam prep with its file")
+assert(n == 1 and RC.writes == 1, "KOReader collection Kaivou: Exam prep with its file")
 -- the AISH tabs as collections, newest first; the top tags; file dates = saved dates; images as files
 local function ordered(name) local out = {}; for _, it in ipairs(RC:getOrderedCollection(name)) do out[#out + 1] = it.file:match("[^/]+$") end return table.concat(out, " | ") end
-assert(ordered("Kaivo · Inbox") == "Only a summary here (renamed) [ka3].epub | Why we sleep what the new studies show [ka1].epub", "Inbox newest first: " .. ordered("Kaivo · Inbox"))
-assert(ordered("Kaivo · Read") == "" and ordered("Kaivo · Archive") == "", "nothing read or archived yet")
-assert(ordered("Kaivo #science") == "Why we sleep what the new studies show [ka1].epub", "tag collection")
+assert(ordered("Kaivou · Inbox") == "Only a summary here (renamed) [ka3].epub | Why we sleep what the new studies show [ka1].epub", "Inbox newest first: " .. ordered("Kaivou · Inbox"))
+assert(ordered("Kaivou · Read") == "" and ordered("Kaivou · Archive") == "", "nothing read or archived yet")
+assert(ordered("Kaivou #science") == "Why we sleep what the new studies show [ka1].epub", "tag collection")
 assert(fsu.mtime(sleepFile) == require("aishlib.library").isoToEpoch("2026-11-02T08:00:00.000Z"), "the file's date is the day it was saved")
 -- the EPUB: text with the image inside, book information, table of contents
 local xhtml, opf, nav = unzipText(sleepFile, "OEBPS/article.xhtml"), unzipText(sleepFile, "OEBPS/content.opf"), unzipText(sleepFile, "OEBPS/nav.xhtml")
@@ -369,7 +369,7 @@ shown = {}
 closeBook(ui)   -- online: sent right away, quietly
 for _, w in ipairs(shown) do assert(not (w.text and w.text:find("failed")), "no error: " .. tostring(w.text)) end
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.pending == 0, "everything sent")
-assert(ordered("Kaivo · Read") == "Why we sleep what the new studies show [ka1].epub" and ordered("Kaivo · Inbox") == "Only a summary here (renamed) [ka3].epub", "opened → Read: " .. ordered("Kaivo · Read"))
+assert(ordered("Kaivou · Read") == "Why we sleep what the new studies show [ka1].epub" and ordered("Kaivou · Inbox") == "Only a summary here (renamed) [ka3].epub", "opened → Read: " .. ordered("Kaivou · Read"))
 -- Wi-Fi comes on: a sync when one is due, not before
 local before = settingsStore[work .. "/settings/aish.lua"].last_sync.time
 plugin:onNetworkConnected()
@@ -383,7 +383,7 @@ for _, w in ipairs(shown) do assert(w.kind ~= "info" and w.kind ~= "viewer", "qu
 s.limit = 1
 shown = {}
 plugin:syncNow()
-assert(not fsu.exists(sleepFile) and ordered("Kaivo · Inbox") == "Only a summary here (renamed) [ka3].epub", "limit 1: " .. ordered("Kaivo · Read"))
+assert(not fsu.exists(sleepFile) and ordered("Kaivou · Inbox") == "Only a summary here (renamed) [ka3].epub", "limit 1: " .. ordered("Kaivou · Read"))
 assert(shown[#shown].text:find("1 removed", 1, true) and shown[#shown].text:find("1 older or archived", 1, true), shown[#shown].text)
 s.limit = nil
 shown = {}
@@ -401,7 +401,7 @@ assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time == 0, "paused 
 AISH._shared.failed = os.time() - 301
 plugin:onNetworkConnected()
 assert(settingsStore[work .. "/settings/aish.lua"].last_sync.time > 0, "synced again")
--- a draft written on the reader: New draft → Save → the next sync takes it to Kaivo
+-- a draft written on the reader: New draft → Save → the next sync takes it to Kaivou
 local draftMenu; for _, e in ipairs(entries()) do if e.text == "Drafts" then draftMenu = e end end
 shown = {}
 draftMenu.sub_item_table_func()[1].callback()

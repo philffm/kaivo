@@ -59,9 +59,9 @@ let fieldErr = null;          // { id, text }: the field a test or save error be
 let focusField = '';          // after the next render, move the focus here (the field with the error)
 let goal = null;              // empty state: what the person wants ({ mode, direction }), carried into the new place
 let nextPlace = '';           // a sync place that was just set up: offer the phone next
-let wiping = false;           // Kaivo Cloud is being emptied: a spinner stands where the button was
+let wiping = false;           // Kaivou Cloud is being emptied: a spinner stands where the button was
 let connecting = false;       // a place is being connected or saved, which ends with its first sync
-let looking = false;          // Kaivo Cloud was chosen: is a library there already? Asked before any words are suggested
+let looking = false;          // Kaivou Cloud was chosen: is a library there already? Asked before any words are suggested
 let deviceFromList = false;   // "Add a device" from the list (not the step right after setting a place up)
 let shownWords = '';          // the six words on the "Add a device" screen, gone with the code
 let ask = '';                 // an action waiting for its yes in the page: 'restore' | 'remove' | 'removeAll'
@@ -77,15 +77,15 @@ const serverOf = (c) => ({ name: c.name, url: c.url || '', username: c.username 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function button(label, cls, onClick) { const b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', onClick); return b; }
 /** An e-reader cannot scan the code: KOReader's AISH plugin reads it from a file named kaivo-library.txt in its home folder. */
-/** `cloud`: the code of a Kaivo Cloud place holds no login. */
+/** `cloud`: the code of a Kaivou Cloud place holds no login. */
 function readerCodeRow(code, cloud = false) {
     const save = button(T('Save code as file (KOReader)'), 'button-secondary btn-sm', () => {
         const a = el('a'); a.href = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/plain' })); a.download = 'kaivo-library.txt';
         document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     });
     return [save, hint(cloud
-        ? T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The reader asks you to sign in. Delete the file from this computer afterwards.')
-        : T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivo library → Connect with a code. The file holds your login: delete it from this computer afterwards.'))];
+        ? T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivou library → Connect with a code. The reader asks you to sign in. Delete the file from this computer afterwards.')
+        : T('For an e-reader with KOReader: copy kaivo-library.txt into its home folder, then Tools → Kaivou library → Connect with a code. The file holds your login: delete it from this computer afterwards.'))];
 }
 function chip(label, cls = '') { return el('span', 'mcp-chip ' + cls, label); }
 function hint(text) { return el('p', 'mcp-row-hint', text); }
@@ -369,11 +369,11 @@ function emptyScreen() {
     return out;
 }
 
-/** A server of the reader's own: not a folder, not Kaivo Cloud. */
+/** A server of the reader's own: not a folder, not Kaivou Cloud. */
 const ownServer = (c) => c.service !== 'folder' && c.service !== 'cloud';
 
 /**
- * Kaivo Cloud as it stands for this account: { available, pass, why? }, why = 'signedOut' | 'off' | 'unreachable'.
+ * Kaivou Cloud as it stands for this account: { available, pass, why? }, why = 'signedOut' | 'off' | 'unreachable'.
  * Signed out, nothing is asked: until a place is added, nothing leaves this device.
  */
 let cloudState = null;
@@ -389,7 +389,7 @@ export async function readCloudState(opts = {}) {
 function cloudRow() {
     if (goal && goal.mode === 'readable') return null;
     const state = cloudState || { why: 'checking' };
-    const row = (sub, onClick, extra = {}) => listRow('cloud', 'Kaivo Cloud', sub, onClick, { badge: T('Easiest'), ...extra });
+    const row = (sub, onClick, extra = {}) => listRow('cloud', 'Kaivou Cloud', sub, onClick, { badge: T('Easiest'), ...extra });
     if (state.available && state.pass) return row(T('No server to set up. Encrypted before it leaves this device.'), () => { openForm('', { service: 'cloud' }).then(lookAtCloud); });
     if (storeBuild()) return null;   // the phone's store build names nothing it does not sell in place
     const account = () => { import('./settingsNav.js').then((m) => m.openSettingsPanel('account')).catch(() => {}); };
@@ -399,7 +399,7 @@ function cloudRow() {
     return row(state.why === 'checking' ? T('Checking…') : T('Not available yet.'), null, { disabled: true });
 }
 
-/** Kaivo Cloud was chosen: a library that is there is joined with its words, so none are suggested before this is known. */
+/** Kaivou Cloud was chosen: a library that is there is joined with its words, so none are suggested before this is known. */
 async function lookAtCloud() {
     const mine = draft;
     looking = true; render();
@@ -485,11 +485,11 @@ function openForm(id, folder, { fix = '' } = {}) {
     openFolds.clear();
     return Promise.all([getL({ [SK.syncPlaces]: [] }), svc.connectionsNow()]).then(([d, conns]) => {
         const p = id ? (d[SK.syncPlaces] || []).find((x) => x.id === id) : null;
-        // Kaivo Cloud has one entry; chosen again, the same one is used. Other new places start from the reader's last own server.
+        // Kaivou Cloud has one entry; chosen again, the same one is used. Other new places start from the reader's last own server.
         const cloud = !!(folder && folder.service === 'cloud');
         const start = cloud ? (conns.some((c) => c.id === CLOUD_CONNECTION.id) ? CLOUD_CONNECTION.id : '') : folder ? '' : (conns.filter(ownServer).pop() || {}).id || '';
         draft = p ? JSON.parse(JSON.stringify(p)) : blankDraft(start);
-        if (cloud) { draft.name = 'Kaivo Cloud'; draft.mode = 'encrypted'; }
+        if (cloud) { draft.name = 'Kaivou Cloud'; draft.mode = 'encrypted'; }
         if (!p && goal) { draft.mode = goal.mode; draft.direction = goal.direction; if (goal.mode === 'readable') draft.root = 'public'; else if (goal.direction === 'push') draft.root = 'backup'; }
         if (folder && folder.folderId) { draft.folderId = folder.folderId; draft.root = SYNC_ROOT; serverDraft = { name: folder.folderName, url: '', username: '', service: 'folder', ...(folder.flavor ? { flavor: folder.flavor } : {}) }; }
         const c = conns.find((x) => x.id === draft.connectionId);
@@ -656,8 +656,8 @@ async function refreshHero() {
     if (focused) { const b = [...$('syncHero').querySelectorAll('button')].find((x) => (x.getAttribute('aria-label') || x.textContent) === focused); if (b) b.focus(); }   // a choice in the review keeps the focus where it was
 }
 
-const cloudCodeHow = () => T('Scan the code with the camera of your iPhone: Kaivo opens there. Sign in with the same account. Show the code only to your own devices. It hides itself after a minute.');
-const serverCodeHow = () => T('Scan the code with Kaivo on your phone. It holds your server login, so show it only to your own devices. It hides itself after a minute.');
+const cloudCodeHow = () => T('Scan the code with the camera of your iPhone: Kaivou opens there. Sign in with the same account. Show the code only to your own devices. It hides itself after a minute.');
+const serverCodeHow = () => T('Scan the code with Kaivou on your phone. It holds your server login, so show it only to your own devices. It hides itself after a minute.');
 const noWords = (cloud) => (cloud ? T('The words of this library are not kept in this browser. Type them on the other device.') : T('This place uses your own passphrase. It is not in the code: type it on the phone.'));
 
 /** Right after a sync place was set up: the next useful thing is the phone (Figma B5). The code holds the login, so it is shown on request, for a minute. */
@@ -722,7 +722,7 @@ function busyCallout(text) {
     return c;
 }
 
-/** Kaivo Cloud: deleting what is stored there, asked in the page. `label` opens the question, `after` runs once it is gone. */
+/** Kaivou Cloud: deleting what is stored there, asked in the page. `label` opens the question, `after` runs once it is gone. */
 function wipeCloudRows(label, after) {
     if (wiping) return [busyCallout(T('Deleting. This can take a few minutes: keep this panel open.'))];
     if (ask !== 'wipeCloud') {
@@ -736,7 +736,7 @@ function wipeCloudRows(label, after) {
         try { await svc.deleteCloud(); after(); } catch (e) { testMsg = { ok: false, text: e.message }; }
         busy = false; wiping = false; render();
     }), button(T('Cancel'), 'button-secondary btn-sm', () => { ask = ''; render(); }));
-    return [callout('danger', T('This cannot be undone. Every library and backup in your Kaivo Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.'), { title: T('Delete everything in Kaivo Cloud?') }), row];
+    return [callout('danger', T('This cannot be undone. Every library and backup in your Kaivou Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.'), { title: T('Delete everything in Kaivou Cloud?') }), row];
 }
 
 function formScreen(place, st, count, connections = [], places = []) {
@@ -748,9 +748,9 @@ function formScreen(place, st, count, connections = [], places = []) {
     const isS3 = (connNow ? connNow.service : serverDraft.service) === 's3';
     const isCloud = (connNow ? connNow.service : serverDraft.service) === 'cloud';
     const joining = !editing && encrypted && !!existingFlag;
-    if (looking && isCloud && !editing) return [head('Kaivo Cloud', { label: '‹ ' + T('Backup & sync'), fn: () => { looking = false; view = 'list'; render(); } }), busyCallout(T('Checking…'))];
+    if (looking && isCloud && !editing) return [head('Kaivou Cloud', { label: '‹ ' + T('Backup & sync'), fn: () => { looking = false; view = 'list'; render(); } }), busyCallout(T('Checking…'))];
     let passStart = 0;   // where the passphrase begins: all that is above it is settled once a library was found
-    const out = [head(editing ? draft.name : isCloud ? 'Kaivo Cloud' : isFolder ? T('A folder on this computer') : isS3 ? T('S3-compatible') : T('Nextcloud / WebDAV'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
+    const out = [head(editing ? draft.name : isCloud ? 'Kaivou Cloud' : isFolder ? T('A folder on this computer') : isS3 ? T('S3-compatible') : T('Nextcloud / WebDAV'), { label: '‹ ' + T('Backup & sync'), fn: () => { view = 'list'; render(); } })];
     if (editing) out.push(heroNode(place, st, count));
     // editing: the settings fold into sections (title + current value), so the place leads with its status and stays short
     const secs = [];
@@ -1009,7 +1009,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 await svc.update(editId, draft); await sendToWorker({ action: 'syncNow', placeId: editId });
             } else {
                 const p = await svc.add(request()); await sendToWorker({ action: 'syncNow', placeId: p.id });
-                // a new sync library on a server, or any connection to Kaivo Cloud: the phone is the next useful thing
+                // a new sync library on a server, or any connection to Kaivou Cloud: the phone is the next useful thing
                 nextPlace = p.mode === 'encrypted' && p.direction === 'twoway' && (isCloud || (p.newLibrary && !isFolder)) ? p.id : '';
                 goal = null; deviceFromList = false;
                 if (p.newLibrary && !draft.ownPass) { recovery = { name: p.name, words: draft.passphrase }; view = 'recovery'; } else view = nextPlace ? 'phone' : 'list';   // the suggested words are the one key to save; an own passphrase is already known to the person who typed it
@@ -1028,7 +1028,7 @@ function formScreen(place, st, count, connections = [], places = []) {
         out.push(caption(TU('Where are the words?')));
         out.push(el('p', 'setting-note', T('On a connected device: Backup & sync → your place → Show passphrase.')));
         // without the words nobody can open what is there: start over beside it, or (our storage) delete it
-        if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivo Cloud…'), () => {
+        if (isCloud) out.push(...wipeCloudRows(T('Forgot the words? Delete everything in Kaivou Cloud…'), () => {
             existingFlag = null; draft.root = draft.direction === 'push' ? 'backup' : SYNC_ROOT; draft.passphrase = suggest(); draft.passphrase2 = draft.passphrase; draft.ackBackup = false;
             testMsg = { ok: true, text: T('Deleted. These are new words: save them, then press Connect.') };
         }));
@@ -1048,7 +1048,7 @@ function formScreen(place, st, count, connections = [], places = []) {
                 button(T('Cancel'), 'button-secondary btn-sm', () => { ask = ''; render(); }));
         } else rm.append(button(T('Remove this place…'), 'button-danger-outline btn-sm', () => { ask = 'remove'; render().then(() => { const b = [...document.querySelectorAll('#syncSettings button')].find((x) => x.textContent === T('Cancel')); if (b) b.focus(); }); }));
         out.push(rm);
-        if (isCloud) out.push(...wipeCloudRows(T('Delete everything in Kaivo Cloud…'), () => { view = 'list'; draft = null; }));
+        if (isCloud) out.push(...wipeCloudRows(T('Delete everything in Kaivou Cloud…'), () => { view = 'list'; draft = null; }));
     }
     return out;
 }

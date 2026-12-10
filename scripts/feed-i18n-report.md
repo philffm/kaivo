@@ -1,33 +1,33 @@
 # Feeds UI translations — coverage & length report
 
-Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; longer → 1.3× (CJK/emoji count 2 columns).
+Strings: 2407. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; longer → 1.3× (CJK/emoji count 2 columns).
 
 | locale | translated | missing | placeholder errors | too long |
 |---|---|---|---|---|
-| ar | 2396 | 0 | 0 | 68 |
-| da | 2396 | 0 | 0 | 72 |
-| de | 2396 | 0 | 0 | 323 |
-| es | 2396 | 0 | 0 | 282 |
-| fi | 2396 | 0 | 0 | 241 |
-| fr | 2396 | 0 | 0 | 361 |
-| hi | 2396 | 0 | 0 | 127 |
-| id | 2396 | 0 | 0 | 115 |
-| it | 2396 | 0 | 0 | 265 |
-| ja | 2396 | 0 | 0 | 140 |
-| ko | 2396 | 0 | 0 | 42 |
-| nl | 2396 | 0 | 0 | 177 |
-| no | 2396 | 0 | 0 | 75 |
-| pl | 2396 | 0 | 0 | 173 |
-| pt_BR | 2396 | 0 | 0 | 228 |
-| pt_PT | 2396 | 0 | 0 | 263 |
-| ru | 2396 | 0 | 0 | 187 |
-| sv | 2396 | 0 | 0 | 119 |
-| th | 2396 | 0 | 0 | 45 |
-| tr | 2396 | 0 | 0 | 174 |
-| uk | 2396 | 0 | 0 | 138 |
-| zh_CN | 2396 | 0 | 0 | 2 |
-| zh_HK | 2396 | 0 | 0 | 2 |
-| zh_TW | 2396 | 0 | 0 | 2 |
+| ar | 2407 | 0 | 0 | 67 |
+| da | 2407 | 0 | 0 | 72 |
+| de | 2407 | 0 | 0 | 325 |
+| es | 2407 | 0 | 0 | 282 |
+| fi | 2407 | 0 | 0 | 243 |
+| fr | 2407 | 0 | 0 | 361 |
+| hi | 2407 | 0 | 0 | 127 |
+| id | 2407 | 0 | 0 | 115 |
+| it | 2407 | 0 | 0 | 267 |
+| ja | 2407 | 0 | 0 | 140 |
+| ko | 2407 | 0 | 0 | 42 |
+| nl | 2407 | 0 | 0 | 179 |
+| no | 2407 | 0 | 0 | 75 |
+| pl | 2407 | 0 | 0 | 175 |
+| pt_BR | 2407 | 0 | 0 | 230 |
+| pt_PT | 2407 | 0 | 0 | 265 |
+| ru | 2407 | 0 | 0 | 188 |
+| sv | 2407 | 0 | 0 | 119 |
+| th | 2407 | 0 | 0 | 45 |
+| tr | 2407 | 0 | 0 | 175 |
+| uk | 2407 | 0 | 0 | 138 |
+| zh_CN | 2407 | 0 | 0 | 2 |
+| zh_HK | 2407 | 0 | 0 | 2 |
+| zh_TW | 2407 | 0 | 0 | 2 |
 
 ## Over-long translations (check these in the UI)
 
@@ -69,7 +69,6 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Opened too | مع المفتوحة أيضًا | 17 vs 10 | 1.7× |
 | Sent to {name} | تم الإرسال إلى {name} | 17 vs 10 | 1.7× |
 | View graph | عرض الرسم البياني | 17 vs 10 | 1.7× |
-| Home page | الصفحة الرئيسية | 15 vs 9 | 1.67× |
 | Sort: Unread | الترتيب: غير المقروء | 20 vs 12 | 1.67× |
 | Prefer EU servers | تفضيل خوادم الاتحاد الأوروبي | 28 vs 17 | 1.65× |
 | Move bookmark here | انقل الإشارة المرجعية إلى هنا | 29 vs 18 | 1.61× |
@@ -321,6 +320,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Last full copy: {when} | Letzte vollständige Kopie: {when} | 29 vs 18 | 1.61× |
 | Add tag or DOI… | Tag hinzufügen oder DOI… | 24 vs 15 | 1.6× |
 | Analyzing tags… | Tags werden analysiert … | 24 vs 15 | 1.6× |
+| Open in Library | In der Bibliothek öffnen | 24 vs 15 | 1.6× |
 | Read again | Nochmal vorlesen | 16 vs 10 | 1.6× |
 | recap done | Rückblick fertig | 16 vs 10 | 1.6× |
 | 😟 Mostly heavy | 😟 Überwiegend belastend | 24 vs 15 | 1.6× |
@@ -484,6 +484,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Write one below, or highlight text on any page. Your highlights and the AI’s show up here too. | Schreib unten eine oder markiere Text auf einer beliebigen Seite. Deine Markierungen und die der KI erscheinen hier ebenfalls. | 126 vs 94 | 1.34× |
 | Created for you. Use one folder for each purpose, for example public for a website list and backup for a full copy. | Wird für dich angelegt. Nimm für jeden Zweck einen eigenen Ordner, zum Beispiel „public“ für eine Website-Liste und „backup“ für eine vollständige Kopie. | 153 vs 115 | 1.33× |
 | Inline mode is great for "Send to Kindle". | Der Inline-Modus eignet sich gut für „An Kindle senden“. | 56 vs 42 | 1.33× |
+| Keep it in the Library, no AI, nothing sent | In der Bibliothek behalten, ohne KI, nichts wird gesendet | 57 vs 43 | 1.33× |
 | Not connected: no shared tag or similar content links these two | Nicht verbunden: kein gemeinsamer Tag und kein ähnlicher Inhalt verbindet die beiden | 84 vs 63 | 1.33× |
 | This needs your account. Log in or check your plan in the settings. | Dafür brauchst du dein Konto. Melde dich an oder prüfe deinen Tarif in den Einstellungen. | 89 vs 67 | 1.33× |
 | You can close this panel. Syncing goes on. | Du kannst dieses Panel schließen. Der Sync läuft weiter. | 56 vs 42 | 1.33× |
@@ -580,7 +581,6 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Last synced {when} | Última sincronización: {when} | 25 vs 14 | 1.79× |
 | last opened {d} | abierto por última vez {d} | 25 vs 14 | 1.79× |
 | (default) | (predeterminado) | 16 vs 9 | 1.78× |
-| Home page | Página de inicio | 16 vs 9 | 1.78× |
 | Text size | Tamaño del texto | 16 vs 9 | 1.78× |
 | Backup & sync | Copias y sincronización | 23 vs 13 | 1.77× |
 | No date found | No se encontró la fecha | 23 vs 13 | 1.77× |
@@ -610,6 +610,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Check now | Comprobar ahora | 15 vs 9 | 1.67× |
 | Copy debug info | Copiar info de depuración | 25 vs 15 | 1.67× |
 | Custom prompt text | Texto del prompt personalizado | 30 vs 18 | 1.67× |
+| Details show after the next sync. | Los detalles aparecerán tras la próxima sincronización. | 55 vs 33 | 1.67× |
 | Feed name | Nombre del feed | 15 vs 9 | 1.67× |
 | Feed refresh interval | Intervalo de actualización de feeds | 35 vs 21 | 1.67× |
 | Full size | Tamaño completo | 15 vs 9 | 1.67× |
@@ -996,6 +997,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | {n} steps, then merged | Vaiheita {n}, sitten yhdistetty | 30 vs 21 | 1.43× |
 | Could not read this PDF. | Tämän PDF:n lukeminen epäonnistui. | 34 vs 24 | 1.42× |
 | Delete {n} articles? | Poistetaanko {n} artikkelia? | 27 vs 19 | 1.42× |
+| Details show after the next sync. | Tiedot näkyvät seuraavan synkronoinnin jälkeen. | 47 vs 33 | 1.42× |
 | Found device at {ip} — click Add to save it ✓ | Laite löytyi osoitteesta {ip} – tallenna napsauttamalla Lisää ✓ | 61 vs 43 | 1.42× |
 | Manual yellow highlights | Käsin tehdyt keltaiset korostukset | 34 vs 24 | 1.42× |
 | Paste it in Firefox Settings › Home › Homepage and new windows › Custom URLs. | Liitä se Firefoxin kohtaan Asetukset › Aloitussivu › Aloitussivu ja uudet ikkunat › Mukautetut URL-osoitteet. | 109 vs 77 | 1.42× |
@@ -1016,6 +1018,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Feed sync is on: your feed list (no articles) syncs end-to-end encrypted with your phone. | Syötteiden synkronointi on käytössä: syötelistasi (ei artikkeleita) synkronoituu päästä päähän salattuna puhelimesi kanssa. | 123 vs 89 | 1.38× |
 | No tags found. Add tags to your summaries! | Tunnisteita ei löytynyt. Lisää tunnisteita tiivistelmiisi! | 58 vs 42 | 1.38× |
 | Style for AI briefings and week & month recaps. | Tyyli tekoälykatsauksille sekä viikko- ja kuukausiyhteenvedoille. | 65 vs 47 | 1.38× |
+| These files are tried again with the next sync. | Näitä tiedostoja yritetään uudelleen seuraavassa synkronoinnissa. | 65 vs 47 | 1.38× |
 | e.g. Prefer European news and keep it upbeat. | esim. Suosi eurooppalaisia uutisia ja pidä sävy positiivisena. | 62 vs 45 | 1.38× |
 | Add this to ~/.cursor/mcp.json, then restart Cursor. | Lisää tämä tiedostoon ~/.cursor/mcp.json ja käynnistä Cursor uudelleen. | 71 vs 52 | 1.37× |
 | Summaries only, best with English text. For feeds, questions and better summaries pick Ollama or another local model. | Vain tiivistelmät, toimii parhaiten englanninkielisellä tekstillä. Syötteisiin, kysymyksiin ja parempiin tiivistelmiin valitse Ollama tai muu paikallinen malli. | 160 vs 117 | 1.37× |
@@ -1117,6 +1120,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Show only research papers | Afficher uniquement les articles scientifiques | 46 vs 25 | 1.84× |
 | Switch on feed sync | Activer la synchronisation des flux | 35 vs 19 | 1.84× |
 | ⏱️ Run every | ⏱️ Exécuter toutes les | 22 vs 12 | 1.83× |
+| Details show after the next sync. | Les détails apparaîtront après la prochaine synchronisation. | 60 vs 33 | 1.82× |
 | No articles saved yet. | Aucun article enregistré pour l’instant. | 40 vs 22 | 1.82× |
 | Restore now | Restaurer maintenant | 20 vs 11 | 1.82× |
 | Delete all data… | Supprimer toutes les données… | 29 vs 16 | 1.81× |
@@ -1214,7 +1218,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Delete history? | Supprimer l’historique ? | 24 vs 15 | 1.6× |
 | No articles to graph yet. | Aucun article à afficher dans le graphe. | 40 vs 25 | 1.6× |
 | Open day › | Ouvrir le jour › | 16 vs 10 | 1.6× |
-| Open in History | Ouvrir dans l’historique | 24 vs 15 | 1.6× |
+| Open in Library | Ouvrir dans l’historique | 24 vs 15 | 1.6× |
 | Sans-serif | Sans empattement | 16 vs 10 | 1.6× |
 | Save images with articles | Enregistrer les images avec les articles | 40 vs 25 | 1.6× |
 | Switch tab | Changer d’onglet | 16 vs 10 | 1.6× |
@@ -1351,7 +1355,6 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Title, summary, tags, highlights and statistics stay. | Le titre, le résumé, les tags, les surlignages et les statistiques restent. | 75 vs 53 | 1.42× |
 | Feed briefing & recap style | Style du briefing et du récap des flux | 38 vs 27 | 1.41× |
 | Include all questions in exports | Inclure toutes les questions dans les exports | 45 vs 32 | 1.41× |
-| Keep it in History, no AI, nothing sent | Gardez-le dans l’historique, sans IA, rien n’est envoyé | 55 vs 39 | 1.41× |
 | Never share articles tagged | Ne jamais partager les articles tagués | 38 vs 27 | 1.41× |
 | Only {r} of {n} items are rated | Seulement {r} articles sur {n} sont évalués | 41 vs 29 | 1.41× |
 | Send to phone is on: use ⋯ → Send to phone on any article to read it on the go. | Envoyer au téléphone est activé : utilisez ⋯ → Envoyer au téléphone sur un article pour le lire en déplacement. | 111 vs 79 | 1.41× |
@@ -1734,6 +1737,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | testing… | test in corso… | 14 vs 8 | 1.75× |
 | No settings match “{query}”. | Nessuna impostazione corrisponde a «{query}». | 40 vs 23 | 1.74× |
 | Remove saved page text? | Rimuovere il testo salvato della pagina? | 40 vs 23 | 1.74× |
+| Details show after the next sync. | I dettagli appariranno dopo la prossima sincronizzazione. | 57 vs 33 | 1.73× |
 | Free Trial Mode | Modalità di prova gratuita | 26 vs 15 | 1.73× |
 | Graph tools | Strumenti del grafo | 19 vs 11 | 1.73× |
 | Custom prompt text | Testo del prompt personalizzato | 31 vs 18 | 1.72× |
@@ -1750,7 +1754,6 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | The feed list is too large to sync. | L'elenco dei feed è troppo grande per essere sincronizzato. | 59 vs 35 | 1.69× |
 | Week & month recaps | Riepiloghi settimanali e mensili | 32 vs 19 | 1.68× |
 | Hide code | Nascondi codice | 15 vs 9 | 1.67× |
-| Home page | Pagina iniziale | 15 vs 9 | 1.67× |
 | Keep page | Tieni la pagina | 15 vs 9 | 1.67× |
 | Open in sidebar | Apri nella barra laterale | 25 vs 15 | 1.67× |
 | Resets {date} | Si azzera il {date} | 15 vs 9 | 1.67× |
@@ -1829,7 +1832,6 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Customize text size, spacing, font, motion | Personalizza dimensione testo, spaziatura, carattere e movimento | 64 vs 42 | 1.52× |
 | Mute / unmute reading | Disattiva / attiva audio lettura | 32 vs 21 | 1.52× |
 | Pair your phone first: Settings → Phone inbox. | Abbina prima il telefono: Impostazioni → Posta in arrivo dal telefono. | 70 vs 46 | 1.52× |
-| Keep it in History, no AI, nothing sent | Tienilo nella cronologia, senza IA, non viene inviato nulla | 59 vs 39 | 1.51× |
 | Not set up yet — add a receiver in Settings | Non ancora configurato: aggiungi un ricevitore nelle Impostazioni | 65 vs 43 | 1.51× |
 | Add LocalSend device | Aggiungi dispositivo LocalSend | 30 vs 20 | 1.5× |
 | Allow Firefox AI | Consenti l’IA di Firefox | 24 vs 16 | 1.5× |
@@ -1862,6 +1864,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Paste the new pairing code | Incolla il nuovo codice di abbinamento | 38 vs 26 | 1.46× |
 | Use Native Chrome Side Panel | Usa il pannello laterale nativo di Chrome | 41 vs 28 | 1.46× |
 | Attach to side panel | Aggancia al pannello laterale | 29 vs 20 | 1.45× |
+| Show what went wrong | Mostra cosa non ha funzionato | 29 vs 20 | 1.45× |
 | Try asking your AI app | Prova a chiedere alla tua app IA | 32 vs 22 | 1.45× |
 | Your own mix of batch size, requests per run and interval. | La tua combinazione di dimensione del blocco, richieste per esecuzione e intervallo. | 84 vs 58 | 1.45× |
 | {n} tag lists to name | {n} elenchi di tag da nominare | 29 vs 20 | 1.45× |
@@ -1902,6 +1905,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Deleting. This can take a few minutes: keep this panel open. | Eliminazione in corso. Può richiedere qualche minuto: tieni aperto questo pannello. | 83 vs 60 | 1.38× |
 | Feed list synced: {added} added, {updated} changed, {removed} removed | Elenco dei feed sincronizzato: {added} aggiunti, {updated} modificati, {removed} rimossi | 69 vs 50 | 1.38× |
 | No account. Your key stays on this device. | Nessun account. La tua chiave resta su questo dispositivo. | 58 vs 42 | 1.38× |
+| Keep it in the Library, no AI, nothing sent | Tienilo nella cronologia, senza IA, non viene inviato nulla | 59 vs 43 | 1.37× |
 | {r} of {n} items rated · mood comes from AI scoring only | {r} articoli su {n} valutati · l’umore deriva solo dalla valutazione dell’IA | 74 vs 54 | 1.37× |
 | Delete {n} articles? This cannot be undone. | Eliminare {n} articoli? L’operazione non si può annullare. | 57 vs 42 | 1.36× |
 | Off: new articles keep only the text. Pictures are what makes saved pages large. | Disattivato: i nuovi articoli conservano solo il testo. Sono le immagini a rendere pesanti le pagine salvate. | 109 vs 80 | 1.36× |
@@ -1915,6 +1919,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | The article is deleted with its summary and saved page text. | L’articolo viene eliminato con il suo riassunto e il testo salvato della pagina. | 80 vs 60 | 1.33× |
 | A task sheet to check each source by hand | Una scheda di lavoro per controllare ogni fonte a mano | 54 vs 41 | 1.32× |
 | On a connected device: Backup & sync → your place → Show passphrase. | Su un dispositivo collegato: Backup e sincronizzazione → il tuo luogo → Mostra passphrase. | 90 vs 68 | 1.32× |
+| These files are tried again with the next sync. | Questi file verranno ritentati alla prossima sincronizzazione. | 62 vs 47 | 1.32× |
 | Choose one delivery method for article detail actions. | Scegli un metodo di consegna per le azioni nel dettaglio dell'articolo. | 71 vs 54 | 1.31× |
 | Pick a way to run your summaries. Change it any time in settings. | Scegli come generare i tuoi riassunti. Puoi cambiarlo quando vuoi nelle impostazioni. | 85 vs 65 | 1.31× |
 | Server rejects the key — check it in Settings | Il server rifiuta la chiave: controllala nelle Impostazioni | 59 vs 45 | 1.31× |
@@ -2203,7 +2208,9 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Detach to popup | Loskoppelen naar pop-up | 23 vs 15 | 1.53× |
 | Mark {n} summary as… | {n} samenvatting markeren als… | 29 vs 19 | 1.53× |
 | Open in new tab | Openen in nieuw tabblad | 23 vs 15 | 1.53× |
+| These files are tried again with the next sync. | Deze bestanden worden bij de volgende synchronisatie opnieuw geprobeerd. | 72 vs 47 | 1.53× |
 | 🎓 Likely paper | 🎓 Waarschijnlijk paper | 23 vs 15 | 1.53× |
+| Details show after the next sync. | Details verschijnen na de volgende synchronisatie. | 50 vs 33 | 1.52× |
 | Remove saved page text? | Opgeslagen paginatekst verwijderen? | 35 vs 23 | 1.52× |
 | too many sends, try again later | te veel verzendingen, probeer het later opnieuw | 47 vs 31 | 1.52× |
 | Add to favorites | Aan favorieten toevoegen | 24 vs 16 | 1.5× |
@@ -2224,7 +2231,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Add Kindle device | Kindle-apparaat toevoegen | 25 vs 17 | 1.47× |
 | Last used vault | Laatst gebruikte vault | 22 vs 15 | 1.47× |
 | Only summarized articles can be sent | Alleen samengevatte artikelen kunnen worden verzonden | 53 vs 36 | 1.47× |
-| Open in History | Openen in Geschiedenis | 22 vs 15 | 1.47× |
+| Open in Library | Openen in Geschiedenis | 22 vs 15 | 1.47× |
 | Sans-serif font | Schreefloos lettertype | 22 vs 15 | 1.47× |
 | Saved as a file | Opgeslagen als bestand | 22 vs 15 | 1.47× |
 | Sources checked | Gecontroleerde bronnen | 22 vs 15 | 1.47× |
@@ -2374,6 +2381,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 ### pl
 | English | Translation | width | ratio |
 |---|---|---|---|
+| Airy | Przestronnie | 12 vs 4 | 3× |
 | All | Wszystkie | 9 vs 3 | 3× |
 | App | Aplikacja | 9 vs 3 | 3× |
 | Unmute | Cofnij wyciszenie | 17 vs 6 | 2.83× |
@@ -2474,6 +2482,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Security policy | Polityka bezpieczeństwa | 23 vs 15 | 1.53× |
 | Updating feeds… | Aktualizowanie kanałów… | 23 vs 15 | 1.53× |
 | Click again to unpair | Kliknij ponownie, aby rozparować | 32 vs 21 | 1.52× |
+| Details show after the next sync. | Szczegóły pojawią się po następnej synchronizacji. | 50 vs 33 | 1.52× |
 | Add AISH to your app | Dodaj AISH do swojej aplikacji | 30 vs 20 | 1.5× |
 | All local models | Wszystkie modele lokalne | 24 vs 16 | 1.5× |
 | Batch {a}/{b} failed: {m} | Partia {a}/{b} nie powiodła się: {m} | 33 vs 22 | 1.5× |
@@ -2701,6 +2710,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Verify & Log In | Verificar e fazer login | 23 vs 15 | 1.53× |
 | 📈 Mood over time | 📈 Humor ao longo do tempo | 26 vs 17 | 1.53× |
 | AI-rated: positive news | Avaliado por IA: notícias positivas | 35 vs 23 | 1.52× |
+| Details show after the next sync. | Os detalhes aparecem após a próxima sincronização. | 50 vs 33 | 1.52× |
 | Feed sync is on: your feed list (no articles) syncs end-to-end encrypted with your phone. | A sincronização de feeds está ativada: sua lista de feeds (sem artigos) é sincronizada com o celular com criptografia de ponta a ponta. | 135 vs 89 | 1.52× |
 | Mood on/off (tone analysis) | Humor ativado/desativado (análise de tom) | 41 vs 27 | 1.52× |
 | Set up Ollama instead | Configurar o Ollama em vez disso | 32 vs 21 | 1.52× |
@@ -2762,6 +2772,7 @@ Strings: 2396. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Couldn't save this page. Open it once and try again. | Não foi possível salvar esta página. Abra-a uma vez e tente novamente. | 70 vs 52 | 1.35× |
 | Only {r} rated items — at least 5 are needed | Apenas {r} artigos avaliados — são necessários pelo menos 5 | 58 vs 43 | 1.35× |
 | Mood history is kept for 13 months, even after items are removed. | O histórico de humor é mantido por 13 meses, mesmo depois que os artigos são removidos. | 87 vs 65 | 1.34× |
+| These files are tried again with the next sync. | Esses arquivos serão tentados de novo na próxima sincronização. | 63 vs 47 | 1.34× |
 | 📚 Send to Kindle
 
 Free tier: 3 Kindle sends included.
@@ -2981,6 +2992,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | 📈 Mood over time | 📈 Humor ao longo do tempo | 26 vs 17 | 1.53× |
 | AI-rated: positive news | Avaliado por IA: notícias positivas | 35 vs 23 | 1.52× |
 | API keys, sign-in & license | Chaves de API, início de sessão e licença | 41 vs 27 | 1.52× |
+| Details show after the next sync. | Os detalhes aparecem após a próxima sincronização. | 50 vs 33 | 1.52× |
 | Paste your pairing code | Cole o seu código de emparelhamento | 35 vs 23 | 1.52× |
 | Remove saved page text? | Remover o texto guardado da página? | 35 vs 23 | 1.52× |
 | Set up Ollama instead | Configurar o Ollama em vez disso | 32 vs 21 | 1.52× |
@@ -3059,6 +3071,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Not set up yet — add your Kindle in Settings | Ainda não configurado — adiciona o teu Kindle nas Definições | 60 vs 44 | 1.36× |
 | Send to phone is on. Scan the new code in the phone app once. | Enviar para o telemóvel está ativo. Leia o novo código uma vez na app do telemóvel. | 83 vs 61 | 1.36× |
 | Sent. To receive it, scan the new code in the phone app once (Settings → Phone inbox). | Enviado. Para o receber, leia o novo código uma vez na app do telemóvel (Definições → Caixa de entrada do telemóvel). | 117 vs 86 | 1.36× |
+| These files are tried again with the next sync. | Estes ficheiros serão tentados de novo na próxima sincronização. | 64 vs 47 | 1.36× |
 | Not set up yet — add a receiver in Settings | Ainda não configurado — adiciona um recetor nas Definições | 58 vs 43 | 1.35× |
 | Your own mix of batch size, requests per run and interval. | A tua própria combinação de tamanho de lote, pedidos por execução e intervalo. | 78 vs 58 | 1.34× |
 | 📚 Send to Kindle
@@ -3160,7 +3173,6 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Good mood only | Только хорошее настроение | 25 vs 14 | 1.79× |
 | Check now | Проверить сейчас | 16 vs 9 | 1.78× |
 | Free Tier | Бесплатный тариф | 16 vs 9 | 1.78× |
-| Home page | Главная страница | 16 vs 9 | 1.78× |
 | Move “{name}” | Переместить «{name}» | 16 vs 9 | 1.78× |
 | Save only | Только сохранить | 16 vs 9 | 1.78× |
 | Accessibility | Специальные возможности | 23 vs 13 | 1.77× |
@@ -3213,6 +3225,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | {n} place needs you | {n} месту нужно ваше внимание | 28 vs 18 | 1.56× |
 | {n} places need you | Мест, требующих внимания: {n} | 28 vs 18 | 1.56× |
 | Copy config | Копировать конфиг | 17 vs 11 | 1.55× |
+| Details show after the next sync. | Подробности появятся после следующей синхронизации. | 51 vs 33 | 1.55× |
 | Exported! ✓ | Экспортировано! ✓ | 17 vs 11 | 1.55× |
 | For KOReader, prefer | Для KOReader лучше использовать | 31 vs 20 | 1.55× |
 | Graph tools | Инструменты графа | 17 vs 11 | 1.55× |
@@ -3280,6 +3293,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Also automatic: opening marks Read, sending marks Sent | Тоже автоматически: открытие помечает «Прочитано», отправка — «Отправлено» | 74 vs 54 | 1.37× |
 | Saving took too long (a very heavy page). Try again, or open it and summarize instead. | Сохранение заняло слишком много времени (очень тяжёлая страница). Повторите попытку или откройте её и сделайте резюме. | 118 vs 86 | 1.37× |
 | Deleting removes the summary and the saved page text. Export a backup first if unsure. | Удаление стирает краткое изложение и сохранённый текст страницы. Если сомневаетесь, сначала сделайте резервную копию. | 117 vs 86 | 1.36× |
+| These files are tried again with the next sync. | Эти файлы будут повторно отправлены при следующей синхронизации. | 64 vs 47 | 1.36× |
 | 🏠 Always use my local model for briefings | 🏠 Всегда использовать мою локальную модель для брифингов | 57 vs 42 | 1.36× |
 | Stopped. Starting again continues where it left off. | Остановлено. При новом запуске обработка продолжится с того же места. | 69 vs 52 | 1.33× |
 | Feed list synced: {added} added, {updated} changed, {removed} removed | Список лент синхронизирован: добавлено {added}, изменено {updated}, удалено {removed} | 66 vs 50 | 1.32× |
@@ -3585,6 +3599,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Use Ollama again | Ollama'yı yeniden kullan | 24 vs 16 | 1.5× |
 | What apps may do | Uygulamalar ne yapabilir | 24 vs 16 | 1.5× |
 | Whole saved text | Kaydedilen metnin tamamı | 24 vs 16 | 1.5× |
+| Details show after the next sync. | Ayrıntılar bir sonraki eşitlemeden sonra görünür. | 49 vs 33 | 1.48× |
 | Naming tags… {done} of {total} | Etiketler adlandırılıyor… {done}/{total} | 31 vs 21 | 1.48× |
 | Paused. Press Space to start. | Duraklatıldı. Başlamak için Boşluk’a basın. | 43 vs 29 | 1.48× |
 | Saved data: {size}. Tick what can go. | Kayıtlı veriler: {size}. Gidebilecekleri işaretleyin. | 49 vs 33 | 1.48× |
@@ -3673,7 +3688,6 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Last used vault | Останнє використане сховище | 27 vs 15 | 1.8× |
 | Serif font | Шрифт із засічками | 18 vs 10 | 1.8× |
 | Last synced {when} | Остання синхронізація: {when} | 25 vs 14 | 1.79× |
-| Home page | Головна сторінка | 16 vs 9 | 1.78× |
 | Move “{name}” | Перемістити «{name}» | 16 vs 9 | 1.78× |
 | Next week | Наступного тижня | 16 vs 9 | 1.78× |
 | {n} unread | Непрочитаних: {n} | 16 vs 9 | 1.78× |
@@ -3713,6 +3727,7 @@ Enviar este artigo para o Kindle? | 226 vs 171 | 1.32× |
 | Share failed: {message} | Не вдалося поділитися: {message} | 25 vs 16 | 1.56× |
 | Sign in to use it. | Увійдіть, щоб користуватися. | 28 vs 18 | 1.56× |
 | Type {word} to confirm | Введіть {word} для підтвердження | 28 vs 18 | 1.56× |
+| Details show after the next sync. | Подробиці з’являться після наступної синхронізації. | 51 vs 33 | 1.55× |
 | Graph tools | Інструменти графа | 17 vs 11 | 1.55× |
 | Phone inbox | Вхідні з телефона | 17 vs 11 | 1.55× |
 | Your AI app | Ваш ШІ-застосунок | 17 vs 11 | 1.55× |

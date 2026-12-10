@@ -2,7 +2,7 @@ import AppIntents
 import Foundation
 import Observation
 
-/// What Siri, the Shortcuts app, Spotlight and the action button can ask of Kaivo. The app acts on a request once it is
+/// What Siri, the Shortcuts app, Spotlight and the action button can ask of Kaivou. The app acts on a request once it is
 /// in front and its library is read.
 @MainActor
 @Observable
@@ -16,18 +16,18 @@ final class AppRequests {
 
 struct SaveLinkIntent: AppIntent {
     static let title: LocalizedStringResource = "Save link"
-    static let description = IntentDescription("Saves a web page to your Kaivo library. The text is fetched the next time you open Kaivo.")
+    static let description = IntentDescription("Saves a web page to your Kaivou library. The text is fetched the next time you open Kaivou.")
 
     @Parameter(title: "Link") var link: URL
 
-    static var parameterSummary: some ParameterSummary { Summary("Save \(\.$link) to Kaivo") }
+    static var parameterSummary: some ParameterSummary { Summary("Save \(\.$link) to Kaivou") }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard SharedStore.isShared, SharedLinks.isWeb(link),
               SharedLinks.add(SharedLink(url: link.absoluteString, title: "", summarize: false, date: .now)) else {
-            return .result(dialog: "That is not a web address Kaivo can save.")
+            return .result(dialog: "That is not a web address Kaivou can save.")
         }
-        return .result(dialog: "Saved to Kaivo.")
+        return .result(dialog: "Saved to Kaivou.")
     }
 }
 

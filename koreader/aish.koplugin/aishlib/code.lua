@@ -2,7 +2,7 @@
 The connection code the extension shows ("Connect a phone"), and passphrase spelling.
 
     aish-library://v1?k=webdav&u=<address>&n=<user>&p=<app password>&r=<folder>[&w=<words>]
-    aish-library://v1?k=cloud&r=<folder>[&w=<words>]        Kaivo Cloud: no login in it, the reader signs in itself
+    aish-library://v1?k=cloud&r=<folder>[&w=<words>]        Kaivou Cloud: no login in it, the reader signs in itself
 
 Same format as plugin/src/modules/syncPhoneCode.js and the Android app (checked against sync-vector.json).
 

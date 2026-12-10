@@ -19,7 +19,7 @@ function errorResult(message) {
 }
 
 // Used until an extension has sent its own brand (the cached one is read on start, so this is only the very first run).
-const FALLBACK_INSTRUCTIONS = 'When you create something visual or shareable from the user\'s Kaivo library, read the aish://brand resource and style it in that brand, unless the user asks for a different style.';
+const FALLBACK_INSTRUCTIONS = 'When you create something visual or shareable from the user\'s Kaivou library, read the aish://brand resource and style it in that brand, unless the user asks for a different style.';
 
 export function createMcpServer(relay) {
     // `instructions` go out once, when the app connects: the brand cached from the extension's last hello (hub.js), so a

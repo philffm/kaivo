@@ -26,7 +26,7 @@ export function createHub({ getToken, port = 47615, log = () => {}, onDefsChange
         try {
             await relay.start();
             backend = relay;
-            log(`listening for the Kaivo extension on ws://127.0.0.1:${port}`);
+            log(`listening for the Kaivou extension on ws://127.0.0.1:${port}`);
             return;
         } catch (e) {
             if (e.code !== 'EADDRINUSE') throw e;

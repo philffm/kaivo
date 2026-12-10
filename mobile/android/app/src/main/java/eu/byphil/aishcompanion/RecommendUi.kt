@@ -49,7 +49,7 @@ import java.util.UUID
 fun shareRecommendation(context: Context, r: Recommendation) {
     val words = Recommendation.Words(
         recommendedBy = if (r.from.isEmpty()) "A recommendation for you" else "Recommended by ${r.from}",
-        read = "Read the article", hint = "Open this file with Kaivo to save the article with these notes.",
+        read = "Read the article", hint = "Open this file with Kaivou to save the article with these notes.",
     )
     val root = File(context.cacheDir, "recommend")
     // what was shared before today is of no use any more
@@ -95,7 +95,7 @@ fun RecommendSheet(article: Article, marks: List<String>, onDismiss: () -> Unit)
             if (article.summary.isNotBlank()) Choice("Summary", withSummary) { withSummary = it }
             Choice("My name", withName) { withName = it }
             if (withName) OutlinedTextField(name, { name = it; store.recommendName = it }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            Text("The link and your note go into the message, with a file that anyone can read and Kaivo can save. No account, no id, and not the article's text.",
+            Text("The link and your note go into the message, with a file that anyone can read and Kaivou can save. No account, no id, and not the article's text.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (failed) Text("This article cannot be recommended: it has no web address.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             Button(onClick = {

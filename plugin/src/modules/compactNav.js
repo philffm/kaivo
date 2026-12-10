@@ -1,5 +1,5 @@
 // compactNav.js — the iPhone sheet (canvas boards R-A and S). Safari shows the popup in a sheet that opens half high and
-// already says "Kaivo", so the popup's own header goes: every list keeps one row (pick what to see, search), the row
+// already says "Kaivou", so the popup's own header goes: every list keeps one row (pick what to see, search), the row
 // leaves while reading down, and everything else sits behind "More" in the bar. Nothing here has logic of its own: each
 // control presses the one that already exists, which stays in the page, hidden. Runs on iPhones only (styles: html[data-compact]).
 import { T, keyOf } from './feedI18n.js';
@@ -55,7 +55,7 @@ export function initCompact(doc = document) {
     const press = (id) => () => $(id)?.click();
     const usable = (id) => { const e = $(id); return !!e && !e.hidden; };
 
-    // ── "More" in the bar: what belongs to the open view, then Kaivo itself ──
+    // ── "More" in the bar: what belongs to the open view, then Kaivou itself ──
     const nav = $('bottomNav');
     const more = button('nav-item nav-more', '');
     more.id = 'navMore'; more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false');
@@ -79,7 +79,7 @@ export function initCompact(doc = document) {
         const kaivo = [];
         if (doc.body.dataset.screen !== 'settings') kaivo.push({ label: T('Settings'), run: press('settingsButton') });
         if (usable('openTabButton')) kaivo.push({ label: T('Open in new tab'), run: press('openTabButton') });
-        menu(more, [{ title: T('This view'), items: viewItems() }, { title: 'Kaivo', items: kaivo }], 'compact-menu--more');
+        menu(more, [{ title: T('This view'), items: viewItems() }, { title: 'Kaivou', items: kaivo }], 'compact-menu--more');
     });
 
     // ── A picker that stands for a row of tabs or filters ──

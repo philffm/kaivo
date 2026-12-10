@@ -45,7 +45,7 @@ struct WakePlayerView: View {
         case .briefing(let stories) where !stories.isEmpty: Text("\(String(voice.index + 1)) of \(String(stories.count))")
         case .article: Text("From your library")
         case .remember: Text("Remember?")
-        default: Text(verbatim: "Kaivo")
+        default: Text(verbatim: "Kaivou")
         }
     }
 

@@ -3,7 +3,7 @@ import AlarmKit
 import AppIntents
 import SwiftUI
 
-/// The alarm's second button: opens Kaivo on the wake screen.
+/// The alarm's second button: opens Kaivou on the wake screen.
 @available(iOS 26.0, *)
 struct PlayWakeIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Play"

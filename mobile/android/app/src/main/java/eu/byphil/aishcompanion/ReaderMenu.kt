@@ -69,7 +69,7 @@ fun ReaderMenu(
                 when (page) {
                     ReaderPage.SUMMARY -> {
                         if (summary.text.isNotBlank()) {
-                            Text(if (summary.local) "Made on this phone" else "Kaivo summary", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(if (summary.local) "Made on this phone" else "Kaivou summary", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             PlainText(summary.text)
                         } else Text("No summary yet.", style = MaterialTheme.typography.bodyLarge)
                         if (summary.note.isNotEmpty()) Text(summary.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })

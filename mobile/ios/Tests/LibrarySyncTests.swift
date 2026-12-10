@@ -97,7 +97,7 @@ final class LibrarySyncTests: XCTestCase {
     func testAFolderWithoutALibraryIsLeftAlone() async throws {
         let library = try phone()
         let said = await message { try await library.join(code: self.code(root: "nothing-here"), passphrase: self.passphrase) }
-        XCTAssertTrue(said.contains("no Kaivo library"), said)
+        XCTAssertTrue(said.contains("no Kaivou library"), said)
         XCTAssertEqual(changesOnTheServer, 0, "not even its folder is made")
         let state = try await library.state()
         XCTAssertNil(state)
@@ -112,7 +112,7 @@ final class LibrarySyncTests: XCTestCase {
         let login = await message { try await library.join(code: self.code(password: "x"), passphrase: self.passphrase) }
         XCTAssertTrue(login.contains("401"), login)
         let nonsense = await message { try await library.join(code: "https://example.org", passphrase: self.passphrase) }
-        XCTAssertTrue(nonsense.contains("not a Kaivo library code"), nonsense)
+        XCTAssertTrue(nonsense.contains("not a Kaivou library code"), nonsense)
         let plain = await message {
             try await library.join(code: self.code().replacingOccurrences(of: "https%3A%2F%2Fdav.test", with: "http%3A%2F%2Fdav.test"), passphrase: self.passphrase)
         }

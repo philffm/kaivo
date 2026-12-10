@@ -30,7 +30,7 @@ final class Account {
     /// sign-in that merely ran out keeps everything, so that signing in again carries on.
     @ObservationIgnored var leaving: (() async -> Void)?
 
-    /// The account Kaivo in Safari is signed in to, offered for one tap while the app is signed out.
+    /// The account Kaivou in Safari is signed in to, offered for one tap while the app is signed out.
     private(set) var fromSafari: Session?
 
     let api: ByPhilAPI

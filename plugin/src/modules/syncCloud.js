@@ -1,5 +1,5 @@
 // modules/syncCloud.js
-// The store for a sync place in Kaivo Cloud: storage kept by byPhil for accounts with the Support Pass. Same interface as
+// The store for a sync place in Kaivou Cloud: storage kept by byPhil for accounts with the Support Pass. Same interface as
 // syncWebdav.js and syncS3.js (ping, put, get, remove, list; paths relative to the place's root), over byPhil's API with
 // the account's session: no server to set up, no keys. Only encrypted places go there (syncService.js; the server
 // refuses anything else), so what is stored cannot be read by anyone without the passphrase.
@@ -7,24 +7,24 @@ import { TargetError } from './targets/targetError.js';
 import { createSafeFetch } from './targets/safeFetch.js';
 
 export const CLOUD_API = 'https://api.byphil.eu';
-export const CLOUD_CONNECTION = { id: 'cn_kaivocloud', name: 'Kaivo Cloud', service: 'cloud' };
+export const CLOUD_CONNECTION = { id: 'cn_kaivocloud', name: 'Kaivou Cloud', service: 'cloud' };
 
 const segs = (p) => String(p || '').split('/').filter(Boolean);
 const bare = (e) => String(e || '').replace(/^W\//, '').replace(/"/g, '');
-export const SIGN_IN = 'Sign in under Settings › Account to use Kaivo Cloud.';
+export const SIGN_IN = 'Sign in under Settings › Account to use Kaivou Cloud.';
 
 /** What the server's answer means, as the error every sync screen understands (targets/targetError.js). */
 function failure(error) {
     const status = (error && error.status) || 0;
     const plain = status === 401 ? SIGN_IN
-        : status === 402 ? 'Kaivo Cloud needs the Support Pass.'
+        : status === 402 ? 'Kaivou Cloud needs the Support Pass.'
         : status === 412 ? 'The file changed since it was read.'
-        : status === 413 ? 'This file is too large for Kaivo Cloud.'
-        : status === 415 ? 'Kaivo Cloud takes encrypted places only.'
+        : status === 413 ? 'This file is too large for Kaivou Cloud.'
+        : status === 415 ? 'Kaivou Cloud takes encrypted places only.'
         : status === 429 ? 'Too many requests. Please wait a bit.'
-        : status === 503 || status === 404 ? 'Kaivo Cloud is not available yet.'
+        : status === 503 || status === 404 ? 'Kaivou Cloud is not available yet.'
         : status === 507 ? 'Your cloud storage is full.'
-        : status === 0 ? 'Kaivo Cloud did not answer. Check your connection.'
+        : status === 0 ? 'Kaivou Cloud did not answer. Check your connection.'
         : `The server answered ${status}.`;
     const kind = status === 401 ? 'auth' : status === 507 ? 'permanent' : (error && error.kind) === 'auth' ? 'permanent' : (error && error.kind) || 'retry';
     return new TargetError({ kind, status, message: plain, retryAfterMs: (error && error.retryAfterMs) || 0 });
@@ -53,7 +53,7 @@ export function createCloudClient({ getToken, apiBase = CLOUD_API, fetchFn, time
  *  every 'ok' file in its order. → [{ path, status, etag, bytes }] */
 export function unpackFiles(buffer) {
     const all = new Uint8Array(buffer);
-    const broken = () => new TargetError({ kind: 'retry', message: 'Kaivo Cloud sent an answer that cannot be read.' });
+    const broken = () => new TargetError({ kind: 'retry', message: 'Kaivou Cloud sent an answer that cannot be read.' });
     if (all.length < 4) throw broken();
     const length = ((all[0] << 24) | (all[1] << 16) | (all[2] << 8) | all[3]) >>> 0;
     let list;
@@ -92,7 +92,7 @@ const WIPE_TIMEOUT_MS = 10 * 60 * 1000;   // the server deletes file by file
 const WIPE_ROUNDS = 5;
 
 /**
- * Deletes everything the account keeps in Kaivo Cloud, in every folder; it cannot be undone. Asked again until the cloud
+ * Deletes everything the account keeps in Kaivou Cloud, in every folder; it cannot be undone. Asked again until the cloud
  * says it is empty, because a request that broke off leaves files behind. → how many files the answers counted
  */
 export async function wipeCloud(opts) {
@@ -109,7 +109,7 @@ export async function wipeCloud(opts) {
         }
         if (!(await call('GET', '/v1/cloud')).files) return removed;
     }
-    throw problem || new TargetError({ kind: 'retry', message: 'Not everything in Kaivo Cloud could be deleted. Try again.' });
+    throw problem || new TargetError({ kind: 'retry', message: 'Not everything in Kaivou Cloud could be deleted. Try again.' });
 }
 
 export function createCloudStore(cfg, opts = {}) {

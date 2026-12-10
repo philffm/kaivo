@@ -60,7 +60,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- A recommendation someone sent as a page: shared to Kaivo, or opened with it. -->
+            <!-- A recommendation someone sent as a page: shared to Kaivou, or opened with it. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

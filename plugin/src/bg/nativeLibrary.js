@@ -1,4 +1,4 @@
-// nativeLibrary.js — Safari on iOS only: what is saved here also appears in the Kaivo app.
+// nativeLibrary.js — Safari on iOS only: what is saved here also appears in the Kaivou app.
 //
 // A web extension's storage is invisible to the app that carries it. So the background sends every saved article, with its
 // summary and highlights, to the app's native handler (mobile/ios/Extension/SafariWebExtensionHandler.swift), which puts it
@@ -212,7 +212,7 @@
     // iOS puts the background to sleep in the middle of a long hand-over: an alarm wakes it to go on, and goes when it is done
     const alarm = (on) => { try { if (on) api.alarms.create(RESUME_ALARM, { periodInMinutes: 1 }); else api.alarms.clear(RESUME_ALARM); } catch (_) { /* no alarms */ } };
     // a run that returns has ended, whatever it says: only one that was cut off leaves the alarm behind
-    const start = () => { alarm(true); return run().then((r) => { alarm(false); if (!r.ok) console.warn('[Kaivo] the app did not take the library', r.error || ''); }); };
+    const start = () => { alarm(true); return run().then((r) => { alarm(false); if (!r.ok) console.warn('[Kaivou] the app did not take the library', r.error || ''); }); };
     // A page that was just saved goes at once: the reader may switch to the app right away, and iOS then puts this
     // background to sleep. What is written after it does not push that moment back.
     const soon = (now) => {

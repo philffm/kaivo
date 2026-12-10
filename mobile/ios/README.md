@@ -1,4 +1,4 @@
-# Kaivo for iPhone and iPad
+# Kaivou for iPhone and iPad
 
 A SwiftUI app that carries the **Safari Web Extension** built from `plugin/src`. On iOS a web extension can only ship
 inside an app, so there is one project with two targets:
@@ -7,7 +7,7 @@ inside an app, so there is one project with two targets:
 | --- | --- | --- |
 | `Kaivo` | `$(KAIVO_BUNDLE_ID)` | the app: Today, Feeds, Library, readers, and the sheet that gets the extension switched on |
 | `KaivoWidgets` | `$(KAIVO_BUNDLE_ID).widgets` | briefing, highlight and continue-reading widgets |
-| `KaivoExtension` | `$(KAIVO_BUNDLE_ID).extension` | the web extension (`plugin/src` with `platforms/ios/manifest.json`, Kaivo brand) |
+| `KaivoExtension` | `$(KAIVO_BUNDLE_ID).extension` | the web extension (`plugin/src` with `platforms/ios/manifest.json`, Kaivou brand) |
 
 ## The app
 
@@ -66,7 +66,7 @@ mobile/ios/build.sh --open     # generate and open in Xcode
 
 ## Switching the extension on in the simulator
 
-Start the app, tap **Open extension settings** (iOS 26.2+) or go to Settings → Apps → Safari → Extensions, turn on Kaivo
+Start the app, tap **Open extension settings** (iOS 26.2+) or go to Settings → Apps → Safari → Extensions, turn on Kaivou
 and allow websites. Then open an article in Safari. What to check: the Safari list in the repo's `readme.md`.
 
 ## Known gaps

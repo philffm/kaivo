@@ -89,7 +89,7 @@ export function createDockSheet({ host, startScreen = 'history', titles = () => 
       if (body.dataset.ownDock !== own) body.dataset.ownDock = own;
       if (s && s !== base()) screen = s;
     } catch (_) { /* no frame yet */ }
-    handle.textContent = titles()[base()] || 'Kaivo';
+    handle.textContent = titles()[base()] || 'Kaivou';
     onChange(shown, shown ? base() : '');
   }
   function listen() {

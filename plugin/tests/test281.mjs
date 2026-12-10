@@ -1,4 +1,4 @@
-// Rename notice: an update of an existing install is told once that the extension is now Kaivo; fresh installs and later updates are not.
+// Rename notice: an update of an existing install is told once that the extension is now Kaivou; fresh installs and later updates are not.
 import { bgSource } from './bgSource.mjs';
 import { setup, imp, tick } from './harness.mjs'; import assert from 'assert';
 
@@ -20,7 +20,7 @@ async function ui(state) {
 }
 let r = await ui({ pending: true });
 assert(!r.el.hidden, 'shown after an update');
-assert(r.el.textContent.includes(r.m.OLD_NAME) && r.el.textContent.includes('Kaivo') && r.m.OLD_NAME === 'AI Summary Helper', 'it names the old and the new name: ' + r.el.textContent);
+assert(r.el.textContent.includes(r.m.OLD_NAME) && r.el.textContent.includes('Kaivou') && r.m.OLD_NAME === 'AI Summary Helper', 'it names the old and the new name: ' + r.el.textContent);
 r.el.querySelector('[data-r=ok]').click(); await tick(30);
 assert(r.el.hidden && r.store['ui:renameNotice'].done && !r.tabs.length, 'Got it ends it for good, no tab');
 r = await ui({ pending: true });

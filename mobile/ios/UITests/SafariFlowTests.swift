@@ -1,6 +1,6 @@
 import XCTest
 
-/// The Kaivo extension in Safari on the folded iPhone Duo: mark a sentence, comment on a word, find both in Kaivo's
+/// The Kaivou extension in Safari on the folded iPhone Duo: mark a sentence, comment on a word, find both in Kaivou's
 /// notes. Needs the extension switched on and allowed, and a fresh demo page already open in Safari.
 /// Skipped without TEST_RUNNER_KAIVO_MARKS. Recorded by videos/scripts/ios-duo-safari.mjs, which places the demo page:
 /// the positions below are fractions of the outer display for that page's layout.
@@ -65,20 +65,20 @@ final class SafariFlowTests: XCTestCase {
         XCTAssertTrue(field.waitForNonExistence(timeout: 10), "the comment box closes after saving")
         pause(1.8)
 
-        // Kaivo from Safari's page menu: everything marked is in Notes
+        // Kaivou from Safari's page menu: everything marked is in Notes
         mark("menu")
         button("MoreMenuButton").tap()
         pause(1.2)
         mark("kaivo")
-        // the extension's short name: "Kaivo Hub" since the rename, "Kaivo" in older builds
-        let hub = safari.buttons["Kaivo Hub"].firstMatch
-        (hub.waitForExistence(timeout: 5) ? hub : button("Kaivo")).tap()
+        // the extension's short name: "Kaivou" since the rename, "Kaivou" in older builds
+        let hub = safari.buttons["Kaivou"].firstMatch
+        (hub.waitForExistence(timeout: 5) ? hub : button("Kaivou")).tap()
         pause(3.0)
         // the sheet opens on "Page" (a set-up card without a provider): go to Notes first, the tab bar is in the half sheet
         let firstTab = safari.buttons["Notes"].firstMatch
         if firstTab.waitForExistence(timeout: 3) && firstTab.isHittable { firstTab.tap() } else { at(0.56, 0.945).tap() }
         pause(1.2)
-        // the sheet opens at half height: pull it up by its top edge so Kaivo fills the screen
+        // the sheet opens at half height: pull it up by its top edge so Kaivou fills the screen
         mark("expand")
         at(0.5, 0.43).press(forDuration: 0.1, thenDragTo: at(0.5, 0.04), withVelocity: .slow, thenHoldForDuration: 0.2)
         pause(1.8)
@@ -93,7 +93,7 @@ final class SafariFlowTests: XCTestCase {
             at(0.56, y).tap()
             pause(2.5)
         }
-        XCTAssertTrue(notesFilter.exists && notesFilter.isHittable, "Kaivo's Notes tab is open")
+        XCTAssertTrue(notesFilter.exists && notesFilter.isHittable, "Kaivou's Notes tab is open")
         pause(1.6)
         mark("list")
         at(0.4, 0.88).press(forDuration: 0.05, thenDragTo: at(0.4, 0.62), withVelocity: .slow, thenHoldForDuration: 0.1)
@@ -102,7 +102,7 @@ final class SafariFlowTests: XCTestCase {
         pause(1.5)
     }
 
-    /// Removes every highlight in Kaivo's Notes (left over from earlier takes) so the next take starts clean.
+    /// Removes every highlight in Kaivou's Notes (left over from earlier takes) so the next take starts clean.
     /// Skipped without KAIVO_CLEAN; run before the recording.
     @MainActor
     func testClearNotes() throws {
@@ -116,11 +116,11 @@ final class SafariFlowTests: XCTestCase {
         if cont.waitForExistence(timeout: 3) { cont.tap(); pause(1.5) }
         safari.buttons["MoreMenuButton"].firstMatch.tap()
         pause(1.2)
-        let hub = safari.buttons["Kaivo Hub"].firstMatch
+        let hub = safari.buttons["Kaivou"].firstMatch
         XCTAssertTrue(hub.waitForExistence(timeout: 8)); hub.tap()
         pause(3)
         let notesTab = safari.buttons["Notes"].firstMatch
-        XCTAssertTrue(notesTab.waitForExistence(timeout: 8) && notesTab.isHittable, "Kaivo's sheet is open")
+        XCTAssertTrue(notesTab.waitForExistence(timeout: 8) && notesTab.isHittable, "Kaivou's sheet is open")
         notesTab.tap()
         pause(1.5)
         at(0.5, 0.42).press(forDuration: 0.1, thenDragTo: at(0.5, 0.04), withVelocity: .slow, thenHoldForDuration: 0.2)

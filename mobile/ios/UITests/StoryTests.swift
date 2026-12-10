@@ -1,7 +1,7 @@
 import XCTest
 
 /// The demo with the home screen: a widget opens the article, words get marked, and back home the highlight widget shows
-/// what was kept. Needs a device with the three Kaivo widgets placed and the demo data (`-KaivoSeed YES`).
+/// what was kept. Needs a device with the three Kaivou widgets placed and the demo data (`-KaivoSeed YES`).
 /// Recorded by videos/scripts/ios-preview.mjs --story.
 final class StoryTests: XCTestCase {
     private var marks: [String] = []

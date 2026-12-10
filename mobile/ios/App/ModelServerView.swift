@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Where summaries come from: a server of one's own, the model set in Kaivo in Safari, or the model on this device.
+/// Where summaries come from: a server of one's own, the model set in Kaivou in Safari, or the model on this device.
 struct ModelServerView: View {
     var closable = false
     @Environment(\.dismiss) private var dismiss
@@ -34,7 +34,7 @@ struct ModelServerView: View {
                         Toggle("Use my own server instead", isOn: $preferOwn)
                     }
                 } else {
-                    Text("Choose a model in Kaivo in Safari, then open any page there: the app takes it over.")
+                    Text("Choose a model in Kaivou in Safari, then open any page there: the app takes it over.")
                     // why nothing is here yet
                     if let contact {
                         Text("Safari last got in touch \(contact.formatted(.relative(presentation: .named))).").font(.footnote).foregroundStyle(.secondary)

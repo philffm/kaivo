@@ -6,7 +6,7 @@
 const NEUTRAL = { light: { card: 'ffffff', text: '0f172a', text2: '334155', muted: '566274', outline: 'rgba(100,116,139,0.25)' }, dark: { text: 'e8edf5', text2: 'b8c4d4', muted: '94a3b8', outline: 'rgba(148,163,184,0.25)' } };
 
 export const PALETTES = {
-    kaivo: { name: 'Kaivo', light: { bg: 'faf8ff', accent: '0F6675', accent2: '1C7F8E', link: '0B525E', tint: 'E8F6F7' }, dark: { bg: '0b0e14', card: '111D20', accent: '3FA6B3', accent2: '1C7F8E', link: '7CCBD4' } },
+    kaivo: { name: 'Kaivou', light: { bg: 'faf8ff', accent: '0F6675', accent2: '1C7F8E', link: '0B525E', tint: 'E8F6F7' }, dark: { bg: '0b0e14', card: '111D20', accent: '3FA6B3', accent2: '1C7F8E', link: '7CCBD4' } },
     aish: { name: 'Aish', light: { bg: 'faf8ff', accent: '2563eb', accent2: '3b82f6', link: '1d4ed8', tint: 'eff6ff' }, dark: { bg: '0b0e14', card: '141923', accent: '60a5fa', accent2: '3b82f6', link: '93c5fd' } },
     viola: { name: 'Viola', light: { bg: 'FBF9FF', accent: '6233E8', accent2: '7445F8', link: '4F24C9', tint: 'F3EFFF' }, dark: { bg: '0b0e14', card: '141923', accent: '8B68FF', accent2: '7445F8', link: 'B49CFF' } },
     valencia: { name: 'Valencia', light: { bg: 'FFFBF8', accent: 'AB4704', accent2: 'C25306', link: '8A3903', tint: 'FFF3EA' }, dark: { bg: '0b0e14', card: '141923', accent: 'F97B26', accent2: 'C25306', link: 'FFAB73' } },

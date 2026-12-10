@@ -2,7 +2,7 @@
 // The code a phone scans to join an encrypted place: server, login, folder and, when the browser kept them, the suggested words.
 //   aish-library://v1?k=webdav&u=<address>&n=<user>&p=<app password>&r=<folder>[&w=<words>]
 //   aish-library://v1?k=s3&u=<endpoint>&n=<access key id>&p=<secret key>&g=<region>&b=<bucket>&r=<folder>[&w=<words>]
-//   aish-library://v1?k=cloud&r=<folder>[&w=<words>]   Kaivo Cloud: no login in it, the phone or reader signs in itself
+//   aish-library://v1?k=cloud&r=<folder>[&w=<words>]   Kaivou Cloud: no login in it, the phone or reader signs in itself
 // Pure (no chrome.*, no DOM), the same format the Android app reads (LibraryCode.kt, checked against a shared vector).
 // The code holds secrets: it is made on request, shown for a short time and never stored.
 

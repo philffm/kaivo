@@ -1,5 +1,5 @@
 --[[--
-Drafts: your Kaivo notes tagged #draft, each also a Markdown file in a folder of its own on this reader (Kaivo/Write/).
+Drafts: your Kaivou notes tagged #draft, each also a Markdown file in a folder of its own on this reader (Kaivo/Write/).
 The note is what syncs (record type "note", like every other); the file is what is written in. The folder lies outside the
 plugin's data folder, so the files stay when the library is disconnected. "Wipe device" removes them (main.lua).
 
@@ -24,7 +24,7 @@ local json = require("aishlib.json")
 local M = {}
 M.TAG = "tag:draft"
 M.KEEP = 10                 -- earlier versions kept per draft
-M.MAX_BYTES = 200000        -- a longer file is left alone and reported: Kaivo would cut the text
+M.MAX_BYTES = 200000        -- a longer file is left alone and reported: Kaivou would cut the text
 
 local function trim(s) return (tostring(s or ""):gsub("^\239\187\191", ""):gsub("\r\n", "\n"):gsub("^%s+", ""):gsub("%s+$", "")) end
 M.trim = trim
@@ -142,7 +142,7 @@ function M.new(o)
         if not e or trim(theirs) == "" then return end
         local R = hash(theirs)
         if R == e.base or R == e.sent then return end   -- the text both had agreed on, or our own earlier one
-        local name = freeName(theirs, " (Kaivo " .. os.date("%m-%d %H.%M", now()) .. ")")
+        local name = freeName(theirs, " (Kaivou " .. os.date("%m-%d %H.%M", now()) .. ")")
         fs.mkdirp(self.dir)
         fs.write(path(name), trim(theirs) .. "\n")
         self.copies[#self.copies + 1] = name
@@ -191,7 +191,7 @@ function M.new(o)
         local R = hash(theirs)
         if not mine then
             if not text then writeFile(id, e.file, theirs); e.base, e.sent = R, nil; res.written = res.written + 1 end
-            return   -- an emptied file: Kaivo keeps no empty note, so nothing is sent
+            return   -- an emptied file: Kaivou keeps no empty note, so nothing is sent
         end
         if mine == R then
             if dirty(id) then e.sent = R else e.base, e.sent = R, nil end

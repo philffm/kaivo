@@ -77,7 +77,7 @@ struct LibrarySyncView: View {
                 }
             }
             Section {
-                Label("On your computer, in Kaivo: Settings → Backup & sync → your place", systemImage: "1.circle")
+                Label("On your computer, in Kaivou: Settings → Backup & sync → your place", systemImage: "1.circle")
                 Label("Show code for the phone", systemImage: "2.circle")
                 Label("Scan the QR code with the camera of this device", systemImage: "3.circle")
             } header: {
@@ -115,13 +115,13 @@ struct LibrarySyncView: View {
 
     private func found(_ offer: SyncModel.Offer) -> some View {
         @Bindable var sync = sync
-        // a code of Kaivo Cloud holds no login: the account signed in here is the login
+        // a code of Kaivou Cloud holds no login: the account signed in here is the login
         let cloudCode = offer.info.service == "cloud"
         return List {
             if cloudCode {
                 // what the code brought, and what is still missing
                 Section {
-                    LabeledContent("Type") { Text(verbatim: "Kaivo Cloud") }
+                    LabeledContent("Type") { Text(verbatim: "Kaivou Cloud") }
                     step("Code read", Text("Done"))
                     if offer.info.words { step("Passphrase", Text("In the code")) }
                     step("Sign in", account.signedIn ? Text("Done") : Text("Missing"), done: account.signedIn)
@@ -160,8 +160,8 @@ struct LibrarySyncView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         problem
-                        Text("The words Kaivo showed you when the place was made. Spaces or dashes both work.")
-                        if offer.info.service == "folder" { Text("On your computer in Kaivo, open your place and choose “Show passphrase”.") }
+                        Text("The words Kaivou showed you when the place was made. Spaces or dashes both work.")
+                        if offer.info.service == "folder" { Text("On your computer in Kaivou, open your place and choose “Show passphrase”.") }
                     }
                 }
             }
@@ -257,7 +257,7 @@ struct LibrarySyncView: View {
             Section {
                 LabeledContent("Articles") { Text(verbatim: state.articles.formatted()) }
                 if state.service == "cloud" {
-                    LabeledContent("Server") { Text(verbatim: "Kaivo Cloud") }
+                    LabeledContent("Server") { Text(verbatim: "Kaivou Cloud") }
                 } else if state.service == "folder" {
                     LabeledContent("Folder") { Text(verbatim: state.root == "." ? state.server ?? "" : (state.server ?? "") + "/" + state.root) }
                 } else {
@@ -320,13 +320,13 @@ struct LibrarySyncView: View {
         if let problem = sync.problem {
             Group {
                 switch problem {
-                case .notACode: Text("This is not a Kaivo library code.")
+                case .notACode: Text("This is not a Kaivou library code.")
                 case .wrongWords: Text("The passphrase does not fit this place. Nothing was changed.")
-                case .noLibrary: Text("There is no Kaivo library in that folder yet. Set up sync on your computer first.")
+                case .noLibrary: Text("There is no Kaivou library in that folder yet. Set up sync on your computer first.")
                 case .onItsWay: Text("iCloud is still downloading files. Sync again in a moment.")
                 case .login: Text("The server did not accept the login.")
-                case .signIn: Text("Sign in under Settings → Account to use Kaivo Cloud.")
-                case .passNeeded: Text("Kaivo Cloud needs the Support Pass.")
+                case .signIn: Text("Sign in under Settings → Account to use Kaivou Cloud.")
+                case .passNeeded: Text("Kaivou Cloud needs the Support Pass.")
                 case .full: Text("Your cloud storage is full.")
                 case .needsHTTPS: Text("This address needs https.")
                 case .other(let said): Text(verbatim: said)
@@ -340,7 +340,7 @@ struct LibrarySyncView: View {
     private func cloudRow(_ line: Text) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "Kaivo Cloud").font(.headline)
+                Text(verbatim: "Kaivou Cloud").font(.headline)
                 line.font(.subheadline).foregroundStyle(.secondary)
             }
         } icon: {
@@ -383,7 +383,7 @@ private struct BackupFirst: View {
                     }
                 }
                 Section {
-                    Label("Open Kaivo on your computer: Settings", systemImage: "1.circle")
+                    Label("Open Kaivou on your computer: Settings", systemImage: "1.circle")
                     Label("Backup & sync", systemImage: "2.circle")
                     Label("Once, as a file → Save to a file, with your articles", systemImage: "3.circle")
                 }
