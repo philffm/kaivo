@@ -6,7 +6,7 @@ a keyboard: T R W H switch the pane, Enter continues, N writes about the highlig
 o = {
   tab?, date, battery?, sync(), open(file), newDraft(), resume(id), drafts(), about(h, source), openSource(file),
   continue? = { label, title, source, summary, percent, cover? (blitbuffer, freed here), file },
-  quote? = { text, source, file, … }, week = { label, days = { { letter, on, today, words } … } },
+  quote? = { text, source, file, … }, week = { label, streak, days = { { letter, today, ring = { parts, done } } … } },  editGoals(),
   readCounts() → { inbox, fav, books },  readFiles(kind) → files,  describeFile(file) → { title, source, meta, status },
   cover(file) → blitbuffer | nil,
   writeInfo() → { greeting, stats = { { n, label } ×3 }, draft? = { id, title, line }, recent = { { id, title, meta } }, total },
@@ -36,6 +36,7 @@ local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
+local Widget = require("ui/widget/widget")
 local T = require("ffi/util").template
 local _ = require("gettext")
 local Screen = Device.screen
@@ -57,6 +58,40 @@ function Tap:init()
     self.ges_events = { TapIt = { GestureRange:new{ ges = "tap", range = function() return self.dimen end } } }
 end
 function Tap:onTapIt() self.callback(); return true end
+
+--- A day's ring: one part per goal, clockwise from the top, each filled as far as its goal is reached.
+local Ring = Widget:extend{ size = 0, thick = 0, fractions = nil }
+function Ring:getSize() return Geom:new{ w = self.size, h = self.size } end
+function Ring:paintTo(bb, x, y)
+    local r, n = self.size / 2, #self.fractions
+    if n == 0 then return end
+    local inner2, outer2, turn = (r - self.thick) ^ 2, r ^ 2, 2 * math.pi
+    local span = turn / n
+    local full = true
+    for _i, f in ipairs(self.fractions) do full = full and f >= 1 end
+    local gap = (n > 1 and not full) and math.max(px(3) / r, 0.1) or 0   -- all reached: one closed ring
+    for j = 0, self.size - 1 do
+        for i = 0, self.size - 1 do
+            local sum, hit = 0, 0
+            for s = 0, 3 do   -- four samples a pixel, so that the edge is smooth
+                local dx, dy = i + 0.25 + 0.5 * (s % 2) - r, j + 0.25 + 0.5 * math.floor(s / 2) - r
+                local d2 = dx * dx + dy * dy
+                local ink = 255
+                if d2 >= inner2 and d2 <= outer2 then
+                    local a = math.atan2(dx, -dy) % turn
+                    local part = math.min(n - 1, math.floor(a / span))
+                    local at = a - part * span - gap / 2
+                    if at >= 0 and at <= span - gap then
+                        ink = at <= self.fractions[part + 1] * (span - gap) and 0 or 200
+                        hit = hit + 1
+                    end
+                end
+                sum = sum + ink
+            end
+            if hit > 0 then bb:setPixelClamped(x + i, y + j, Blitbuffer.Color8(math.floor(sum / 4))) end
+        end
+    end
+end
 
 local Hub = InputContainer:extend{ covers_fullscreen = true }
 
@@ -300,8 +335,8 @@ function Hub:build()
     local size = Geom:new{ x = 0, y = 0, w = w, h = h }
     local layers = OverlapGroup:new{ dimen = size:copy(), allow_mirroring = false,
         FrameContainer:new{ bordersize = 0, padding = pad, padding_top = px(10), margin = 0, page },
-        BottomContainer:new{ dimen = size:copy(), VerticalGroup:new{ align = "left", c.line(2, w),
-            FrameContainer:new{ bordersize = 0, padding = 0, padding_left = sideRoom, padding_right = sideRoom, padding_bottom = bottomRoom, margin = 0, bar } } },
+        BottomContainer:new{ dimen = size:copy(),
+            FrameContainer:new{ bordersize = 0, padding = 0, padding_left = sideRoom, padding_right = sideRoom, padding_bottom = bottomRoom, margin = 0, bar } },
     }
     -- the paging buttons of a list sit just above the tab bar, wherever the last row ends
     if c.footer then
@@ -341,29 +376,58 @@ function Hub:pane_today(c)
         c.add(c.frame(c.para(_("Nothing to read yet. Sync to fetch your Kaivo Inbox."), SERIF, 18, inner - 2 * px(18)), { border = px(2), pad = px(16) }))
     end
 
-    if o.quote then
-        local q = VerticalGroup:new{ align = "left",
-            c.para("“" .. o.quote.text .. "”", ITALIC, 19, inner, px(110)), c.gap(4),
-            c.text(o.quote.source .. "  ›", SANS, 13, { color = GREY }),
-        }
-        c.add(VerticalGroup:new{ align = "left", c.line(1), c.gap(10), c.tap(q, function() hub:leave(function() o.openSource(o.quote.file) end) end), c.gap(8),
-            c.button(_("Write about it"), function() hub:leave(function() o.about(o.quote, o.quote.source) end) end, false, px(200)), c.gap(10), c.line(1) })
-    end
+    self:goals(c)
 
-    local cell, between = math.floor((inner - 6 * px(6)) / 7), px(6)
-    local week = HorizontalGroup:new{ align = "center" }
-    for i, d in ipairs(o.week.days) do
-        local border = px(d.today and 3 or 1)
-        if i > 1 then week[#week + 1] = HorizontalSpan:new{ width = between } end
-        local ink = d.on and WHITE or BLACK
-        local inside = c.text(d.letter, BOLD, 13, { color = ink })
-        if o.week.minutes then   -- minutes read, under the letter
-            inside = VerticalGroup:new{ align = "center", inside, c.text(d.minutes > 0 and tostring(d.minutes) or "·", SANS, 11, { color = ink, width = cell - px(4) }) }
+    if o.quote then
+        local function words(max)
+            return c.tap(VerticalGroup:new{ align = "left",
+                c.para("“" .. o.quote.text .. "”", ITALIC, 19, inner, px(max)), c.gap(4),
+                c.text(o.quote.source .. "  ›", SANS, 13, { color = GREY }),
+            }, function() hub:leave(function() o.openSource(o.quote.file) end) end)
         end
-        week[#week + 1] = FrameContainer:new{ bordersize = border, padding = 0, margin = 0, color = BLACK, background = d.on and BLACK or WHITE,
-            CenterContainer:new{ dimen = Geom:new{ w = cell - 2 * border, h = px(o.week.minutes and 50 or 38) - 2 * border }, inside } }
+        local full = c.add(VerticalGroup:new{ align = "left", c.line(1), c.gap(10), words(110), c.gap(8),
+            c.button(_("Write about it"), function() hub:leave(function() o.about(o.quote, o.quote.source) end) end, false, px(200)) })
+        -- less room: the sentence alone (N still writes about it)
+        if not full then c.add(VerticalGroup:new{ align = "left", c.line(1), c.gap(8), words(56) }) end
     end
-    c.add(VerticalGroup:new{ align = "left", c.label(o.week.minutes and _("This week · minutes read") or _("This week"), o.week.label), c.gap(6), week })
+end
+
+--- Today's ring with the days in a row in it, what it is made of, and the rings of the week.
+function Hub:goals(c)
+    local o, inner, hub = self.o, c.inner, self
+    local week = o.week
+    local function fractions(ring)
+        local out = {}
+        for i, p in ipairs(ring.parts) do out[i] = p.fraction end
+        return out
+    end
+    local today
+    for _i, d in ipairs(week.days) do if d.today then today = d end end
+    local size = px(86)
+    local ring = OverlapGroup:new{ dimen = Geom:new{ w = size, h = size }, allow_mirroring = false,
+        Ring:new{ size = size, thick = px(11), fractions = fractions(today.ring) },
+        CenterContainer:new{ dimen = Geom:new{ w = size, h = size }, VerticalGroup:new{ align = "center",
+            c.text(tostring(week.streak), SERIF, 22), c.text(_("in a row"), SANS, 10, { color = GREY }) } },
+    }
+    local textW = inner - size - px(16)
+    local names = { minutes = _("%1 of %2 min read"), highlights = _("%1 of %2 highlights"), words = _("%1 of %2 words written") }
+    local legend = VerticalGroup:new{ align = "left" }
+    for _i, p in ipairs(today.ring.parts) do
+        legend[#legend + 1] = c.text(T(names[p.key], p.value, p.goal), p.value >= p.goal and BOLD or SANS, 14, { width = textW })
+    end
+    if #today.ring.parts == 0 then legend[#legend + 1] = c.text(_("No daily goal set."), SANS, 14, { width = textW }) end
+    legend[#legend + 1] = c.text(_("Set goals  ›"), SANS, 13, { color = GREY, width = textW })
+    local top = HorizontalGroup:new{ align = "center", ring, HorizontalSpan:new{ width = px(16) }, legend }
+
+    local cell = math.floor(inner / 7)
+    local row = HorizontalGroup:new{ align = "top" }
+    for _i, d in ipairs(week.days) do
+        local small = Ring:new{ size = px(28), thick = px(6), fractions = fractions(d.ring) }
+        row[#row + 1] = CenterContainer:new{ dimen = Geom:new{ w = cell, h = px(48) },
+            VerticalGroup:new{ align = "center", small, c.gap(2), c.text(d.letter, d.today and BOLD or SANS, 12, { color = d.today and BLACK or GREY }) } }
+    end
+    c.add(VerticalGroup:new{ align = "left", c.label(_("Today's goals"), week.label), c.gap(8),
+        o.editGoals and c.tap(top, function() o.editGoals() end) or top, c.gap(10), row })
 end
 
 -- ── Read ─────────────────────────────────────────────────────────────────────

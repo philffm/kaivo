@@ -22,7 +22,8 @@ aish-release.jks
 gradlew.nat
 gradle-wrapper.jar
 gradle-wrapper.properties_site/
-videos/
+# the video folder lives next to this repo (../videos); this is a link to it
+/videos
 marketing/
 # Claude Code local state
 .claude/

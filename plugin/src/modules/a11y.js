@@ -20,7 +20,7 @@ export function applyA11y(cfg = {}, root = document.documentElement) {
     if (cfg.readableFont) root.setAttribute('data-font', 'readable'); else root.removeAttribute('data-font');
     if (cfg.fontStyle === 'sans') root.setAttribute('data-fontstyle', 'sans'); else root.removeAttribute('data-fontstyle');   // serif or sans-serif (the home page; serif is the default there)
     // Symbol style: emoji (default) or the SVG icon set; every icon carries both, CSS shows one (see modules/icons.js).
-    root.setAttribute('data-icon-style', cfg.iconStyle === 'icons' ? 'icons' : 'emoji');
+    root.setAttribute('data-icon-style', cfg.iconStyle === 'emoji' ? 'emoji' : 'icons');
     if (cfg.reduceMotion) root.setAttribute('data-motion', 'reduce'); else root.removeAttribute('data-motion');
     remember(cfg, root);
 }

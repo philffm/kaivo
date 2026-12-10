@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "KONTO"
   },
+  "settingsCapAccountData": {
+    "message": "KONTO I DANE"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "UDOSTĘPNIANIE I URZĄDZENIA"
+  },
+  "settingsCapAppearance": {
+    "message": "WYGLĄD"
+  },
   "settingsCapSummarizing": {
     "message": "PODSUMOWYWANIE"
   },

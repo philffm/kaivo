@@ -351,24 +351,28 @@
 </div>
 <div id="settingsSearchResults" hidden></div>
 <div id="settingsGroups">
-<p class="settings-caption" data-i18n="settingsCapAccount">ACCOUNT</p>
+<p class="settings-caption" data-i18n="settingsCapAccountData">ACCOUNT &amp; DATA</p>
 <button type="button" class="settings-row" data-panel="account">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-user icon--lg" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="ic-e" aria-hidden="true">👤</span></span></span>
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsAccount">Account &amp; Plan</span><span class="settings-row-sub" data-sub="account">Account sync · license</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
-<button type="button" class="settings-row" data-panel="models">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-bot icon--lg" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg><span class="ic-e" aria-hidden="true">🤖</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsModels">Models &amp; API</span><span class="settings-row-sub" data-sub="models">Connection · provider · key</span></span>
+<button type="button" class="settings-row" data-panel="library">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-folders icon--lg" aria-hidden="true" focusable="false"><use href="#i-folders"/></svg><span class="ic-e" aria-hidden="true">🗂️</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_storage_cleanup_e0d8">Storage &amp; cleanup</span><span class="settings-row-sub" data-sub="library" data-i18n="f_storage_tags_delete_8274">Storage · tags · delete</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
-<p class="settings-caption" data-i18n="settingsCapSummarizing">SUMMARIZING</p>
-<button type="button" class="settings-row" data-panel="prompts">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-message-square icon--lg" aria-hidden="true" focusable="false"><use href="#i-message-square"/></svg><span class="ic-e" aria-hidden="true">💬</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsPrompts">Prompts</span><span class="settings-row-sub" data-sub="prompts">Preset and custom prompt</span></span>
+<button type="button" class="settings-row" data-panel="about">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-info icon--lg" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span class="ic-e" aria-hidden="true">💠</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsAbout">About &amp; Tools</span><span class="settings-row-sub" data-sub="about">Feedback · contact · donate</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
-<p class="settings-caption" data-i18n="settingsCapFeeds">FEEDS</p>
+<p class="settings-caption" data-i18n="settingsCapReading">READING</p>
+<button type="button" class="settings-row" data-panel="reading">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-pencil icon--lg" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg><span class="ic-e" aria-hidden="true">✏️</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsReading">Reading &amp; Highlighting</span><span class="settings-row-sub" data-sub="reading">Highlighting · ghost highlights</span></span>
+  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
+</button>
 <button type="button" class="settings-row" data-panel="feeds">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-newspaper icon--lg" aria-hidden="true" focusable="false"><use href="#i-newspaper"/></svg><span class="ic-e" aria-hidden="true">📰</span></span></span>
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_sources_73d1">Sources</span><span class="settings-row-sub" data-sub="feeds" data-i18n="f_subscriptions_tags_opml_8892">Subscriptions · tags · OPML</span></span>
@@ -379,12 +383,28 @@
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_feed_preferences_cbd3">Feed preferences</span><span class="settings-row-sub" data-sub="feedprefs" data-i18n="f_reading_ai_updates_2053">Reading · AI · updates</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
-<p class="settings-caption" data-i18n="settingsCapReading">READING</p>
-<button type="button" class="settings-row" data-panel="reading">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-pencil icon--lg" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg><span class="ic-e" aria-hidden="true">✏️</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsReading">Reading &amp; Highlighting</span><span class="settings-row-sub" data-sub="reading">Highlighting · ghost highlights</span></span>
+<button type="button" class="settings-row" data-panel="home">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-globe icon--lg" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="ic-e" aria-hidden="true">🌐</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_aish_hub_f57b">AISH Hub</span><span class="settings-row-sub" data-sub="home" data-i18n="f_open_it_or_make_it_your_star_e532">Open it, or make it your start page</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
+<p class="settings-caption" data-i18n="settingsCapAi">AI</p>
+<button type="button" class="settings-row" data-panel="models">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-bot icon--lg" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg><span class="ic-e" aria-hidden="true">🤖</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsModels">Models &amp; API</span><span class="settings-row-sub" data-sub="models">Connection · provider · key</span></span>
+  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
+</button>
+<button type="button" class="settings-row" data-panel="prompts">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-message-square icon--lg" aria-hidden="true" focusable="false"><use href="#i-message-square"/></svg><span class="ic-e" aria-hidden="true">💬</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsPrompts">Prompts</span><span class="settings-row-sub" data-sub="prompts">Preset and custom prompt</span></span>
+  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
+</button>
+<button type="button" class="settings-row" data-panel="mcp">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-bot icon--lg" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg><span class="ic-e" aria-hidden="true">🔌</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_ai_apps_mcp_613e">AI apps (MCP)</span><span class="settings-row-sub" data-sub="mcp" data-i18n="f_off_b4aa">Off</span></span>
+  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
+</button>
+<p class="settings-caption" data-i18n="settingsCapShareDevices">SHARING &amp; DEVICES</p>
 <button type="button" class="settings-row" data-panel="send">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-send icon--lg" aria-hidden="true" focusable="false"><use href="#i-send"/></svg><span class="ic-e" aria-hidden="true">📤</span></span></span>
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsSend">Send &amp; Share</span><span class="settings-row-sub" data-sub="send">Kindle · LocalSend · bookmarklet</span></span>
@@ -395,12 +415,12 @@
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_phone_inbox_69e3">Phone inbox</span><span class="settings-row-sub" data-sub="phoneinbox" data-i18n="f_links_shared_from_your_phone_74f8">Links shared from your phone</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
-<p class="settings-caption" data-i18n="settingsCapApp">APP</p>
-<button type="button" class="settings-row" data-panel="home">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-globe icon--lg" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span class="ic-e" aria-hidden="true">🌐</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_aish_hub_f57b">AISH Hub</span><span class="settings-row-sub" data-sub="home" data-i18n="f_open_it_or_make_it_your_star_e532">Open it, or make it your start page</span></span>
+<button type="button" class="settings-row" data-panel="sync">
+  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-cloud icon--lg" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span class="ic-e" aria-hidden="true">☁️</span></span></span>
+  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_backup_sync_f954">Backup &amp; sync</span><span class="settings-row-sub" data-sub="sync" data-i18n="f_off_b4aa">Off</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
+<p class="settings-caption" data-i18n="settingsCapAppearance">APPEARANCE</p>
 <button type="button" class="settings-row" data-panel="appearance">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-palette icon--lg" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg><span class="ic-e" aria-hidden="true">🎨</span></span></span>
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsAppearance">Appearance &amp; Language</span><span class="settings-row-sub" data-sub="appearance">Theme · language · side panel</span></span>
@@ -409,26 +429,6 @@
 <button type="button" class="settings-row" data-panel="accessibility">
   <span class="settings-row-icon"><span class="ic"><svg class="icon icon-accessibility icon--lg" aria-hidden="true" focusable="false"><use href="#i-accessibility"/></svg><span class="ic-e" aria-hidden="true">♿</span></span></span>
   <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_accessibility_d09f">Accessibility</span><span class="settings-row-sub" data-sub="accessibility" data-i18n="f_profile_text_size_motion_83ac">Profile · text size · motion</span></span>
-  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
-</button>
-<button type="button" class="settings-row" data-panel="sync">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-cloud icon--lg" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span class="ic-e" aria-hidden="true">☁️</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_backup_sync_f954">Backup &amp; sync</span><span class="settings-row-sub" data-sub="sync" data-i18n="f_off_b4aa">Off</span></span>
-  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
-</button>
-<button type="button" class="settings-row" data-panel="library">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-folders icon--lg" aria-hidden="true" focusable="false"><use href="#i-folders"/></svg><span class="ic-e" aria-hidden="true">🗂️</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_storage_cleanup_e0d8">Storage &amp; cleanup</span><span class="settings-row-sub" data-sub="library" data-i18n="f_storage_tags_delete_8274">Storage · tags · delete</span></span>
-  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
-</button>
-<button type="button" class="settings-row" data-panel="mcp">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-bot icon--lg" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg><span class="ic-e" aria-hidden="true">🔌</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="f_ai_apps_mcp_613e">AI apps (MCP)</span><span class="settings-row-sub" data-sub="mcp" data-i18n="f_off_b4aa">Off</span></span>
-  <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
-</button>
-<button type="button" class="settings-row" data-panel="about">
-  <span class="settings-row-icon"><span class="ic"><svg class="icon icon-info icon--lg" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span class="ic-e" aria-hidden="true">💠</span></span></span>
-  <span class="settings-row-text"><span class="settings-row-title" data-i18n="settingsAbout">About &amp; Tools</span><span class="settings-row-sub" data-sub="about">Feedback · contact · donate</span></span>
   <span class="settings-row-chev"><span class="ic"><svg class="icon icon-chevron-right" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><span class="ic-e" aria-hidden="true">›</span></span></span>
 </button>
 </div>
@@ -807,8 +807,8 @@
                 <div class="a11y-block">
                   <span class="a11y-label" id="iconStyleLabel" data-i18n="f_symbol_style_e034">Symbol style</span>
                   <div class="a11y-seg" id="iconSeg" role="radiogroup" aria-labelledby="iconStyleLabel">
-                    <button type="button" role="radio" data-value="emoji" data-i18n="f_emoji_bcdd">Emoji</button>
                     <button type="button" role="radio" data-value="icons" data-i18n="f_icons_2cd9">Icons</button>
+                    <button type="button" role="radio" data-value="emoji" data-i18n="f_emoji_bcdd">Emoji</button>
                   </div>
                   <p class="a11y-hint" data-i18n="f_emoji_look_different_on_ever_95e1">Emoji look different on every device. Icons look the same everywhere.</p>
                 </div>

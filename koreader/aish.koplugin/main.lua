@@ -252,6 +252,11 @@ function AISH:addToMainMenu(menu_items)
                 callback = function() self:onAishShowHome() end,
             },
             {
+                text = _("Daily goals"),
+                help_text = _("Choose what counts each day (reading time, highlights, words written) and how much: the ring on the Kaivo home screen, and the days in a row on which it was closed."),
+                sub_item_table_func = function() return self:goalEntries() end,
+            },
+            {
                 text = _("Writing desk"),
                 enabled_func = function() return self:isConnected() end,
                 callback = function() self:onAishShowDesk() end,
@@ -607,6 +612,64 @@ function AISH:markDay(words)
     return changed
 end
 
+--- The daily goals: what goes into the ring is chosen part by part (not everyone writes on a reader), each with its number.
+function AISH:setGoal(key, field, value)
+    local goals = self.settings:readSetting("goals") or {}
+    goals.on = goals.on or {}
+    if field == "on" then goals.on[key] = value else goals[key] = value end
+    self.settings:saveSetting("goals", goals); self:save()
+end
+
+local GOAL_NAMES = {
+    minutes = { _("Count reading time"), _("Minutes a day: %1"), 240, 5 },
+    highlights = { _("Count highlights"), _("Highlights a day: %1"), 30, 1 },
+    words = { _("Count words written"), _("Words a day: %1"), 2000, 50 },
+}
+
+function AISH:pickGoal(key, after)
+    local H = require("aishlib.hub")
+    local name = GOAL_NAMES[key]
+    UIManager:show(require("ui/widget/spinwidget"):new{
+        title_text = _("Daily goals"), info_text = T(name[2], "…"),
+        value = H.target(self.settings:readSetting("goals"), key), value_min = 1, value_max = name[3], value_step = name[4], default_value = H.GOALS[key],
+        callback = function(spin) self:setGoal(key, "number", spin.value); if after then after() end end,
+    })
+end
+
+function AISH:goalEntries()
+    local H = require("aishlib.hub")
+    local out = {}
+    for __, key in ipairs(H.PARTS) do
+        local function on() return H.counts(self.settings:readSetting("goals"), key) end
+        out[#out + 1] = { text = GOAL_NAMES[key][1], checked_func = on, callback = function() self:setGoal(key, "on", not on()) end }
+        out[#out + 1] = {
+            text_func = function() return T(GOAL_NAMES[key][2], H.target(self.settings:readSetting("goals"), key)) end,
+            enabled_func = on, keep_menu_open = true, separator = true,
+            callback = function(touchmenu) self:pickGoal(key, function() if touchmenu then touchmenu:updateItems() end end) end,
+        }
+    end
+    return out
+end
+
+--- The same from the home screen: tap the ring. One row a part: in or out, and its number.
+function AISH:editGoals(after)
+    local H = require("aishlib.hub")
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local dialog
+    local function again() UIManager:close(dialog); if after then after() end; self:editGoals(after) end
+    local rows = {}
+    for __, key in ipairs(H.PARTS) do
+        local saved = self.settings:readSetting("goals")
+        local on = H.counts(saved, key)
+        rows[#rows + 1] = {
+            { text = (on and "☑ " or "☐ ") .. GOAL_NAMES[key][1], callback = function() self:setGoal(key, "on", not on); again() end },
+            { text = T(GOAL_NAMES[key][2], H.target(saved, key)), enabled = on, callback = function() UIManager:close(dialog); self:pickGoal(key, function() if after then after() end; self:editGoals(after) end) end },
+        }
+    end
+    dialog = ButtonDialog:new{ title = _("Daily goals"), title_align = "center", buttons = rows }
+    UIManager:show(dialog)
+end
+
 function AISH:openFile(file)
     if self.ui.document then
         if self.ui.document.file ~= file then self.ui:switchDocument(file) end
@@ -701,12 +764,15 @@ function AISH:homeModel(tab)
     local json = require("aishlib.json")
     local lib = self:library()
     local today = os.date("%Y-%m-%d")
-    local reading = self:readingByDay(os.time() - 8 * 86400)
+    local reading = self:readingByDay(os.time() - 63 * 86400)
     -- the days read on the phone, the browser and other readers count too
     if reading then reading = H.addOthers(reading, lib.otherActivity()) end
     local days, active, words, seconds = H.week(self.settings:readSetting("week"), today, reading)
     local letters = { _("Mo"), _("Tu"), _("We"), _("Th"), _("Fr"), _("Sa"), _("Su") }
-    for __, d in ipairs(days) do d.letter = letters[d.weekday] end
+    local log, goals = self.settings:readSetting("week"), H.goals(self.settings:readSetting("goals"))
+    local marks = H.marksByDay(H.highlights(lib))
+    for __, d in ipairs(days) do d.letter, d.ring = letters[d.weekday], H.ring(d.day, log, reading, marks, goals) end
+    local streak = H.streak(today, log, reading, marks, goals)
     local battery
     pcall(function() battery = require("device"):getPowerDevice():getCapacity() .. " %" end)
     local quote = H.quote(lib, math.random)
@@ -717,7 +783,7 @@ function AISH:homeModel(tab)
     local function exists(f) return lfs.attributes(f, "mode") == "file" end
     local o = {
         tab = tab, date = os.date("%a %d %B"), battery = battery, continue = self:continueModel(lib), quote = quote,
-        week = { days = days, minutes = reading ~= nil,
+        week = { days = days, streak = streak,
             label = reading and T(_("%1 days · %2 read"), active, H.duration(seconds)) or T(_("%1 days · %2 words"), active, words) },
     }
     function o.readFiles(kind)
@@ -824,6 +890,7 @@ function AISH:onAishShowHome(tab)
         o.resume = function(id) self:editDraft(id, nil, back("write")) end
         o.drafts = function() self:showDraftList(back("write")) end
         o.sync = function() self:syncNow() end
+        o.editGoals = function() self:editGoals(function() if shared.home then shared.home:refresh() end end) end
         o.status = function() return self:syncStatus() end
         o.reload = function()   -- after a sync: the same screen with new data
             local fresh = self:homeModel(nil)

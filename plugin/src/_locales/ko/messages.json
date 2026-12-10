@@ -299,6 +299,18 @@
   "settingsCapAccount": {
     "message": "계정"
   },
+  "settingsCapAccountData": {
+    "message": "계정 및 데이터"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "공유 및 기기"
+  },
+  "settingsCapAppearance": {
+    "message": "모양"
+  },
   "settingsCapSummarizing": {
     "message": "요약"
   },

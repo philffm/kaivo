@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "KONTO"
   },
+  "settingsCapAccountData": {
+    "message": "KONTO OG DATA"
+  },
+  "settingsCapAi": {
+    "message": "KI"
+  },
+  "settingsCapShareDevices": {
+    "message": "DELING OG ENHETER"
+  },
+  "settingsCapAppearance": {
+    "message": "UTSEENDE"
+  },
   "settingsCapSummarizing": {
     "message": "OPPSUMMERING"
   },

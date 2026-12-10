@@ -70,13 +70,27 @@ final class SafariFlowTests: XCTestCase {
         button("MoreMenuButton").tap()
         pause(1.2)
         mark("kaivo")
-        button("Kaivo").tap()
-        pause(4.0)
+        // the extension's short name: "Kaivo Hub" since the rename, "Kaivo" in older builds
+        let hub = safari.buttons["Kaivo Hub"].firstMatch
+        (hub.waitForExistence(timeout: 5) ? hub : button("Kaivo")).tap()
+        pause(3.0)
+        // the sheet opens on "Page" (a set-up card without a provider): go to Notes first, the tab bar is in the half sheet
+        let firstTab = safari.buttons["Notes"].firstMatch
+        if firstTab.waitForExistence(timeout: 3) && firstTab.isHittable { firstTab.tap() } else { at(0.56, 0.945).tap() }
+        pause(1.2)
+        // the sheet opens at half height: pull it up by its top edge so Kaivo fills the screen
+        mark("expand")
+        at(0.5, 0.43).press(forDuration: 0.1, thenDragTo: at(0.5, 0.04), withVelocity: .slow, thenHoldForDuration: 0.2)
+        pause(1.8)
         mark("notes")
-        let notesFilter = safari.switches["Everything"].firstMatch
+        // "Everything": a switch in older builds, a menu button since the notes got their own toolbar
+        let notesFilter = safari.descendants(matching: .any).matching(identifier: "Everything").firstMatch
         // the other screens are in the page too, only off to the side: "exists" says nothing, it has to be hittable
+        // the tab bar: Feeds · Page · Library · Notes · More (older builds: Feeds · Summarize · History · Notes)
+        let notesTab = safari.buttons["Notes"].firstMatch
+        if notesTab.waitForExistence(timeout: 3) && notesTab.isHittable { notesTab.tap(); pause(2.5) }
         for y in [0.945, 0.955, 0.93, 0.945] where !(notesFilter.exists && notesFilter.isHittable) {
-            at(0.67, y).tap()
+            at(0.56, y).tap()
             pause(2.5)
         }
         XCTAssertTrue(notesFilter.exists && notesFilter.isHittable, "Kaivo's Notes tab is open")
@@ -86,5 +100,37 @@ final class SafariFlowTests: XCTestCase {
         pause(3.0)
         mark("end")
         pause(1.5)
+    }
+
+    /// Removes every highlight in Kaivo's Notes (left over from earlier takes) so the next take starts clean.
+    /// Skipped without KAIVO_CLEAN; run before the recording.
+    @MainActor
+    func testClearNotes() throws {
+        guard ProcessInfo.processInfo.environment["KAIVO_CLEAN"] != nil else { throw XCTSkip("only before the recording") }
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.activate()
+        XCTAssertTrue(safari.webViews.firstMatch.waitForExistence(timeout: 60))
+        func at(_ x: Double, _ y: Double) -> XCUICoordinate { safari.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
+        pause(2)
+        let cont = safari.buttons["Continue"].firstMatch
+        if cont.waitForExistence(timeout: 3) { cont.tap(); pause(1.5) }
+        safari.buttons["MoreMenuButton"].firstMatch.tap()
+        pause(1.2)
+        let hub = safari.buttons["Kaivo Hub"].firstMatch
+        XCTAssertTrue(hub.waitForExistence(timeout: 8)); hub.tap()
+        pause(3)
+        let notesTab = safari.buttons["Notes"].firstMatch
+        XCTAssertTrue(notesTab.waitForExistence(timeout: 8) && notesTab.isHittable, "Kaivo's sheet is open")
+        notesTab.tap()
+        pause(1.5)
+        at(0.5, 0.42).press(forDuration: 0.1, thenDragTo: at(0.5, 0.04), withVelocity: .slow, thenHoldForDuration: 0.2)
+        pause(2)
+        for _ in 0..<40 {
+            let remove = safari.buttons["Remove"].firstMatch
+            guard remove.waitForExistence(timeout: 2), remove.isHittable else { break }
+            remove.tap()
+            pause(0.8)
+            if safari.alerts.count > 0 { safari.alerts.buttons["Remove"].firstMatch.tap(); pause(0.5) }
+        }
     }
 }

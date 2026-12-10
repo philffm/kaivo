@@ -317,6 +317,18 @@
   "settingsCapAccount": {
     "message": "アカウント"
   },
+  "settingsCapAccountData": {
+    "message": "アカウントとデータ"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "共有とデバイス"
+  },
+  "settingsCapAppearance": {
+    "message": "外観"
+  },
   "settingsCapSummarizing": {
     "message": "要約"
   },

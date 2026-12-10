@@ -3404,6 +3404,18 @@
   "settingsCapAccount": {
     "message": "الحساب"
   },
+  "settingsCapAccountData": {
+    "message": "الحساب والبيانات"
+  },
+  "settingsCapAi": {
+    "message": "الذكاء الاصطناعي"
+  },
+  "settingsCapShareDevices": {
+    "message": "المشاركة والأجهزة"
+  },
+  "settingsCapAppearance": {
+    "message": "المظهر"
+  },
   "settingsCapSummarizing": {
     "message": "التلخيص"
   },

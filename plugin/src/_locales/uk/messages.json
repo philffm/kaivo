@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "АКАУНТ"
   },
+  "settingsCapAccountData": {
+    "message": "АКАУНТ І ДАНІ"
+  },
+  "settingsCapAi": {
+    "message": "ШІ"
+  },
+  "settingsCapShareDevices": {
+    "message": "ОБМІН І ПРИСТРОЇ"
+  },
+  "settingsCapAppearance": {
+    "message": "ВИГЛЯД"
+  },
   "settingsCapSummarizing": {
     "message": "ПІДСУМКИ"
   },

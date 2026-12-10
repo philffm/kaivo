@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "AKUN"
   },
+  "settingsCapAccountData": {
+    "message": "AKUN & DATA"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "BERBAGI & PERANGKAT"
+  },
+  "settingsCapAppearance": {
+    "message": "TAMPILAN"
+  },
   "settingsCapSummarizing": {
     "message": "MERINGKAS"
   },

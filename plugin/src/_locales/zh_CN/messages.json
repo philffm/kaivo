@@ -305,6 +305,18 @@
   "settingsCapAccount": {
     "message": "账户"
   },
+  "settingsCapAccountData": {
+    "message": "账户与数据"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "分享与设备"
+  },
+  "settingsCapAppearance": {
+    "message": "外观"
+  },
   "settingsCapSummarizing": {
     "message": "摘要"
   },

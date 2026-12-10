@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "บัญชี"
   },
+  "settingsCapAccountData": {
+    "message": "บัญชีและข้อมูล"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "การแชร์และอุปกรณ์"
+  },
+  "settingsCapAppearance": {
+    "message": "รูปลักษณ์"
+  },
   "settingsCapSummarizing": {
     "message": "การสรุป"
   },

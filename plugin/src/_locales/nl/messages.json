@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "ACCOUNT"
   },
+  "settingsCapAccountData": {
+    "message": "ACCOUNT & GEGEVENS"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "DELEN & APPARATEN"
+  },
+  "settingsCapAppearance": {
+    "message": "WEERGAVE"
+  },
   "settingsCapSummarizing": {
     "message": "SAMENVATTEN"
   },

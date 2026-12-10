@@ -305,6 +305,18 @@
   "settingsCapAccount": {
     "message": "खाता"
   },
+  "settingsCapAccountData": {
+    "message": "खाता और डेटा"
+  },
+  "settingsCapAi": {
+    "message": "एआई"
+  },
+  "settingsCapShareDevices": {
+    "message": "शेयर और डिवाइस"
+  },
+  "settingsCapAppearance": {
+    "message": "रूप-रंग"
+  },
   "settingsCapSummarizing": {
     "message": "सारांश"
   },

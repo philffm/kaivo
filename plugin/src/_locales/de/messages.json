@@ -317,6 +317,18 @@
   "settingsCapAccount": {
     "message": "KONTO"
   },
+  "settingsCapAccountData": {
+    "message": "KONTO & DATEN"
+  },
+  "settingsCapAi": {
+    "message": "KI"
+  },
+  "settingsCapShareDevices": {
+    "message": "TEILEN & GERÄTE"
+  },
+  "settingsCapAppearance": {
+    "message": "AUSSEHEN"
+  },
   "settingsCapSummarizing": {
     "message": "ZUSAMMENFASSEN"
   },

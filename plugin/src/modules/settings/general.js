@@ -11,7 +11,7 @@ export function initGeneralSettings(storageData) {
     // ── Theme + display & reading preferences (profiles + customize) ──
     const A11Y_KEYS = ['theme', 'design', 'textScale', 'lineSpacing', 'readableFont', 'reduceMotion', 'iconStyle', 'colorScheme'];
     const look = normalizeAppearance(storageData);   // older settings (theme "contrast", scheme "postil" / "blue") are read onto the three axes
-    const a11yState = { colorScheme: look.colorScheme, design: look.design, iconStyle: storageData.iconStyle === 'icons' ? 'icons' : 'emoji', theme: look.theme, textScale: clampScale(storageData.textScale || 100), lineSpacing: storageData.lineSpacing === 'compact' || storageData.lineSpacing === 'relaxed' ? storageData.lineSpacing : 'normal', readableFont: !!storageData.readableFont, reduceMotion: !!storageData.reduceMotion };
+    const a11yState = { colorScheme: look.colorScheme, design: look.design, iconStyle: storageData.iconStyle === 'emoji' ? 'emoji' : 'icons', theme: look.theme, textScale: clampScale(storageData.textScale || 100), lineSpacing: storageData.lineSpacing === 'compact' || storageData.lineSpacing === 'relaxed' ? storageData.lineSpacing : 'normal', readableFont: !!storageData.readableFont, reduceMotion: !!storageData.reduceMotion };
     // Settings from older versions (theme "contrast", scheme "postil" / "blue") are written once in the new shape, so changing one axis later cannot lose the others
     if (storageData.theme === 'contrast' || storageData.colorScheme === 'postil' || storageData.colorScheme === 'blue') StorageManager.set({ theme: look.theme, design: look.design, colorScheme: look.colorScheme }).catch(() => {});
     // Every profile states all the values it controls, so switching profiles never keeps a leftover
@@ -76,7 +76,7 @@ export function initGeneralSettings(storageData) {
     seg('designSeg', (v) => setA11y({ design: DESIGNS.includes(v) ? v : 'standard' }));
     seg('schemeSeg', (v) => setA11y({ colorScheme: SCHEMES.includes(v) ? v : 'default' }));
     seg('lineSeg', (v) => setA11y({ lineSpacing: v }));
-    seg('iconSeg', (v) => setA11y({ iconStyle: v === 'icons' ? 'icons' : 'emoji' }));
+    seg('iconSeg', (v) => setA11y({ iconStyle: v === 'emoji' ? 'emoji' : 'icons' }));
     document.querySelectorAll('#profileList [role=radio]').forEach(b => b.addEventListener('click', () => setA11y((PROFILES[b.dataset.profile] || (() => ({})))())));
     const scaleRange = $id('textScaleRange');
     if (scaleRange) {

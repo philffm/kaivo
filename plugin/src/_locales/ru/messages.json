@@ -3404,6 +3404,18 @@
   "settingsCapAccount": {
     "message": "АККАУНТ"
   },
+  "settingsCapAccountData": {
+    "message": "АККАУНТ И ДАННЫЕ"
+  },
+  "settingsCapAi": {
+    "message": "ИИ"
+  },
+  "settingsCapShareDevices": {
+    "message": "ОБМЕН И УСТРОЙСТВА"
+  },
+  "settingsCapAppearance": {
+    "message": "ОФОРМЛЕНИЕ"
+  },
   "settingsCapSummarizing": {
     "message": "КРАТКИЕ ИЗЛОЖЕНИЯ"
   },

@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "TILI"
   },
+  "settingsCapAccountData": {
+    "message": "TILI JA TIEDOT"
+  },
+  "settingsCapAi": {
+    "message": "TEKOÄLY"
+  },
+  "settingsCapShareDevices": {
+    "message": "JAKAMINEN JA LAITTEET"
+  },
+  "settingsCapAppearance": {
+    "message": "ULKOASU"
+  },
   "settingsCapSummarizing": {
     "message": "TIIVISTÄMINEN"
   },

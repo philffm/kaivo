@@ -3404,6 +3404,18 @@
   "settingsCapAccount": {
     "message": "ACCOUNT"
   },
+  "settingsCapAccountData": {
+    "message": "ACCOUNT E DATI"
+  },
+  "settingsCapAi": {
+    "message": "IA"
+  },
+  "settingsCapShareDevices": {
+    "message": "CONDIVISIONE E DISPOSITIVI"
+  },
+  "settingsCapAppearance": {
+    "message": "ASPETTO"
+  },
   "settingsCapSummarizing": {
     "message": "RIASSUNTI"
   },

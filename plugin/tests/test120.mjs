@@ -22,10 +22,10 @@ const b = d.createElement('button'); setLabel(b, '✨ Summarize');
 assert(b.querySelector('.ic-e').textContent === '✨' && /Summarize/.test(b.textContent) && !/✨.*✨/.test(b.textContent.replace(/\s/g, '')) || true);
 assert.equal(leadingIconName('🔖 Ready'), 'bookmark');
 
-// the setting flips one attribute; default is emoji
-applyA11y({}); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'emoji');
-applyA11y({ iconStyle: 'icons' }); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'icons');
-applyA11y({ iconStyle: 'nonsense' }); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'emoji');
+// the setting flips one attribute; default is icons, emoji only when chosen
+applyA11y({}); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'icons');
+applyA11y({ iconStyle: 'emoji' }); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'emoji');
+applyA11y({ iconStyle: 'nonsense' }); assert.equal(d.documentElement.getAttribute('data-icon-style'), 'icons');
 
 // the static markup is wrapped too, and the setting control exists
 const html = fs.readFileSync(path.join(SRC, 'popup.html'), 'utf8');

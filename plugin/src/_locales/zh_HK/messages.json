@@ -3404,6 +3404,18 @@
   "settingsCapAccount": {
     "message": "帳號"
   },
+  "settingsCapAccountData": {
+    "message": "帳號與資料"
+  },
+  "settingsCapAi": {
+    "message": "AI"
+  },
+  "settingsCapShareDevices": {
+    "message": "分享與裝置"
+  },
+  "settingsCapAppearance": {
+    "message": "外觀"
+  },
   "settingsCapSummarizing": {
     "message": "摘要"
   },

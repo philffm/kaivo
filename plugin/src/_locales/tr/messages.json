@@ -155,6 +155,18 @@
   "settingsCapAccount": {
     "message": "HESAP"
   },
+  "settingsCapAccountData": {
+    "message": "HESAP VE VERİLER"
+  },
+  "settingsCapAi": {
+    "message": "YAPAY ZEKÂ"
+  },
+  "settingsCapShareDevices": {
+    "message": "PAYLAŞIM VE CİHAZLAR"
+  },
+  "settingsCapAppearance": {
+    "message": "GÖRÜNÜM"
+  },
   "settingsCapSummarizing": {
     "message": "ÖZETLEME"
   },
