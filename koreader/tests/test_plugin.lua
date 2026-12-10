@@ -330,6 +330,30 @@ plugin.settings:saveSetting("desk_at_start", true); plugin:deskAtStart()
 assert(hub and not plugin.settings:isTrue("desk_starting"), "shown, and the mark taken away once it stood")
 hub = nil; plugin.settings:saveSetting("desk_starting", true); plugin:deskAtStart()
 assert(not hub and not plugin.settings:isTrue("desk_at_start"), "a start that did not come through switches it off")
+-- with the PIN protection on, the start shows the lock screen and then the home screen (Close: nothing opens, nothing is switched off)
+do
+    local isLocked, unlock = plugin.isLocked, plugin.unlock
+    local locked, screen = true, nil
+    package.loaded["aishlib.hubview"].lock = function(o) screen = o; return o end
+    plugin.isLocked = function() return locked end
+    plugin.unlock = function(_, pin) if pin == "123456" then locked = false; return true end return false end
+    plugin.settings:saveSetting("desk_at_start", true); plugin:deskAtStart()
+    assert(screen and not hub and not plugin.settings:isTrue("desk_starting"), "locked: the lock screen first")
+    screen.cancel(); screen.onClose()
+    assert(not hub and plugin.settings:isTrue("desk_at_start"), "Close: nothing opens, the setting stays")
+    screen = nil; plugin:onAishShowHome()
+    assert(screen and not hub, "the home screen from the menu goes through the lock screen too")
+    assert(not screen.unlock("000000") and not hub, "wrong PIN: no home screen")
+    assert(screen.unlock("123456")); screen.done(); screen.onClose()
+    assert(hub, "unlocked: the home screen opens")
+    hub = nil; screen = nil; locked = true
+    local askPin, asked = plugin.askPin, nil
+    plugin.askPin = function(_, onOk) asked = onOk end
+    plugin.settings:saveSetting("lock_starting", true); plugin:deskAtStart()
+    assert(asked and not screen and not plugin.settings:isTrue("lock_starting"), "a start the lock screen did not get through: the window instead")
+    hub = nil; plugin.settings:saveSetting("desk_at_start", false)
+    plugin.isLocked, plugin.unlock, plugin.askPin = isLocked, unlock, askPin
+end
 
 -- second sync: the kept key opens the place (no passphrase), nothing new
 shown = {}
@@ -422,4 +446,26 @@ assert(settingsStore[work .. "/settings/aish.lua"].collections_stamp, "the colle
 local writes = RC.writes
 plugin:syncNow()
 assert(RC.writes == writes, "an unchanged library leaves the collections alone")
+-- a background sync hands the reader back between its steps, and stops when something else is wanted
+do
+    local UIM = require("ui/uimanager")
+    local scheduleIn, held = UIM.scheduleIn, {}
+    UIM.scheduleIn = function(_, _, cb) held[#held + 1] = cb end
+    local ran = 0
+    assert(not plugin:interruptSync(function() ran = ran + 1 end), "nothing to interrupt")
+    plugin.quiet = true
+    plugin:sync()
+    assert(#held == 1, "the sync waits after its first step: " .. #held)
+    assert(plugin:interruptSync(function() ran = ran + 1 end) and ran == 0, "asked to stop, not run yet")
+    local n = 1
+    while held[n] do held[n](); n = n + 1 end
+    assert(ran == 1, "what was wanted runs once, when the sync has ended: " .. ran)
+    assert(not plugin:interruptSync(), "the sync is over")
+    plugin.quiet, held = true, {}
+    plugin:sync()
+    n = 1
+    while held[n] do held[n](); n = n + 1 end
+    assert(n > 2, "a sync left alone goes through step by step")
+    UIM.scheduleIn = scheduleIn
+end
 print("TEST plugin OK")

@@ -110,7 +110,10 @@ function Hub:init()
     self.queues = {}                          -- tab → the covers it still waits for
     self.loader = function() self:loadCovers() end
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
-    self.ges_events = { SwipePage = { GestureRange:new{ ges = "swipe", range = function() return self.dimen end } } }
+    -- the top edge is KOReader's, as everywhere else: a tap or a swipe down there opens its menu
+    self.top = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = math.floor(Screen:getHeight() / 8) }
+    self.ges_events = { SwipePage = { GestureRange:new{ ges = "swipe", range = function() return self.dimen end } },
+        TopMenu = { GestureRange:new{ ges = "tap", range = function() return self.top end } } }
     self.key_events = {
         HubToday = { { "T" } }, HubRead = { { "R" } }, HubWrite = { { "W" } }, HubMarks = { { "H" } },
         HubOpen = { { "Press" } }, HubAbout = { { "N" } }, HubSync = { { "S" } }, HubBack = { { Device.input.group.Back } },
@@ -121,18 +124,29 @@ end
 function Hub:close() UIManager:close(self) end
 --- A swipe along a paged list turns its page: to the left the next one, to the right the one before.
 function Hub:onSwipePage(_, ges)
+    if ges and ges.direction == "south" and ges.pos and ges.pos.y < self.top.h then return self:onTopMenu() end
     local pager = self.pagers[self.tab]
     local direction = ges and ges.direction
     local turn = pager and (direction == "west" and pager.next or direction == "east" and pager.prev)
     if turn then turn(); return true end
     return false
 end
+function Hub:onTopMenu()
+    if not self.o.menu then return false end
+    self.o.menu()
+    return true
+end
+--- A book is being opened from the menu: the home screen does not stay underneath it.
+function Hub:onShowingReader() self:close() end
 function Hub:go(tab)
     if tab == self.tab then return end
     self.tab = tab
     self:rebuild(true, true)
 end
-function Hub:leave(fn) self:close(); fn() end
+function Hub:leave(fn)
+    local function out() self:close(); fn() end
+    if not (self.o.busy and self.o.busy(out)) then out() end   -- during a sync: when it has stopped
+end
 --- After a sync: new data (the model is asked again), the same pane and filters, back at the first page.
 function Hub:refresh()
     local fresh = self.o.reload and self.o.reload()
@@ -298,7 +312,7 @@ function Hub:build()
     local function word(s, fn) return c.tap(c.frame(c.text(s, BOLD, 14), { pad = px(8) }), fn) end
     local tools = HorizontalGroup:new{ align = "center", word(_("Sync"), function() hub:leave(o.sync) end), HorizontalSpan:new{ width = px(6) },
         word(_("Close"), function() hub:close() end) }
-    local name = c.text("KAIVO", BOLD, 13)
+    local name = c.text("KAIVOU", BOLD, 13)
     local when = c.text(o.battery and (o.date .. "  ·  " .. o.battery) or o.date, SANS, 13, { color = GREY, width = inner - tools:getSize().w - name:getSize().w - px(30) })
     local head = c.spread(HorizontalGroup:new{ align = "center", name, HorizontalSpan:new{ width = px(12) }, when }, tools, inner)
 
@@ -561,4 +575,109 @@ function Hub:onCloseWidget()
     UIManager:setDirty(nil, "full")
 end
 
-return { show = function(o) local view = Hub:new{ o = o }; UIManager:show(view); return view end }
+-- ── the lock screen: the PIN is typed on the screen itself, not into a window with a keyboard ──
+-- o = { unlock(pin) → true | false, done(), cancel(), menu(), onClose() }
+local Lock = InputContainer:extend{ covers_fullscreen = true }
+
+function Lock:init()
+    local w, h = Screen:getWidth(), Screen:getHeight()
+    self.pin = ""
+    self.dimen = Geom:new{ x = 0, y = 0, w = w, h = h }
+    self.top = Geom:new{ x = 0, y = 0, w = w, h = math.floor(h / 8) }
+    self.ges_events = { TopMenu = { GestureRange:new{ ges = "tap", range = function() return self.top end } },
+        Swipe = { GestureRange:new{ ges = "swipe", range = function() return self.top end } } }
+    self.key_events = { LockBack = { { Device.input.group.Back } } }
+
+    local function text(s, face, size, color) return TextWidget:new{ text = s, face = Font:getFace(face, size), fgcolor = color or BLACK, max_width = w - 2 * px(20) } end
+    local function gap(n) return VerticalSpan:new{ width = px(n) } end
+    -- the keys take what the height leaves (a small screen, landscape)
+    local cell = math.min(px(92), math.floor((w - 2 * px(40)) / 3))
+    local keyH = math.max(px(34), math.min(px(62), math.floor((h - px(270)) / 4)))
+    local space = px(8)
+    local function key(label, fn, filled, size)
+        return Tap:new{ callback = fn, FrameContainer:new{ bordersize = px(1), padding = 0, margin = 0, radius = px(12), color = BLACK,
+            background = filled and BLACK or WHITE, CenterContainer:new{ dimen = Geom:new{ w = cell - 2 * px(1), h = keyH - 2 * px(1) },
+            text(label, BOLD, size or 22, filled and WHITE or BLACK) } } }
+    end
+    local function digit(d) return key(d, function() self:type(d) end) end
+    local pad = VerticalGroup:new{ align = "center" }
+    local rows = { { digit("1"), digit("2"), digit("3") }, { digit("4"), digit("5"), digit("6") }, { digit("7"), digit("8"), digit("9") },
+        { key("←", function() self:erase() end), digit("0"), key(_("Unlock"), function() self:submit() end, true, 15) } }
+    for i, keys in ipairs(rows) do
+        if i > 1 then pad[#pad + 1] = gap(8) end
+        pad[#pad + 1] = HorizontalGroup:new{ keys[1], HorizontalSpan:new{ width = space }, keys[2], HorizontalSpan:new{ width = space }, keys[3] }
+    end
+
+    -- the dots and the message below them: the only part that is drawn again while typing
+    self.dots = CenterContainer:new{ dimen = Geom:new{ w = w, h = px(34) }, text(" ", SANS, 22) }
+    self.note = CenterContainer:new{ dimen = Geom:new{ w = w, h = px(26) }, text(_("PIN of the Kaivou library"), SANS, 14, GREY) }
+    self.entry = FrameContainer:new{ bordersize = 0, padding = 0, margin = 0, VerticalGroup:new{ align = "center", self.dots, self.note } }
+
+    local close = Tap:new{ callback = function() self:onLockBack() end,
+        FrameContainer:new{ bordersize = 0, padding = px(12), margin = 0, text(_("Close"), BOLD, 14) } }
+    local mark = IconWidget:new{ file = ICON_DIR .. "mark.svg", width = px(56), height = px(56), alpha = true }
+    self[1] = FrameContainer:new{ bordersize = 0, padding = 0, margin = 0, background = WHITE,
+        CenterContainer:new{ dimen = Geom:new{ w = w, h = h }, VerticalGroup:new{ align = "center",
+            mark, gap(6), text("Kaivou", SERIF, 30), gap(10), self.entry, gap(10), pad, gap(8), close } } }
+end
+
+--- Draws the dots and the message again, and only them.
+function Lock:redraw(message)
+    local function set(box, s, size, color)
+        box[1]:free()
+        box[1] = TextWidget:new{ text = s, face = Font:getFace(SANS, size), fgcolor = color }
+    end
+    local dots = {}
+    for i = 1, #self.pin do dots[i] = "●" end
+    set(self.dots, #dots > 0 and table.concat(dots, " ") or " ", #dots > 10 and 14 or 22, BLACK)
+    set(self.note, message or _("PIN of the Kaivou library"), 14, message and BLACK or GREY)
+    UIManager:setDirty(self, function() return "ui", self.entry.dimen end)
+end
+function Lock:type(d)
+    if self.busy or #self.pin >= 20 then return end
+    self.pin = self.pin .. d
+    self:redraw()
+end
+function Lock:erase()
+    if self.busy or self.pin == "" then return end
+    self.pin = self.pin:sub(1, -2)
+    self:redraw()
+end
+function Lock:submit()
+    if self.busy then return end
+    if #self.pin < 6 then return self:redraw(_("The PIN needs at least 6 digits.")) end
+    self.busy = true
+    self:redraw(_("Unlocking…"))
+    UIManager:forceRePaint()   -- opening the seal takes a moment: say so first
+    UIManager:nextTick(function()
+        local pin = self.pin
+        self.pin = ""
+        if self.closed then return end
+        if self.o.unlock(pin) then
+            self.o.done()      -- the home screen first, then the lock goes: the files do not flash in between
+            self:close()
+        else
+            self.busy = false
+            self:redraw(_("Wrong PIN."))
+        end
+    end)
+end
+function Lock:close() UIManager:close(self) end
+function Lock:onLockBack() self.o.cancel(); self:close(); return true end
+function Lock:onTopMenu() self.o.menu(); return true end
+function Lock:onSwipe(_, ges)
+    if ges and ges.direction == "south" then return self:onTopMenu() end
+    return false
+end
+function Lock:onShowingReader() self:close() end
+function Lock:onShow() UIManager:setDirty(self, "full"); return true end
+function Lock:onCloseWidget()
+    self.closed, self.pin = true, ""
+    self.o.onClose()
+    UIManager:setDirty(nil, "ui")
+end
+
+return {
+    show = function(o) local view = Hub:new{ o = o }; UIManager:show(view); return view end,
+    lock = function(o) local view = Lock:new{ o = o }; UIManager:show(view); return view end,
+}

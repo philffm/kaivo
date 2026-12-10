@@ -85,6 +85,7 @@ o = { store = webdav store, dataDir, outDir, fs = { mkdirp, exists, read, write,
 function M.new(o)
     local self = { store = o.store, fs = o.fs, dataDir = o.dataDir, outDir = o.outDir, labels = o.labels or {} }
     local fs = o.fs
+    self.revision = 0
     self.format = o.format == "html" and "html" or "epub"   -- EPUB: book information, cover, table of contents
     self.images = o.images ~= false   -- the images saved inside the articles (both formats); off: their descriptions
     -- what goes onto the reader: the newest `limit` articles (nil: all), archived ones only with `archive`
@@ -146,6 +147,8 @@ function M.new(o)
     local gathered   -- gather()'s result until a record changes
     local function store(key, rec, dirty)
         gathered = nil
+        -- how often something was changed that files or lists are made from (a day's reading time is not)
+        if key:sub(1, 9) ~= "activity:" then self.revision = self.revision + 1 end
         rec.aish, rec.key = "rec/1", key
         fs.write(recPath(key), json.encode(rec))
         local typ = key:match(KEY_RX)
@@ -587,7 +590,8 @@ function M.new(o)
             for k = 1, (st.imgs or 0) do for _, ext in ipairs({ "jpg", "png", "gif", "webp", "svg" }) do fs.remove(self.outDir .. "/" .. M.IMAGE_DIR .. "/" .. safe .. "-" .. k .. "." .. ext) end end
         end
         local hlByPage, notesByPage, _, collsOf = gather()
-        local res = { written = {}, removed = {}, failed = {}, collections = {}, skipped = 0, articles = 0, left = 0, tabs = { inbox = {}, read = {}, archive = {} }, tags = {} }
+        -- prunable: files that a run with opts.prune would take away
+        local res = { written = {}, removed = {}, failed = {}, collections = {}, skipped = 0, articles = 0, left = 0, prunable = 0, tabs = { inbox = {}, read = {}, archive = {} }, tags = {} }
         local used = {}
         for _, st in pairs(self.state) do used[st.file] = true end
         -- the series of an EPUB: its first Kaivou collection (by name), numbered by the date the articles were saved
@@ -622,6 +626,7 @@ function M.new(o)
                 if not skip and allowed and not allowed[id] then
                     -- beyond the limit or archived: not written; a file made before goes once the reader's changes are out
                     res.left = res.left + 1
+                    if st and not opts.prune and st.file ~= opts.keep then res.prunable = res.prunable + 1 end
                     if st and opts.prune and st.file ~= opts.keep then
                         dropFiles(id, st)
                         res.removed[#res.removed + 1] = st.file

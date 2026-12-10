@@ -110,6 +110,15 @@ function AISH:init()
     self.data_dir = DataStorage:getDataDir() .. "/aish"
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
+    if self.ui and self.ui.document then
+        shared.was_reading = true
+        self:interruptSync()   -- a book was opened another way: the background sync gets out of its way
+    elseif shared.was_reading then   -- back from a book: as the launcher, the home screen comes back
+        shared.was_reading = nil
+        if self.settings:isTrue("desk_at_start") and self:isConnected() and not self:isLocked() then
+            UIManager:scheduleIn(0.5, function() if not shared.home then self:onAishShowHome() end end)
+        end
+    end
     if not shared.desk_offered then
         shared.desk_offered = true   -- once per start of KOReader
         UIManager:scheduleIn(1, function() self:deskAtStart() end)
@@ -262,8 +271,8 @@ function AISH:addToMainMenu(menu_items)
                 callback = function() self:onAishShowDesk() end,
             },
             {
-                text = _("Kaivou home at start"),
-                help_text = _("Opens the Kaivou home screen when KOReader starts. “Close” on it leads to KOReader as usual."),
+                text = _("Kaivou home as launcher"),
+                help_text = _("Opens the Kaivou home screen when KOReader starts and after you close a book. Tap the top edge for KOReader’s menu; “Close” leads to your files."),
                 enabled_func = function() return self:isConnected() end,
                 checked_func = function() return self.settings:isTrue("desk_at_start") end,
                 callback = function() self.settings:saveSetting("desk_at_start", not self.settings:isTrue("desk_at_start")); self:save() end,
@@ -879,7 +888,7 @@ end
 
 function AISH:onAishShowHome(tab)
     if not self:isConnected() then notify(_("Connect the Kaivou library first."), 3); return true end
-    if self:isLocked() then notify(_("Unlock the Kaivou library first (Kaivou menu)."), 3); return true end
+    if self:isLocked() then self:showLock(function() self:onAishShowHome(tab) end); return true end
     local ok, err = pcall(function()
         local o = self:homeModel(type(tab) == "string" and tab or nil)
         local function back(pane) return function() self:onAishShowHome(pane) end end
@@ -899,6 +908,11 @@ function AISH:onAishShowHome(tab)
             return fresh
         end
         o.onClose = function() shared.home = nil end
+        o.busy = function(fn) return self:interruptSync(fn) end
+        o.menu = function()   -- KOReader's own top menu, above the home screen
+            local function show() if self.ui.menu and self.ui.menu.onShowMenu then self.ui.menu:onShowMenu() end end
+            if not self:interruptSync(show) then show() end
+        end
         shared.home = require("aishlib.hubview").show(o)
         self:homeSync()
     end)
@@ -950,10 +964,23 @@ end
 --- The home screen at start, when asked for (the setting keeps its first name). A screen that took KOReader down with it must not do so at every start: a mark is
 --- set before showing and taken away a few seconds later; found at the next start, the setting is switched off.
 function AISH:deskAtStart()
-    if not self.settings:isTrue("desk_at_start") or not self:isConnected() or self:isLocked() then return end
+    if not self.settings:isTrue("desk_at_start") or not self:isConnected() then return end
+    -- with the PIN protection on, nothing is unlocked yet at a start: the lock screen first (Close leads to KOReader as usual)
+    if self:isLocked() then
+        local function open() self:deskAtStart() end
+        -- the same care for the lock screen: found still marked, this start asks in the window instead
+        if self.settings:isTrue("lock_starting") then
+            self.settings:delSetting("lock_starting"); self:save()
+            return self:askPin(open)
+        end
+        self.settings:saveSetting("lock_starting", true); self:save()
+        self:showLock(open)
+        UIManager:scheduleIn(6, function() self.settings:delSetting("lock_starting"); self:save() end)
+        return
+    end
     if self.settings:isTrue("desk_starting") then
         self.settings:saveSetting("desk_at_start", false); self.settings:delSetting("desk_starting"); self:save()
-        notify(_("The home screen was not opened: KOReader did not get through it last time. “Kaivou home at start” is off."), 6)
+        notify(_("The home screen was not opened: KOReader did not get through it last time. “Kaivou home as launcher” is off."), 6)
         return
     end
     self.settings:saveSetting("desk_starting", true); self:save()
@@ -1139,8 +1166,34 @@ function AISH:loginFlow(server, root, touchmenu)
 end
 
 --- Asks for the PIN and unlocks the sealed secrets for this KOReader session.
+--- Opens the seal with the PIN, for this run of KOReader. → whether it was the right one
+function AISH:unlock(pin)
+    local secrets, key = require("aishlib.vault").open(self.settings:readSetting("sealed"), pin)
+    if not secrets then return false end
+    shared.secrets, shared.vault_key = secrets, key
+    return true
+end
+
+--- On the way to the home screen the PIN is asked for on a screen of its own; elsewhere a window (askPin) does it.
+function AISH:showLock(onOk)
+    if shared.lock then return end
+    local ok, err = pcall(function()
+        shared.lock = require("aishlib.hubview").lock{
+            unlock = function(pin) return self:unlock(pin) end,
+            done = onOk,
+            cancel = function() self.fresh = nil end,
+            menu = function() if self.ui.menu and self.ui.menu.onShowMenu then self.ui.menu:onShowMenu() end end,
+            onClose = function() shared.lock = nil end,
+        }
+    end)
+    if not ok then
+        shared.lock = nil
+        logger.err("Kaivou: lock screen failed", err)
+        self:askPin(onOk)
+    end
+end
+
 function AISH:askPin(onOk, title)
-    local Vault = require("aishlib.vault")
     local dialog
     dialog = InputDialog:new{
         title = title or _("PIN of the Kaivou library"),
@@ -1152,13 +1205,12 @@ function AISH:askPin(onOk, title)
                 UIManager:close(dialog)
                 self:progress(_("Unlocking…"))
                 UIManager:nextTick(function()
-                    local secrets, key = Vault.open(self.settings:readSetting("sealed"), pin)
+                    local ok = self:unlock(pin)
                     self:endProgress()
-                    if not secrets then
+                    if not ok then
                         UIManager:show(InfoMessage:new{ text = _("Wrong PIN."), icon = "notice-warning", timeout = 3 })
                         return
                     end
-                    shared.secrets, shared.vault_key = secrets, key
                     onOk()
                 end)
             end },
@@ -1446,11 +1498,40 @@ function AISH:syncNow(words)
     NetworkMgr:runWhenOnline(function() self:sync(words) end)
 end
 
+local function clockSeconds()
+    local ok, socket = pcall(require, "socket")
+    if ok and type(socket) == "table" and socket.gettime then return socket.gettime() end
+    return os.time()
+end
+
+--- A background sync shows nothing, but between its steps it hands the reader back for a moment: taps on the home screen
+--- (the tabs, KOReader's menu) are answered. → false once the user wants to do something else (interruptSync).
+function AISH:breathe()
+    if self.stop_requested then return false end
+    local co, main = coroutine.running()   -- with LuaJIT's 5.2 mode the main thread is returned too
+    if not co or main or not shared.syncing then return true end
+    shared.background = self
+    local waiting, due = false, false
+    self.breathed = clockSeconds()
+    UIManager:scheduleIn(0.02, function() if waiting then coroutine.resume(co) else due = true end end)
+    if not due then waiting = true; coroutine.yield() end
+    return not self.stop_requested
+end
+--- Something that must not run beside the sync (opening a book, writing, a menu): the background sync stops at its next
+--- step and `after` runs then. → false when there is no background sync to wait for.
+function AISH:interruptSync(after)
+    local sync = shared.background
+    if not (shared.syncing and sync) then return false end
+    sync.stop_requested = true
+    if after then shared.after_sync = after; notify(_("Stopping the sync…"), 2) end
+    return true
+end
+
 --- Shows the step. Inside a sync a tap on the message asks whether to stop (KOReader's Trapper, which also lets the
 --- reader react for a moment): → false when the user chose to stop, and self.stop_requested stays set.
 function AISH:progress(text)
     self.step = text   -- for the log: where a sync failed
-    if self.quiet then return true end
+    if self.quiet then return self:breathe() end
     if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
     if Trapper:isWrapped() then
         if self.stop_requested then return false end
@@ -1467,14 +1548,16 @@ end
 function AISH:endProgress()
     if self.progress_msg then UIManager:close(self.progress_msg); self.progress_msg = nil end
     if Trapper:isWrapped() then Trapper:reset() end
-    shared.syncing = false
+    shared.syncing, shared.background = false, nil
+    local after = shared.after_sync
+    if after then shared.after_sync = nil; UIManager:nextTick(after) end
     -- the home screen, when it is up, shows what the sync brought
     if shared.home then UIManager:nextTick(function() if shared.home then shared.home:refresh() end end) end
 end
 --- The user stopped the sync: nothing is lost, and nothing starts again by itself right away.
 function AISH:stopped(text)
     self.fresh, self.stop_requested = nil, nil
-    shared.failed = os.time()
+    if not shared.after_sync then shared.failed = os.time() end   -- interrupted for something else: no pause
     self:endProgress()
     logger.info("Kaivou: sync stopped at", tostring(self.step))
     if self.quiet then self.quiet = false; return end
@@ -1690,7 +1773,12 @@ function AISH:pullAndWrite(store, meta, keys)
         self:progress(_("Looking for changes…"))
         local shown = 0
         -- a message costs a moment each time (it waits for a tap): at most every two seconds
-        local function every(text) if os.time() - shown < 2 then return true end; shown = os.time(); return self:progress(text) end
+        -- in a background sync nothing is shown: there it is only the moment given back, a few times a second
+        local function every(text)
+            if self.quiet then return self.stop_requested ~= true and (clockSeconds() - (self.breathed or 0) < 0.25 or self:progress(text)) end
+            if os.time() - shown < 2 then return true end
+            shown = os.time(); return self:progress(text)
+        end
         local res, perr, part = lib.pull(keys, function(done, todo)
             if todo > 0 then return every(T(_("Downloading %1 of %2…"), done, todo)) end
         end, {
@@ -1709,7 +1797,7 @@ function AISH:pullAndWrite(store, meta, keys)
             return self:stopped(T(_("Stopped. %1 files are still to be downloaded; the next sync goes on from there."), res.waiting))
         end
         lap("download")
-        local m = { articles = 0, written = {}, removed = {} }
+        local m, revision = { articles = 0, written = {}, removed = {} }, nil
         if not self.fresh then   -- before "download everything again" deletes them, the files need no rewriting
             self:progress(_("Writing articles…"))
             shown = 0
@@ -1717,6 +1805,7 @@ function AISH:pullAndWrite(store, meta, keys)
                 return every(T(_("Writing articles: %1 of %2…"), done, total))
             end)
             if m.stopped or self.stop_requested then return self:stopped(_("Stopped. The remaining articles are written at the next sync.")) end
+            revision = lib.revision
             lap("write (" .. #m.written .. " files, " .. self.covers_drawn .. " covers drawn in " .. math.floor(self.cover_time) .. " s)")
         end
         -- highlights and notes of every article in KOReader ↔ Kaivou, then what changed here goes out
@@ -1767,9 +1856,17 @@ function AISH:pullAndWrite(store, meta, keys)
         end
         -- the collections last: read marks and finished books from this very sync are in them (a second pass reads only the index)
         local openFile = self.ui and self.ui.document and normPath(self.ui.document.file) or nil
-        local m2 = lib.materialize(function(path) self:removeArticle(path) end, nil, { prune = lib.pendingCount() == 0, keep = openFile })
-        for __, f in ipairs(m2.removed) do m.removed[#m.removed + 1] = f end
-        for __, f in ipairs(m2.written) do m.written[#m.written + 1] = f end   -- written at the second try
+        -- nothing changed since the files were written, none failed and none is to go: the first pass still holds
+        local m2 = m
+        if lib.revision ~= revision or #(m.failed or {}) > 0 or (lib.pendingCount() == 0 and (m.prunable or 0) > 0) or not m.tabs then
+            shown = os.time()
+            m2 = lib.materialize(function(path) self:removeArticle(path) end, function(done, total)
+                return every(T(_("Writing articles: %1 of %2…"), done, total))
+            end, { prune = lib.pendingCount() == 0, keep = openFile })
+            if m2.stopped then return self:stopped(_("Stopped. The remaining articles are written at the next sync.")) end
+            for __, f in ipairs(m2.removed) do m.removed[#m.removed + 1] = f end
+            for __, f in ipairs(m2.written) do m.written[#m.written + 1] = f end   -- written at the second try
+        end
         self:updateCollections(m2, lib.files())
         lap("collections")
         -- books only in a sync that was asked for: a download of many megabytes holds the reader

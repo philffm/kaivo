@@ -8623,5 +8623,17 @@
   },
   "f_and_more_c82d": {
     "message": "… ほか {n} 件"
+  },
+  "f_finnish_for_well_the_place_y_5c6d": {
+    "message": "フィンランド語で「井戸」。知恵をくみ上げる場所。"
+  },
+  "f_french_for_you_it_is_your_ow_c4be": {
+    "message": "フランス語で「あなた」。あなた自身の知識です。"
+  },
+  "f_touch_your_knowledge_c7cb": {
+    "message": "知識に触れる。"
+  },
+  "f_where_you_meet_again_what_yo_0bf5": {
+    "message": "読んだものと再び出会う場所。"
   }
 }

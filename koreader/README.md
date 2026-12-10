@@ -63,7 +63,7 @@ Feed stubs (feed items not summarized yet) are left out.
 
 ## Home
 
-**Kaivou library → Kaivou home** (or the gesture *Kaivou: home*; **Kaivou home at start** shows it when KOReader starts) is one
+**Kaivou library → Kaivou home** (or the gesture *Kaivou: home*; **Kaivou home as launcher** shows it when KOReader starts and after a book is closed; the top edge opens KOReader’s menu) is one
 screen with four panes; the head and the tab bar stay, the middle changes:
 
 - **Today**: what you were reading last with its cover, progress and summary, one of your highlights from articles or books

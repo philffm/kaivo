@@ -10,7 +10,7 @@ struct WelcomeView: View {
     static func isDue(empty: Bool, seen: Bool, arguments: [String] = ProcessInfo.processInfo.arguments) -> Bool {
         #if DEBUG
         if arguments.contains("-KaivoWelcome") { return true }
-        if arguments.contains(where: { $0.hasPrefix("-Kaivou") }) { return false }
+        if arguments.contains(where: { $0.hasPrefix("-Kaivo") }) { return false }
         #endif
         return empty && !seen
     }

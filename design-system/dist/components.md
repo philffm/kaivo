@@ -818,3 +818,16 @@ The books above the Library list: covers; for the chosen one its cover, Open boo
   - Keep covers in one scrolling row, full bleed: covers run out at the screen edges and at rest line up with the text above (--book-inset)
 - Don't:
   - Take height from the article list when there are no books
+
+## About hero
+
+Status: stable · not in Figma yet
+
+Top card of Settings → About: the app icon in the middle, name and tagline, and for brands with a story where the name comes from. Once per screen.
+
+- CSS: `.about-hero`, `.about-hero-icon`, `.about-hero-name`, `.about-story`
+- Source: `plugin/src/modules/aboutView.js`, `plugin/src/modules/brandStory.js`
+- Tokens: `--accent`, `--elevation-2`, `--fs-md`, `--fs-xl`, `--glass-border`, `--text-primary`, `--text-secondary`
+- Accessibility:
+  - The icon is decorative (empty alt); the name is a heading
+  - The name story is a description list: word, then meaning

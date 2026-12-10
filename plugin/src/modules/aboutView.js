@@ -7,6 +7,7 @@ import { T } from './feedI18n.js';
 import { SK } from './storageKeys.js';
 import { iconEl } from './icons.js';
 import { storeBuild } from './storeBuild.js';
+import { NAME_STORY } from './brandStory.js';
 
 const LINKS = {
     donate: 'https://link.philwornath.com/?source=aish#donate',
@@ -60,6 +61,22 @@ async function debugInfo() {
     ].join('\n');
 }
 
+// The icon in the middle, the name, and where it comes from (brands with a story: modules/brandStory.js).
+function hero() {
+    const card = el('div', 'about-card about-hero');
+    const icon = el('img', 'about-hero-icon'); icon.src = 'icons/icon.svg'; icon.alt = ''; icon.width = 88; icon.height = 88;
+    card.append(icon, el('h3', 'about-hero-name', 'AI Summary Helper'), el('p', 'about-text', T('Touch your knowledge.')));
+    if (!NAME_STORY) return card;
+    const story = el('dl', 'about-story');
+    for (const [word, meaning] of [
+        ['kaivo', T('Finnish for “well”: the place you draw from.')],
+        ['vous', T('French for “you”: it is your own knowledge.')],
+        ['rendez-vous', T('Where you meet again what you read.')],
+    ]) story.append(el('dt', null, word), el('dd', null, meaning));
+    card.append(story);
+    return card;
+}
+
 export function initAboutView() {
     const root = document.getElementById('aboutView');
     if (!root) return;
@@ -105,5 +122,5 @@ export function initAboutView() {
     const v = el('span', null, version()); v.id = 'versionNumber';
     ver.append(document.createTextNode('AI Summary Helper v'), v, document.createTextNode(' · ' + T('Open source by Phil Wornath')));
 
-    root.append(note, head, news, diagHead, diag, foot, ver);
+    root.append(hero(), note, head, news, diagHead, diag, foot, ver);
 }

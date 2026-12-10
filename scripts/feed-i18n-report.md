@@ -1,33 +1,33 @@
 # Feeds UI translations — coverage & length report
 
-Strings: 2407. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; longer → 1.3× (CJK/emoji count 2 columns).
+Strings: 2411. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; longer → 1.3× (CJK/emoji count 2 columns).
 
 | locale | translated | missing | placeholder errors | too long |
 |---|---|---|---|---|
-| ar | 2407 | 0 | 0 | 67 |
-| da | 2407 | 0 | 0 | 72 |
-| de | 2407 | 0 | 0 | 325 |
-| es | 2407 | 0 | 0 | 282 |
-| fi | 2407 | 0 | 0 | 243 |
-| fr | 2407 | 0 | 0 | 361 |
-| hi | 2407 | 0 | 0 | 127 |
-| id | 2407 | 0 | 0 | 115 |
-| it | 2407 | 0 | 0 | 267 |
-| ja | 2407 | 0 | 0 | 140 |
-| ko | 2407 | 0 | 0 | 42 |
-| nl | 2407 | 0 | 0 | 179 |
-| no | 2407 | 0 | 0 | 75 |
-| pl | 2407 | 0 | 0 | 175 |
-| pt_BR | 2407 | 0 | 0 | 230 |
-| pt_PT | 2407 | 0 | 0 | 265 |
-| ru | 2407 | 0 | 0 | 188 |
-| sv | 2407 | 0 | 0 | 119 |
-| th | 2407 | 0 | 0 | 45 |
-| tr | 2407 | 0 | 0 | 175 |
-| uk | 2407 | 0 | 0 | 138 |
-| zh_CN | 2407 | 0 | 0 | 2 |
-| zh_HK | 2407 | 0 | 0 | 2 |
-| zh_TW | 2407 | 0 | 0 | 2 |
+| ar | 2411 | 0 | 0 | 67 |
+| da | 2411 | 0 | 0 | 72 |
+| de | 2411 | 0 | 0 | 325 |
+| es | 2411 | 0 | 0 | 282 |
+| fi | 2411 | 0 | 0 | 243 |
+| fr | 2411 | 0 | 0 | 361 |
+| hi | 2411 | 0 | 0 | 127 |
+| id | 2411 | 0 | 0 | 116 |
+| it | 2411 | 0 | 0 | 267 |
+| ja | 2411 | 0 | 0 | 140 |
+| ko | 2411 | 0 | 0 | 42 |
+| nl | 2411 | 0 | 0 | 179 |
+| no | 2411 | 0 | 0 | 75 |
+| pl | 2411 | 0 | 0 | 175 |
+| pt_BR | 2411 | 0 | 0 | 230 |
+| pt_PT | 2411 | 0 | 0 | 265 |
+| ru | 2411 | 0 | 0 | 188 |
+| sv | 2411 | 0 | 0 | 119 |
+| th | 2411 | 0 | 0 | 45 |
+| tr | 2411 | 0 | 0 | 175 |
+| uk | 2411 | 0 | 0 | 138 |
+| zh_CN | 2411 | 0 | 0 | 2 |
+| zh_HK | 2411 | 0 | 0 | 2 |
+| zh_TW | 2411 | 0 | 0 | 2 |
 
 ## Over-long translations (check these in the UI)
 
@@ -1642,6 +1642,7 @@ Strings: 2407. Length budget: ≤14 cols → max(1.5×, +5); ≤40 → 1.4×; lo
 | Found device at {ip} — click Add to save it ✓ | Perangkat ditemukan di {ip} — klik Tambah untuk menyimpannya ✓ | 60 vs 43 | 1.4× |
 | A task sheet to check each source by hand | Lembar tugas untuk memeriksa setiap sumber secara manual | 56 vs 41 | 1.37× |
 | Do any of my saved articles on a topic disagree? Show both sides with sources. | Apakah artikel tersimpanku tentang suatu topik saling bertentangan? Tunjukkan kedua sisi beserta sumbernya. | 107 vs 78 | 1.37× |
+| French for “you”: it is your own knowledge. | Bahasa Prancis untuk “Anda”: ini pengetahuan Anda sendiri. | 58 vs 43 | 1.35× |
 | More cloud models, no daily cap, Kindle delivery. Keeps AISH independent. | Lebih banyak model cloud, tanpa batas harian, pengiriman ke Kindle. Menjaga AISH tetap independen. | 98 vs 73 | 1.34× |
 | Nothing large, unopened or duplicated to remove. | Tidak ada yang besar, belum dibuka, atau duplikat untuk dihapus. | 64 vs 48 | 1.33× |
 | Send to phone is on: use ⋯ → Send to phone on any article to read it on the go. | Kirim ke ponsel aktif: gunakan ⋯ → Kirim ke ponsel pada artikel mana pun untuk membacanya saat bepergian. | 105 vs 79 | 1.33× |

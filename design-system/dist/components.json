@@ -2555,6 +2555,39 @@
         "--text-scale",
         "--z-modal"
       ]
+    },
+    {
+      "name": "About hero",
+      "status": "stable",
+      "purpose": "Top card of Settings → About: the app icon in the middle, name and tagline, and for brands with a story where the name comes from. Once per screen.",
+      "selectors": [
+        ".about-hero",
+        ".about-hero-icon",
+        ".about-hero-name",
+        ".about-story"
+      ],
+      "source": [
+        "plugin/src/modules/aboutView.js",
+        "plugin/src/modules/brandStory.js"
+      ],
+      "figmaPending": true,
+      "variants": {},
+      "props": {},
+      "do": [],
+      "dont": [],
+      "a11y": [
+        "The icon is decorative (empty alt); the name is a heading",
+        "The name story is a description list: word, then meaning"
+      ],
+      "tokens": [
+        "--accent",
+        "--elevation-2",
+        "--fs-md",
+        "--fs-xl",
+        "--glass-border",
+        "--text-primary",
+        "--text-secondary"
+      ]
     }
   ]
 }

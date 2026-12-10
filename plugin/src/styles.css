@@ -6119,6 +6119,12 @@ html[data-motion="reduce"] .detail-split-more .icon { transition: none; }
 /* About & Tools (modules/aboutView.js) */
 .about-view { display: flex; flex-direction: column; gap: 12px; }
 .about-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--glass-card); border: 1px solid var(--glass-border); }
+.about-hero { align-items: center; text-align: center; gap: 8px; padding-block: 24px 16px; }
+.about-hero-icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--elevation-2); }
+.about-hero-name { margin: 8px 0 0; font-size: var(--fs-xl); font-weight: 700; color: var(--text-primary); }
+.about-story { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--glass-border); text-align: start; font-size: var(--fs-md); line-height: 1.4; }
+.about-story dt { font-weight: 600; color: var(--accent); }
+.about-story dd { margin: 0; color: var(--text-secondary); }
 .about-title { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--text-primary); }
 .about-text { margin: 0; font-size: var(--fs-md); line-height: 1.45; color: var(--text-secondary); }
 .about-muted { color: var(--text-muted); font-size: var(--fs-sm); }
