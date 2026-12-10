@@ -82,7 +82,7 @@ jobs:
         run: node --test scripts/tests/sitemap-links.test.mjs scripts/tests/localized-paths.test.mjs scripts/tests/css-tokens.test.mjs && node scripts/check-sitemap.mjs
       # The sitemap that is live right now, so IndexNow only gets the pages this deploy changes.
       - name: Save the live sitemap
-        run: curl -fsSL https://kaivo.byphil.eu/sitemap.xml -o "$RUNNER_TEMP/sitemap-before.xml" || true
+        run: curl -fsSL https://kaivou.byphil.eu/sitemap.xml -o "$RUNNER_TEMP/sitemap-before.xml" || true
       - name: Assemble the site
         run: |
           mkdir -p _site
@@ -103,5 +103,5 @@ jobs:
         continue-on-error: true
         env:
           SITE_DIR: docs-kaivo
-          SITE_HOST: kaivo.byphil.eu
+          SITE_HOST: kaivou.byphil.eu
         run: node scripts/indexnow.mjs --before "$RUNNER_TEMP/sitemap-before.xml"

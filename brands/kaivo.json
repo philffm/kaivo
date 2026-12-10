@@ -49,5 +49,19 @@
   "notes": [
     "manifest.firefox gecko id stays ai-summary-helper@byphil.eu on purpose: the existing AMO listing and its users keep getting updates. Same for the Chrome item, iOS bundle id and Android applicationId.",
     "name: Kaivou. The brand id, slug, folders and every internal identifier stay 'kaivo' on purpose (bundle id, purchase ids, sync folders, build output paths)."
+  ],
+  "replace": [
+    [
+      "Kaivo Hub",
+      "Kaivou"
+    ],
+    [
+      "\\bKaivo(?!u)",
+      "Kaivou"
+    ],
+    [
+      "kaivo\\.byphil\\.eu",
+      "kaivou.byphil.eu"
+    ]
   ]
 }
