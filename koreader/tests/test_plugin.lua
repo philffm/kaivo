@@ -42,7 +42,8 @@ mod("docsettings", { updateLocation = function() end,
 mod("ui/event", { new = function(_, name, args) return { name = name, args = args } end })
 mod("ui/widget/infomessage", widget("info")); mod("ui/widget/inputdialog", widget("input")); mod("ui/widget/confirmbox", widget("confirm"))
 mod("ui/widget/textviewer", widget("viewer")); mod("ui/font", { getFace = function() return {} end }); local wrapped = false   -- as KOReader's: true inside wrap (a sync wraps itself once)
-mod("ui/trapper", { wrap = function(_, f) local was = wrapped; wrapped = true; f(); wrapped = was; return true end, isWrapped = function() return wrapped end,
+-- like KOReader's Trapper, wrap runs f in a coroutine (the background sync yields between its steps)
+mod("ui/trapper", { wrap = function(_, f) local was = wrapped; wrapped = true; local ok, err = coroutine.resume(coroutine.create(f)); wrapped = was; assert(ok, err); return true end, isWrapped = function() return wrapped end,
     info = function() return true end, setPausedText = function() end, reset = function() end }); mod("ui/widget/multiinputdialog", widget("multi")); mod("luasettings", LuaSettings); mod("ui/widget/qrmessage", widget("qr"))
 -- pressing a button of the last dialog that has it, with what was typed
 local function press(label, input)
@@ -252,16 +253,16 @@ if phase == "plugin2" then
     os.exit(0)
 end
 local function entries() return menu.aish_library.sub_item_table_func() end
-assert(menu.aish_library and #entries() == 25, "menu")
-assert(entries()[9].text_func() == "Not connected")
+assert(menu.aish_library and #entries() == 26, "menu")
+assert(entries()[10].text_func() == "Not connected")
 
 local function enc(s) return (s:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", c:byte()) end)) end
 fsu.write(home .. "/aish-library.txt", "Here is my code:\naish-library://v1?k=webdav&u=" .. enc(os.getenv("AISH_URL")) .. "&n=phil&p=" .. enc("app pass/ü") .. "&r=" .. enc("My Library") .. "&w=" .. enc("orbit lemon tunnel paper river cloud") .. "\n")
-assert(#entries() == 26 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
+assert(#entries() == 27 and entries()[1].text == "Code file found: connect", "a code file on the reader is offered first")
 assert(fsu.exists(home .. "/aish-library.txt"), "looking for it removes nothing")
 local offered = entries()
 offered[1].callback()
-assert(#offered == 25 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
+assert(#offered == 26 and offered[1].text ~= "Code file found: connect", "used: the entry leaves the open menu")
 assert(not fsu.exists(home .. "/aish-library.txt"), "the code file (it holds the login) is removed after reading")
 local last = shown[#shown]
 assert(last.kind == "info" and last.text:find("Kaivou library: 2 articles", 1, true), "sync result: " .. tostring(last.text))
@@ -290,8 +291,8 @@ plugin:onAishOpenNewest()
 assert(opened[#opened] and opened[#opened]:find("Only a summary here", 1, true), "newest unread opened")
 local s = settingsStore[work .. "/settings/aish.lua"]
 assert(s.master and #s.master == 64 and s.salt and not s.passphrase, "the key is kept, the passphrase is not")
-assert(entries()[9].text_func():find("2 articles"), "status line")
-assert(#entries() == 25, "connected: no offer for a code file")
+assert(entries()[10].text_func():find("2 articles"), "status line")
+assert(#entries() == 26, "connected: no offer for a code file")
 -- the writing desk: its numbers and actions (the widgets themselves are KOReader's)
 local desk
 package.loaded["aishlib.deskview"] = { show = function(o) desk = o end }
