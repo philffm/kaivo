@@ -5,6 +5,60 @@ Commit history has the details: <https://github.com/philffm/ai-summary-helper/co
 
 ## Unreleased
 
+## 2.2.62 (2026-12-11)
+
+### All changes
+
+#### Changed
+
+- feat: the cloud is called byPhil Cloud everywhere (extension, iOS, Android, KOReader; keys and 25 languages)
+- feat: About screen with the name story, KOReader home as launcher with PIN lock screen and smoother sync, version 2.2.61
+  - extension: About hero card and the meaning of the name (Kaivou only)
+  - KOReader: PIN lock screen on the way to the home screen, KOReader menu reachable from home, sync yields to the UI and skips the second collections pass
+  - iOS: launch arguments of the welcome screen work again after the rename
+- site: publish as Kaivou (brand file with rewrite rules, new host in the Pages workflow)
+- feat: rename Kaivo to Kaivou (apps, extension, KOReader, MCP, privacy; internal identifiers unchanged)
+- wip: open changes before the Kaivou rename (KOReader hub and daily goals, extension popup and strings, iOS UI tests)
+- site: Filipino (fil) as the 25th language (1,849 strings translated by Claude), language picker and count updated; comparison table on the photo card readable in light mode (on-media colours)
+- site(kaivo): education videos in Kaivo (EN new, DE from 26 Nov), link preview with the app and the knowledge graph (1200x627)
+- brand(kaivo): full name "Kaivo Hub" (many apps are called Kaivo), website icon is the iOS icon (book, water, knowledge net); site pictures drawn again
+- feat(ios): the phone's search tab is "Find" and has Cancel, back to the tab it came from; store shots of search, notes and the extension in Safari
+- feat(extension): "{n} files had problems" can be opened: which files and why, tried again with the next sync
+- feat(android): pulling a list down opens the search instead of refreshing
+- feat(ios): a Search tab on iPhone with what ⌘K finds and does; pulling a list down opens the search (the lists keep themselves up to date, Sync now is a command)
+- feat(android): on a foldable the panes meet at the hinge in book posture, and in tabletop the open item stands above with the list below
+- feat(android): a right click offers what swipes and long presses do: reading list, feed items, feeds and books
+- feat(android): Ctrl+K finds articles, highlights and notes, feeds and settings and runs commands; Ctrl+N, R, comma and 1–4 for keyboards and DeX, listed in the system's shortcut overview
+- feat(ios): ⌘K finds articles, highlights and notes, books, feeds and settings pages and runs the menu's commands with their shortcuts; the topic field takes arrows, Return, ⌫ and esc
+- feat(ios): topics and feed tags as chips with a field that completes from those in use; tag several feeds from a checklist
+- feat(ios): notes stand in columns of cards on iPad and Mac; words selected with Apple Pencil are highlighted when it lifts, in articles and books
+- feat(ios): settings by area: a list on iPhone, tiles on iPad and Mac, both searchable; Appearance and Your feeds reachable from settings
+- feat(ios): open EPUBs from other apps (Open in Kaivo: keep on this device or read once), Import a file in the Library, Highlight always in the book menu
+- feat(ios): manage feeds: filters, a page per feed, select several to tag/mute/remove, OPML import and export
+- perf(koreader): highlights, notes and collections are read from their records only when they changed
+- test(koreader): the week test compares with a baseline
+- feat(koreader): faster collections step; reading per day is shared as an activity record and other devices count in the week
+- feat(ios): menu bar commands and shortcuts, Delete and hover in the library, drag and drop of links and notes, own window per article, Handoff and Spotlight
+- feat(koreader): the home tab bar keeps off the edges of the screen, so the round tabs do not touch them
+- feat(koreader): the lists of the home screen turn their page with a swipe
+- feat(koreader): rounder home screen: round boxes, buttons, chips and cards; the chosen tab is a rounded block
+- feat(koreader): icons in the home tab bar; a pane that was shown before comes back without being built again
+- perf(ios): switching tabs no longer re-sorts every feed item and note or rebuilds the widget data
+- test(koreader): the plugin test counts the home menu entry and no longer shadows the home folder
+- feat(sync): records of a type this version does not know are left alone, not reported and not fetched again
+- feat(koreader): Kaivo home with Today, Read, Write and Highlights; syncs when it opens; the week from KOReader's statistics
+
+#### Fixed
+
+- fix(ios): on iPad and Mac the notes' order sits beside the filters and the note field keeps to a readable width
+- fix(ios): what you began reading shows as a list section while searching, not as suggestions drawn over the list on a Mac
+- fix(ios): dragging the depth rail keeps the grip under the pointer, and the page it scrolls to matches where the grip is drawn
+- fix(ios): a book stays open when the phone is turned or the view is made anew; notes are shown before the article texts are read
+
+#### Developer experience
+
+- refactor: remove the CSS of the apps screen and the tool cards, nothing uses it any more
+
 ## 2.2.60 (2026-12-05)
 
 ### All changes
