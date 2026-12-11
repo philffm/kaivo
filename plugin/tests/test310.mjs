@@ -1,4 +1,4 @@
-// Kaivou Cloud: the store speaks byPhil's routes, errors read plainly, and only encrypted places with the suggested words go there.
+// byPhil Cloud: the store speaks byPhil's routes, errors read plainly, and only encrypted places with the suggested words go there.
 import assert from 'assert';
 import path from 'path'; import { pathToFileURL } from 'url';
 import { createFakeCloud } from './fakeCloud.mjs';
@@ -47,7 +47,7 @@ const data = new Map();
 const storage = { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (data.has(x)) out[x] = data.get(x); } else for (const [x, d] of Object.entries(k)) out[x] = data.has(x) ? data.get(x) : d; return out; }, async set(o) { for (const [k, v] of Object.entries(o)) data.set(k, v); }, async remove(k) { for (const x of [].concat(k)) data.delete(x); } };
 const fresh = createFakeCloud();
 const svc = createSyncService({ storage, makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: fresh.fetchFn }), stampStore: null });
-const add = (place) => svc.add({ connection: { service: 'cloud' }, place: { name: 'Kaivou Cloud', root: 'aish-sync', mode: 'encrypted', direction: 'twoway', ...place }, secret: {} });
+const add = (place) => svc.add({ connection: { service: 'cloud' }, place: { name: 'byPhil Cloud', root: 'aish-sync', mode: 'encrypted', direction: 'twoway', ...place }, secret: {} });
 await assert.rejects(add({ mode: 'readable', direction: 'publish', scope: 'all' }), /encrypted places only/);
 await assert.rejects(add({ passphrase: 'my own long passphrase 42' }), /six words/);
 assert.equal(fresh.files.size, 0, 'nothing written by a refused place');
@@ -69,7 +69,7 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   const device = (server) => { const held = new Map(); return createSyncService({ makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: server.fetchFn }), stampStore: null,
     storage: { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (held.has(x)) out[x] = structuredClone(held.get(x)); } else for (const [x, d] of Object.entries(k)) out[x] = held.has(x) ? structuredClone(held.get(x)) : d; return out; },
       async set(o) { for (const [x, v] of Object.entries(o)) held.set(x, structuredClone(v)); }, async remove(k) { for (const x of [].concat(k)) held.delete(x); } } }); };
-  const place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'Kaivou Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
+  const place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'byPhil Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
   const empty = createFakeCloud(), first = await device(empty).add(place({ passphrase: suggest() }));
   assert.ok(first.newLibrary && first.root === 'kaivo-sync' && empty.files.has('kaivo-sync/meta.json'));
   const before = createFakeCloud(), w = suggest();
@@ -87,7 +87,7 @@ assert.equal(data.get(SK.syncConnections).filter((c) => c.service === 'cloud').l
   const own = createSyncService({ makeStore: (c, p) => makeStore(c, p, {}, { fetchFn: cloudy.fetchFn, getToken: async () => 'session' }), stampStore: null,
     storage: { async get(k) { const out = {}; if (Array.isArray(k)) for (const x of k) { if (held.has(x)) out[x] = structuredClone(held.get(x)); } else for (const [x, d] of Object.entries(k)) out[x] = held.has(x) ? structuredClone(held.get(x)) : d; return out; },
       async set(o) { for (const [x, v] of Object.entries(o)) held.set(x, structuredClone(v)); }, async remove(k) { for (const x of [].concat(k)) held.delete(x); } } });
-  const lost = suggest(), place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'Kaivou Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
+  const lost = suggest(), place = (extra) => ({ connection: { service: 'cloud' }, place: { name: 'byPhil Cloud', mode: 'encrypted', direction: 'twoway', ...extra }, secret: {} });
   await own.add(place({ passphrase: lost }));
   await own.add(place({ passphrase: suggest(), root: 'backup', direction: 'push' }));
   assert.equal(cloudy.files.size, 2);

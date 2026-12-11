@@ -9197,78 +9197,78 @@
         }
       }
     },
-    "Delete everything in Kaivou Cloud?": {
+    "Delete everything in byPhil Cloud?": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "حذف كل شيء في Kaivou Cloud؟"
+            "value": "حذف كل شيء في byPhil Cloud؟"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Alles in Kaivou Cloud löschen?"
+            "value": "Alles in byPhil Cloud löschen?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "¿Borrar todo en Kaivou Cloud?"
+            "value": "¿Borrar todo en byPhil Cloud?"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Poistetaanko kaikki Kaivou Cloudista?"
+            "value": "Poistetaanko kaikki byPhil Cloudista?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tout supprimer dans Kaivou Cloud ?"
+            "value": "Tout supprimer dans byPhil Cloud ?"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud のすべてを削除しますか？"
+            "value": "byPhil Cloud のすべてを削除しますか？"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud의 모든 것을 삭제할까요?"
+            "value": "byPhil Cloud의 모든 것을 삭제할까요?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Excluir tudo no Kaivou Cloud?"
+            "value": "Excluir tudo no byPhil Cloud?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Удалить всё в Kaivou Cloud?"
+            "value": "Удалить всё в byPhil Cloud?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Видалити все в Kaivou Cloud?"
+            "value": "Видалити все в byPhil Cloud?"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "删除 Kaivou Cloud 中的所有内容？"
+            "value": "删除 byPhil Cloud 中的所有内容？"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "要刪除 Kaivou Cloud 中的所有內容嗎？"
+            "value": "要刪除 byPhil Cloud 中的所有內容嗎？"
           }
         }
       }
@@ -15125,154 +15125,154 @@
         }
       }
     },
-    "Kaivou Cloud did not answer. Check your connection.": {
+    "byPhil Cloud did not answer. Check your connection.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لم يستجب Kaivou Cloud. تحقّق من اتصالك."
+            "value": "لم يستجب byPhil Cloud. تحقّق من اتصالك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud antwortet nicht. Prüfe deine Verbindung."
+            "value": "byPhil Cloud antwortet nicht. Prüfe deine Verbindung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud no responde. Comprueba tu conexión."
+            "value": "byPhil Cloud no responde. Comprueba tu conexión."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud ei vastannut. Tarkista yhteys."
+            "value": "byPhil Cloud ei vastannut. Tarkista yhteys."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud ne répond pas. Vérifiez votre connexion."
+            "value": "byPhil Cloud ne répond pas. Vérifiez votre connexion."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloudから応答がありません。接続を確認してください。"
+            "value": "byPhil Cloudから応答がありません。接続を確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud가 응답하지 않습니다. 연결을 확인하세요."
+            "value": "byPhil Cloud가 응답하지 않습니다. 연결을 확인하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivou Cloud não respondeu. Verifique sua conexão."
+            "value": "O byPhil Cloud não respondeu. Verifique sua conexão."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud не отвечает. Проверьте соединение."
+            "value": "byPhil Cloud не отвечает. Проверьте соединение."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud не відповідає. Перевірте з’єднання."
+            "value": "byPhil Cloud не відповідає. Перевірте з’єднання."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud 无响应，请检查网络。"
+            "value": "byPhil Cloud 无响应，请检查网络。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud 沒有回應，請檢查網路。"
+            "value": "byPhil Cloud 沒有回應，請檢查網路。"
           }
         }
       }
     },
-    "Kaivou Cloud needs the Support Pass.": {
+    "byPhil Cloud needs the Support Pass.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يتطلب Kaivou Cloud الـ Support Pass."
+            "value": "يتطلب byPhil Cloud الـ Support Pass."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud braucht den Support Pass."
+            "value": "byPhil Cloud braucht den Support Pass."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud requiere el Support Pass."
+            "value": "byPhil Cloud requiere el Support Pass."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud vaatii Support Passin."
+            "value": "byPhil Cloud vaatii Support Passin."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud nécessite le Support Pass."
+            "value": "byPhil Cloud nécessite le Support Pass."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou CloudにはSupport Passが必要です。"
+            "value": "byPhil CloudにはSupport Passが必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud에는 Support Pass가 필요합니다."
+            "value": "byPhil Cloud에는 Support Pass가 필요합니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O Kaivou Cloud precisa do Support Pass."
+            "value": "O byPhil Cloud precisa do Support Pass."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Для Kaivou Cloud нужен Support Pass."
+            "value": "Для byPhil Cloud нужен Support Pass."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Для Kaivou Cloud потрібен Support Pass."
+            "value": "Для byPhil Cloud потрібен Support Pass."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud 需要 Support Pass。"
+            "value": "byPhil Cloud 需要 Support Pass。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud 需要 Support Pass。"
+            "value": "byPhil Cloud 需要 Support Pass。"
           }
         }
       }
@@ -31693,78 +31693,78 @@
         }
       }
     },
-    "Sign in under Settings → Account to use Kaivou Cloud.": {
+    "Sign in under Settings → Account to use byPhil Cloud.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "سجّل الدخول من الإعدادات ← الحساب لاستخدام Kaivou Cloud."
+            "value": "سجّل الدخول من الإعدادات ← الحساب لاستخدام byPhil Cloud."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Melde dich unter Einstellungen → Konto an, um Kaivou Cloud zu nutzen."
+            "value": "Melde dich unter Einstellungen → Konto an, um byPhil Cloud zu nutzen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Inicia sesión en Ajustes → Cuenta para usar Kaivou Cloud."
+            "value": "Inicia sesión en Ajustes → Cuenta para usar byPhil Cloud."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kirjaudu kohdassa Asetukset → Tili käyttääksesi Kaivou Cloudia."
+            "value": "Kirjaudu kohdassa Asetukset → Tili käyttääksesi byPhil Cloudia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Connectez-vous dans Réglages → Compte pour utiliser Kaivou Cloud."
+            "value": "Connectez-vous dans Réglages → Compte pour utiliser byPhil Cloud."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloudを使うには「設定」→「アカウント」でサインインしてください。"
+            "value": "byPhil Cloudを使うには「設定」→「アカウント」でサインインしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaivou Cloud를 쓰려면 설정 → 계정에서 로그인하세요."
+            "value": "byPhil Cloud를 쓰려면 설정 → 계정에서 로그인하세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Entre em Ajustes → Conta para usar o Kaivou Cloud."
+            "value": "Entre em Ajustes → Conta para usar o byPhil Cloud."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Чтобы пользоваться Kaivou Cloud, войдите в Настройки → Аккаунт."
+            "value": "Чтобы пользоваться byPhil Cloud, войдите в Настройки → Аккаунт."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Щоб користуватися Kaivou Cloud, увійдіть у Параметри → Обліковий запис."
+            "value": "Щоб користуватися byPhil Cloud, увійдіть у Параметри → Обліковий запис."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请在“设置”→“账户”中登录以使用 Kaivou Cloud。"
+            "value": "请在“设置”→“账户”中登录以使用 byPhil Cloud。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "請在「設定」→「帳號」登入以使用 Kaivou Cloud。"
+            "value": "請在「設定」→「帳號」登入以使用 byPhil Cloud。"
           }
         }
       }
@@ -40205,78 +40205,78 @@
         }
       }
     },
-    "This cannot be undone. Every library and backup in your Kaivou Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.": {
+    "This cannot be undone. Every library and backup in your byPhil Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivou Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+            "value": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في byPhil Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivou Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
+            "value": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner byPhil Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivou Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
+            "value": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu byPhil Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tätä ei voi kumota. Kaikki Kaivou Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+            "value": "Tätä ei voi kumota. Kaikki byPhil Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivou Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
+            "value": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre byPhil Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "元に戻せません。Kaivou Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+            "value": "元に戻せません。byPhil Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "되돌릴 수 없습니다. Kaivou Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
+            "value": "되돌릴 수 없습니다. byPhil Cloud의 모든 라이브러리와 백업이 삭제됩니다. 다른 기기는 새 단어로 다시 연결해야 하며, 보내지 않은 변경 사항은 사라집니다. 기기에 있는 글은 남습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivou Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
+            "value": "Não é possível desfazer. Todas as bibliotecas e backups no seu byPhil Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем Kaivou Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
+            "value": "Это нельзя отменить. Будут удалены все библиотеки и резервные копии в вашем byPhil Cloud. Другим устройствам придётся подключиться заново с новыми словами, а неотправленные изменения пропадут. Статьи на ваших устройствах останутся."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому Kaivou Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
+            "value": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому byPhil Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此操作无法撤销。你 Kaivou Cloud 中的所有资料库和备份都会被删除。其他设备需要用新单词重新连接，尚未发送的更改将丢失。设备上的文章会保留。"
+            "value": "此操作无法撤销。你 byPhil Cloud 中的所有资料库和备份都会被删除。其他设备需要用新单词重新连接，尚未发送的更改将丢失。设备上的文章会保留。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "這個動作無法復原。你 Kaivou Cloud 中的所有資料庫和備份都會刪除。其他裝置需要用新的單詞重新連接，尚未傳送的變更會遺失。裝置上的文章會保留。"
+            "value": "這個動作無法復原。你 byPhil Cloud 中的所有資料庫和備份都會刪除。其他裝置需要用新的單詞重新連接，尚未傳送的變更會遺失。裝置上的文章會保留。"
           }
         }
       }

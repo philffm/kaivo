@@ -1829,8 +1829,8 @@
   "f_mood_483d": {
     "message": "😊 Humeur"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH Cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Poser une question…"
@@ -2974,9 +2974,6 @@
   },
   "f_all_summaries_c680": {
     "message": "tous les résumés"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "me contacter"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Chiffré sur cet appareil et conservé sur le stockage de byPhil. Aucun serveur à configurer."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Mots oubliés ? Tout supprimer dans Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Mots oubliés ? Tout supprimer dans byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Tout supprimer dans Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Tout supprimer dans byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Tout supprimer dans Kaivou Cloud ?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Tout supprimer dans byPhil Cloud ?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre Kaivou Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Cette action est irréversible. Toutes les bibliothèques et sauvegardes de votre byPhil Cloud sont supprimées. Vos autres appareils devront se reconnecter avec de nouveaux mots, et les changements non envoyés sont perdus. Les articles sur vos appareils restent."
   },
   "f_delete_everything_6e57": {
     "message": "Tout supprimer"

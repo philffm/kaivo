@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Tunnelma"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH-pilvi"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Esitä jatkokysymys…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "kaikki tiivistelmät"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "ota yhteyttä"
@@ -8623,17 +8620,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Salataan tällä laitteella ja säilytetään byPhilin tallennustilassa. Palvelinta ei tarvitse määrittää."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Unohditko sanat? Poista kaikki Kaivou Cloudista…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Unohditko sanat? Poista kaikki byPhil Cloudista…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Poista kaikki Kaivou Cloudista…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Poista kaikki byPhil Cloudista…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Poistetaanko kaikki Kaivou Cloudista?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Poistetaanko kaikki byPhil Cloudista?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Tätä ei voi kumota. Kaikki Kaivou Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Tätä ei voi kumota. Kaikki byPhil Cloudin kirjastot ja varmuuskopiot poistetaan. Muiden laitteidesi on yhdistettävä uudelleen uusilla sanoilla, ja lähettämättömät muutokset menetetään. Laitteillasi olevat artikkelit säilyvät."
   },
   "f_delete_everything_6e57": {
     "message": "Poista kaikki"

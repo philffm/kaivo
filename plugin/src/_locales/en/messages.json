@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Mood"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Ask a follow-up…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "all summaries"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "contact me"
@@ -8789,17 +8786,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Encrypted on this device and kept on byPhil’s storage. No server to set up."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Forgot the words? Delete everything in Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Forgot the words? Delete everything in byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Delete everything in Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Delete everything in byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Delete everything in Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Delete everything in byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "This cannot be undone. Every library and backup in your Kaivou Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "This cannot be undone. Every library and backup in your byPhil Cloud is deleted. Your other devices have to connect again with new words, and changes they have not sent are lost. Articles on your devices stay."
   },
   "f_delete_everything_6e57": {
     "message": "Delete everything"

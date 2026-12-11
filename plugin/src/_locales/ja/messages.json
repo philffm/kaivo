@@ -1835,8 +1835,8 @@
   "f_mood_483d": {
     "message": "😊 ムード"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH クラウド"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "続けて質問…"
@@ -2980,9 +2980,6 @@
   },
   "f_all_summaries_c680": {
     "message": "すべての要約"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "連絡する"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "この端末で暗号化してbyPhilのストレージに保管します。サーバー設定は不要です。"
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "単語を忘れましたか？ Kaivou Cloud のすべてを削除…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "単語を忘れましたか？ byPhil Cloud のすべてを削除…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Kaivou Cloud のすべてを削除…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "byPhil Cloud のすべてを削除…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Kaivou Cloud のすべてを削除しますか？"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "byPhil Cloud のすべてを削除しますか？"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "元に戻せません。Kaivou Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "元に戻せません。byPhil Cloud のすべてのライブラリとバックアップが削除されます。ほかのデバイスは新しい単語で接続し直す必要があり、未送信の変更は失われます。デバイス上の記事は残ります。"
   },
   "f_delete_everything_6e57": {
     "message": "すべて削除"

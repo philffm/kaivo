@@ -1,4 +1,4 @@
-// The two-device encrypted sync (test200) again, with a folder on disk, with S3 and with Kaivou Cloud as the store instead of WebDAV.
+// The two-device encrypted sync (test200) again, with a folder on disk, with S3 and with byPhil Cloud as the store instead of WebDAV.
 import { execFileSync } from 'child_process'; import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 for (const store of ['folder', 's3', 'cloud']) {

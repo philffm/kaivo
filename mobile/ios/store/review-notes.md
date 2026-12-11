@@ -27,8 +27,8 @@ permission. The permission can be withdrawn under Models & API (extension) and S
 **Support Pass (in-app subscription)**
 Settings (gear) > Account and Support Pass > Sign in with Apple > Support Pass. Two auto-renewable
 subscriptions, monthly and yearly; "Restore purchases" is on the same screen, with the terms of use and the privacy
-policy. The pass unlocks (a) AI summaries from byPhil Cloud and (b) Kaivou Cloud, encrypted storage that keeps the
-library on all devices: Settings > Sync > Kaivou Cloud. The account is needed because the pass and the stored library
+policy. The pass unlocks (a) AI summaries from byPhil Cloud and (b) byPhil Cloud, encrypted storage that keeps the
+library on all devices: Settings > Sync > byPhil Cloud. The account is needed because the pass and the stored library
 belong to it and work on the user's other devices; everything else works without an account. A pass bought on the web
 for the same account is honoured.
 

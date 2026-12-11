@@ -4,21 +4,21 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Kaivou Cloud: the encrypted place byPhil keeps for accounts with the Support Pass, over byPhil's API with the account's session: the
+ * byPhil Cloud: the encrypted place byPhil keeps for accounts with the Support Pass, over byPhil's API with the account's session: the
  * Kotlin side of the extension's syncCloud.js. The session is a login to the account: it goes to [base] only, never into a message.
  */
 class CloudStore(root: String, private val token: () -> String?, private val http: SyncHttp, base: String = API) : SyncStore {
     companion object {
         const val API = "https://api.byphil.eu"
-        const val SIGN_IN = "Sign in again under Settings → Account to use Kaivou Cloud."
+        const val SIGN_IN = "Sign in again under Settings → Account to use byPhil Cloud."
 
         private fun failure(status: Int) = StoreError(status, when (status) {
             401 -> SIGN_IN
-            402 -> "Kaivou Cloud needs the Support Pass. What is stored stays readable for a while."
-            404, 503 -> "Kaivou Cloud is not available yet."
-            429 -> "Too many requests to Kaivou Cloud. Please wait a bit."
+            402 -> "byPhil Cloud needs the Support Pass. What is stored stays readable for a while."
+            404, 503 -> "byPhil Cloud is not available yet."
+            429 -> "Too many requests to byPhil Cloud. Please wait a bit."
             507 -> "Your cloud storage is full."
-            else -> "Kaivou Cloud answered $status."
+            else -> "byPhil Cloud answered $status."
         }, if (status == 402 || status == 403) StoreError.Kind.PERMANENT else StoreError.kindOf(status))
 
         /**
@@ -26,7 +26,7 @@ class CloudStore(root: String, private val token: () -> String?, private val htt
          * 'ok' file in its order. → by the server's path: the file, or null when it is not there; one that was left out is not in it.
          */
         fun unpack(all: ByteArray): Map<String, Fetched?> {
-            fun broken(): Nothing = throw StoreError(0, "Kaivou Cloud sent an answer that cannot be read.", StoreError.Kind.RETRY)
+            fun broken(): Nothing = throw StoreError(0, "byPhil Cloud sent an answer that cannot be read.", StoreError.Kind.RETRY)
             if (all.size < 4) broken()
             var length = 0L
             for (i in 0 until 4) length = (length shl 8) or (all[i].toLong() and 255)

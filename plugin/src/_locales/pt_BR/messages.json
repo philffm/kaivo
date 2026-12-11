@@ -1829,8 +1829,8 @@
   "f_mood_483d": {
     "message": "😊 Humor"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH Cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Faça uma pergunta…"
@@ -2974,9 +2974,6 @@
   },
   "f_all_summaries_c680": {
     "message": "todos os resumos"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "entre em contato comigo"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Criptografado neste dispositivo e guardado no armazenamento da byPhil. Sem servidor para configurar."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Esqueceu as palavras? Excluir tudo no Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Esqueceu as palavras? Excluir tudo no byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Excluir tudo no Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Excluir tudo no byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Excluir tudo no Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Excluir tudo no byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Não é possível desfazer. Todas as bibliotecas e backups no seu Kaivou Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Não é possível desfazer. Todas as bibliotecas e backups no seu byPhil Cloud são excluídos. Seus outros dispositivos precisam se conectar de novo com palavras novas, e alterações não enviadas se perdem. Os artigos nos seus dispositivos permanecem."
   },
   "f_delete_everything_6e57": {
     "message": "Excluir tudo"

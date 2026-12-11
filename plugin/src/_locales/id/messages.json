@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Mood"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Ajukan pertanyaan lanjutan…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "semua ringkasan"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "hubungi saya"
@@ -8623,17 +8620,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Dienkripsi di perangkat ini dan disimpan di penyimpanan byPhil. Tanpa menyiapkan server."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Lupa kata-katanya? Hapus semua di Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Lupa kata-katanya? Hapus semua di byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Hapus semua di Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Hapus semua di byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Hapus semua di Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Hapus semua di byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Ini tidak dapat dibatalkan. Setiap pustaka dan cadangan di Kaivou Cloud Anda dihapus. Perangkat lain harus terhubung lagi dengan kata-kata baru, dan perubahan yang belum terkirim hilang. Artikel di perangkat Anda tetap ada."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Ini tidak dapat dibatalkan. Setiap pustaka dan cadangan di byPhil Cloud Anda dihapus. Perangkat lain harus terhubung lagi dengan kata-kata baru, dan perubahan yang belum terkirim hilang. Artikel di perangkat Anda tetap ada."
   },
   "f_delete_everything_6e57": {
     "message": "Hapus semua"

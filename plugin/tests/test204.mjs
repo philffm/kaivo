@@ -76,7 +76,7 @@ click(byText('button', 'Connect')); await until(() => /A library is already here
 assert.ok($('syncPassphrase') && !$('syncName') && !$('syncRoot') && !$('syncWords') && !byText('button', 'Test connection'), 'the words, and nothing that is settled');
 assert.ok(!/press Connect again/.test(text()));
 assert.match(text(), /Where are the words\?/i); assert.match(text(), /Backup & sync → your place → Show passphrase/);
-assert.ok(!byText('button', 'Delete everything in Kaivou Cloud'), 'a server of one’s own is not emptied from here');
+assert.ok(!byText('button', 'Delete everything in byPhil Cloud'), 'a server of one’s own is not emptied from here');
 // another folder instead: back to the form, nothing saved
 click(byText('button', 'Use another folder')); await until(() => $('syncRoot') && $('syncWords'));
 assert.equal(store[SK.syncPlaces].length, 1);

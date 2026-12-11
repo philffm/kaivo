@@ -10,7 +10,7 @@ Highlights are KOReader's own: Kaivou highlights appear as KOReader highlights w
 comments as notes), and highlights and notes made on the reader go back to Kaivou, like deleting one and opening an article
 (it counts as read). Changes made on the reader are sent at the next sync, and when a Kaivou article is closed while online.
 
-Kaivou Cloud: the reader signs in to the account with a code sent by e-mail and keeps that session as its login
+byPhil Cloud: the reader signs in to the account with a code sent by e-mail and keeps that session as its login
 (aishlib/cloud.lua), sealed by the PIN like any other.
 
 Security: "Connect with Nextcloud" logs the reader in with its own token (Login Flow v2: a QR code opened on the phone).
@@ -298,10 +298,10 @@ function AISH:addToMainMenu(menu_items)
             {
                 text_func = function()
                     local c = self:conn()
-                    if c and c.kind == "cloud" then return T(_("Kaivou Cloud: %1"), c.username or "?") end
-                    return _("Connect with Kaivou Cloud")
+                    if c and c.kind == "cloud" then return T(_("byPhil Cloud: %1"), c.username or "?") end
+                    return _("Connect with byPhil Cloud")
                 end,
-                help_text = _([[For accounts with the Support Pass: the library lies encrypted in Kaivou Cloud, no server of your own needed. Switch it on in the Kaivou extension first (Settings → Sync & backup → Add a place → Kaivou Cloud).
+                help_text = _([[For accounts with the Support Pass: the library lies encrypted in byPhil Cloud, no server of your own needed. Switch it on in the Kaivou extension first (Settings → Sync & backup → Add a place → byPhil Cloud).
 
 The reader signs in with a code sent to your e-mail address, then asks for the six words of the library.]]),
                 keep_menu_open = true,
@@ -481,7 +481,7 @@ function AISH:applyCode(text, touchmenu)
     if not c then notify(_("This is not a Kaivou library code. It starts with aish-library://")); return end
     if c.kind == "cloud" then
         local now = self:conn()
-        -- signed in to Kaivou Cloud already: the code brings the folder and the words
+        -- signed in to byPhil Cloud already: the code brings the folder and the words
         if now and now.kind == "cloud" and self:isLocked() then return self:askPin(function() self:applyCode(text, touchmenu) end) end
         if now and now.kind == "cloud" and self:secret("password") then
             if now.root ~= c.root then self:saveConnection({ kind = "cloud", url = now.url, username = now.username, root = c.root }, { password = self:secret("password") }) end
@@ -490,7 +490,7 @@ function AISH:applyCode(text, touchmenu)
         end
         return self:connectWithCloud(touchmenu, { root = c.root, words = c.words })
     end
-    if c.kind ~= "webdav" then notify(_("This reader can only use Kaivou Cloud or a Nextcloud/WebDAV place for now, not S3.")); return end
+    if c.kind ~= "webdav" then notify(_("This reader can only use byPhil Cloud or a Nextcloud/WebDAV place for now, not S3.")); return end
     self:saveConnection({ url = c.url, username = c.username, root = c.root }, { password = c.password })
     if touchmenu then touchmenu:updateItems() end
     self:syncNow(c.words)
@@ -552,7 +552,7 @@ function AISH:connectWithCode(touchmenu)
     dialog:onShowKeyboard()
 end
 
---- The connection the Nextcloud and WebDAV forms start from: never the Kaivou Cloud one, whose password is the session.
+--- The connection the Nextcloud and WebDAV forms start from: never the byPhil Cloud one, whose password is the session.
 function AISH:davConn()
     local c = self:conn()
     if c and c.kind == "cloud" then return nil end
@@ -1310,7 +1310,7 @@ function AISH:wipeAll()
     self:save()
 end
 
--- ── Kaivou Cloud ─────────────────────────────────────────────────────────────
+-- ── byPhil Cloud ─────────────────────────────────────────────────────────────
 --- Runs `work` (a request, which blocks the reader) with a message on the screen.
 local function busy(text, work)
     local msg = InfoMessage:new{ text = text, dismissable = false }
@@ -1328,7 +1328,7 @@ function AISH:connectWithCloud(touchmenu, given)
     local waiting = self:davConn() and self:isConnected() and tonumber(self.settings:readSetting("pending")) or 0
     if waiting > 0 and not given.anyway then
         UIManager:show(ConfirmBox:new{
-            text = T(_("%1 changes made on this reader are not sent yet. Highlights stay on the reader and are sent to Kaivou Cloud; marks such as “read” may be lost. To send everything to the library connected now first, choose “Sync now”."), waiting),
+            text = T(_("%1 changes made on this reader are not sent yet. Highlights stay on the reader and are sent to byPhil Cloud; marks such as “read” may be lost. To send everything to the library connected now first, choose “Sync now”."), waiting),
             ok_text = _("Connect anyway"),
             ok_callback = function() self:connectWithCloud(touchmenu, { root = given.root, words = given.words, anyway = true }) end,
         })
@@ -1342,7 +1342,7 @@ end
 function AISH:askEmail(email, touchmenu, given)
     local dialog
     dialog = InputDialog:new{
-        title = _("Kaivou Cloud: your e-mail address"),
+        title = _("byPhil Cloud: your e-mail address"),
         description = _("The address of your Kaivou account. A code is sent to it."),
         input = email,
         input_hint = "name@example.com",
@@ -1399,14 +1399,14 @@ end
 --- The new session: the connection is only replaced when there is something in the cloud to connect to.
 function AISH:cloudSignedIn(cloud, session, address, touchmenu, given)
     local status, reason = cloud.status()
-    if not status then return report(T(_("Signed in, but Kaivou Cloud did not answer:\n%1"), reason or "?")) end
-    if not status.available then return report(_("Signed in, but Kaivou Cloud is not available yet. The connection of this reader was not changed.")) end
+    if not status then return report(T(_("Signed in, but byPhil Cloud did not answer:\n%1"), reason or "?")) end
+    if not status.available then return report(_("Signed in, but byPhil Cloud is not available yet. The connection of this reader was not changed.")) end
     local empty = (tonumber(status.files) or 0) == 0
     if empty and not status.pass then
-        return report(_("Signed in, but Kaivou Cloud needs the Support Pass and this account has none. The connection of this reader was not changed.\n\nSigned in with the right address?"))
+        return report(_("Signed in, but byPhil Cloud needs the Support Pass and this account has none. The connection of this reader was not changed.\n\nSigned in with the right address?"))
     end
     if empty and self:isConnected() and self:davConn() then
-        return report(_("Signed in, but there is no Kaivou library in your cloud yet. The connection of this reader was not changed. Switch Kaivou Cloud on in the Kaivou extension first, then connect again."))
+        return report(_("Signed in, but there is no Kaivou library in your cloud yet. The connection of this reader was not changed. Switch byPhil Cloud on in the Kaivou extension first, then connect again."))
     end
     local Cloud = require("aishlib.cloud")
     local c, username, root = self:conn(), session.email or address, given.root or Cloud.ROOT
@@ -1587,7 +1587,7 @@ local function beforeRequest() socketutil:set_timeout(socketutil.FILE_BLOCK_TIME
 local function beforeBook() socketutil:set_timeout(30, 600) end   -- up to 15 MB over a reader's Wi-Fi
 local function afterRequest() socketutil:reset_timeout() end
 
---- Kaivou Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
+--- byPhil Cloud over byPhil's API; `token` = the account's session (nil to sign in). The address is fixed in the plugin.
 function AISH:cloud(token, root, before)
     return require("aishlib.cloud").new({ token = token, root = root, base = self.cloud_api, http = require("socket.http"),
         beforeRequest = before or beforeRequest, afterRequest = afterRequest })
@@ -1723,7 +1723,7 @@ function AISH:sync(words)
             store, raw, gerr, status = self:findLibrary(store)
             if cloud and (status == 401 or status == 402) then return self:fail(gerr) end
             if (status == 401 or status == 403) and self:checkWipe() then return end
-            if raw == false and cloud then return self:fail(_("There is no Kaivou library in your cloud yet. Switch Kaivou Cloud on in the Kaivou extension first (Settings → Sync & backup → Add a place), then sync again.")) end
+            if raw == false and cloud then return self:fail(_("There is no Kaivou library in your cloud yet. Switch byPhil Cloud on in the Kaivou extension first (Settings → Sync & backup → Add a place), then sync again.")) end
             if raw == false then return self:fail(_("No Kaivou library in this folder. Check the folder name of the place.")) end
             if not raw then return self:fail(T(_("Could not reach the library:\n%1"), gerr or "?")) end
             local meta = json.decode(raw)
@@ -1918,7 +1918,7 @@ function AISH:pullAndWrite(store, meta, keys)
         if #sent.failed > 0 then
             text = text .. "\n\n" .. T(_("%1 changes could not be sent yet. They are sent at the next sync."), #sent.failed + (sent.waiting or 0))
             for __, f in ipairs(sent.failed) do logger.warn("Kaivou: not sent", f.key, f.reason) end
-            -- Kaivou Cloud says in a sentence what to do (the pass ended, the storage is full)
+            -- byPhil Cloud says in a sentence what to do (the pass ended, the storage is full)
             if self:conn().kind == "cloud" and sent.failed[1].reason then text = text .. "\n" .. tostring(sent.failed[1].reason) end
         elseif (sent.waiting or 0) > 0 then
             text = text .. "\n" .. T(_("%1 more changes are sent at the next sync."), sent.waiting)

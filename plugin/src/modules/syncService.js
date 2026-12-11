@@ -38,7 +38,7 @@ const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 export function cleanConnection(input, { id } = {}) {
     const p = input || {};
     if (!SERVICES.includes(p.service || 'webdav')) throw new Error('This kind of place is not available yet.');
-    if (p.service === 'cloud') return { ...CLOUD_CONNECTION };   // Kaivou Cloud: nothing to enter, the account is the login
+    if (p.service === 'cloud') return { ...CLOUD_CONNECTION };   // byPhil Cloud: nothing to enter, the account is the login
     if (p.service === 'folder') return { id: id || p.id || rid('cn_'), name: clip(p.name, 60) || 'Folder', service: 'folder', ...(p.flavor === 'syncthing' ? { flavor: 'syncthing' } : {}) };   // the folder itself is kept by the browser (syncFolderHandles.js)
     let url;
     try { url = new URL(clip(p.url, 2048)); } catch (_) { throw new Error('Enter the full address, starting with https://'); }
@@ -172,7 +172,7 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
     return {
         placesNow, connectionsNow, statusNow,
 
-        /** The library's place, opened, for files that live beside its records (books): Kaivou Cloud first. null: no
+        /** The library's place, opened, for files that live beside its records (books): byPhil Cloud first. null: no
          *  library sync on this device. */
         async openLibrary() {
             const st = await load();
@@ -233,10 +233,10 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
             if (!t.ok) throw fail(t.error);
             if (t.root) place.root = t.root;   // a library from before the rename keeps its folder
             const cloud = r.connection.service === 'cloud';
-            if (cloud && place.mode !== 'encrypted') throw new Error('Kaivou Cloud keeps encrypted places only.');
+            if (cloud && place.mode !== 'encrypted') throw new Error('byPhil Cloud keeps encrypted places only.');
             // a new library on our storage gets the suggested words: a made-up passphrase could be guessed if the files ever got out
             const words = canonicalPassphrase((input || {}).passphrase || '');
-            if (cloud && !t.existing && !(isSuggestedWords(words) && words.split(' ').length >= SUGGESTED_WORDS)) throw new Error('Kaivou Cloud uses the suggested six words.');
+            if (cloud && !t.existing && !(isSuggestedWords(words) && words.split(' ').length >= SUGGESTED_WORDS)) throw new Error('byPhil Cloud uses the suggested six words.');
             if (cloud) r.isNew = !st.connections.some((c) => c.id === r.connection.id);   // one entry, however often it is chosen
             const secrets = { ...st.secrets };
             if (r.isNew) secrets[r.connection.id] = { password: String(r.secret.password || '') };
@@ -306,7 +306,7 @@ export function createSyncService({ storage, makeStore, stampStore, viewerSource
             await storage.remove([syncLedgerKey(id), feedListKey(id)]);
         },
 
-        /** Deletes everything the account keeps in Kaivou Cloud (every folder, for good) and forgets the cloud places of
+        /** Deletes everything the account keeps in byPhil Cloud (every folder, for good) and forgets the cloud places of
          *  this device: their key opens nothing any more. → how many files went */
         async deleteCloud() {
             const mine = (await load()).places.filter((p) => p.connectionId === CLOUD_CONNECTION.id);

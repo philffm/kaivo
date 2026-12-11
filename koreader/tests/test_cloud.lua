@@ -1,4 +1,4 @@
--- Kaivou Cloud against a stand-in server: the store (names, ETags, conflicts, refusals) and the e-mail sign-in.
+-- byPhil Cloud against a stand-in server: the store (names, ETags, conflicts, refusals) and the e-mail sign-in.
 local here = debug.getinfo(1, "S").source:sub(2):match("^(.*)/[^/]*$")
 package.path = here .. "/../aish.koplugin/?.lua;" .. here .. "/?.lua;" .. package.path
 local had = package.loaded["ltn12"]

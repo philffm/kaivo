@@ -1,6 +1,6 @@
 # AISH Companion (Android)
 
-A companion for the Kaivou browser extension. Everything goes through the **library** you join (Settings → Library sync: Kaivou Cloud, a Nextcloud/WebDAV
+A companion for the Kaivou browser extension. Everything goes through the **library** you join (Settings → Library sync: byPhil Cloud, a Nextcloud/WebDAV
 folder or an S3 bucket), end-to-end encrypted:
 
 * **Browser → phone:** what you save in the browser (articles with their summaries and highlights, notes, tags, the feed list) arrives with the library

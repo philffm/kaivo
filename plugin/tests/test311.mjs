@@ -1,4 +1,4 @@
-// Kaivou Cloud in Settings → Backup & sync: asked for a library when it is chosen, before any words are suggested.
+// byPhil Cloud in Settings → Backup & sync: asked for a library when it is chosen, before any words are suggested.
 import assert from 'assert';
 import { setup, imp } from './harness.mjs';
 import { createFakeCloud } from './fakeCloud.mjs';
@@ -15,7 +15,7 @@ const root = () => $('syncSettings');
 const text = () => root().textContent.replace(/\s+/g, ' ');
 const click = (el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
 const byText = (sel, t) => [...root().querySelectorAll(sel)].find((e) => e.textContent.includes(t));
-const choose = async () => { await until(() => byText('.settings-row', 'No server to set up')); click(byText('.settings-row', 'Kaivou Cloud')); };
+const choose = async () => { await until(() => byText('.settings-row', 'No server to set up')); click(byText('.settings-row', 'byPhil Cloud')); };
 document.getElementById('settingsPanel-sync').hidden = false;
 
 V.initSyncView(); await until(() => byText('button', 'Sync my devices'));
@@ -32,9 +32,9 @@ click(byText('button', 'Backup & sync')); await until(() => byText('.settings-ro
 click(byText('.settings-row', 'Sync my devices')); await choose();
 await until(() => /A library is already here/.test(text()));
 assert.ok($('syncPassphrase') && !$('syncWords') && !byText('button', 'Test connection'));
-assert.ok(byText('button', 'Delete everything in Kaivou Cloud') && !byText('button', 'Use another folder'));
+assert.ok(byText('button', 'Delete everything in byPhil Cloud') && !byText('button', 'Use another folder'));
 const yes = () => [...root().querySelectorAll('button')].find((b) => b.textContent === 'Delete everything');   // not the link that asks
-click(byText('button', 'Delete everything in Kaivou Cloud')); await until(yes);
+click(byText('button', 'Delete everything in byPhil Cloud')); await until(yes);
 assert.equal(cloud.files.size, 1, 'asked first');
 click(yes());
 await until(() => $('syncWords'));

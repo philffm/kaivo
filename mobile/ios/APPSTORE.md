@@ -104,7 +104,7 @@ The Support Pass is sold in the app as an auto-renewable subscription (decided 2
 
 * App: `App/Account` (e-mail code sign-in, session in the Keychain, account deletion), `App/Pass` (StoreKit 2; a
   purchase carries the account as appAccountToken, is handed to byPhil and finished only once the service answered for
-  good; restore), Kaivou Cloud under Settings > Sync.
+  good; restore), byPhil Cloud under Settings > Sync.
 * Local testing: `Tests/Kaivo.storekit` (used by the unit tests and when run from Xcode).
 * Server (byphilapi, `docs/APPLE.md`, `docs/CLOUD.md`): verifies Apple's signature, one pass for Stripe and Apple,
   sandbox purchases for `BILLING_TESTERS` only, or for everyone while `APPLE_SANDBOX_OPEN=true` (during the review).

@@ -61,7 +61,7 @@ final class SyncHost: @unchecked Sendable {
     }
 
     private let storage: SyncStoring
-    /// The session of the account signed in in the app, asked for each request to Kaivou Cloud.
+    /// The session of the account signed in in the app, asked for each request to byPhil Cloud.
     private let account: @Sendable () -> String?
     /// The chosen folder of a library in Files; nil where none can be.
     private let folder: PlaceFolder?

@@ -37,7 +37,7 @@ const set = (storage, obj) => Promise.resolve(storage.set(obj));
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const status = (e) => (e && e.status) || 0;
 
-// a store that answers several files at once (Kaivou Cloud) is asked for so many, and for so many bytes, per request
+// a store that answers several files at once (byPhil Cloud) is asked for so many, and for so many bytes, per request
 export const BATCH_FILES = 40;
 export const BATCH_BYTES = 2 * 1024 * 1024;
 

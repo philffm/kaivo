@@ -7,7 +7,7 @@ import Observation
 final class SyncModel {
     enum Problem: Equatable {
         case notACode, wrongWords, noLibrary, login, needsHTTPS
-        /// Kaivou Cloud: not signed in, without the pass, or full.
+        /// byPhil Cloud: not signed in, without the pass, or full.
         case signIn, passNeeded, full
         /// A folder in iCloud Drive whose files are not all here yet.
         case onItsWay
@@ -18,7 +18,7 @@ final class SyncModel {
 
         init(said: String) {
             if said.contains("still downloading") { self = .onItsWay }
-            else if said.contains("to use Kaivou Cloud") { self = .signIn }
+            else if said.contains("to use byPhil Cloud") { self = .signIn }
             else if said.contains("needs the Support Pass") { self = .passNeeded }
             else if said.contains("storage is full") { self = .full }
             else if said.contains("not a Kaivou library code") { self = .notACode }

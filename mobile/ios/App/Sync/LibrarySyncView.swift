@@ -115,13 +115,13 @@ struct LibrarySyncView: View {
 
     private func found(_ offer: SyncModel.Offer) -> some View {
         @Bindable var sync = sync
-        // a code of Kaivou Cloud holds no login: the account signed in here is the login
+        // a code of byPhil Cloud holds no login: the account signed in here is the login
         let cloudCode = offer.info.service == "cloud"
         return List {
             if cloudCode {
                 // what the code brought, and what is still missing
                 Section {
-                    LabeledContent("Type") { Text(verbatim: "Kaivou Cloud") }
+                    LabeledContent("Type") { Text(verbatim: "byPhil Cloud") }
                     step("Code read", Text("Done"))
                     if offer.info.words { step("Passphrase", Text("In the code")) }
                     step("Sign in", account.signedIn ? Text("Done") : Text("Missing"), done: account.signedIn)
@@ -257,7 +257,7 @@ struct LibrarySyncView: View {
             Section {
                 LabeledContent("Articles") { Text(verbatim: state.articles.formatted()) }
                 if state.service == "cloud" {
-                    LabeledContent("Server") { Text(verbatim: "Kaivou Cloud") }
+                    LabeledContent("Server") { Text(verbatim: "byPhil Cloud") }
                 } else if state.service == "folder" {
                     LabeledContent("Folder") { Text(verbatim: state.root == "." ? state.server ?? "" : (state.server ?? "") + "/" + state.root) }
                 } else {
@@ -325,8 +325,8 @@ struct LibrarySyncView: View {
                 case .noLibrary: Text("There is no Kaivou library in that folder yet. Set up sync on your computer first.")
                 case .onItsWay: Text("iCloud is still downloading files. Sync again in a moment.")
                 case .login: Text("The server did not accept the login.")
-                case .signIn: Text("Sign in under Settings → Account to use Kaivou Cloud.")
-                case .passNeeded: Text("Kaivou Cloud needs the Support Pass.")
+                case .signIn: Text("Sign in under Settings → Account to use byPhil Cloud.")
+                case .passNeeded: Text("byPhil Cloud needs the Support Pass.")
                 case .full: Text("Your cloud storage is full.")
                 case .needsHTTPS: Text("This address needs https.")
                 case .other(let said): Text(verbatim: said)
@@ -340,7 +340,7 @@ struct LibrarySyncView: View {
     private func cloudRow(_ line: Text) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "Kaivou Cloud").font(.headline)
+                Text(verbatim: "byPhil Cloud").font(.headline)
                 line.font(.subheadline).foregroundStyle(.secondary)
             }
         } icon: {

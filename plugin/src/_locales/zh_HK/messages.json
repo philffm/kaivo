@@ -1730,8 +1730,8 @@
   "f_mood_483d": {
     "message": "😊 情緒"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH 雲端"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "繼續提問…"
@@ -2875,9 +2875,6 @@
   },
   "f_all_summaries_c680": {
     "message": "所有摘要"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "聯絡我"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "在此裝置上加密後存放於 byPhil 的儲存空間。毋須設定伺服器。"
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "忘記了字詞？刪除 Kaivou Cloud 內的所有內容…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "忘記了字詞？刪除 byPhil Cloud 內的所有內容…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "刪除 Kaivou Cloud 內的所有內容…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "刪除 byPhil Cloud 內的所有內容…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "刪除 Kaivou Cloud 內的所有內容？"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "刪除 byPhil Cloud 內的所有內容？"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "此操作無法復原。你 Kaivou Cloud 內的所有資料庫和備份都會刪除。其他裝置需要用新字詞重新連接，尚未傳送的更改會遺失。裝置上的文章會保留。"
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "此操作無法復原。你 byPhil Cloud 內的所有資料庫和備份都會刪除。其他裝置需要用新字詞重新連接，尚未傳送的更改會遺失。裝置上的文章會保留。"
   },
   "f_delete_everything_6e57": {
     "message": "全部刪除"

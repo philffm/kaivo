@@ -90,13 +90,13 @@ struct LibrarySync {
         }
     }
 
-    /// Whether the account's Kaivou Cloud already holds a library.
+    /// Whether the account's byPhil Cloud already holds a library.
     func cloudHasLibrary() async throws -> Bool {
         struct Answer: Decodable { let exists: Bool }
         return try JSONDecoder().decode(Answer.self, from: try await host.run("return sync.cloudLibrary();")).exists
     }
 
-    /// Everything in the account's Kaivou Cloud is deleted, for good; a library connected from there is left.
+    /// Everything in the account's byPhil Cloud is deleted, for good; a library connected from there is left.
     func deleteCloud() async throws {
         _ = try await host.run("return sync.deleteCloud();")
     }
@@ -122,7 +122,7 @@ struct LibrarySync {
     var backupBeforeJoin: URL { folder.appending(path: "library.before-join.sqlite") }
 
     /// `code`: what the browser shows for a phone (aish-library://…). The passphrase may be part of it.
-    /// `account`: the signed-in account, which a code of Kaivou Cloud needs.
+    /// `account`: the signed-in account, which a code of byPhil Cloud needs.
     func join(code: String, passphrase: String = "", account: String? = nil) async throws {
         let target = backupBeforeJoin, storage = storage
         try await host.read { _ in try storage.backup(to: target) }

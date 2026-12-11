@@ -16,7 +16,7 @@ so the server learns nothing about which book it is.
 - `<fingerprint>` is KOReader's `partialMD5` of the file: highlights a reader sends from "other books" carry the same id.
 - A device keeps the cards. The extension also keeps every EPUB in the browser (IndexedDB, `bookStore.js`) so books open
   without the network; each can be offloaded (shelf, or Settings → Storage), and then stays in the cloud only until opened.
-- Only with a library sync (Kaivou Cloud, WebDAV, S3 or a folder). Locked (DRM) books are refused.
+- Only with a library sync (byPhil Cloud, WebDAV, S3 or a folder). Locked (DRM) books are refused.
 - Deleting a book deletes both files.
 
 ## Briefing and quotes without sending the book
@@ -39,7 +39,7 @@ language only: what the book argues, its main ideas, who it is for, and a few we
 ## State
 
 1. Done: reading an EPUB (`plugin/src/modules/epubBook.js`).
-2. Done: cards and EPUBs in `b/` (`bookCloud.js`), tried against a WebDAV test server. Open: confirm on the Kaivou Cloud
+2. Done: cards and EPUBs in `b/` (`bookCloud.js`), tried against a WebDAV test server. Open: confirm on the byPhil Cloud
    server that it accepts that path, and that 15 MB plus encryption stays under its 16 MB limit.
 3. Done: shelf above the Library list, "Add book", cover, download, delete, drop anywhere (`bookShelf.js`). Open: show the
    space used and left.

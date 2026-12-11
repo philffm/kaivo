@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Настрій"
   },
-  "f_aish_cloud_65e5": {
-    "message": "Хмара AISH"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Поставте уточнення…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "усі підсумки"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "зв’язатися зі мною"
@@ -8623,17 +8620,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Шифрується на цьому пристрої та зберігається у сховищі byPhil. Сервер налаштовувати не треба."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Забули слова? Видалити все в Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Забули слова? Видалити все в byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Видалити все в Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Видалити все в byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Видалити все в Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Видалити все в byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому Kaivou Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Це не можна скасувати. Буде видалено всі бібліотеки та резервні копії у вашому byPhil Cloud. Іншим пристроям доведеться підключитися знову з новими словами, а ненадіслані зміни зникнуть. Статті на ваших пристроях залишаться."
   },
   "f_delete_everything_6e57": {
     "message": "Видалити все"

@@ -39,7 +39,7 @@ const dataHooks = { count: countWords, compose: (base, turns) => withQuestions(b
 function createSync({ storage, log = () => {}, writeBack = false, engine = {}, folder = null, session = async () => '', cloudApi = undefined }) {
     const stampStore = createStampStore({ storage });
     storage.onChanged.addListener((changes) => stampStore.onChanged(changes));
-    // a place in a folder of Files is read by Swift; Kaivou Cloud is reached with the account signed in in the app;
+    // a place in a folder of Files is read by Swift; byPhil Cloud is reached with the account signed in in the app;
     // other servers are reached as in the browser
     const stores = (connection, place, secret) => {
         if (connection && connection.service === 'folder') return createPlaceFolderStore(folder, place ? place.root : '');
@@ -83,7 +83,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         if (!given) throw new Error('This is not a Kaivou library code.');
         const words = passphrase || given.words || '';
         if (!words) throw new Error('Enter the passphrase of the library.');
-        // a code of Kaivou Cloud holds no login: the account signed in here is the login
+        // a code of byPhil Cloud holds no login: the account signed in here is the login
         if (given.kind === 'cloud') return joinCloud({ passphrase: words, account, root: given.root });
         const connection = cleanConnection({
             service: given.kind, url: given.url, username: given.username,
@@ -134,10 +134,10 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         for (const old of before) await service.remove(old.id);
         return place;
     }
-    /** Joins the library in the account's Kaivou Cloud with its words. Like any joined library it is only fetched from at first. */
+    /** Joins the library in the account's byPhil Cloud with its words. Like any joined library it is only fetched from at first. */
     async function joinCloud({ passphrase, account, root }) {
         if (!passphrase) throw new Error('Enter the passphrase of the library.');
-        if (!account) throw new Error('Sign in under Settings › Account to use Kaivou Cloud.');
+        if (!account) throw new Error('Sign in under Settings › Account to use byPhil Cloud.');
         const there = await cloudLibrary(root);
         if (!there.exists) throw new Error('There is no Kaivou library in your cloud yet.');
         const place = await connectCloud(passphrase, account, there.root);
@@ -146,12 +146,12 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return { id: place.id, root: place.root };
     }
     /**
-     * The one library the app makes itself: a new one in the account's own, still empty Kaivou Cloud, for readers without
+     * The one library the app makes itself: a new one in the account's own, still empty byPhil Cloud, for readers without
      * a computer. It starts with writing back on: nothing is there that could be changed, and what is saved here is what
      * it is for. `passphrase`: the suggested six words (syncService refuses others for the cloud).
      */
     async function createCloudLibrary({ passphrase, account }) {
-        if (!account) throw new Error('Sign in under Settings › Account to use Kaivou Cloud.');
+        if (!account) throw new Error('Sign in under Settings › Account to use byPhil Cloud.');
         if ((await cloudLibrary()).exists) throw new Error('Your cloud already holds a library. Join it with its words.');
         const place = await connectCloud(passphrase, account);
         await library.enter(['cloud', account, place.root].join('|'));
@@ -159,7 +159,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
         return { id: place.id, root: place.root };
     }
 
-    /** Deletes everything in the account's Kaivou Cloud, for good. A library connected from there is left; what was fetched stays. */
+    /** Deletes everything in the account's byPhil Cloud, for good. A library connected from there is left; what was fetched stays. */
     async function deleteCloud() {
         const before = await service.placesNow();
         await service.deleteCloud();
@@ -247,7 +247,7 @@ function createSync({ storage, log = () => {}, writeBack = false, engine = {}, f
     function look(code) {
         const given = parsePhoneCode(code);
         if (!given) return null;
-        let host = given.kind === 'cloud' ? 'Kaivou Cloud' : given.url;
+        let host = given.kind === 'cloud' ? 'byPhil Cloud' : given.url;
         try { host = new URL(given.url).host; } catch (_) { /* shown as written */ }
         return { service: given.kind, server: host, folder: given.kind === 's3' ? `${given.bucket}/${given.root}` : given.root, words: !!given.words, plain: /^http:/i.test(given.url) };
     }

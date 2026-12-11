@@ -7,7 +7,7 @@ data class StoredFile(val path: String, val etag: String, val size: Long, val mo
 class Fetched(val bytes: ByteArray, val etag: String)
 
 /**
- * Where a place keeps its files: the same operations on WebDAV, S3 and Kaivou Cloud, like the extension's stores. Paths are relative to the place's
+ * Where a place keeps its files: the same operations on WebDAV, S3 and byPhil Cloud, like the extension's stores. Paths are relative to the place's
  * root folder, with no leading slash. A failed condition (If-Match, If-None-Match) throws StoreError with status 412.
  */
 interface SyncStore {

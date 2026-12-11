@@ -34,7 +34,7 @@ object SessionRules {
 }
 
 /**
- * The session Kaivou Cloud needs, kept in app-private storage and sealed with a key that never leaves the Android Keystore. Never part of a
+ * The session byPhil Cloud needs, kept in app-private storage and sealed with a key that never leaves the Android Keystore. Never part of a
  * backup or a settings export. A value that cannot be opened any more (a restored phone) counts as signed out.
  */
 class CloudSession(context: Context) {

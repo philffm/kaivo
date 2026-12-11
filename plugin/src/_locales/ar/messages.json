@@ -1730,8 +1730,8 @@
   "f_mood_483d": {
     "message": "😊 المزاج"
   },
-  "f_aish_cloud_65e5": {
-    "message": "سحابة AISH"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "اطرح سؤالًا…"
@@ -2875,9 +2875,6 @@
   },
   "f_all_summaries_c680": {
     "message": "كل الملخصات"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "تواصل معي"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "يُشفَّر على هذا الجهاز ويُحفظ في تخزين byPhil. لا حاجة لإعداد خادم."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "نسيت الكلمات؟ احذف كل شيء في Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "نسيت الكلمات؟ احذف كل شيء في byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "احذف كل شيء في Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "احذف كل شيء في byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "حذف كل شيء في Kaivou Cloud؟"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "حذف كل شيء في byPhil Cloud؟"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في Kaivou Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "لا يمكن التراجع عن هذا. ستُحذف كل مكتبة ونسخة احتياطية في byPhil Cloud. على أجهزتك الأخرى الاتصال من جديد بكلمات جديدة، وتضيع التغييرات التي لم تُرسل. تبقى المقالات على أجهزتك."
   },
   "f_delete_everything_6e57": {
     "message": "احذف كل شيء"

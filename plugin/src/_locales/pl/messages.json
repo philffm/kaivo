@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Nastrój"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH Cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Zadaj pytanie uzupełniające…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "wszystkie podsumowania"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "napisać do mnie"
@@ -8623,17 +8620,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Szyfrowane na tym urządzeniu i przechowywane w magazynie byPhil. Bez konfigurowania serwera."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Nie pamiętasz słów? Usuń wszystko w Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Nie pamiętasz słów? Usuń wszystko w byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Usuń wszystko w Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Usuń wszystko w byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Usunąć wszystko w Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Usunąć wszystko w byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Tego nie można cofnąć. Zostaną usunięte wszystkie biblioteki i kopie zapasowe w Kaivou Cloud. Pozostałe urządzenia trzeba połączyć ponownie nowymi słowami, a niewysłane zmiany przepadną. Artykuły na urządzeniach zostaną."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Tego nie można cofnąć. Zostaną usunięte wszystkie biblioteki i kopie zapasowe w byPhil Cloud. Pozostałe urządzenia trzeba połączyć ponownie nowymi słowami, a niewysłane zmiany przepadną. Artykuły na urządzeniach zostaną."
   },
   "f_delete_everything_6e57": {
     "message": "Usuń wszystko"

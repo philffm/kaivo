@@ -32,7 +32,7 @@ M.RECORD_DIR = "r"
 M.RENDER_VERSION = "6"   -- 2: no marks in the text (KOReader's highlights keep their place); 3: chapters, key points, images; 4: made covers; 5: one-line cover band, title without the publication; 6: HTML files get their cover as KOReader's custom cover
 M.LARGE = 200 * 1024                    -- a record above this: memory is freed right after it
 M.OFFLINE_AFTER = 3                     -- so many files in a row without reaching the server: the connection is gone
--- a store that gives several files in one request (Kaivou Cloud) is asked for so many, and for so many bytes: what an
+-- a store that gives several files in one request (byPhil Cloud) is asked for so many, and for so many bytes: what an
 -- e-reader holds at once stays small, whatever the library's size
 M.BATCH_FILES = 50
 M.BATCH_BYTES = 1024 * 1024

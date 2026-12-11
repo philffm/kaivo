@@ -1835,8 +1835,8 @@
   "f_mood_483d": {
     "message": "😊 Stimmung"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH Cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Folgefrage stellen…"
@@ -2980,9 +2980,6 @@
   },
   "f_all_summaries_c680": {
     "message": "alle Zusammenfassungen"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "schreib mir"
@@ -8423,17 +8420,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Auf diesem Gerät verschlüsselt und im Speicher von byPhil abgelegt. Kein Server nötig."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Wörter vergessen? Alles in Kaivou Cloud löschen…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Wörter vergessen? Alles in byPhil Cloud löschen…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Alles in Kaivou Cloud löschen…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Alles in byPhil Cloud löschen…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Alles in Kaivou Cloud löschen?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Alles in byPhil Cloud löschen?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner Kaivou Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Das lässt sich nicht rückgängig machen. Jede Bibliothek und jedes Backup in deiner byPhil Cloud wird gelöscht. Deine anderen Geräte müssen sich mit neuen Wörtern neu verbinden, und noch nicht gesendete Änderungen gehen verloren. Die Artikel auf deinen Geräten bleiben."
   },
   "f_delete_everything_6e57": {
     "message": "Alles löschen"

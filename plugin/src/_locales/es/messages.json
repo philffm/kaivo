@@ -1829,8 +1829,8 @@
   "f_mood_483d": {
     "message": "😊 Ánimo"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH Cloud"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Haz una pregunta…"
@@ -2974,9 +2974,6 @@
   },
   "f_all_summaries_c680": {
     "message": "todos los resúmenes"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "escríbeme"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Se cifra en este dispositivo y se guarda en el almacenamiento de byPhil. Sin servidor que configurar."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "¿Olvidaste las palabras? Borrar todo en Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "¿Olvidaste las palabras? Borrar todo en byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Borrar todo en Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Borrar todo en byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "¿Borrar todo en Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "¿Borrar todo en byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu Kaivou Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "No se puede deshacer. Se borran todas las bibliotecas y copias de seguridad de tu byPhil Cloud. Tus otros dispositivos tendrán que conectarse de nuevo con palabras nuevas, y los cambios que no hayan enviado se pierden. Los artículos de tus dispositivos se conservan."
   },
   "f_delete_everything_6e57": {
     "message": "Borrar todo"

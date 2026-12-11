@@ -1914,8 +1914,8 @@
   "f_mood_483d": {
     "message": "😊 Humør"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH-sky"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "Still et oppfølgingsspørsmål…"
@@ -3101,9 +3101,6 @@
   },
   "f_all_summaries_c680": {
     "message": "alle sammendrag"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "ta kontakt"
@@ -8623,17 +8620,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "Krypteres på denne enheten og lagres hos byPhil. Ingen server å sette opp."
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "Glemt ordene? Slett alt i Kaivou Cloud…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "Glemt ordene? Slett alt i byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Slett alt i Kaivou Cloud…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "Slett alt i byPhil Cloud…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Slette alt i Kaivou Cloud?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "Slette alt i byPhil Cloud?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "Dette kan ikke angres. Alle biblioteker og sikkerhetskopier i Kaivou Cloud slettes. De andre enhetene dine må koble til på nytt med nye ord, og endringer de ikke har sendt, går tapt. Artiklene på enhetene dine blir."
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "Dette kan ikke angres. Alle biblioteker og sikkerhetskopier i byPhil Cloud slettes. De andre enhetene dine må koble til på nytt med nye ord, og endringer de ikke har sendt, går tapt. Artiklene på enhetene dine blir."
   },
   "f_delete_everything_6e57": {
     "message": "Slett alt"

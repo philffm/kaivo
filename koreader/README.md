@@ -4,7 +4,7 @@
 
 `aish.koplugin` keeps your **encrypted Kaivou library** on an e-reader running [KOReader](https://koreader.rocks):
 the AI summaries, the full articles, your highlights and notes. It reads the same encrypted sync place the Kaivou browser
-extension writes to your own Nextcloud/WebDAV folder or to Kaivou Cloud, and decrypts it on the reader. Nothing goes
+extension writes to your own Nextcloud/WebDAV folder or to byPhil Cloud, and decrypts it on the reader. Nothing goes
 anywhere else.
 
 Highlights and notes go **both ways**: what you mark on the reader appears in the extension, and the other way round.
@@ -90,9 +90,9 @@ Disconnecting leaves the folder, "Wipe device" removes it. In the extension the 
 
 ## Connect
 
-**With Kaivou Cloud** (accounts with the Support Pass, no server of your own): switch it on in the extension first
-(**Settings → Sync & backup → Add a place → Kaivou Cloud**) and keep the six words. On the reader: **Tools → Kaivou
-library → Connect with Kaivou Cloud**, enter your e-mail address, then the code from the mail, then the six words. An
+**With byPhil Cloud** (accounts with the Support Pass, no server of your own): switch it on in the extension first
+(**Settings → Sync & backup → Add a place → byPhil Cloud**) and keep the six words. On the reader: **Tools → Kaivou
+library → Connect with byPhil Cloud**, enter your e-mail address, then the code from the mail, then the six words. An
 e-reader has no camera, so nothing is scanned: to save typing the words, use **Save code as file (KOReader)** in the
 extension and copy `kaivo-library.txt` to the reader's home folder (the file holds your words, not your sign-in).
 The sign-in renews itself when the reader syncs; after a long time without a sync it ends, and you sign in again (the

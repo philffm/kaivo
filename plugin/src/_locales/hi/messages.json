@@ -1829,8 +1829,8 @@
   "f_mood_483d": {
     "message": "😊 मूड"
   },
-  "f_aish_cloud_65e5": {
-    "message": "AISH क्लाउड"
+  "f_byphil_cloud_17f0": {
+    "message": "byPhil Cloud"
   },
   "f_ask_a_follow_up_32ca": {
     "message": "फ़ॉलो-अप पूछें…"
@@ -2974,9 +2974,6 @@
   },
   "f_all_summaries_c680": {
     "message": "सभी सारांश"
-  },
-  "f_byphil_cloud_17f0": {
-    "message": "byPhil Cloud"
   },
   "f_contact_me_639b": {
     "message": "मुझसे संपर्क करें"
@@ -8342,17 +8339,17 @@
   "f_encrypted_on_this_device_and_c4f7": {
     "message": "इस डिवाइस पर एन्क्रिप्ट होकर byPhil के स्टोरेज में रखा जाता है। कोई सर्वर सेट नहीं करना।"
   },
-  "f_forgot_the_words_delete_ever_a020": {
-    "message": "शब्द भूल गए? Kaivou Cloud में सब कुछ हटाएँ…"
+  "f_forgot_the_words_delete_ever_b7ed": {
+    "message": "शब्द भूल गए? byPhil Cloud में सब कुछ हटाएँ…"
   },
-  "f_delete_everything_in_kaivou__b786": {
-    "message": "Kaivou Cloud में सब कुछ हटाएँ…"
+  "f_delete_everything_in_byphil__68a3": {
+    "message": "byPhil Cloud में सब कुछ हटाएँ…"
   },
-  "f_delete_everything_in_kaivou__7ee1": {
-    "message": "Kaivou Cloud में सब कुछ हटाएँ?"
+  "f_delete_everything_in_byphil__fa78": {
+    "message": "byPhil Cloud में सब कुछ हटाएँ?"
   },
-  "f_this_cannot_be_undone_every__262e": {
-    "message": "इसे वापस नहीं लिया जा सकता। आपके Kaivou Cloud की हर लाइब्रेरी और बैकअप हट जाएगा। आपके दूसरे डिवाइस को नए शब्दों से फिर जुड़ना होगा, और जो बदलाव भेजे नहीं गए वे खो जाएँगे। आपके डिवाइस पर लेख बने रहेंगे।"
+  "f_this_cannot_be_undone_every__d913": {
+    "message": "इसे वापस नहीं लिया जा सकता। आपके byPhil Cloud की हर लाइब्रेरी और बैकअप हट जाएगा। आपके दूसरे डिवाइस को नए शब्दों से फिर जुड़ना होगा, और जो बदलाव भेजे नहीं गए वे खो जाएँगे। आपके डिवाइस पर लेख बने रहेंगे।"
   },
   "f_delete_everything_6e57": {
     "message": "सब कुछ हटाएँ"

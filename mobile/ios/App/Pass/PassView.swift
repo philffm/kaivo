@@ -18,7 +18,7 @@ struct PassView: View {
                 } icon: { Image(systemName: "text.alignleft") }
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: "Kaivou Cloud").font(.headline)
+                        Text(verbatim: "byPhil Cloud").font(.headline)
                         Text("Your library on all your devices, encrypted before it leaves this one.").font(.subheadline).foregroundStyle(.secondary)
                     }
                 } icon: { Image(systemName: "lock.icloud") }
